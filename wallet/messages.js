@@ -59,6 +59,7 @@ export function readMessages(raw) {
     if (k === 'near') {
       const lat = Number(m.lat), lng = Number(m.lng);
       if (Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && m.lat !== '' && m.lng !== '') Object.assign(out[k], { lat, lng });
+      if (m.address) out[k].address = str(String(m.address).replace(/[<>]/g, ''), 120);
     }
   }
   return out;
@@ -115,6 +116,17 @@ export function doubleWhen(card, lang) {
   return `${d.week.map(n => new Date(Date.UTC(2024, 0, n)).toLocaleDateString(loc, { weekday: 'short', timeZone: 'UTC' })).join(', ')} · ${h(d.from)}-${h(d.to)}`;
 }
 // The Google review link, when the café switched it on.
+// "Get directions": the café's address (or its saved location) as a map link. Shown even when the
+// lock-screen message is off.
+export function placeLink(card) {
+  const n = card.messages && card.messages.near;
+  if (!n) return null;
+  // url: Google Maps (Google Wallet); appleUrl: Apple Maps (iPhone).
+  const q = n.address ? encodeURIComponent(`${card.business}, ${n.address}`) : n.lat != null && n.lng != null ? `${n.lat},${n.lng}` : '';
+  if (!q) return null;
+  return { address: n.address || '', url: `https://www.google.com/maps/search/?api=1&query=${q}`, appleUrl: `https://maps.apple.com/?q=${q}` };
+  return null;
+}
 export const reviewUrl = card => card.messages && card.messages.review && card.messages.review.on ? card.messages.review.url : '';
 
 // iPhone lock screen near the café ("near" switched on and a location saved).

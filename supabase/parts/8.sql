@@ -1,6 +1,12 @@
 -- Timbro database, part 8 of 12. Run the parts in order.
 set search_path = timbro, extensions;
 
+create or replace function stripe_set_customer(p_business uuid, p_customer text) returns void
+language sql security definer set search_path = timbro
+as $$ update businesses set stripe_customer = p_customer where id = p_business and stripe_customer is null $$;
+
+drop function if exists stripe_sync(text, text, text, text, text, bigint);   -- older version without p_canceling
+
 create or replace function stripe_sync(p_customer text, p_subscription text, p_status text, p_plan text, p_interval text, p_period_end bigint,
   p_canceling boolean default false)
 returns uuid
