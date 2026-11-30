@@ -672,7 +672,7 @@ I18N.add({
     'd.nClose': 'Quasi al premio', 'd.nCloseW': 'Quando a un cliente mancano pochi timbri.', 'd.nCloseOpt': 'Quando mancano', 'd.nStamps1': '1 timbro', 'd.nStampsN': '{n} timbri',
     'd.nReady': 'Premio pronto', 'd.nReadyW': 'Quando la carta è piena.',
     'd.nRemind': 'Promemoria', 'd.nRemindW': 'Se un cliente non passa da un po\'. Al massimo uno ogni volta.', 'd.nRemindOpt': 'Dopo', 'd.nDays': '{n} giorni senza visite',
-    'd.nNear': 'Vicino al locale', 'd.nNearW': 'La carta appare sulla schermata di blocco quando il cliente passa vicino. Solo iPhone.', 'd.nUseHere': 'Usa la mia posizione (sono al locale)', 'd.nSaved': 'Posizione: {p}', 'd.nNoPlace': 'Nessuna posizione: premi il pulsante quando sei al locale.', 'd.nRemovePlace': 'Rimuovi', 'd.nGeoErr': 'Non riesco a leggere la posizione. Controlla i permessi del browser.',
+    'd.nAddr': 'Indirizzo del locale', 'd.nAddrPh': 'Via Roma 12, Milano', 'd.nAddrHint': 'Sulla carta compare il link "Indicazioni stradali", anche se il messaggio qui sotto è spento.', 'd.nNear': 'Vicino al locale', 'd.nNearW': 'La carta appare sulla schermata di blocco quando il cliente passa vicino. Solo iPhone.', 'd.nUseHere': 'Usa la mia posizione (sono al locale)', 'd.nSaved': 'Posizione: {p}', 'd.nNoPlace': 'Nessuna posizione: premi il pulsante quando sei al locale.', 'd.nRemovePlace': 'Rimuovi', 'd.nGeoErr': 'Non riesco a leggere la posizione. Controlla i permessi del browser.',
     'd.nAddEn': '+ English per i turisti', 'd.nCardIs': 'La tua carta è in {lang}: i clienti ricevono le notifiche in questa lingua.', 'd.nSwitch': 'Passa all\'italiano', 'd.nLangName': { it: 'italiano', en: 'inglese', pl: 'polacco' },
     'd.nIt': 'Italiano', 'd.nPl': 'Polski', 'd.nEn': 'English (turisti)', 'd.nEnOnly': 'English', 'd.nInsert': 'Inserisci:', 'd.vName': 'nome', 'd.vLeft': 'timbri mancanti', 'd.vReward': 'premio', 'd.vBusiness': 'locale',
     'd.newsT': 'Messaggio a tutti i clienti', 'd.newsP': 'Una novità sul telefono di tutti quelli che hanno la carta: dolci appena sfornati, una bevanda nuova, un evento. Una volta al giorno.',
@@ -794,7 +794,7 @@ I18N.add({
     'd.nClose': 'Almost there', 'd.nCloseW': 'When a customer is a few stamps from the reward.', 'd.nCloseOpt': 'When there are', 'd.nStamps1': '1 stamp left', 'd.nStampsN': '{n} stamps left',
     'd.nReady': 'Reward ready', 'd.nReadyW': 'When the card is full.',
     'd.nRemind': 'Reminder', 'd.nRemindW': 'When a customer hasn\'t been in for a while. At most one each time.', 'd.nRemindOpt': 'After', 'd.nDays': '{n} days without a visit',
-    'd.nNear': 'Near the café', 'd.nNearW': 'The card shows on the lock screen when the customer walks nearby. iPhone only.', 'd.nUseHere': 'Use my location (I am at the café)', 'd.nSaved': 'Location: {p}', 'd.nNoPlace': 'No location yet: press the button while you are at the café.', 'd.nRemovePlace': 'Remove', 'd.nGeoErr': 'Can\'t read your location. Check the browser\'s permission.',
+    'd.nAddr': 'Café address', 'd.nAddrPh': '12 High Street, London', 'd.nAddrHint': 'The card gets a "Get directions" link, even with the message below switched off.', 'd.nNear': 'Near the café', 'd.nNearW': 'The card shows on the lock screen when the customer walks nearby. iPhone only.', 'd.nUseHere': 'Use my location (I am at the café)', 'd.nSaved': 'Location: {p}', 'd.nNoPlace': 'No location yet: press the button while you are at the café.', 'd.nRemovePlace': 'Remove', 'd.nGeoErr': 'Can\'t read your location. Check the browser\'s permission.',
     'd.nAddEn': '', 'd.nCardIs': 'Your card is in {lang}: customers get notifications in that language.', 'd.nSwitch': 'Switch to English', 'd.nLangName': { it: 'Italian', en: 'English', pl: 'Polish' },
     'd.nIt': 'Italiano', 'd.nPl': 'Polski', 'd.nEn': 'English (tourists)', 'd.nEnOnly': 'English', 'd.nInsert': 'Insert:', 'd.vName': 'name', 'd.vLeft': 'stamps left', 'd.vReward': 'reward', 'd.vBusiness': 'café',
     'd.newsT': 'Message to all customers', 'd.newsP': 'News on the phone of everyone with your card: fresh pastries, a new drink, an event. Once a day.',
@@ -917,7 +917,7 @@ I18N.add({
     'd.nStampsN': ({ n }) => `brakuje ${n} ${I18N.plural(+n, ['pieczątki', 'pieczątek', 'pieczątek'])}`,
     'd.nReady': 'Nagroda gotowa', 'd.nReadyW': 'Gdy karta jest pełna.',
     'd.nRemind': 'Przypomnienie', 'd.nRemindW': 'Gdy klient dawno nie przychodził. Najwyżej jedno między wizytami.', 'd.nRemindOpt': 'Po', 'd.nDays': '{n} dniach bez wizyty',
-    'd.nNear': 'W pobliżu lokalu', 'd.nNearW': 'Karta pojawia się na ekranie blokady, gdy klient przechodzi obok. Tylko na iPhonie.', 'd.nUseHere': 'Użyj mojej lokalizacji (jestem w lokalu)', 'd.nSaved': 'Lokalizacja: {p}', 'd.nNoPlace': 'Brak lokalizacji: naciśnij przycisk, gdy jesteś w lokalu.', 'd.nRemovePlace': 'Usuń', 'd.nGeoErr': 'Nie udało się odczytać lokalizacji. Sprawdź uprawnienia przeglądarki.',
+    'd.nAddr': 'Adres lokalu', 'd.nAddrPh': 'ul. Gdańska 12, Bydgoszcz', 'd.nAddrHint': 'Na karcie pojawi się link "Wyznacz trasę", nawet gdy wiadomość poniżej jest wyłączona.', 'd.nNear': 'W pobliżu lokalu', 'd.nNearW': 'Karta pojawia się na ekranie blokady, gdy klient przechodzi obok. Tylko na iPhonie.', 'd.nUseHere': 'Użyj mojej lokalizacji (jestem w lokalu)', 'd.nSaved': 'Lokalizacja: {p}', 'd.nNoPlace': 'Brak lokalizacji: naciśnij przycisk, gdy jesteś w lokalu.', 'd.nRemovePlace': 'Usuń', 'd.nGeoErr': 'Nie udało się odczytać lokalizacji. Sprawdź uprawnienia przeglądarki.',
     'd.nAddEn': '+ angielski dla turystów', 'd.nCardIs': 'Twoja karta jest w języku: {lang}. Klienci dostają powiadomienia w tym języku.', 'd.nSwitch': 'Zmień na polski', 'd.nLangName': { it: 'włoski', en: 'angielski', pl: 'polski' },
     'd.nIt': 'Italiano', 'd.nPl': 'Polski', 'd.nEn': 'English (turyści)', 'd.nEnOnly': 'English', 'd.nInsert': 'Wstaw:', 'd.vName': 'imię', 'd.vLeft': 'brakujące pieczątki', 'd.vReward': 'nagroda', 'd.vBusiness': 'lokal',
     'd.newsT': 'Wiadomość do wszystkich klientów', 'd.newsP': 'Nowość na telefonie każdego, kto ma Twoją kartę: świeże wypieki, nowy napój, wydarzenie. Raz dziennie.',
@@ -1408,7 +1408,8 @@ I18N.add({
     const opts = {
       close: `<label>${t('d.nCloseOpt')} <select data-f="left">${[1, 2, 3].map(n => `<option value="${n}">${n === 1 ? t('d.nStamps1') : I18N.t('d.nStampsN', { n })}</option>`).join('')}</select></label>`,
       remind: `<label>${t('d.nRemindOpt')} <select data-f="days">${[14, 21, 30, 45, 60].map(n => `<option value="${n}">${I18N.t('d.nDays', { n })}</option>`).join('')}</select></label>`,
-      near: `<button class="btn line small" type="button" data-geo>${t('d.nUseHere')}</button><span data-place></span><button class="link" type="button" data-noplace hidden>${t('d.nRemovePlace')}</button>`,
+      near: `<label class="field"><span>${t('d.nAddr')}</span><input type="text" data-f="address" maxlength="120" placeholder="${t('d.nAddrPh')}"><small class="muted">${t('d.nAddrHint')}</small></label>
+        <button class="btn line small" type="button" data-geo>${t('d.nUseHere')}</button><span data-place></span><button class="link" type="button" data-noplace hidden>${t('d.nRemovePlace')}</button>`,
       double: `<span class="week">${[1, 2, 3, 4, 5, 6, 7].map(n => `<label><input type="checkbox" data-w="${n}">${new Date(Date.UTC(2024, 0, n)).toLocaleDateString(I18N.locale(), { weekday: 'short', timeZone: 'UTC' })}</label>`).join('')}</span>
         <label>${t('d.nFrom')} <select data-f="from">${Array.from({ length: 24 }, (_, h) => `<option value="${h}">${String(h).padStart(2, '0')}:00</option>`).join('')}</select></label>
         <label>${t('d.nTo')} <select data-f="to">${Array.from({ length: 24 }, (_, h) => `<option value="${h + 1}">${String(h + 1).padStart(2, '0')}:00</option>`).join('')}</select></label>`,
@@ -1496,7 +1497,7 @@ I18N.add({
     }
     if (e.target.closest('#nt-save')) {
       ntRead();
-      const L = ['it', 'en', 'pl'], keep = { close: ['on', 'left', ...L], ready: ['on', ...L], remind: ['on', 'days', ...L], near: ['on', ...L, 'lat', 'lng'],
+      const L = ['it', 'en', 'pl'], keep = { close: ['on', 'left', ...L], ready: ['on', ...L], remind: ['on', 'days', ...L], near: ['on', ...L, 'lat', 'lng', 'address'],
         friend: ['on', ...L], double: ['on', 'week', 'from', 'to'], birthday: ['on', ...L], review: ['on', 'url', ...L] };
       const d = ntDraft.double, rv = ntDraft.review;
       if (d.on && (!(d.week || []).length || d.to <= d.from)) { UI.toast(I18N.t('d.nDoubleBad')); return; }
