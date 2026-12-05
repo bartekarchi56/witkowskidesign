@@ -17,7 +17,7 @@ in Milan and write to their owners about Timbro.
 3. `warmup.start_date` if the mailbox is new.
 
 ## Settings worth knowing
-- Sends from `timbro@witkowskidesign.com` through Gmail (Google Workspace).
+- Sends from your personal Gmail (free). Never through Resend: it bans cold email.
 - Every email waits for your approval (`require_approval: true`), max 20 a day,
   weekdays 10:00 to 17:00 in the café's time zone.
 - Precleared (the automatic cold-email legal check) is off: it only supports
