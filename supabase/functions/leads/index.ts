@@ -11,6 +11,7 @@
 //   POST { action: 'skip' | 'manual' | 'replied' | 'sent', place: id }   (sent: written by hand, e.g. on Instagram)
 //   POST { action: 'preview', place: id } / { action: 'send', place: id }   → { subject, text } / { sent }
 //   POST { action: 'proposal', place: id [, preview: true] }   → the long e-mail for a place that said yes
+//   POST { action: 'followups' [, preview: true] }   → the one follow-up to places e-mailed 4+ days ago (status 'followed')
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const serverKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || (() => { try { return Object.values(JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}'))[0] as string; } catch { return ''; } })();
@@ -171,6 +172,47 @@ function draft(l: any) {
   return { subject: T[0], text: [...T[1], ...SIGN].join('\n'), html: html(lang, T[0], T[1]), lang };
 }
 
+// First contact: 5 short lines of plain text, no pictures, one link. Short plain e-mails from a
+// new domain land in the inbox far more often than designed ones, and get more replies.
+// It asks for permission (no offer without consent); one follow-up comes 4 days later if there is no answer.
+const lang0 = (l: any) => /W[łl]ochy|Itali[ae]|Italy/i.test(l.address) ? 'it' : /Polska|Poland/i.test(l.address) ? 'pl' : 'en';
+function short(l: any) {
+  const lang = lang0(l);
+  if (BIZ.test(l.kind || '')) {
+    const B = {
+      pl: [`Wizytówki w telefonie dla ${l.name}`, `Dzień dobry,\n\nrobię wizytówki w Apple Wallet i Google Wallet z logo firmy. Klient skanuje kod QR i ma Państwa kontakt w telefonie w 5 sekund.\n\nCzy mogę przygotować bezpłatny podgląd dla Państwa zespołu? Wystarczy odpisać „tak”.\n\nPrzykład: ${SITE}/wizytowka/timbro/`],
+      it: [`Biglietti da visita nel telefono per ${l.name}`, `Salve,\n\nrealizzo biglietti da visita per Apple Wallet e Google Wallet con il vostro logo. Il cliente scansiona un QR e ha il vostro contatto nel telefono in 5 secondi.\n\nPosso preparare un'anteprima gratuita per il vostro team? Basta rispondere "sì".\n\nEsempio: ${SITE}/wizytowka/timbro/`],
+      en: [`Digital business cards for ${l.name}`, `Hello,\n\nI make business cards for Apple Wallet and Google Wallet in your company's logo. A client scans a QR code and has your contact on their phone in 5 seconds.\n\nMay I prepare a free preview for your team? Just reply "yes".\n\nExample: ${SITE}/wizytowka/timbro/`]
+    }[lang] as string[];
+    return { subject: B[0], text: B[1] + '\n\nBartosz Witkowski\n+48 530 340 988', lang };
+  }
+  const T = {
+    pl: [`Karta lojalnościowa dla ${l.name}`, `Dzień dobry,\n\nznalazłem ${l.name} w Mapach Google. Robię karty z pieczątkami w Apple Wallet i Google Wallet: klient nie pobiera aplikacji, a obsługa dodaje pieczątkę jednym skanem.\n\nCzy mogę przygotować bezpłatny projekt karty z Państwa logo? Wystarczy odpisać „tak”.\n\nJak to działa: ${SITE}/?lang=pl`],
+    it: [`Carta fedeltà per ${l.name}`, `Salve,\n\nho trovato ${l.name} su Google Maps. Realizzo carte fedeltà con timbri per Apple Wallet e Google Wallet: il cliente non scarica nessuna app e lo staff aggiunge il timbro con una scansione.\n\nPosso preparare gratis un esempio di carta con il vostro logo? Basta rispondere "sì".\n\nCome funziona: ${SITE}/?lang=it`],
+    en: [`Loyalty card for ${l.name}`, `Hello,\n\nI found ${l.name} on Google Maps. I make stamp cards for Apple Wallet and Google Wallet: customers don't download any app, and staff add a stamp with one scan.\n\nMay I make a free sample card with your logo? Just reply "yes".\n\nHow it works: ${SITE}/?lang=en`]
+  }[lang] as string[];
+  return { subject: T[0], text: T[1] + '\n\nBartosz Witkowski\nTimbro · +48 530 340 988', lang };
+}
+// The one follow-up, as a reply in the same thread. Says it is the last message, and it is.
+function follow(l: any) {
+  const first = short(l), lang = first.lang;
+  const T = {
+    pl: `Dzień dobry,\n\nwracam do mojej wiadomości sprzed kilku dni. Jeśli chcą Państwo zobaczyć, jak wyglądałaby karta ${l.name} w telefonie, przygotuję ją za darmo. Wystarczy odpisać „tak”.\n\nTo moja ostatnia wiadomość, więcej nie napiszę.`,
+    it: `Salve,\n\nriprendo il mio messaggio di qualche giorno fa. Se volete vedere come sarebbe la carta di ${l.name} nel telefono, la preparo gratis. Basta rispondere "sì".\n\nÈ il mio ultimo messaggio, non scriverò più.`,
+    en: `Hello,\n\nfollowing up on my message from a few days ago. If you'd like to see what a ${l.name} card would look like on a phone, I'll make it for free. Just reply "yes".\n\nThis is my last message, I won't write again.`
+  }[lang] as string;
+  return { subject: 'Re: ' + first.subject, text: T + '\n\n' + first.text.split('\n\n').slice(-1)[0], lang };
+}
+const FOLLOW_DAYS = 4;
+async function mail(to: string, m: { subject: string, text: string, html?: string }) {
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST', headers: { authorization: `Bearer ${Deno.env.get('RESEND_API_KEY') ?? ''}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ from: FROM, to: [to], reply_to: REPLY_TO, subject: m.subject, text: m.text, ...(m.html ? { html: m.html } : {}) })
+  });
+  if (!r.ok) console.error('resend', r.status, await r.text());
+  return r.ok;
+}
+
 // The same e-mail as a page in the website's style: the banner (print/email-banner.html), the
 // text, a blue "reply yes" button and the signature. Plain tables and inline styles, for e-mail apps.
 const SITE = 'https://timbro.witkowskidesign.com';
@@ -309,7 +351,7 @@ Deno.serve(async req => {
     const place = String(b.place ?? '');
     switch (b.action) {
       case 'find': return reply(await find(String(b.query ?? 'cafe').slice(0, 60), String(b.city ?? '').slice(0, 60), String(b.kind ?? '').slice(0, 40), String(b.place ?? '').slice(0, 80)));
-      case 'list': { const { data } = await db.rpc('leads_list', { p_status: ['new', 'sent', 'skipped', 'manual', 'replied'].includes(b.status) ? b.status : 'new' }); return reply(data ?? []); }
+      case 'list': { const { data } = await db.rpc('leads_list', { p_status: ['new', 'sent', 'followed', 'skipped', 'manual', 'replied'].includes(b.status) ? b.status : 'new' }); return reply(data ?? []); }
       case 'recheck': {   // read the websites again for places shown without an e-mail (10 at a time, under 2 minutes)
         let found = 0;
         const stop = Date.now() + 100000, todo: [any, string][] = [];
@@ -362,17 +404,26 @@ Deno.serve(async req => {
       case 'preview': case 'send': {
         const { data: l } = await db.rpc('leads_get', { p_place: place });
         if (!l) return reply({ error: 'Not found.' }, 404);
-        const mail = BIZ.test(l.kind || "") ? draft(l) : proposal(l, true);   // first contact: the full showcase page in their language (business cards: the short one)
-        if (b.action === 'preview') return reply(mail);
-        if (l.status === 'sent') return reply({ error: 'Already sent.' }, 409);
+        const m = short(l);   // first contact: short plain text (the long showcase goes only to places that said yes)
+        if (b.action === 'preview') return reply(m);
+        if (l.status === 'sent' || l.status === 'followed') return reply({ error: 'Already sent.' }, 409);
         if (!l.email) return reply({ error: 'No e-mail for this place.' }, 400);
-        const r = await fetch('https://api.resend.com/emails', {
-          method: 'POST', headers: { authorization: `Bearer ${Deno.env.get('RESEND_API_KEY') ?? ''}`, 'content-type': 'application/json' },
-          body: JSON.stringify({ from: FROM, to: [l.email], reply_to: REPLY_TO, subject: mail.subject, text: mail.text, html: mail.html })
-        });
-        if (!r.ok) { console.error('resend', r.status, await r.text()); return reply({ error: 'E-mail not sent. Try again.' }, 502); }
+        if (!await mail(l.email, m)) return reply({ error: 'E-mail not sent. Try again.' }, 502);
         await db.rpc('leads_set', { p_place: place, p_status: 'sent' });
         return reply({ sent: true });
+      }
+      case 'followups': {   // the one follow-up to every place e-mailed FOLLOW_DAYS+ days ago without an answer; preview: only count
+        const { data: list } = await db.rpc('leads_list', { p_status: 'sent' });
+        const due = (list ?? []).filter((l: any) => l.email && l.sent_at && Date.now() - Date.parse(l.sent_at) > FOLLOW_DAYS * 86400000);
+        if (b.preview) return reply({ due: due.length, sample: due[0] ? follow(due[0]) : null });
+        let sent = 0, failed = 0;
+        const stop = Date.now() + 100000;
+        for (const l of due.slice(0, 40)) {
+          if (Date.now() > stop) break;
+          if (await mail(l.email, follow(l))) { sent++; await db.rpc('leads_set', { p_place: l.place_id, p_status: 'followed' }); } else failed++;
+          await new Promise(ok => setTimeout(ok, 600));   // Resend: a few per second at most
+        }
+        return reply({ sent, failed, left: Math.max(0, due.length - sent - failed) });
       }
       default: return reply({ error: 'Unknown action.' }, 400);
     }
