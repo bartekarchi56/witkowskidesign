@@ -7,7 +7,7 @@ persona:
   name: "Bartek Witkowski"
   company: "Witkowski Design"
   role: "Fondatore di Timbro"
-  email: ""                       # TODO: the mailbox Sellbird sends from
+  email: "timbro@witkowskidesign.com"
   linkedin: ""
   tone: "diretto, cordiale, da persona del quartiere; mai da venditore"
 
@@ -74,7 +74,7 @@ icp:
 channels:
   email:
     enabled: true
-    provider: "gmail"             # TODO: gmail | microsoft | smtp
+    provider: "gmail"
     max_daily_sends: 20           # small, local, and every draft is checked by you
     require_approval: true        # nothing goes out until you approve it
     send_to_risky: false

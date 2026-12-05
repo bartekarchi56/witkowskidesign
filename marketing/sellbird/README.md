@@ -12,12 +12,12 @@ in Milan and write to their owners about Timbro.
   ready-made card (no price, no link), then one follow-up.
 
 ## Before the first run (lines marked TODO)
-1. `persona.email` and `channels.email.provider`: the mailbox it sends from.
-2. `compliance.postal_address`: once the business has a registered address.
-3. `compliance.do_not_contact`: domains of cafés already on Timbro.
-4. `warmup.start_date` if the mailbox is new.
+1. `compliance.postal_address`: once the business has a registered address.
+2. `compliance.do_not_contact`: domains of cafés already on Timbro.
+3. `warmup.start_date` if the mailbox is new.
 
 ## Settings worth knowing
+- Sends from `timbro@witkowskidesign.com` through Gmail (Google Workspace).
 - Every email waits for your approval (`require_approval: true`), max 20 a day,
   weekdays 10:00 to 17:00 in the café's time zone.
 - Precleared (the automatic cold-email legal check) is off: it only supports
