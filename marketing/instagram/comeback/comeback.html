@@ -1,0 +1,297 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- "Marco never came back": a 30 s Timbro reel, 9:16. Drawn here, rendered by make.js (node marketing/instagram/comeback/make.js). -->
+<style>
+@font-face{font-family:Archivo;src:url(../../../assets/fonts/archivo-latin.woff2) format('woff2');font-stretch:62% 125%;font-weight:100 900}
+:root{--blue:#1F4FE0;--sky:#3D6BFF;--ink:#060B1F;--night:#0A1440;--cream:#F6EFE4}
+*{box-sizing:border-box;margin:0}
+html,body{background:#000}
+#stage{position:relative;width:540px;height:960px;overflow:hidden;background:var(--ink);font-family:Archivo,system-ui,sans-serif;color:#fff}
+.sc{position:absolute;inset:0;opacity:0}
+.cap{position:absolute;left:24px;right:24px;top:110px;text-align:center;font:800 31px/1.2 Archivo;letter-spacing:-.01em;z-index:20;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.cap span{display:inline-block;margin:0 .12em;opacity:.28}
+.cap span.hl{background:var(--blue);padding:0 .22em;border-radius:7px}
+.big{position:absolute;left:0;right:0;text-align:center;font:900 82px/0.95 Archivo;font-stretch:72%;letter-spacing:-.01em;text-transform:uppercase;z-index:15;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.abs{position:absolute}
+svg{display:block}
+/* phone */
+.phone{position:absolute;left:105px;top:250px;width:330px;height:660px;border-radius:52px;background:#0b0f1e;border:3px solid #3a4c8f;box-shadow:0 0 0 9px #11172e,0 0 80px rgba(61,107,255,.55);overflow:hidden}
+.isl{position:absolute;top:14px;left:50%;margin-left:-52px;width:104px;height:30px;border-radius:16px;background:#000}
+.card{position:absolute;left:18px;right:18px;top:70px;border-radius:18px;background:linear-gradient(160deg,#2a1810,#4a2a1a);color:#F3DCC2;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.card .row{display:flex;justify-content:space-between;align-items:flex-start}
+.card .nm{font:800 19px Archivo;letter-spacing:.02em}
+.card .lb{font:700 9px Archivo;letter-spacing:.14em;opacity:.7}
+.card .vl{font:800 20px Archivo}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:16px 0}
+.st{aspect-ratio:1;border-radius:50%;border:2px solid rgba(243,220,194,.45);display:grid;place-items:center;font-size:20px}
+.st.on{background:#F3DCC2;border-color:#F3DCC2}
+.qr{width:120px;height:120px;margin:6px auto 0;background:#fff;border-radius:10px;padding:8px}
+.lock{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 85%,#2448d8,#0a1236 60%,#05081a)}
+.lock .d{position:absolute;top:70px;width:100%;text-align:center;font:600 15px Archivo;opacity:.85}
+.lock .t{position:absolute;top:88px;width:100%;text-align:center;font:700 86px Archivo;font-stretch:90%}
+.notif{position:absolute;left:14px;right:14px;top:220px;background:rgba(245,245,250,.93);color:#111;border-radius:20px;padding:12px 14px;display:flex;gap:11px;align-items:center}
+.notif .ic{width:38px;height:38px;border-radius:9px;background:linear-gradient(160deg,#2a1810,#4a2a1a);display:grid;place-items:center;font-size:20px;flex:none}
+.notif b{font:800 13px Archivo;display:block}.notif p{font:500 13px/1.3 Archivo}
+.notif i{position:absolute;right:14px;top:10px;font:500 11px Archivo;font-style:normal;opacity:.5}
+.tag{position:absolute;left:0;right:0;text-align:center;font:800 12px Archivo;letter-spacing:.2em;color:#9fb6ff}
+.tag:before{content:'● ';color:var(--sky)}
+</style></head><body>
+<div id="stage">
+<svg width="0" height="0" class="abs"><defs>
+  <!-- Marco: 30s, curly dark hair, moustache, mustard scarf, navy coat -->
+  <g id="marco">
+    <path d="M-62 210 Q-66 120 0 112 Q66 120 62 210 Z" fill="#1d2a5c"/>
+    <path d="M-62 210 Q-60 150 -38 128 L-30 210Z" fill="#16204a"/>
+    <path d="M-8 120 L0 210 L8 120Z" fill="#0f1738"/>
+    <path d="M-36 104 Q0 128 36 104 Q40 122 30 132 Q0 146 -30 132 Q-40 122 -36 104Z" fill="#E0A526"/>
+    <path d="M14 128 L22 168 L34 164 L26 126Z" fill="#C88E17"/>
+    <rect x="-13" y="70" width="26" height="38" rx="10" fill="#C98A61"/>
+    <ellipse cx="0" cy="40" rx="40" ry="46" fill="#E2A97E"/>
+    <ellipse cx="-40" cy="44" rx="7" ry="11" fill="#D39770"/><ellipse cx="40" cy="44" rx="7" ry="11" fill="#D39770"/>
+    <path d="M-42 30 Q-46 -16 -10 -14 Q0 -26 14 -14 Q48 -14 42 30 Q38 6 22 4 Q6 12 -12 4 Q-34 6 -42 30Z" fill="#2b1a12"/>
+    <circle cx="-26" cy="-6" r="10" fill="#2b1a12"/><circle cx="-8" cy="-14" r="11" fill="#2b1a12"/><circle cx="12" cy="-14" r="11" fill="#2b1a12"/><circle cx="30" cy="-4" r="10" fill="#2b1a12"/>
+    <path d="M-27 24 Q-17 19 -8 23" stroke="#2b1a12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M8 23 Q17 19 27 24" stroke="#2b1a12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-17" cy="36" rx="4.5" ry="5.5" fill="#1a1010"/><ellipse cx="17" cy="36" rx="4.5" ry="5.5" fill="#1a1010"/>
+    <circle cx="-15.5" cy="34" r="1.6" fill="#fff"/><circle cx="18.5" cy="34" r="1.6" fill="#fff"/>
+    <path d="M0 38 Q-5 52 1 54" stroke="#B9795A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M-20 62 Q-10 54 0 60 Q10 54 20 62 Q10 66 0 64 Q-10 66 -20 62Z" fill="#2b1a12"/>
+    <path d="M-10 69 Q0 76 10 69" stroke="#8a3d2e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-26" cy="52" rx="7" ry="4" fill="#E88B7A" opacity=".45"/><ellipse cx="26" cy="52" rx="7" ry="4" fill="#E88B7A" opacity=".45"/>
+  </g>
+  <!-- cappuccino with a latte-art heart -->
+  <g id="cup">
+    <ellipse cx="0" cy="66" rx="118" ry="24" fill="#e9e4dc"/><ellipse cx="0" cy="62" rx="100" ry="17" fill="#fff"/>
+    <path d="M-86 -10 Q-80 66 0 70 Q80 66 86 -10Z" fill="#fff"/>
+    <path d="M-86 -10 Q-80 66 0 70 Q-50 60 -64 -10Z" fill="#e6e1d8"/>
+    <path d="M84 4 Q122 4 118 30 Q114 52 74 44" stroke="#fff" stroke-width="12" fill="none"/>
+    <ellipse cx="0" cy="-10" rx="86" ry="22" fill="#f2f0ec"/>
+    <ellipse cx="0" cy="-8" rx="76" ry="17" fill="#8a5130"/>
+    <ellipse cx="0" cy="-8" rx="66" ry="13" fill="#B97A4C"/>
+    <path id="heart" d="M0 2 Q-30 -10 -22 -20 Q-12 -27 0 -16 Q12 -27 22 -20 Q30 -10 0 2Z" fill="#F7EBDD"/>
+  </g>
+  <!-- storefront -->
+  <g id="shop">
+    <rect x="0" y="0" width="460" height="360" fill="#13205a"/>
+    <rect x="0" y="0" width="460" height="22" fill="#0d1744"/>
+    <rect x="30" y="40" width="400" height="50" rx="4" fill="#0d1744" stroke="#5a7cff" stroke-width="2"/>
+    <rect x="30" y="110" width="150" height="190" fill="#9fb7ff"/><rect x="280" y="110" width="150" height="190" fill="#9fb7ff"/>
+    <g fill="#e9f0ff" opacity=".7"><rect x="40" y="130" width="130" height="5"/><rect x="40" y="175" width="130" height="5"/><rect x="290" y="130" width="130" height="5"/><rect x="290" y="175" width="130" height="5"/></g>
+    <g fill="#5e3a22"><rect x="50" y="118" width="10" height="12"/><rect x="66" y="118" width="10" height="12"/><rect x="82" y="118" width="10" height="12"/><rect x="300" y="118" width="10" height="12"/><rect x="316" y="118" width="10" height="12"/><rect x="50" y="163" width="10" height="12"/><rect x="332" y="163" width="10" height="12"/></g>
+    <rect x="195" y="110" width="70" height="210" fill="#0b1440" stroke="#5a7cff" stroke-width="3"/>
+    <rect x="205" y="122" width="50" height="120" fill="#c6d4ff"/>
+    <circle cx="230" cy="160" r="16" fill="none" stroke="#1f7a4d" stroke-width="7"/>
+    <path d="M0 300 L460 300 L460 360 L0 360Z" fill="#0b1235"/>
+    <rect x="10" y="230" width="18" height="70" fill="#2e7a4f"/><circle cx="19" cy="226" r="18" fill="#2e9a5f"/>
+    <rect x="432" y="230" width="18" height="70" fill="#2e7a4f"/><circle cx="441" cy="226" r="18" fill="#2e9a5f"/>
+    <path d="M30 100 L180 100 L170 110 L40 110Z M280 100 L430 100 L420 110 L290 110Z" fill="#1F4FE0"/>
+  </g>
+</defs></svg>
+
+<!-- S1 0-4.4: the perfect cappuccino -->
+<div class="sc" id="s1" style="background:radial-gradient(90% 60% at 50% 60%,#3D6BFF,#1F3FC0 55%,#0a1440)">
+  <div class="cap" data-t="0.2" data-k="cap1"></div>
+  <svg class="abs" id="pitcher" style="left:250px;top:250px" width="200" height="200" viewBox="0 0 200 200">
+    <path d="M40 40 L130 40 L120 150 Q85 162 50 150Z" fill="#cfd6e6"/><path d="M40 40 L130 40 L127 70 L44 70Z" fill="#e8edf7"/>
+    <path d="M130 50 Q170 60 160 110" stroke="#aab4c9" stroke-width="10" fill="none"/><path d="M40 40 L18 30 L44 52Z" fill="#cfd6e6"/>
+  </svg>
+  <div class="abs" id="milk" style="left:268px;top:280px;width:9px;height:300px;border-radius:5px;background:#F7EBDD;transform-origin:top"></div>
+  <svg class="abs" style="left:70px;top:520px" width="400" height="260" viewBox="-200 -90 400 260"><use href="#cup"/></svg>
+  <svg class="abs" id="m1" style="left:150px;top:690px" width="240" height="260" viewBox="-120 -50 240 260"><use href="#marco"/></svg>
+</div>
+
+<!-- S2 4.4-7: see you tomorrow -->
+<div class="sc" id="s2" style="background:linear-gradient(#5f86ff,#1F4FE0)">
+  <div class="cap" data-t="4.5" data-k="cap2"></div>
+  <svg class="abs" style="left:0;top:0;opacity:.18" width="540" height="960"><g fill="#fff"><rect x="0" y="600" width="540" height="2"/><rect x="0" y="720" width="540" height="2"/><rect x="0" y="840" width="540" height="2"/><rect x="180" y="560" width="2" height="400"/><rect x="360" y="560" width="2" height="400"/></g></svg>
+  <svg class="abs" id="m2" style="left:150px;top:420px" width="240" height="420" viewBox="-120 -50 240 420"><use href="#marco"/><g fill="#1d2a5c"><rect x="-40" y="205" width="30" height="150" rx="10"/><rect x="10" y="205" width="30" height="150" rx="10"/></g><g fill="#111"><rect x="-46" y="345" width="40" height="16" rx="7"/><rect x="6" y="345" width="40" height="16" rx="7"/></g></svg>
+  <div class="big" id="see" style="top:260px"></div>
+</div>
+
+<!-- S3 7-11.4: days go by -->
+<div class="sc" id="s3" style="background:linear-gradient(#030716,#0a1440 60%,#13205a)">
+  <div class="cap" data-t="7.1" data-k="cap3"></div>
+  <svg class="abs" style="left:40px;top:250px" width="460" height="360" viewBox="0 0 460 360"><use href="#shop"/><text x="230" y="74" text-anchor="middle" fill="#fff" font-family="Archivo" font-weight="800" font-size="22" letter-spacing="6" id="shopname1"></text></svg>
+  <div class="abs" style="left:0;right:0;top:610px;height:350px;background:linear-gradient(#1F4FE0,#0a1d8a)"></div>
+  <div class="big" id="days" style="top:650px;font-size:96px"></div>
+  <svg class="abs" style="left:150px;top:770px;opacity:.8" width="240" height="200" viewBox="0 0 240 200"><g transform="translate(120 100)"><use href="#cup" transform="scale(.7)"/></g></svg>
+</div>
+
+<!-- S4 11.4-14: the new café down the road -->
+<div class="sc" id="s4" style="background:radial-gradient(80% 50% at 50% 40%,#c9d6ff,#4c6fe8 45%,#0a1440)">
+  <div class="cap" data-t="11.5" data-k="cap4"></div>
+  <div class="abs" style="left:40px;right:40px;top:250px;height:80px;border-radius:10px;background:#fff;box-shadow:0 0 60px #fff;display:grid;place-items:center;font:900 48px Archivo;font-stretch:75%;letter-spacing:.06em;color:#0a1440" id="newname"></div>
+  <div class="abs" style="right:28px;top:225px;width:70px;height:70px;border-radius:50%;background:#E0302F;display:grid;place-items:center;font:900 18px Archivo;transform:rotate(14deg)">NEW</div>
+  <svg class="abs" style="left:70px;top:340px" width="400" height="560" viewBox="0 0 400 560">
+    <rect x="120" y="120" width="160" height="440" fill="#eef3ff"/>
+    <g id="balloons"></g>
+    <g id="m4" transform="translate(200 300) scale(.95)"><use href="#marco"/><g fill="#1d2a5c"><rect x="-40" y="205" width="30" height="120" rx="10"/><rect x="10" y="205" width="30" height="120" rx="10"/></g></g>
+  </svg>
+</div>
+
+<!-- S5 14-17.6: the paper card gets lost -->
+<div class="sc" id="s5" style="background:linear-gradient(#0a1440,#030716)">
+  <div class="cap" data-t="14.1" data-k="cap5"></div>
+  <div class="abs" style="left:30px;right:30px;top:640px;height:320px;border-radius:30px 30px 0 0;background:#3b2417;box-shadow:inset 0 10px 30px rgba(0,0,0,.5)"></div>
+  <div class="abs" id="paper" style="left:120px;top:420px;width:300px;height:170px;background:#fbf6ee;border-radius:6px;color:#8b2a2a;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.5)">
+    <div style="font:800 18px Archivo;letter-spacing:.08em" id="papername"></div><div style="font:500 11px Archivo;opacity:.7" id="paperline"></div>
+    <div style="display:grid;grid-template-columns:repeat(5,34px);gap:12px;margin-top:16px">
+      <i style="height:34px;border-radius:50%;background:#c33;opacity:.75"></i><i style="height:34px;border-radius:50%;background:#c33;opacity:.75"></i><i style="height:34px;border-radius:50%;border:2px solid #d9b"></i><i style="height:34px;border-radius:50%;border:2px solid #d9b"></i><i style="height:34px;border-radius:50%;border:2px solid #d9b"></i>
+    </div>
+  </div>
+  <div id="receipts"></div>
+</div>
+
+<!-- S6 17.6-22.6: lives in Wallet -->
+<div class="sc" id="s6" style="background:radial-gradient(70% 50% at 50% 55%,#1a2f8f,#060B1F 70%)">
+  <div class="cap" data-t="17.7" data-k="cap6"></div>
+  <div class="tag" id="till" style="top:222px"></div>
+  <div class="phone" id="ph6"><div class="isl"></div>
+    <div class="card"><div class="row"><div class="nm" id="cardname"></div><div style="text-align:right"><div class="lb" id="lbst"></div><div class="vl"><span id="cnt">3</span>/10</div></div></div>
+      <div class="stamps" id="stamps"></div>
+      <div class="row"><div><div class="lb" id="lbcl"></div><div class="vl" style="font-size:15px">Marco R.</div></div><div style="text-align:right"><div class="lb" id="lbrw"></div><div class="vl" style="font-size:15px" id="rw"></div></div></div>
+      <div class="qr" id="qr"></div>
+    </div>
+    <div class="abs" id="scan" style="left:0;right:0;top:0;height:4px;background:#ff3b3b;box-shadow:0 0 18px #ff3b3b;opacity:0"></div>
+  </div>
+</div>
+
+<!-- S7 22.6-26.4: the message on the lock screen -->
+<div class="sc" id="s7" style="background:radial-gradient(70% 50% at 50% 55%,#1a2f8f,#060B1F 70%)">
+  <div class="cap" data-t="22.7" data-k="cap7" style="font-size:26px"></div>
+  <div class="tag" id="sent" style="top:228px"></div>
+  <div class="phone"><div class="lock"><div class="d" id="date"></div><div class="t">9:41</div>
+    <div class="notif" id="notif"><div class="ic">☕</div><div><b id="nname"></b><p id="nmsg"></p></div><i id="now"></i></div></div><div class="isl"></div></div>
+</div>
+
+<!-- S8 26.4-29.4: Marco comes back -->
+<div class="sc" id="s8" style="background:radial-gradient(90% 60% at 50% 60%,#3D6BFF,#1F3FC0 55%,#0a1440)">
+  <div class="cap" data-t="26.5" data-k="cap8"></div>
+  <svg class="abs" id="m8" style="left:120px;top:300px" width="300" height="330" viewBox="-120 -50 240 260"><use href="#marco"/></svg>
+  <svg class="abs" style="left:70px;top:620px" width="400" height="260" viewBox="-200 -90 400 260"><use href="#cup"/></svg>
+  <div class="abs" id="plus" style="left:0;right:0;top:-80px;text-align:center;font:900 40px Archivo;color:#F3DCC2"></div>
+</div>
+
+<!-- S9 29.4-34: comment CARD -->
+<div class="sc" id="s9" style="background:#02040d">
+  <canvas id="dots" width="540" height="960" class="abs" style="left:0;top:0"></canvas>
+  <div class="abs" style="left:0;right:0;top:330px;text-align:center">
+    <div style="font:500 30px Archivo;color:#9fb6ff" id="cmt"></div>
+    <div style="font:900 128px/1 Archivo;letter-spacing:-.02em;text-shadow:0 0 40px #3D6BFF">CARD</div>
+    <div style="font:600 26px Archivo;margin-top:14px" id="build"></div>
+    <div id="free" style="display:inline-block;margin-top:18px;background:var(--blue);padding:8px 20px;border-radius:30px;font:800 22px Archivo"></div>
+    <div style="margin-top:60px;font:800 20px Archivo;letter-spacing:.3em;opacity:.8">TIMBRO</div>
+  </div>
+</div>
+</div>
+
+<script src="../../../assets/vendor/qrcode.js"></script>
+<script>
+const LANG = new URLSearchParams(location.search).get('lang') || 'en';
+const T = {
+  en: {
+    cap1: 'You pour Marco his *perfect* cappuccino,', cap2: 'and on his way out he says:', see: 'See you<br>tomorrow!',
+    cap3: 'Tomorrow comes. Then a week.', cap3b: 'And Marco *never* comes back.', days: ['1 DAY', '1 WEEK', '3 WEEKS'], shop: 'YOUR CAFÉ',
+    cap4: 'He found the *new* café down the road.', newname: 'CAFÉ NUOVO',
+    cap5: 'Your paper stamp card?', cap5b: 'Lost in his wallet, under the receipts.', paper: 'YOUR CAFÉ', paperline: '10 stamps = 1 free coffee',
+    cap6: 'With *Timbro*, his card lives in his phone\'s Wallet,', cap6b: 'and every coffee adds a stamp.', till: 'SCANNED AT THE TILL',
+    lbst: 'STAMPS', lbcl: 'CUSTOMER', lbrw: 'REWARD', rw: 'Free coffee',
+    cap7: 'If he\'s late coming back, *Timbro* messages him for you:', sent: 'SENT BY TIMBRO, ON ITS OWN', date: 'Tuesday 26 January',
+    nmsg: 'We miss you, Marco! ☕ Your 5th coffee is waiting.', now: 'now',
+    cap8: 'So this time, Marco *comes back.*', plus: '+1 stamp',
+    cmt: 'Comment', build: 'We\'ll build your card for you.', free: '30 days free'
+  },
+  it: {
+    cap1: 'Fai a Marco il suo cappuccino *perfetto*,', cap2: 'e uscendo ti dice:', see: 'A domani!',
+    cap3: 'Arriva domani. Poi una settimana.', cap3b: 'E Marco *non torna* più.', days: ['1 GIORNO', '1 SETTIMANA', '3 SETTIMANE'], shop: 'IL TUO BAR',
+    cap4: 'Ha trovato il bar *nuovo* in fondo alla strada.', newname: 'CAFÉ NUOVO',
+    cap5: 'La tua tessera di carta?', cap5b: 'Persa nel portafoglio, sotto gli scontrini.', paper: 'IL TUO BAR', paperline: '10 timbri = 1 caffè gratis',
+    cap6: 'Con *Timbro*, la sua tessera vive nel Wallet del telefono,', cap6b: 'e ogni caffè aggiunge un timbro.', till: 'SCANSIONATA ALLA CASSA',
+    lbst: 'TIMBRI', lbcl: 'CLIENTE', lbrw: 'PREMIO', rw: 'Caffè omaggio',
+    cap7: 'Se tarda a tornare, *Timbro* gli scrive al posto tuo:', sent: 'INVIATO DA TIMBRO, DA SOLO', date: 'martedì 26 gennaio',
+    nmsg: 'Ci manchi, Marco! ☕ Il tuo 5° caffè ti aspetta.', now: 'ora',
+    cap8: 'Così stavolta, Marco *torna.*', plus: '+1 timbro',
+    cmt: 'Commenta', build: 'Creiamo noi la tua tessera.', free: '30 giorni gratis'
+  }
+}[LANG];
+const $ = id => document.getElementById(id);
+const anims = [];
+const A = (el, kf, start, dur, ease = 'cubic-bezier(.23,1,.32,1)') => { if (typeof el === 'string') el = $(el); const first = !el._a; el._a = 1; anims.push(el.animate(kf, { delay: start * 1000, duration: dur * 1000, fill: first ? 'both' : 'forwards', easing: ease })); };
+const fadeScene = (id, a, b) => { A(id, [{ opacity: 0 }, { opacity: 1 }], a, .25, 'linear'); A(id, [{ opacity: 1 }, { opacity: 0 }], b - .25, .25, 'linear'); };
+// a caption: words light up one by one; *word* gets the blue pill
+function caption(el, text, t0, every = .16) {
+  let on = false; el.innerHTML = text.split(' ').map(w => { const st = w.startsWith('*'); if (st) on = true; const h = on; if (w.endsWith('*') || /\*[.,:]?$/.test(w)) on = false; return `<span${h ? ' class="hl"' : ''}>${w.replace(/\*/g, '')}</span>`; }).join(' ');
+  [...el.children].forEach((s, i) => A(s, [{ opacity: .28, transform: 'translateY(6px)', filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], t0 + i * every, .18));
+}
+function capSwap(el, a, b, t) { caption(el, a, +el.dataset.t); A(el, [{ opacity: 1 }, { opacity: 0 }], t - .15, .15, 'linear'); const c = el.cloneNode(); el.after(c); A(c, [{ opacity: 0 }, { opacity: 1 }], t, .01, 'linear'); caption(c, b, t); }
+const caps = {}; document.querySelectorAll('.cap').forEach(c => caps[c.dataset.k] = c);
+
+// S1
+fadeScene('s1', 0, 4.4); caption(caps.cap1, T.cap1, .2);
+A('pitcher', [{ transform: 'translate(60px,-80px) rotate(0)' }, { transform: 'translate(0,0) rotate(-28deg)' }], 0, 1);
+A('milk', [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], .8, .4);
+A('milk', [{ opacity: 1 }, { opacity: 0 }], 3, .3);
+A('heart', [{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], 1.3, 1.2);
+A('m1', [{ transform: 'translateY(120px)' }, { transform: 'translateY(0)' }], 2.6, .8);
+// S2
+fadeScene('s2', 4.4, 7); caption(caps.cap2, T.cap2, 4.5);
+$('see').innerHTML = T.see;
+A('see', [{ opacity: 0, transform: 'scale(1.25)', filter: 'blur(12px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }], 5.5, .45);
+A('m2', [{ transform: 'translateX(0) rotate(0)' }, { transform: 'translateX(-20px) rotate(-2deg)' }, { transform: 'translateX(380px) rotate(3deg)' }], 5.2, 1.8, 'ease-in');
+// S3
+fadeScene('s3', 7, 11.4); capSwap(caps.cap3, T.cap3, T.cap3b, 9.6);
+$('shopname1').textContent = T.shop;
+const d = $('days'); T.days.forEach((txt, i) => { const e = document.createElement('div'); e.textContent = txt; e.style.position = 'absolute'; e.style.width = '100%'; d.appendChild(e);
+  A(e, [{ opacity: 0, transform: 'translateY(30px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], 7.4 + i * 1.1, .3); if (i < 2) A(e, [{ opacity: 1 }, { opacity: 0 }], 8.4 + i * 1.1, .15, 'linear'); });
+// S4
+fadeScene('s4', 11.4, 14); caption(caps.cap4, T.cap4, 11.5); $('newname').textContent = T.newname;
+const bl = $('balloons'), cols = ['#3D6BFF', '#fff', '#1F4FE0', '#9fb6ff'];
+for (let i = 0; i < 26; i++) { const a = Math.PI * i / 25, c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', 200 - Math.cos(a) * 120); c.setAttribute('cy', 330 - Math.sin(a) * 230); c.setAttribute('r', 17); c.setAttribute('fill', cols[i % 4]); bl.appendChild(c);
+  A(c, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], 11.5 + i * .025, .4); }
+A('m4', [{ transform: 'translate(200px,300px) scale(.95)', opacity: 1 }, { transform: 'translate(200px,240px) scale(.6)', opacity: .15 }], 12.4, 1.6, 'ease-in');
+// S5
+fadeScene('s5', 14, 17.6); capSwap(caps.cap5, T.cap5, T.cap5b, 15.6);
+$('papername').textContent = T.paper; $('paperline').textContent = T.paperline;
+A('paper', [{ transform: 'translateY(-500px) rotate(-30deg)' }, { transform: 'translateY(0) rotate(-8deg)' }], 14.1, .8, 'cubic-bezier(.3,1.3,.5,1)');
+A('paper', [{ transform: 'translateY(0) rotate(-8deg)' }, { transform: 'translateY(170px) rotate(-14deg)' }], 15.6, 1.2);
+for (let i = 0; i < 9; i++) { const r = document.createElement('div'); r.className = 'abs';
+  const x = 40 + (i * 53) % 360, rot = (i * 37) % 50 - 25;
+  r.style.cssText = `left:${x}px;top:560px;width:120px;height:190px;background:repeating-linear-gradient(#fff 0 10px,#e4e6ee 10px 12px);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.4)`;
+  $('receipts').appendChild(r); A(r, [{ transform: `translateY(-700px) rotate(${rot * 2}deg)` }, { transform: `translateY(0) rotate(${rot}deg)` }], 15.8 + i * .12, .6, 'cubic-bezier(.3,1.2,.5,1)'); }
+// S6
+fadeScene('s6', 17.6, 22.6); capSwap(caps.cap6, T.cap6, T.cap6b, 19.8);
+['cardname'].forEach(k => $(k).textContent = T.shop); $('lbst').textContent = T.lbst; $('lbcl').textContent = T.lbcl; $('lbrw').textContent = T.lbrw; $('rw').textContent = T.rw; $('till').textContent = T.till;
+for (let i = 0; i < 10; i++) { const s = document.createElement('div'); s.className = 'st' + (i < 3 ? ' on' : ''); s.textContent = i < 3 ? '☕' : (i === 9 ? '🎁' : ''); $('stamps').appendChild(s);
+  if (i === 3) { s.textContent = '☕'; A(s, [{ background: 'transparent', transform: 'scale(1)' }, { background: '#F3DCC2', transform: 'scale(1.35)' }, { background: '#F3DCC2', transform: 'scale(1)' }], 21.1, .5); } }
+A('ph6', [{ transform: 'translateY(400px) rotate(6deg)' }, { transform: 'none' }], 17.6, .9);
+A('till', [{ opacity: 0 }, { opacity: 1 }], 20.2, .2, 'linear');
+A('scan', [{ opacity: 1, top: '480px' }, { opacity: 1, top: '640px' }, { opacity: 0, top: '640px' }], 20.3, .8, 'linear');
+const cnt = $('cnt'); A(cnt, [{ opacity: 1 }, { opacity: 1 }], 0, 1); // counter text is set per frame in seek()
+{ const q = qrcode(0, 'M'); q.addData('https://timbro.witkowskidesign.com'); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 3, margin: 0 }).replace('<svg', '<svg style="width:100%;height:100%"'); }
+// S7
+fadeScene('s7', 22.6, 26.4); caption(caps.cap7, T.cap7, 22.7, .12);
+$('sent').textContent = T.sent; $('date').textContent = T.date; $('nname').textContent = T.shop; $('nmsg').textContent = T.nmsg; $('now').textContent = T.now;
+A('notif', [{ opacity: 0, transform: 'translateY(-40px) scale(.95)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], 23.9, .5);
+A('sent', [{ opacity: 0 }, { opacity: 1 }], 23.9, .3, 'linear');
+// S8
+fadeScene('s8', 26.4, 29.4); caption(caps.cap8, T.cap8, 26.5); $('plus').textContent = T.plus;
+A('m8', [{ transform: 'translateX(-420px)' }, { transform: 'none' }], 26.5, .9, 'cubic-bezier(.3,1.2,.5,1)');
+A('plus', [{ opacity: 0, transform: 'translateY(360px) scale(.8)' }, { opacity: 1, transform: 'translateY(330px) scale(1.2)' }, { opacity: 1, transform: 'translateY(320px) scale(1)' }], 27.8, .7);
+// S9
+A('s9', [{ opacity: 0 }, { opacity: 1 }], 29.4, .4, 'linear');
+$('cmt').textContent = T.cmt; $('build').textContent = T.build; $('free').textContent = T.free;
+A('free', [{ opacity: 0, transform: 'scale(.85)', filter: 'blur(6px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }], 30.8, .45);
+
+const DUR = 34, dots = $('dots').getContext('2d');
+const pts = Array.from({ length: 700 }, (_, i) => ({ x: (i * 7919) % 540, y: (i * 104729) % 960, z: .3 + ((i * 31) % 70) / 100 }));
+function seek(t) {
+  anims.forEach(a => { a.pause(); a.currentTime = t * 1000; });
+  cnt.textContent = t >= 21.3 ? 4 : 3;
+  dots.clearRect(0, 0, 540, 960);
+  if (t > 29) for (const p of pts) { const y = (p.y + t * 40 * p.z) % 960; dots.fillStyle = `rgba(61,107,255,${p.z})`; dots.beginPath(); dots.arc(p.x, y, 2.5 * p.z, 0, 7); dots.fill(); }
+}
+window.DUR = DUR; window.seek = seek;
+document.fonts.ready.then(() => { seek(+(new URLSearchParams(location.search).get('t') || 0)); window.READY = true; });
+</script>
+</body></html>
