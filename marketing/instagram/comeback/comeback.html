@@ -16,7 +16,16 @@ html,body{background:#000}
 .tag{position:absolute;left:0;right:0;text-align:center;font:800 12px Archivo;letter-spacing:.22em;color:#b9c8ff;opacity:0;z-index:16}
 .tag:before{content:'● ';color:#3D6BFF}
 #dip{position:absolute;inset:0;background:#000;z-index:30;opacity:0;pointer-events:none}
-#end{position:absolute;left:0;right:0;top:320px;text-align:center;z-index:20;opacity:0}
+@font-face{font-family:'Spline Mono';src:url(../../../assets/fonts/spline-mono-latin.woff2) format('woff2')}
+#end{position:absolute;inset:0;z-index:25;opacity:0;background:#fff;color:#0a1440;padding:0 36px}
+#end .mono{position:absolute;left:36px;top:250px;font:500 16px 'Spline Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#1F4FE0}
+#end .word{position:absolute;left:30px;top:280px;font:900 210px/.9 Archivo;font-stretch:62%;letter-spacing:-.02em}
+#stamp{position:absolute;right:30px;top:120px;width:130px;height:130px;transform:rotate(-14deg)}
+#end .rule{position:absolute;left:36px;right:36px;top:500px;border-top:1.5px solid #0a1440}
+#end .sub{position:absolute;left:36px;right:36px;top:530px;font:700 30px/1.2 Archivo}
+#free{position:absolute;left:36px;top:620px;font:800 22px Archivo;color:#fff;background:#1F4FE0;padding:12px 22px;border-radius:40px}
+#end .brand{position:absolute;left:36px;right:36px;bottom:70px;border-top:1.5px solid #0a1440;padding-top:18px;display:flex;justify-content:space-between;font:900 22px Archivo;letter-spacing:.3em}
+#end .brand span{font:500 13px 'Spline Mono',monospace;letter-spacing:.04em;align-self:center}
 #vig{position:absolute;inset:0;z-index:10;background:radial-gradient(120% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
 </style></head><body>
 <div id="stage">
@@ -29,11 +38,17 @@ html,body{background:#000}
   <div class="big" id="d0" style="top:700px"></div><div class="big" id="d1" style="top:700px"></div><div class="big" id="d2" style="top:700px"></div>
   <div class="tag" id="till" style="top:212px"></div><div class="tag" id="sent" style="top:880px"></div>
   <div id="end">
-    <div style="font:500 30px Archivo;color:#9fb6ff" id="cmt"></div>
-    <div style="font:900 132px/1 Archivo;letter-spacing:-.02em;text-shadow:0 0 50px #3D6BFF" id="cardw">CARD</div>
-    <div style="font:600 26px Archivo;margin-top:14px" id="build"></div>
-    <div id="free" style="display:inline-block;margin-top:18px;background:#1F4FE0;padding:8px 22px;border-radius:30px;font:800 22px Archivo"></div>
-    <div style="margin-top:56px;font:800 20px Archivo;letter-spacing:.3em;opacity:.85">TIMBRO</div>
+    <div class="mono" id="cmt"></div>
+    <div class="word" id="cardw">CARD</div>
+    <svg id="stamp" viewBox="0 0 100 100"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+      <path id="ring" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/></defs>
+      <g filter="url(#rough)" fill="none" stroke="#1F4FE0"><circle cx="50" cy="50" r="47" stroke-width="4"/><circle cx="50" cy="50" r="29" stroke-width="2"/>
+      <text font-family="Spline Mono, monospace" font-size="9.5" font-weight="500" fill="#1F4FE0" stroke="none"><textPath textLength="226" lengthAdjust="spacing" href="#ring">TIMBRO · NO APP · TIMBRO · NO APP ·</textPath></text>
+      <path transform="translate(35 35) scale(1.25)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5Q13.3 10.7 20.5 12Q13.3 13.3 12 20.5Q10.7 13.3 3.5 12Q10.7 10.7 12 3.5z"/></g></svg>
+    <div class="rule"></div>
+    <div class="sub" id="build"></div>
+    <div id="free"></div>
+    <div class="brand">TIMBRO<span>timbro.witkowskidesign.com</span></div>
   </div>
   <div id="dip"></div>
 </div>
@@ -95,11 +110,12 @@ T.days.forEach((d, i) => { $('d' + i).textContent = d; A('d' + i, [{ opacity: 0,
 $('till').textContent = T.till; A('till', [{ opacity: 0 }, { opacity: 1 }], 20.3, .3); A('till', [{ opacity: 1 }, { opacity: 0 }], 22.4, .2);
 $('sent').textContent = T.sent; A('sent', [{ opacity: 0 }, { opacity: 1 }], 24.2, .3); A('sent', [{ opacity: 1 }, { opacity: 0 }], 26.2, .2);
 $('cmt').textContent = T.cmt; $('build').textContent = T.build; $('free').textContent = T.free;
-A('end', [{ opacity: 0 }, { opacity: 1 }], 29.6, .01, 'linear');
+A('end', [{ opacity: 0 }, { opacity: 1 }], 29.4, .25, 'linear');
 A('cmt', [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 29.7, .5);
-A('cardw', [{ opacity: 0, transform: 'scale(.9)', filter: 'blur(16px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }], 30, .6);
-A('build', [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 30.6, .5);
-A('free', [{ opacity: 0, transform: 'scale(.88)', filter: 'blur(6px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }], 31.2, .5);
+A('cardw', [{ opacity: 0, transform: 'translateY(40px)', filter: 'blur(12px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], 29.9, .6);
+A('stamp', [{ opacity: 0, transform: 'scale(1.6) rotate(-30deg)' }, { opacity: 1, transform: 'scale(.94) rotate(-14deg)', offset: .7 }, { opacity: 1, transform: 'scale(1) rotate(-14deg)' }], 30.6, .45, 'cubic-bezier(.5,0,.75,0)');
+A('build', [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 31.1, .5);
+A('free', [{ opacity: 0, transform: 'scale(.9)', filter: 'blur(6px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }], 31.6, .5);
 const CUTS = [4.4, 7, 11.4, 14, 17.6, 26.4, 29.4];
 
 // ---------- three.js ----------
@@ -154,8 +170,10 @@ const cupSet = set('cup', 0);
   const towel = mesh(new RoundedBoxGeometry(2.2, .04, 1.6, 3, .02), std('#9fb2f0', { roughness: 1 })); towel.position.set(0, .02, .1); g.add(towel);
   const skin = new THREE.MeshPhysicalMaterial({ color: '#8a5235', roughness: .55, sheen: .5, sheenColor: new THREE.Color('#ffcfb0') });
   const hand = new THREE.Group(); hand.position.set(0, .12, .25); g.add(hand);
-  const palm = mesh(new THREE.SphereGeometry(.34, 48, 32), skin); palm.scale.set(1, .26, 1.05); hand.add(palm);
-  const wrist = mesh(new THREE.CapsuleGeometry(.2, .7, 8, 24), skin); wrist.rotation.x = Math.PI / 2; wrist.position.set(0, -.03, .66); wrist.scale.set(1, 1, .5); hand.add(wrist);
+  const palm = mesh(new RoundedBoxGeometry(.68, .15, .62, 8, .07), skin); palm.position.z = -.02; hand.add(palm);
+  const mound = mesh(new THREE.SphereGeometry(.2, 32, 24), skin); mound.scale.set(1, .42, 1.3); mound.position.set(-.2, -.01, .12); hand.add(mound);
+  const heel = mesh(new THREE.SphereGeometry(.3, 32, 24), skin); heel.scale.set(1.05, .28, .8); heel.position.set(.02, -.01, .22); hand.add(heel);
+  const wrist = mesh(new THREE.CapsuleGeometry(.16, .7, 8, 24), skin); wrist.rotation.x = Math.PI / 2; wrist.position.set(0, -.03, .6); wrist.scale.set(1, 1, .5); hand.add(wrist);
   const snow = ctex(256, 256, c => { c.fillStyle = '#c3122f'; c.fillRect(0, 0, 256, 256); c.strokeStyle = '#fff'; c.lineWidth = 14; c.lineCap = 'round'; c.translate(128, 128);
     for (let i = 0; i < 6; i++) { c.rotate(Math.PI / 3); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -80); c.moveTo(0, -50); c.lineTo(-22, -70); c.moveTo(0, -50); c.lineTo(22, -70); c.stroke(); } });
   const stripes = ctex(256, 256, c => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, 256, 256); c.fillStyle = '#c3122f'; for (let i = -4; i < 8; i++) { c.save(); c.translate(i * 64, 0); c.rotate(.6); c.fillRect(0, -50, 30, 400); c.restore(); } });
@@ -165,13 +183,17 @@ const cupSet = set('cup', 0);
     () => new THREE.MeshPhysicalMaterial({ map: snow, roughness: .12, clearcoat: 1 }),
     () => new THREE.MeshPhysicalMaterial({ color: '#d9a531', metalness: .9, roughness: .3, clearcoat: 1 }),
     () => new THREE.MeshPhysicalMaterial({ color: '#c3122f', roughness: .12, clearcoat: 1 })];
-  const F5 = [[-.33, .2, .42, .7], [-.2, .62, .5, .1], [-.02, .69, .54, 0], [.16, .64, .5, -.08], [.31, .52, .4, -.2]];  // x, length, z-start, yaw
-  g.userData.nails = F5.map(([x, len, , yaw], i) => {
-    const f = new THREE.Group(); f.position.set(x, 0, i === 0 ? -.05 : -.28); f.rotation.y = yaw; if (i === 0) f.rotation.y = .9; hand.add(f);
-    const fi = mesh(new THREE.CapsuleGeometry(i === 0 ? .075 : .062, len * .55, 8, 16), skin); fi.rotation.x = Math.PI / 2; fi.position.z = -len * .38; f.add(fi);
-    const nailG = new RoundedBoxGeometry(i === 0 ? .1 : .085, .02, .13, 3, .01);
-    const nude = mesh(nailG, new THREE.MeshPhysicalMaterial({ color: '#e6b49c', roughness: .3, clearcoat: .6 })); nude.position.set(0, i === 0 ? .065 : .055, -len * .38 - len * .275 - .01); f.add(nude);
-    const pol = mesh(nailG, finishes[i]()); pol.position.copy(nude.position); pol.position.y += .004; pol.scale.z = .001; f.add(pol);
+  const F5 = [[-.3, .42, .062, .95, .1], [-.22, .62, .056, .12, -.26], [-.06, .69, .058, .02, -.3], [.1, .65, .055, -.06, -.29], [.25, .52, .05, -.18, -.24]];  // x, length, radius, yaw, z of the knuckle
+  g.userData.nails = F5.map(([x, len, w, yaw, kz], i) => {
+    const f = new THREE.Group(); f.position.set(x, .015, kz); f.rotation.y = yaw; if (i === 0) { f.rotation.z = -.35; } hand.add(f);
+    const kn = mesh(new THREE.SphereGeometry(w * 1.25, 24, 18), skin); kn.scale.y = .8; f.add(kn);
+    const p1 = mesh(new THREE.CapsuleGeometry(w * 1.05, len * .42, 8, 18), skin); p1.rotation.x = Math.PI / 2; p1.position.z = -len * .24; f.add(p1);
+    const j = mesh(new THREE.SphereGeometry(w * 1.02, 20, 14), skin); j.position.z = -len * .5; f.add(j);
+    const p2 = mesh(new THREE.CapsuleGeometry(w * .92, len * .36, 8, 18), skin); p2.rotation.x = Math.PI / 2; p2.position.z = -len * .72; p2.rotation.z = 0; f.add(p2);
+    const crease = mesh(new THREE.TorusGeometry(w * 1.0, .004, 6, 24, Math.PI), new THREE.MeshStandardMaterial({ color: '#6d3d26', roughness: .8 }), false); crease.position.set(0, 0, -len * .5); crease.rotation.y = Math.PI / 2; crease.rotation.z = Math.PI / 2; f.add(crease);
+    const nailG = new RoundedBoxGeometry(w * 1.45, .014, len * .2, 3, .006);
+    const nude = mesh(nailG, new THREE.MeshPhysicalMaterial({ color: '#e6b49c', roughness: .3, clearcoat: .6 })); nude.position.set(0, w * .92 - .002, -len * .82); nude.rotation.x = -.06; f.add(nude);
+    const pol = mesh(nailG, finishes[i]()); pol.position.copy(nude.position); pol.rotation.copy(nude.rotation); pol.position.y += .004; pol.scale.z = .001; f.add(pol);
     return { pol, z: nude.position.z, f };
   });
   const bottle = new THREE.Group(); const bb = mesh(new THREE.CylinderGeometry(.09, .1, .2, 32), new THREE.MeshPhysicalMaterial({ color: '#b0102a', roughness: .05, transmission: .2, clearcoat: 1 })); bb.position.y = .1;
@@ -358,7 +380,7 @@ function seek(t) {
 function manicure(t, a, b) {
   const g = cupSet.userData, per = (b - a) / 5;
   g.steam.forEach(s => s.material.opacity = t > 90 ? s.material.opacity : 0);
-  g.nails.forEach((n, i) => { const q = out(P(t, a + i * per, a + (i + .8) * per)); n.pol.scale.z = Math.max(.001, q); n.pol.position.z = n.z + (1 - q) * .065; });
+  g.nails.forEach((n, i) => { const q = out(P(t, a + i * per, a + (i + .8) * per)); n.pol.scale.z = Math.max(.001, q); n.pol.position.z = n.z + (1 - q) * .06; });
   const i = clamp(Math.floor((t - a) / per), 0, 4), n = g.nails[i], wp = new THREE.Vector3(); n.pol.getWorldPosition(wp); wp.sub(cupSet.position);
   const q = P(t, a + i * per, a + (i + .8) * per); g.brush.visible = t > a - .3 && t < b + .1;
   g.brush.position.set(wp.x + .02, wp.y + .05 + Math.sin(q * Math.PI) * .01, wp.z + .07 - q * .12); g.brush.rotation.set(-.5, 0, -.25);
