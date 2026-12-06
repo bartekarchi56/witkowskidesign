@@ -5,7 +5,7 @@ const { chromium } = require('playwright'); const { addMusic } = require('../mus
 const ROOT = path.join(__dirname, '..', '..', '..'), FPS = 30;
 const server = http.createServer((q, r) => { const f = decodeURIComponent(new URL(q.url, 'http://x').pathname); fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : f.endsWith('.woff2') ? 'font/woff2' : 'text/javascript' }); r.end(d); }); });
 server.listen(0, async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   for (const lang of (process.argv[2] ? [process.argv[2]] : ['en', 'it'])) {
     const p = await b.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
     p.on('pageerror', e => console.error(e.message));
