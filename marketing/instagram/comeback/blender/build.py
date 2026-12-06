@@ -184,12 +184,12 @@ for i, ((x, y), ln, r, ang, curl) in enumerate(FING):
     base = Vector((x, y, .015 if i else -.005)); j1 = base + d * ln * .5; d2 = (d + Vector((0, 0, -curl))).normalized(); tip = j1 + d2 * ln * .48
     capm(base, j1, r * 1.08); capm(j1, tip, r * .93)
     ell(tuple(base + Vector((0, 0, -.004))), (r * 1.05, r * 1.0, r * .95))
-    nz = j1 + d2 * ln * .3
-    pivot = empty('nailpivot%d' % i, loc=nz + Vector((0, 0, r * .72)), parent=hand)
+    nz = j1 + d2 * ln * .28
+    pivot = empty('nailpivot%d' % i, loc=nz + Vector((0, 0, r * .9)), parent=hand)
     pivot.rotation_mode = 'QUATERNION'; pivot.rotation_quaternion = Vector((0, 1, 0)).rotation_difference(d2)
-    w, l = r * 1.55, ln * .19
-    nb = prim('cube', 'nude%d' % i, nude, scale=(w / 2, l / 2, .006), bevel=.009, parent=pivot)
-    pl = prim('cube', 'pol%d' % i, nail_mats[i], loc=(0, 0, .003), scale=(w / 2 + .001, l / 2 + .001, .007), bevel=.01, parent=pivot)
+    w, l = r * 1.6, ln * .3
+    nb = prim('uv_sphere', 'nude%d' % i, nude, scale=(w / 2, l / 2, .012), parent=pivot, segments=32, ring_count=16)
+    pl = prim('uv_sphere', 'pol%d' % i, nail_mats[i], loc=(0, 0, .0025), scale=(w / 2 + .0015, l / 2 + .0015, .0125), parent=pivot, segments=32, ring_count=16)
     NAILS.append((pl, l))
 bottle = empty('bottle', (.8, .45, 0), g)
 prim('cylinder', 'bb', mat('glass', '#b0102a', .05, coat=1), loc=(0, 0, .1), scale=(.09, .09, .1), parent=bottle, vertices=48)
@@ -207,12 +207,13 @@ light('AREA', 'fill', '#c9d6ff', 60, (0, -3, 1.2), (0, 0, .2), size=3, parent=g,
 def manicure(t, a, b):
     per = (b - a) / 5
     for i, (pl, l) in enumerate(NAILS):
-        q = out(P(t, a + i * per, a + (i + .8) * per)); pl.scale.y = max(.001, q) * (l / 2 + .001); pl.location.y = -(1 - q) * l / 2
+        q = out(P(t, a + i * per, a + (i + .8) * per)); pl.scale.y = max(.001, q) * (l / 2 + .0015); pl.location.y = -(1 - q) * l / 2
     i = int(clamp(math.floor((t - a) / per), 0, 4)); q = P(t, a + i * per, a + (i + .8) * per)
     wp = NAILS[i][0].parent.matrix_world.translation - g.matrix_world.translation if False else None
     bpy.context.view_layer.update()
     wp = NAILS[i][0].parent.matrix_world.translation - SETS['hand'].location
-    brush.hide_render = not (a - .3 < t < b + .1) or SETS['hand'].children[0].hide_render
+    hid = not (a - .3 < t < b + .1)
+    for o in kids(brush): o.hide_render = hid
     brush.location = wp + Vector((.02, -.06 + q * .1, .06 + math.sin(q * math.pi) * .01 + max(0, a - t) * 1.2))
     brush.rotation_euler = (.45, -.25, 0)
 
@@ -307,7 +308,7 @@ def frame(t, lang):
     global OX
     if t < 4.4:
         OX = only('hand'); sky('#0a1440', .6); k = P(t, 0, 4.4)
-        a = lerp(.3, -.1, inout(k)); r = lerp(2.6, 2.1, out(k)); look((math.sin(a) * r, lerp(2.3, 1.9, out(k)), math.cos(a) * r + .3), (0, .05, -.15))
+        a = lerp(.3, -.1, inout(k)); r = lerp(1.9, 1.45, out(k)); look((math.sin(a) * r, lerp(1.7, 1.35, out(k)), math.cos(a) * r + .1), (0, .02, -.3))
         manicure(t, .5, 3.9)
         for o in GL: o.hide_render = True
     elif t < 7:
@@ -351,8 +352,8 @@ def frame(t, lang):
             phone.rotation_euler = (.05, 0, -lerp(-.3, .18, inout(k))); look((0, -.1, lerp(4.9, 4.4, k)), (0, -.2, 0))
     else:
         OX = only('hand'); sky('#0a1440', .6); k = P(t, 26.4, 29.4)
-        a = lerp(-.4, .2, inout(k)); look((math.sin(a) * 2.2, lerp(1.8, 2.1, k), math.cos(a) * 2 + .3), (0, .05, -.15))
-        manicure(99, 0, 1); brush.hide_render = True
+        a = lerp(-.4, .2, inout(k)); look((math.sin(a) * 1.5, lerp(1.35, 1.55, k), math.cos(a) * 1.4 + .1), (0, .02, -.3))
+        manicure(99, 0, 1)
         bpy.context.view_layer.update()
         for i, o in enumerate(GL):
             q = (t * .4 + i / 14) % 1; pv = NAILS[i % 5][0].parent.matrix_world.translation - SETS['hand'].location
