@@ -9,7 +9,7 @@ server.listen(0, async () => {
   for (const lang of (process.argv[2] ? [process.argv[2]] : ['en', 'it'])) {
     const p = await b.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
     p.on('pageerror', e => console.error(e.message));
-    await p.goto(`http://localhost:${server.address().port}/marketing/instagram/comeback/comeback.html?lang=${lang}`);
+    await p.goto(`http://localhost:${server.address().port}/marketing/instagram/comeback/comeback.html?lang=${lang}${process.env.BG ? '&bg=1' : ''}`);
     await p.waitForFunction(() => window.READY);
     const out = path.join(__dirname, `comeback-${lang}.mp4`), dur = await p.evaluate(() => window.DUR);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', FPS, '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
