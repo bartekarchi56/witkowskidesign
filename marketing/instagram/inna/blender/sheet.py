@@ -8,7 +8,6 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..'
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 setup_render(sc, 540, 960)
 w = bpy.data.worlds.new('w'); sc.world = w; w.color = (.93, .9, .86)
-bpy.ops.mesh.primitive_plane_add(size=20); fl = bpy.context.object; m = bpy.data.materials.new('fl'); m.diffuse_color = (.93, .9, .86, 1); fl.data.materials.append(m)
 P = build_inna()
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
 def shot(name, loc, target, lens):
