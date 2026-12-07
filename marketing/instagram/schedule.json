@@ -443,6 +443,19 @@
       "type": "reel",
       "lang": "it",
       "cta": false
+    },
+    {
+      "at": "2026-12-07 19:00",
+      "post": "reel-barber",
+      "type": "reel",
+      "cta": false
+    },
+    {
+      "at": "2026-12-07 19:30",
+      "post": "reel-barber-it",
+      "type": "reel",
+      "lang": "it",
+      "cta": false
     }
   ]
 }
