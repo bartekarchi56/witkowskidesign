@@ -1092,6 +1092,30 @@ The same reel in Italian. The caption is in Italian, under the EN marker because
 >
 > #nailsalon #unghie #ricostruzioneunghie #tesserafedelta #applewallet #googlewallet
 
+### reel-barber
+Pixel-art barber reel (Blender), English narrator and Marco. Ends with "Comment TIMBRO"; the caption carries its own call to action ("cta": false).
+
+**EN**
+> He said "see you in three weeks". Six weeks later, his fade's grown out and he's at the new barber across the street ✂️
+>
+> With Timbro, your stamp card lives in his phone's Wallet, every cut adds a stamp, and if he's late coming back, Timbro messages him for you.
+>
+> Comment TIMBRO and we'll build your card for you. 30 days free.
+>
+> #barber #barbershop #barberlife #loyaltycard #applewallet #googlewallet
+
+### reel-barber-it
+The same reel in Italian. The caption is in Italian, under the EN marker because the schedule's caption language is EN.
+
+**EN**
+> Ti ha detto "ci vediamo tra tre settimane". Sei settimane dopo, la sfumatura è cresciuta e lui è dal barbiere nuovo di fronte ✂️
+>
+> Con Timbro la tua tessera fedeltà vive nel Wallet del suo telefono, ogni taglio aggiunge un timbro, e se tarda a tornare, Timbro gli scrive al posto tuo.
+>
+> Commenta TIMBRO e creiamo noi la tua tessera. 30 giorni gratis.
+>
+> #barbiere #barbershop #barber #tesserafedelta #applewallet #googlewallet
+
 ### reel-wallet-business-card
 Business cards in Apple Wallet and Google Wallet (abit.), with voice-over. No Timbro call to action ("cta": false).
 
