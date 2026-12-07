@@ -51,63 +51,68 @@ def pop(t, t0, d=.25): return 0 if t < t0 else min(1, (t - t0) / d)
 def card_ui(d, L, x0, y0, x1, y1, n, t):
     w = x1 - x0; cx = (x0 + x1) / 2
     d.rectangle([x0, y0, x1, y1], fill='#0b0f1a')
-    d.text((x0 + 6, y0 + 6), '9:41', font=font(8), fill='#ffffff'); d.text((x0 + 8, y0 + 22), 'Wallet', font=font(13), fill='#ffffff')
-    cy0 = y0 + 44; cy1 = cy0 + int(w * .66)
-    d.rectangle([x0 + 6, cy0, x1 - 6, cy1], fill='#1b1b1f', outline='#c9a24a')
-    d.text((x0 + 12, cy0 + 6), L['shop'], font=font(10), fill='#c9a24a')
-    d.text((x0 + 12, cy0 + 20), L['member'], font=font(6), fill='#8c8c96'); d.text((x0 + 12, cy0 + 27), 'MARCO', font=font(9), fill='#ffffff')
-    d.text((x1 - 12, cy0 + 20), L['stamps'], font=font(6), fill='#8c8c96', anchor='ra'); d.text((x1 - 12, cy0 + 27), f'{n}/10', font=font(9), fill='#ffffff', anchor='ra')
-    gw = (w - 24) / 5
+    d.text((x0 + 10, y0 + 6), '9:41', font=font(9), fill='#ffffff')
+    d.text((x0 + 10, y0 + 30), 'Wallet', font=font(18), fill='#ffffff')
+    cy0 = y0 + 60; cy1 = cy0 + 170
+    d.rectangle([x0 + 6, cy0, x1 - 6, cy1], fill='#1b1b1f', outline='#c9a24a', width=2)
+    d.text((x0 + 14, cy0 + 10), L['shop'], font=font(15), fill='#c9a24a')
+    d.text((x0 + 14, cy0 + 36), L['member'], font=font(8), fill='#9a9aa6'); d.text((x0 + 14, cy0 + 47), 'MARCO', font=font(13), fill='#ffffff')
+    d.text((x1 - 14, cy0 + 36), L['stamps'], font=font(8), fill='#9a9aa6', anchor='ra'); d.text((x1 - 14, cy0 + 47), f'{n}/10', font=font(13), fill='#ffffff', anchor='ra')
+    gw = (w - 28) / 5
     for i in range(10):
-        sx = x0 + 12 + gw * (i % 5) + gw / 2; sy = cy0 + 50 + (i // 5) * (gw + 2); r = gw / 2 - 2
-        if i < n:
-            k = pop(t, 18.2 + i * .25) if i < 4 else pop(t, 21.2, .2)
-            if k > 0:
-                rr = r * (1.4 - .4 * k); d.rectangle([sx - rr, sy - rr, sx + rr, sy + rr], fill='#c9a24a'); d.text((sx, sy), '✂', font=font(int(r * 1.4)), fill='#1b1b1f', anchor='mm')
-                continue
-        d.rectangle([sx - r, sy - r, sx + r, sy + r], outline='#4a4a52')
-    d.text((cx, cy1 - 8), L['reward'], font=font(7), fill='#c9a24a', anchor='mm')
-    qy = cy1 + 10; qs = int(w * .34)
-    d.rectangle([cx - qs / 2 - 3, qy - 3, cx + qs / 2 + 3, qy + qs + 3], fill='#ffffff')
-    import random; rnd = random.Random(5); cell = qs / 11
-    for i in range(11):
-        for j in range(11):
-            if rnd.random() < .5 or (i < 3 and j < 3) or (i > 7 and j < 3) or (i < 3 and j > 7):
-                d.rectangle([cx - qs / 2 + i * cell, qy + j * cell, cx - qs / 2 + (i + 1) * cell - 1, qy + (j + 1) * cell - 1], fill='#000000')
-    if t > 21.2:  # the scan flash
-        k = pop(t, 21.0, .5)
-        if k < 1: d.rectangle([cx - qs / 2 - 3, qy - 3, cx + qs / 2 + 3, qy + qs + 3], outline='#3fd67a', width=2)
+        sx = x0 + 14 + gw * (i % 5) + gw / 2; sy = cy0 + 88 + (i // 5) * (gw + 3); r = gw / 2 - 3
+        k = (pop(t, 18.2 + i * .25) if i < 4 else pop(t, 21.2, .2)) if i < n else 0
+        if k > 0:
+            rr = r * (1.5 - .5 * k); d.rectangle([sx - rr, sy - rr, sx + rr, sy + rr], fill='#c9a24a'); d.text((sx, sy), '✂', font=font(int(r * 1.5)), fill='#1b1b1f', anchor='mm')
+        else: d.rectangle([sx - r, sy - r, sx + r, sy + r], outline='#5a5a64')
+    d.text((cx, cy1 - 12), L['reward'], font=font(10), fill='#c9a24a', anchor='mm')
+    qs = 92; qy = cy1 + 16
+    d.rectangle([cx - qs / 2 - 5, qy - 5, cx + qs / 2 + 5, qy + qs + 5], fill='#ffffff')
+    import random; rnd = random.Random(5); cell = qs / 23
+    for i in range(23):
+        for j in range(23):
+            fin = lambda a, b: a < 7 and b < 7
+            if any(fin(p, q) for p, q in ((i, j), (22 - i, j), (i, 22 - j))):
+                a2 = min(i, 22 - i) if (22 - i) < 7 else i; b2 = min(j, 22 - j) if (22 - j) < 7 else j
+                on = a2 in (0, 6) or b2 in (0, 6) or (2 <= a2 <= 4 and 2 <= b2 <= 4)
+            else: on = rnd.random() < .5
+            if on: d.rectangle([cx - qs / 2 + i * cell, qy + j * cell, cx - qs / 2 + (i + 1) * cell - 1, qy + (j + 1) * cell - 1], fill='#000000')
+    k = pop(t, 21.0, .6)
+    if 0 < k < 1: d.rectangle([cx - qs / 2 - 7, qy - 7, cx + qs / 2 + 7, qy + qs + 7], outline='#3fd67a', width=3)
 def lock_ui(d, L, x0, y0, x1, y1, t):
     cx = (x0 + x1) / 2
-    for i in range(y1 - y0):
+    for i in range(int(y1 - y0)):
         k = i / (y1 - y0); c = tuple(int(a + (b - a) * k) for a, b in ((44, 3), (82, 5), (255, 26)))
         d.line([x0, y0 + i, x1, y0 + i], fill=c)
-    d.text((cx, y0 + 26), L['day'], font=font(7), fill='#dfe6ff', anchor='mm'); d.text((cx, y0 + 46), '9:41', font=font(26), fill='#ffffff', anchor='mm')
+    d.text((cx, y0 + 50), L['day'], font=font(10), fill='#dfe6ff', anchor='mm'); d.text((cx, y0 + 86), '9:41', font=font(44), fill='#ffffff', anchor='mm')
     k = pop(t, 23.0, .3)
     if k > 0:
-        ny = y0 + 80 - round((1 - k) * 20); lines = L['note'].split('|')
-        d.rectangle([x0 + 5, ny, x1 - 5, ny + 46], fill='#e9ecf5', outline='#ffffff')
-        d.rectangle([x0 + 10, ny + 6, x0 + 20, ny + 16], fill=BLUE); d.text((x0 + 15, ny + 11), 'T', font=font(8), fill='#ffffff', anchor='mm')
-        d.text((x0 + 24, ny + 7), 'TIMBRO', font=font(7), fill='#555b6e'); d.text((x1 - 10, ny + 7), L['now'], font=font(7), fill='#555b6e', anchor='ra')
-        d.text((x0 + 10, ny + 20), lines[0], font=font(8), fill=INK); d.text((x0 + 10, ny + 32), lines[1], font=font(7), fill='#333')
+        ny = y0 + 130 - round((1 - k) * 24); lines = L['note'].split('|')
+        d.rectangle([x0 + 6, ny, x1 - 6, ny + 78], fill='#eef1f8', outline='#ffffff')
+        d.rectangle([x0 + 12, ny + 8, x0 + 28, ny + 24], fill=BLUE); d.text((x0 + 20, ny + 16), 'T', font=font(11), fill='#ffffff', anchor='mm')
+        d.text((x0 + 34, ny + 11), 'TIMBRO', font=font(9), fill='#555b6e'); d.text((x1 - 12, ny + 11), L['now'], font=font(9), fill='#555b6e', anchor='ra')
+        y = ny + 32
+        for j, line in enumerate(lines):
+            for part in words_wrap(line, font(11 if j == 0 else 10), x1 - x0 - 24, d):
+                d.text((x0 + 12, y), ' '.join(part), font=font(11 if j == 0 else 10), fill=INK if j == 0 else '#333'); y += 13
 def end_screen(im, d, L, t):
     d.rectangle([0, 0, W, H], fill='#ffffff')
     for y in range(0, H, 6): d.line([0, y, W, y], fill='#f1f3fb')
     k = pop(t, 29.6, .3); d.text((W / 2, 150 - (1 - k) * 8), L['cmt'], font=font(20), fill=NAVY if k else '#ffffff', anchor='mm')
     k = pop(t, 30.0, .25)
     if k:
-        sz = 1 + (1 - k) * .6; f = font(int(56 * sz)); d.text((W / 2, 205), 'CARD', font=f, fill=NAVY, anchor='mm')
+        sz = 1 + (1 - k) * .6; f = font(int(46 * sz)); d.text((W / 2, 205), 'TIMBRO', font=f, fill=NAVY, anchor='mm')
     k = pop(t, 30.6, .2)
     if k:  # pixel rubber stamp
-        cx, cy, r = W / 2 + 84, 254, int(24 * (1.5 - .5 * k))
+        cx, cy, r = W / 2 + 92, 262, int(24 * (1.5 - .5 * k))
         d.rectangle([cx - r, cy - r, cx + r, cy + r], outline=BLUE, width=3); d.text((cx, cy), '✂', font=font(int(r * 1.1)), fill=BLUE, anchor='mm')
     k = pop(t, 31.1, .3)
-    if k: d.text((W / 2, 300 - (1 - k) * 6), L['build'], font=font(11), fill=INK, anchor='mm')
+    if k: d.text((W / 2, 310 - (1 - k) * 6), L['build'], font=font(11), fill=INK, anchor='mm')
     k = pop(t, 32.7, .3)
     if k:
-        fw = d.textlength(L['free'], font=font(14)); d.rectangle([W / 2 - fw / 2 - 10, 320, W / 2 + fw / 2 + 10, 346], fill=BLUE)
-        d.text((W / 2, 333), L['free'], font=font(14), fill='#ffffff', anchor='mm')
-    d.text((W / 2, 436), 'TIMBRO', font=font(14), fill=NAVY, anchor='mm'); d.text((W / 2, 455), 'timbro.witkowskidesign.com', font=font(9), fill='#6b7196', anchor='mm')
+        fw = d.textlength(L['free'], font=font(14)); d.rectangle([W / 2 - fw / 2 - 10, 330, W / 2 + fw / 2 + 10, 356], fill=BLUE)
+        d.text((W / 2, 343), L['free'], font=font(14), fill='#ffffff', anchor='mm')
+    d.text((W / 2, 455), 'timbro.witkowskidesign.com', font=font(9), fill='#6b7196', anchor='mm')
 
 def frame(t, L):
     if t >= 29.4: im = Image.new('RGB', (W, H)); d = ImageDraw.Draw(im); d.fontmode = '1'; end_screen(im, d, L, t); return im

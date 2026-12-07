@@ -265,7 +265,7 @@ look(29.4, (100, -9, 2), (100, 0, 2), 'CONSTANT')  # end screen is drawn in comp
 
 # where the phone screen lands on the frame (for compose.py)
 sc.frame_set(f(20)); bpy.context.view_layer.update()
-scr = bpy.data.objects['phoneScreen']; pts = [world_to_camera_view(sc, cam, scr.matrix_world @ Vector((x * .5, -.5, z * .5))) for x in (-1, 1) for z in (-1, 1)]
+scr = bpy.data.objects['phoneScreen']; pts = [world_to_camera_view(sc, cam, scr.matrix_world @ v.co) for v in scr.data.vertices]
 json.dump({'x0': min(p.x for p in pts) * 270, 'x1': max(p.x for p in pts) * 270, 'y0': (1 - max(p.y for p in pts)) * 480, 'y1': (1 - min(p.y for p in pts)) * 480}, open(os.path.join(HERE, 'screen.json'), 'w'))
 
 for n in range(F0, F1 + 1):
