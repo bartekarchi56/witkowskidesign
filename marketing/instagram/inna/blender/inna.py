@@ -5,7 +5,7 @@ from mathutils import Vector, Matrix, Euler
 
 MATS = {}
 def hexc(h):
-    h = h.lstrip('#'); return tuple((int(h[i:i+2], 16) / 255) ** 2.2 for i in (0, 2, 4)) + (1,)
+    h = h.lstrip('#'); h = ''.join(c * 2 for c in h) if len(h) == 3 else h; return tuple((int(h[i:i+2], 16) / 255) ** 2.2 for i in (0, 2, 4)) + (1,)
 def mat(h):
     if h not in MATS:
         m = bpy.data.materials.new(h); m.diffuse_color = hexc(h); m.roughness = .6; MATS[h] = m
@@ -76,7 +76,9 @@ def build_inna(O=(0, 0, 0), name='inna'):
     meta(f'{name}Neck', body, GREEN, [('C', V(0, 0, 1.44), V(0, 0, 1.58), .045)])
     for s in (-1, 1):  # arms: sleeve, green cuff, hand with fingers
         sh = empty(f'{name}_sh{s}', V(s * .19, 0, 1.42), body); P[f'arm{s}'] = sh
-        meta(f'{name}Sleeve{s}', sh, BEIGE, [('C', V(s * .19, 0, 1.42), V(s * .22, 0, 1.17), .052), ('C', V(s * .22, 0, 1.17), V(s * .225, -.02, .95), .044)])
+        meta(f'{name}Sleeve{s}', sh, BEIGE, [('C', V(s * .19, 0, 1.42), V(s * .22, 0, 1.17), .052)])
+        el = empty(f'{name}_el{s}', V(s * .22, 0, 1.17), sh); P[f'elbow{s}'] = el; sh = el
+        meta(f'{name}Fore{s}', sh, BEIGE, [('C', V(s * .22, 0, 1.17), V(s * .225, -.02, .95), .046)])
         part(f'{name}_cuff{s}', 'cyl', sh, V(s * .225, -.02, .93), (.037, .037, .014), GREEN)
         hd = [('E', V(s * .225, -.02, .87), (.026, .014, .034))]
         for k, dx in enumerate((-.015, -.005, .005, .015)):

@@ -5,3 +5,5 @@ wallet/certs/
 service-account*.json
 *.whl
 supabase/test/e2e-*.png
+marketing/instagram/inna/frames/
+marketing/instagram/inna/blender/anim.json
