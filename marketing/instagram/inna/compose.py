@@ -12,7 +12,7 @@ GREEN, INK, PINK = (0, 153, 94), (23, 23, 28), (168, 52, 74)
 T = {
  'en': [(0, 4.5, 'Inna is your\nperfect client.'), (4.5, 8, '9 manicures with you.\nThe 10th is free.'),
         (8, 12, 'Then she loses\nyour paper card.'), (17, 21, 'So she tries the salon\nacross the street...'),
-        (26, 30, 'Now she's their regular.\nNot yours.')],
+        (26, 30, "Now she's their regular.\nNot yours.")],
  'it': [(0, 4.5, 'Inna è la tua\ncliente perfetta.'), (4.5, 8, '9 manicure da te.\nLa 10ª è gratis.'),
         (8, 12, 'Poi perde la tua\ntessera di carta.'), (17, 21, 'Così prova il salone\ndi fronte...'),
         (26, 30, 'Ora è una loro cliente fissa.\nNon tua.')],
