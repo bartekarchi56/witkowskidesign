@@ -8,13 +8,13 @@ CUTS = {
  'en': {'narrator-en.mp3': [(0, 1.76, .3), (2.18, 3.61, 4.4), (4.10, 5.08, 7.3), (5.56, 5.92, 8.3), (6.41, 6.93, 8.9), (7.44, 9.80, 9.5),
                             (10.24, 12.13, 11.95), (12.72, 13.68, 14.2), (14.11, 16.13, 15.8), (16.69, 21.14, 17.8), (21.59, 24.36, 22.8),
                             (24.88, 27.82, 26.6), (28.27, 29.35, 29.75), (29.74, 31.05, 31.1), (31.29, 32.35, 32.7)],
-        'marco-en.mp3': [(None, None, 5.9)]},
+        'marco-en.mp3': [(None, None, 5.85)]},
 }
 lang = sys.argv[1]; video = os.path.join(HERE, f'barber-{lang}.mp4'); ins, parts = [], []
 for src, cuts in CUTS[lang].items():
     p = os.path.join(HERE, src)
     if not os.path.exists(p): print('missing', src); continue
-    k = len(ins) + 1; ins += ['-i', p]
+    k = len(ins) // 2 + 1; ins += ['-i', p]
     for a, b, at in cuts:
         trim = f'atrim={max(0, a - .05):.2f}:{b + .08:.2f},' if a is not None else 'silenceremove=start_periods=1:start_threshold=-40dB,'
         parts.append(f'[{k}:a]{trim}asetpts=PTS-STARTPTS,adelay={int(at * 1000)}:all=1[v{len(parts)}]')
