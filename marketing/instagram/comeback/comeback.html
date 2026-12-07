@@ -100,12 +100,12 @@ function caption(id, text, a, b, every = .13) {
 caption('c1', T.c1, .3, 4.3); caption('c2', T.c2, 4.6, 5.6);
 caption('c3', T.c3, 7.2, 9.5); caption('c3b', T.c3b, 9.5, 11.3);
 caption('c4', T.c4, 11.6, 14); caption('c5', T.c5, 14.2, 15.8); caption('c5b', T.c5b, 15.8, 17.6);
-caption('c6', T.c6, 17.8, 19.9); caption('c6b', T.c6b, 19.9, 22.6, .11);
+caption('c6', T.c6, 17.8, 20.7); caption('c6b', T.c6b, 20.7, 22.6, .11);
 caption('c7', T.c7, 22.8, 24); caption('c7b', T.c7b, 24, 26.4); caption('c8', T.c8, 26.6, 29.4);
 $('see').innerHTML = T.see;
 A('see', [{ opacity: 0, transform: 'scale(1.18)', filter: 'blur(14px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }], 5.6, .5);
 A('see', [{ opacity: 1 }, { opacity: 0 }], 6.85, .15, 'linear');
-T.days.forEach((d, i) => { $('d' + i).textContent = d; A('d' + i, [{ opacity: 0, transform: 'translateY(30px)', filter: 'blur(10px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], 7.6 + i * 1.1, .4);
+T.days.forEach((d, i) => { $('d' + i).textContent = d; A('d' + i, [{ opacity: 0, transform: 'translateY(30px)', filter: 'blur(10px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], [7.4, 8.3, 8.9][i], .4);
   A('d' + i, [{ opacity: 1 }, { opacity: 0, filter: 'blur(6px)' }], i < 2 ? 8.55 + i * 1.1 : 11.1, .2, 'linear'); });
 $('till').textContent = T.till; A('till', [{ opacity: 0 }, { opacity: 1 }], 20.3, .3); A('till', [{ opacity: 1 }, { opacity: 0 }], 22.4, .2);
 $('sent').textContent = T.sent; A('sent', [{ opacity: 0 }, { opacity: 1 }], 24.2, .3); A('sent', [{ opacity: 1 }, { opacity: 0 }], 26.2, .2);
@@ -115,7 +115,7 @@ A('cmt', [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform
 A('cardw', [{ opacity: 0, transform: 'translateY(40px)', filter: 'blur(12px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], 29.9, .6);
 A('stamp', [{ opacity: 0, transform: 'scale(1.6) rotate(-30deg)' }, { opacity: 1, transform: 'scale(.94) rotate(-14deg)', offset: .7 }, { opacity: 1, transform: 'scale(1) rotate(-14deg)' }], 30.6, .45, 'cubic-bezier(.5,0,.75,0)');
 A('build', [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 31.1, .5);
-A('free', [{ opacity: 0, transform: 'scale(.9)', filter: 'blur(6px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }], 31.6, .5);
+A('free', [{ opacity: 0, transform: 'scale(.9)', filter: 'blur(6px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }], 32.7, .5);
 const CUTS = [4.4, 7, 11.4, 14, 17.6, 26.4, 29.4];
 
 // ---------- three.js ----------
