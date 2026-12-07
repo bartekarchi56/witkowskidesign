@@ -1,14 +1,14 @@
-# Inna reel: voice-over
+# Inna reel: voice-over (for salon owners)
 
-Two voices, one clip each per language. I cut and place every phrase on its moment.
+One narrator clip per language, plus Inna's short lines. I cut and place every phrase.
 
 ## English
 
-**Narrator** (warm, a little ironic):
+**Narrator** (warm, talking to the salon owner):
 
-This is Inna. She checks every single nail. Nine manicures done, so her tenth is free. But where is her paper stamp card? No card, no free manicure. So she crosses the street, to the salon with Timbro. Her card lives in her phone's Wallet, and Timbro tells her when her reward is ready. Her card never gets lost. Comment TIMBRO. We'll build your card for you. Thirty days free.
+Meet Inna, your perfect client. Nine manicures with you, so her tenth is free. Then she loses your paper stamp card. No card, no free manicure. So she tries the salon across the street. They use Timbro: her card lives in her phone's Wallet, and it reminds her when it's time to come back. Now she's their regular. Not yours. Keep your clients coming back. Comment TIMBRO. We'll build your card for you. Thirty days free.
 
-**Inna** (precise, a bit dramatic):
+**Inna:**
 
 Perfect. My tenth one is free. Where is my card? Unbelievable. Finally!
 
@@ -16,7 +16,7 @@ Perfect. My tenth one is free. Where is my card? Unbelievable. Finally!
 
 **Narratore:**
 
-Lei è Inna. Controlla ogni singola unghia. Nove manicure fatte, quindi la decima è gratis. Ma dov'è la sua tessera timbri di carta? Niente tessera, niente manicure gratis. Così attraversa la strada, fino al salone con Timbro. La sua tessera vive nel Wallet del telefono, e Timbro le dice quando il premio è pronto. La sua tessera non si perde mai. Commenta TIMBRO. Creiamo noi la tua tessera. Trenta giorni gratis.
+Ecco Inna, la tua cliente perfetta. Nove manicure da te, quindi la decima è gratis. Poi perde la tua tessera timbri di carta. Niente tessera, niente manicure gratis. Così prova il salone di fronte. Usano Timbro: la tessera vive nel Wallet del telefono, e le ricorda quando tornare. Ora è una loro cliente fissa. Non tua. Fai tornare le tue clienti. Commenta TIMBRO. Creiamo noi la tua tessera. Trenta giorni gratis.
 
 **Inna:**
 

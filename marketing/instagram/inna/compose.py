@@ -10,17 +10,17 @@ F = lambda p, s: ImageFont.truetype(p, s)
 GREEN, INK, PINK = (0, 153, 94), (23, 23, 28), (168, 52, 74)
 
 T = {
- 'en': [(0, 4.5, 'Meet Inna.\nShe checks every nail.'), (4.5, 8, '9 manicures done.\nThe 10th is free.'),
-        (8, 12, 'But where is\nher stamp card?'), (17, 21, 'So she crosses the street...'),
-        (26, 30, 'Her card lives in her phone.\nIt never gets lost.')],
- 'it': [(0, 4.5, 'Lei è Inna.\nControlla ogni unghia.'), (4.5, 8, '9 manicure fatte.\nLa 10ª è gratis.'),
-        (8, 12, 'Ma dov\'è la sua\ntessera timbri?'), (17, 21, 'Così attraversa la strada...'),
-        (26, 30, 'La tessera vive nel telefono.\nNon si perde mai.')],
+ 'en': [(0, 4.5, 'Inna is your\nperfect client.'), (4.5, 8, '9 manicures with you.\nThe 10th is free.'),
+        (8, 12, 'Then she loses\nyour paper card.'), (17, 21, 'So she tries the salon\nacross the street...'),
+        (26, 30, 'Now she's their regular.\nNot yours.')],
+ 'it': [(0, 4.5, 'Inna è la tua\ncliente perfetta.'), (4.5, 8, '9 manicure da te.\nLa 10ª è gratis.'),
+        (8, 12, 'Poi perde la tua\ntessera di carta.'), (17, 21, 'Così prova il salone\ndi fronte...'),
+        (26, 30, 'Ora è una loro cliente fissa.\nNon tua.')],
 }[LANG]
-TX = {'en': dict(sign1='NO CARD', sign2='NO FREE MANICURE', phone='...to the salon with Timbro', card='Nail Studio',
+TX = {'en': dict(sign1='NO CARD', sign2='NO FREE MANICURE', phone='...which uses Timbro', card='Nail Studio',
                  stamps='9 / 10 stamps', notif_t='Nail Studio', notif='Inna, your 10th manicure is free!', now='now',
                  end1='Comment', end3="We'll build your card for you.", end4='30 days free'),
-      'it': dict(sign1='SENZA TESSERA', sign2='NIENTE MANICURE GRATIS', phone='...al salone con Timbro', card='Nail Studio',
+      'it': dict(sign1='SENZA TESSERA', sign2='NIENTE MANICURE GRATIS', phone='...che usa Timbro', card='Nail Studio',
                  stamps='9 / 10 timbri', notif_t='Nail Studio', notif='Inna, la tua 10ª manicure è gratis!', now='ora',
                  end1='Commenta', end3='Creiamo noi la tua tessera.', end4='30 giorni gratis')}[LANG]
 
