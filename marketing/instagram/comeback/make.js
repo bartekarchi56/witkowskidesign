@@ -4,15 +4,17 @@ const http = require('http'), fs = require('fs'), path = require('path'), { spaw
 const { chromium } = require('playwright'); const { addMusic } = require('../music.js');
 const ROOT = path.join(__dirname, '..', '..', '..'), FPS = 30;
 const server = http.createServer((q, r) => { const f = decodeURIComponent(new URL(q.url, 'http://x').pathname); fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : f.endsWith('.woff2') ? 'font/woff2' : 'text/javascript' }); r.end(d); }); });
-// Lays voice-<lang>.mp3 (ElevenLabs) over the music: the voice is sped up just enough to end before the reel does, the music ducked under it.
-function voice(file, lang, dur) {
-  const v = path.join(__dirname, `voice-${lang}.mp3`); if (!fs.existsSync(v)) return;
+// Lays the ElevenLabs voice over the music, each line at its caption time, music ducked under it.
+function voice(file, lang) {
+  // voice-<lang>-sync.wav: each script line placed at its caption time (python3 align.py <lang>)
   const { spawnSync } = require('child_process');
-  const vd = parseFloat(spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v], { encoding: 'utf8' }).stdout);
-  const tempo = Math.max(1, vd / (dur - .4)), tmp = file + '.vo.mp4';
-  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', file, '-i', v, '-filter_complex', `[1:a]atempo=${tempo.toFixed(4)},volume=1.6[v];[0:a]volume=0.28[m];[m][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]`,
+  const mp3 = path.join(__dirname, `voice-${lang}.mp3`), v = path.join(__dirname, `voice-${lang}-sync.wav`);
+  if (!fs.existsSync(mp3)) return;
+  if (!fs.existsSync(v) || fs.statSync(v).mtimeMs < fs.statSync(mp3).mtimeMs) spawnSync('python3', [path.join(__dirname, 'align.py'), lang], { cwd: __dirname, stdio: 'inherit' });
+  const tmp = file + '.vo.mp4';
+  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', file, '-i', v, '-filter_complex', `[1:a]volume=1.6[v];[0:a]volume=0.28[m];[m][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]`,
     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp], { encoding: 'utf8' });
-  if (r.status) throw new Error(r.stderr); fs.renameSync(tmp, file); console.log('voice', lang, 'tempo', tempo.toFixed(3));
+  if (r.status) throw new Error(r.stderr); fs.renameSync(tmp, file); console.log('voice', lang);
 }
 server.listen(0, async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
