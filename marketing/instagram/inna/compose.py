@@ -3,7 +3,7 @@
 import os, sys, json, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); FR = os.path.join(HERE, 'frames')
-W, H, FPS, DUR = 1080, 1920, 30, 34
+W, H, FPS, DUR = 1080, 1920, 30, 35
 LANG = sys.argv[1] if len(sys.argv) > 1 else 'en'
 B = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'; K = '/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'
 F = lambda p, s: ImageFont.truetype(p, s)
