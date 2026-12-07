@@ -18,7 +18,10 @@
     "reply": {
       "it": "Ti ho scritto in DM! 📩",
       "en": "Sent you a DM! 📩"
-    }
+    },
+    "alsoKeywords": [
+      "CARD"
+    ]
   },
   "posts": [
     {
@@ -427,6 +430,19 @@
       "at": "2026-11-30 08:00",
       "post": "story-blackfriday",
       "type": "story"
+    },
+    {
+      "at": "2026-12-07 13:00",
+      "post": "reel-comeback",
+      "type": "reel",
+      "cta": false
+    },
+    {
+      "at": "2026-12-07 13:10",
+      "post": "reel-comeback-it",
+      "type": "reel",
+      "lang": "it",
+      "cta": false
     }
   ]
 }

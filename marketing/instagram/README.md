@@ -1068,6 +1068,30 @@ Isometric café series 6/6: the Black Friday offer.
 >
 > #blackfriday #loyaltycard #coffeeshop #kawiarnia #bar #applewallet #googlewallet
 
+### reel-comeback
+Nail salon comeback reel (3D, Blender), English voice-over. Ends with "Comment CARD" (CARD is also a reply keyword), so no TIMBRO call to action ("cta": false).
+
+**EN**
+> She said "see you in three weeks". Six weeks later, she's at the new salon down the road 💅
+>
+> With Timbro, your stamp card lives in her phone's Wallet, and if she's late coming back, Timbro messages her for you.
+>
+> Comment CARD and we'll build your card for you. 30 days free.
+>
+> #nailsalon #nailtech #loyaltycard #applewallet #googlewallet #salonowner
+
+### reel-comeback-it
+The same reel in Italian. The caption is in Italian, under the EN marker because the schedule's caption language is EN.
+
+**EN**
+> Ti ha detto "ci vediamo tra tre settimane". Sei settimane dopo, è nel salone nuovo in fondo alla strada 💅
+>
+> Con Timbro la tua tessera fedeltà vive nel Wallet del suo telefono, e se tarda a tornare, Timbro le scrive al posto tuo.
+>
+> Commenta CARD e creiamo noi la tua tessera. 30 giorni gratis.
+>
+> #nailsalon #unghie #ricostruzioneunghie #tesserafedelta #applewallet #googlewallet
+
 ### reel-wallet-business-card
 Business cards in Apple Wallet and Google Wallet (abit.), with voice-over. No Timbro call to action ("cta": false).
 

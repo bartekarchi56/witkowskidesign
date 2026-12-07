@@ -24,7 +24,7 @@ const cfg = schedule.commentReply || {};
 // Each text in its languages, one below the other (in the order they are written in schedule.json).
 const both = t => typeof t === 'string' ? t.trim() : Object.values(t || {}).filter(Boolean).join('\n\n').trim();
 const DM = both(cfg.message), REPLY = both(cfg.reply);
-const WORD = new RegExp(`(^|[^\\p{L}\\p{N}])${(cfg.keyword || 'TIMBRO').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'iu');
+const WORD = new RegExp(`(^|[^\\p{L}\\p{N}])(${[cfg.keyword || 'TIMBRO', ...(cfg.alsoKeywords || [])].map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})($|[^\\p{L}\\p{N}])`, 'iu');
 
 async function call(method, pathname, params = {}) {
   const body = new URLSearchParams({ ...params, access_token: TOKEN });
