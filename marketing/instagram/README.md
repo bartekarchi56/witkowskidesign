@@ -1116,6 +1116,30 @@ The same reel in Italian. The caption is in Italian, under the EN marker because
 >
 > #barbiere #barbershop #barber #tesserafedelta #applewallet #googlewallet
 
+### reel-inna
+Inna, the perfectionist client (Blender, flat 3D), for nail salon owners. English narrator and Inna. Ends with "Comment TIMBRO"; the caption carries its own call to action ("cta": false).
+
+**EN**
+> Inna is your perfect client. 9 manicures with you, the 10th is free. Then she loses your paper stamp card... and tries the salon across the street 💅
+>
+> With Timbro, her card lives in her phone's Wallet and reminds her when it's time to come back. Keep your regulars yours.
+>
+> Comment TIMBRO and we'll build your card for you. 30 days free.
+>
+> #nailsalon #nails #manicure #nailtech #loyaltycard #applewallet
+
+### reel-inna-it
+The same reel in Italian. The caption is in Italian, under the EN marker because the schedule's caption language is EN.
+
+**EN**
+> Inna è la tua cliente perfetta. 9 manicure da te, la 10ª è gratis. Poi perde la tua tessera di carta... e prova il salone di fronte 💅
+>
+> Con Timbro la sua tessera vive nel Wallet del telefono e le ricorda quando tornare. Tieni le tue clienti fisse.
+>
+> Commenta TIMBRO e creiamo noi la tua tessera. 30 giorni gratis.
+>
+> #nailsalon #unghie #manicure #onicotecnica #tesserafedelta #applewallet
+
 ### reel-wallet-business-card
 Business cards in Apple Wallet and Google Wallet (abit.), with voice-over. No Timbro call to action ("cta": false).
 
