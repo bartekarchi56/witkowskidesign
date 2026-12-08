@@ -18,5 +18,5 @@ for j, (a, b, at) in enumerate(INNA):
 f.append(f"{''.join(ins)}amix=inputs={len(ins)}:normalize=0,volume=1.5[vo]")
 f.append("[0:a]volume=0.3[m];[m][vo]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]")
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-i', os.path.join(HERE, f'narrator-{L}.mp3'), '-i', os.path.join(HERE, f'inna-{L}.mp3'), '-filter_complex', ';'.join(f),
-                '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', out], check=True)
+                '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
 print(out)
