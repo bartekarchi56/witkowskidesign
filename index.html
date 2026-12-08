@@ -597,6 +597,7 @@ addEventListener('DOMContentLoaded', () => {
       <div class="loc"><label for="locn" data-i18n="lo.size"></label><div class="track"><div class="ticks" id="ticks"></div><div class="knob" id="knob"></div><input type="range" id="locn" min="1" max="11" value="1" aria-label="Locations"></div><div class="n"><span id="locv">1</span> <span id="locu"></span></div></div>
       <div class="plans" id="plans"></div>
       <p class="all" data-i18n="p.all"></p>
+      <p class="all"><a href="pricing/" data-i18n="p.full"></a></p>
       <div class="cmp" id="cmp"></div>
     </div>
   </section>
@@ -727,6 +728,7 @@ I18N.add({
     'p.popular': 'Il più scelto', 'p.cta': 'Prova 30 giorni gratis',
     'p.forN': ({ n }) => +n === 1 ? 'Prezzo per 1 sede' : `Prezzo per ${n} sedi`, 'p.from': 'da', 'p.perLoc': '/ sede al mese', 'p.chainBilled': 'Prima una prova in alcune sedi', 'p.contact': 'Parliamone',
     'p.waText': 'Ciao! Vorrei sapere di più sul piano Catene di Timbro.',
+    'p.full': 'Tutti i prezzi e il calcolo per più sedi',
     'p.all': 'Tutti i piani: clienti illimitati, timbri illimitati, carta in italiano, inglese e polacco. Prezzi IVA esclusa.',
     'f.title': 'Le domande che ci fanno al bancone',
     'f.q1': 'I miei clienti devono scaricare un\'app?', 'f.a1': 'No. Inquadrano il QR e la carta si apre sul telefono. Con un tocco la aggiungono alla schermata Home.',
@@ -795,6 +797,7 @@ I18N.add({
     'p.popular': 'Most popular', 'p.cta': 'Try 30 days free',
     'p.forN': ({ n }) => +n === 1 ? 'Price for 1 location' : `Price for ${n} locations`, 'p.from': 'from', 'p.perLoc': '/ location a month', 'p.chainBilled': 'A pilot in a few locations first', 'p.contact': 'Let\'s talk',
     'p.waText': 'Hi! I\'d like to know more about the Timbro Chains plan.',
+    'p.full': 'Full pricing, with the price for more locations',
     'p.all': 'All plans: unlimited customers, unlimited stamps, card in English, Italian and Polish. Prices exclude VAT.',
     'f.title': 'Questions we get asked at the counter',
     'f.q1': 'Do my customers need to download an app?', 'f.a1': 'No. They scan the QR code and the card opens on their phone. One tap adds it to their home screen.',
@@ -866,6 +869,7 @@ I18N.add({
     'p.popular': 'Najczęściej wybierany', 'p.cta': 'Wypróbuj 30 dni za darmo',
     'p.forN': ({ n }) => `Cena za ${n} ${I18N.plural(+n, ['lokal', 'lokale', 'lokali'])}`, 'p.from': 'od', 'p.perLoc': '/ lokal miesięcznie', 'p.chainBilled': 'Najpierw pilotaż w kilku lokalach', 'p.contact': 'Porozmawiajmy',
     'p.waText': 'Dzień dobry! Chcę dowiedzieć się więcej o planie Sieci w Timbro.',
+    'p.full': 'Pełny cennik, z ceną dla wielu lokali',
     'p.all': 'W każdym planie: bez limitu klientów i pieczątek, karta po polsku, włosku i angielsku. Ceny netto (bez VAT).',
     'f.title': 'Pytania, które słyszymy przy ladzie',
     'f.q1': 'Czy moi klienci muszą pobrać aplikację?', 'f.a1': 'Nie. Skanują kod QR i karta otwiera się w telefonie. Jednym dotknięciem zapisują ją w Apple Wallet lub Google Wallet.',
