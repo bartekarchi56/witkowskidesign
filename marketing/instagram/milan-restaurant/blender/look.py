@@ -17,7 +17,7 @@ sc.render.engine = 'BLENDER_EEVEE'; e = sc.eevee
 sc.render.resolution_percentage = PCT
 e.taa_render_samples = int(os.environ.get('HQ_SAMPLES', 16)); e.use_bloom = True; e.bloom_threshold = .9; e.bloom_intensity = .12; e.bloom_radius = 5
 e.use_gtao = True; e.gtao_distance = .6; e.use_soft_shadows = True; e.shadow_cube_size = '1024'; e.shadow_cascade_size = '2048'
-e.use_ssr = True; e.use_motion_blur = True; e.motion_blur_shutter = .4
+e.use_ssr = True; e.use_motion_blur = False   # blur between script-set poses smeared ghost objects into frames
 sc.view_settings.view_transform = 'Filmic'; sc.view_settings.look = 'Medium High Contrast'
 sc.render.film_transparent = False
 S.cam.data.dof.use_dof = True; S.cam.data.dof.aperture_fstop = 5.6

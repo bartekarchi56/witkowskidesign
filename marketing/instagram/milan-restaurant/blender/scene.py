@@ -130,6 +130,9 @@ def room(x0, name):
         part(f'{name}lamp{xx}', 'cone', None, (x0 + xx, .6, 2.7), (.28, .28, .16), GOLD)
         part(f'{name}bulb{xx}', 'sphere', None, (x0 + xx, .6, 2.55), (.08, .08, .08), '#fff1c4')
 room(X, 'R')
+def legs4(n, x0, y0, x1, y1, h=.44, col='#5a3420'):
+    for i, (lx, ly) in enumerate(((x0, y0), (x1 - .04, y0), (x0, y1 - .04), (x1 - .04, y1 - .04))):
+        box(f'{n}lg{i}', (lx, ly, 0), (lx + .04, ly + .04, h), col)
 def table(n, at, rx=.45, ry=.45, round_=True):
     x, y = at
     if round_: part(f'{n}top', 'cyl', None, (x, y, .76), (rx, ry, .03), '#c0392b'); part(f'{n}cl', 'cyl', None, (x, y, .79), (rx * .78, ry * .78, .004), '#f3ede2')
@@ -144,7 +147,7 @@ HAIRS = ['#2b1d14', '#5a3a22', '#c9a227', '#17171c', '#8a4b2a']
 for i, (x, y) in enumerate(TABLES):
     table(f'T{i}', (x, y))
     for j, (dy, rz) in enumerate(((.7, 0), (-.7, 180))):
-        box(f'T{i}ch{j}', (x - .22, y + dy - .2, .44), (x + .22, y + dy + .2, .5), '#6b3f27')
+        box(f'T{i}ch{j}', (x - .22, y + dy - .2, .44), (x + .22, y + dy + .2, .5), '#6b3f27'); legs4(f'T{i}ch{j}', x - .21, y + dy - .19, x + .21, y + dy + .19)
         by = y + dy + (.17 if rz == 0 else -.21); box(f'T{i}bk{j}', (x - .22, by, .5), (x + .22, by + .04, 1.0), '#6b3f27')
         k = len(DINERS); p = person(f'd{k}_', COATS[k % len(COATS)], random.choice(SKINS), random.choice(HAIRS), long_hair=k % 2 == 0)
         place(p, (x, y + dy * 1.05, 0), rz, seated=True); p['seat'] = (x, y + dy * 1.05); DINERS.append(p)
@@ -159,7 +162,7 @@ for k, (x, y, rz) in enumerate(SEATS):
     p = person(f'g{k}_', COATS[(k * 5 + 1) % len(COATS)], SKINS[k % len(SKINS)], HAIRS[k % len(HAIRS)], long_hair=k % 2 == 1, scarf='#c9a227' if k == 2 else None)
     place(p, (x, y, 0), rz, seated=True); show(p, True); GUESTS.append(p)
     ux, uy = round(-math.sin(D(rz)), 3), round(math.cos(D(rz)), 3)   # direction behind the guest
-    box(f'gch{k}', (x - .22, y - .2, .44), (x + .22, y + .2, .5), '#6b3f27')
+    box(f'gch{k}', (x - .22, y - .2, .44), (x + .22, y + .2, .5), '#6b3f27'); legs4(f'gch{k}', x - .21, y - .19, x + .21, y + .19)
     bx, by = x + ux * .19, y + uy * .19
     box(f'gbk{k}', (bx - (.02 if ux else .22), by - (.22 if ux else .02), .5), (bx + (.02 if ux else .22), by + (.22 if ux else .02), 1.0), '#6b3f27')
 WAITER = person('wt', '#ffffff', '#e0a882', '#17171c', legs='#1c1c20', apron=True)
