@@ -7,3 +7,4 @@ service-account*.json
 supabase/test/e2e-*.png
 marketing/instagram/inna/frames/
 marketing/instagram/inna/blender/anim.json
+marketing/instagram/milan-restaurant/voice-en-final.wav
