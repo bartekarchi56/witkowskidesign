@@ -5,7 +5,8 @@ import bpy, os, sys, math
 from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'inna', 'blender'))
-from inna import part, empty, mat, hexc, setup_render
+from inna import part, empty, mat, hexc, setup_render, MATS
+MATS_ALL = lambda: MATS
 OUT = os.path.join(HERE, '..', 'frames'); os.makedirs(OUT, exist_ok=True)
 FPS = 30; D = math.radians
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -240,7 +241,7 @@ def pose(t):
     elif t < 12: mood('#bfe0f5'); look(lerp((-1.6, -7.6, 1.5), (-.6, -6.6, 1.5), ease((t - 7.6) / 4.4)), lerp((-1.6, 0, 1.3), (-.3, 0, 1.4), ease((t - 7.6) / 4.4)), 30)
     elif t < 24: mood('#bfe0f5'); look(lerp((1.8, -5.2, 1.5), (1.2, -4.6, 1.6), ease((t - 19.5) / 4.5)), (-.1, -.4, 1.3), 30)
     elif t < 28: look(lerp((X - 1.2, -4.6, 2.3), (X - .6, -4.0, 2.1), ease((t - 24) / 4)), (X, .8, .9), 26)
-    elif t < 41.9: look(lerp((X + 1.0, -4.0, 2.1), (X + .3, -3.4, 1.9), ease((t - 37.5) / 4.4)), (X, .8, .95), 26)
+    elif t < 41.9: look(lerp((X + 1.2, -5.2, 2.7), (X + .4, -4.6, 2.5), ease((t - 37.5) / 4.4)), (X, .9, .8), 26)
     elif t < 62.6:
         k = ease((t - 56) / 6); look(lerp((L - 1.4, -2.6, 2.1), (L, -3.9, 2.3), k), lerp((L - .3, 1.1, 1.0), (L, .9, .95), k), 30)
     else: mood('#1E2A78', night=True); look(lerp((0, -5.2, 1.7), (0, -12, 2.8), ease((t - 62.6) / 4)), (0, 0, 2.2), 30)
