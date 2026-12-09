@@ -12,7 +12,7 @@ Structure from the reference: a bold hook over a 3D scene, then kinetic white te
 | 23-42 | Idea 2: stamp club | Second: a stamp club for the quiet nights. Ten stamps, one free dessert, and double stamps Monday to Thursday. Friday fills itself. And if a regular hasn't been in for three weeks, Timbro reminds them. A hundred regulars, one extra visit a month, twenty-five euros a head: two thousand five hundred euros a month. Extra. |
 | 42-58 | Idea 3: birthdays | Third: birthdays. When a client gets the card, ask for one date. A week before, one message: "Marco, your birthday's next Friday. Bring the gang, the cake's on us." Five hundred clients is about forty birthdays a month. Ten celebrate with you, seven people each, twenty-five euros a head: one thousand seven hundred and fifty euros a month. |
 | 58-63 | Punchline | A restaurant doesn't make money per meal. It makes money per client. |
-| 63-72 | CTA | Comment CARD and we'll build your restaurant a loyalty card for free. Know a restaurant owner? Send them this. |
+| 63-72 | CTA | Comment TIMBRO and we'll build your restaurant a loyalty card for free. Know a restaurant owner? Send them this. |
 
 ## 2. Shot list
 
@@ -33,7 +33,7 @@ Structure from the reference: a bold hook over a 3D scene, then kinetic white te
 | 13 | 47-51 | Lock screen notification | "Marco, your birthday's next Friday. Bring the gang, the cake's on us." | Ping |
 | 14 | 51-58 | Long table of 7, cake with candles arrives; numbers count up | 40 BIRTHDAYS → 10 x 7 x €25 = **€1,750 / MONTH** | Cheer, counter |
 | 15 | 58-63 | Slow pull back from the full restaurant to the street at night | NOT PER **MEAL**. PER **CLIENT**. | Music swells, then silence |
-| 16 | 63-72 | Timbro blue end card, Wallet card spinning in 3D | COMMENT **CARD** / free loyalty card for your restaurant / Send this to a restaurant owner / timbro.witkowskidesign.com | Music out |
+| 16 | 63-72 | Timbro blue end card, Wallet card spinning in 3D | COMMENT **TIMBRO** / free loyalty card for your restaurant / Send this to a restaurant owner / timbro.witkowskidesign.com | Music out |
 
 ## 3. Scene prompts (Veo 3 / Kling)
 
@@ -61,7 +61,7 @@ If I opened a restaurant in Milan, I'd never have an empty table. And I wouldn't
 
 A restaurant doesn't make money per meal. It makes money per client.
 
-Comment CARD and we'll build your restaurant a loyalty card for free. Know a restaurant owner? Send them this.
+Comment TIMBRO and we'll build your restaurant a loyalty card for free. Know a restaurant owner? Send them this.
 
 From €19 a month, 30 days free. timbro.witkowskidesign.com
 
