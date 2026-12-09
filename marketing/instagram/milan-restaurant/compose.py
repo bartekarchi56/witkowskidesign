@@ -12,7 +12,7 @@ def F(p, s):
     return _f[(p, s)]
 BLUE, NAVY, INK, GREEN, GOLD, WHITE = (43, 50, 255), (14, 20, 64), (23, 23, 28), (31, 77, 58), (212, 167, 44), (255, 255, 255)
 def ease(x): x = max(0., min(1., x)); return x * x * (3 - 2 * x)
-def pop(x): x = max(0., min(1., x)); return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2
+def pop(x): x = max(0., min(1., x)); return max(.01, 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2)
 
 def kinetic(im, lines, t0, t, y=260, size=96, step=.13, hold=None):
     """Big white words that pop in one by one; *word* is drawn in Timbro blue on a white chip."""
@@ -21,8 +21,8 @@ def kinetic(im, lines, t0, t, y=260, size=96, step=.13, hold=None):
     for line in lines:
         words, hls, on = [], [], False
         for w in line.split(' '):
-            st = w.startswith('*'); on = on or st; words.append(w.strip('*')); hls.append(on)
-            if w.endswith('*'): on = False
+            st = w.startswith('*'); on = on or st; words.append(w.replace('*', '')); hls.append(on)
+            if '*' in w[1:]: on = False
         ws = [d.textlength(w, font=f) for w in words]; gap = size * .34
         x = (W - sum(ws) - gap * (len(words) - 1)) / 2
         for w, wd, hl in zip(words, ws, hls):
@@ -43,11 +43,11 @@ def money(im, t0, t, calc, total, y=1260):
     """A calculation line, then the total counting up in a white panel."""
     if t < t0: return
     d = ImageDraw.Draw(im, 'RGBA'); k = ease((t - t0) / .35)
-    d.rounded_rectangle((70, y - 40 + (1 - k) * 60, W - 70, y + 330 + (1 - k) * 60), 44, fill=(255, 255, 255, int(240 * k)))
+    d.rounded_rectangle((70, y - 40 + (1 - k) * 60, W - 70, y + 360 + (1 - k) * 60), 44, fill=(255, 255, 255, int(240 * k)))
     d.text((W / 2, y + (1 - k) * 60), calc, font=F(B, 50), fill=(90, 92, 110, int(255 * k)), anchor='ma')
     n = total * ease((t - t0 - .5) / 1.3)
     d.text((W / 2, y + 80 + (1 - k) * 60), f'€{int(round(n)):,}', font=F(K, 170), fill=BLUE + (int(255 * k),), anchor='ma')
-    d.text((W / 2, y + 260 + (1 - k) * 60), 'A MONTH', font=F(K, 44), fill=INK + (int(255 * k),), anchor='ma')
+    d.text((W / 2, y + 285 + (1 - k) * 60), 'A MONTH', font=F(K, 44), fill=INK + (int(255 * k),), anchor='ma')
 
 def grade(im, col, amt):
     return Image.blend(im, Image.new('RGB', im.size, col), amt)
