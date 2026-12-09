@@ -25,11 +25,12 @@ def kinetic(im, lines, t0, t, y=260, size=96, step=.13, hold=None):
             if '*' in w[1:]: on = False
         ws = [d.textlength(w, font=f) for w in words]; gap = size * .34
         x = (W - sum(ws) - gap * (len(words) - 1)) / 2
-        for w, wd, hl in zip(words, ws, hls):
+        for j, (w, wd, hl) in enumerate(zip(words, ws, hls)):
+            joined = hl and j + 1 < len(words) and hls[j + 1]   # one chip across a highlighted phrase
             k = (t - t0 - i * step) / .22; i += 1
             if k <= 0: x += wd + gap; continue
             a = int(255 * min(1, k)); dy = (1 - ease(k)) * 40
-            if hl: d.rounded_rectangle((x - 14, y + dy - 6, x + wd + 14, y + dy + size * 1.08), 18, fill=WHITE + (a,))
+            if hl: d.rounded_rectangle((x - 14, y + dy - 6, x + wd + (gap + 1 if joined else 14), y + dy + size * 1.08), 18, fill=WHITE + (a,))
             d.text((x, y + dy), w, font=f, fill=(BLUE if hl else WHITE) + (a,), stroke_width=0 if hl else 6, stroke_fill=(10, 12, 30, int(a * .85)))
             x += wd + gap
         y += size * 1.22
@@ -48,6 +49,19 @@ def money(im, t0, t, calc, total, y=1260):
     n = total * ease((t - t0 - .5) / 1.3)
     d.text((W / 2, y + 80 + (1 - k) * 60), f'€{int(round(n)):,}', font=F(K, 170), fill=BLUE + (int(255 * k),), anchor='ma')
     d.text((W / 2, y + 285 + (1 - k) * 60), 'A MONTH', font=F(K, 44), fill=INK + (int(255 * k),), anchor='ma')
+
+_scrim = {}
+def scrim(im, top=760, a=150, bottom=0):
+    """Darken the top (and optionally the bottom) of a 3D shot so white words stay readable."""
+    k = (top, a, bottom)
+    if k not in _scrim:
+        m = Image.new('L', (1, H))
+        for y in range(H):
+            v = a * max(0, 1 - y / top) ** 1.6 if y < top else 0
+            if bottom and y > H - bottom: v = max(v, a * ((y - (H - bottom)) / bottom) ** 1.6)
+            m.putpixel((0, y), int(v))
+        _scrim[k] = m.resize((W, H))
+    return Image.composite(Image.new('RGB', (W, H), (8, 10, 24)), im, _scrim[k])
 
 def grade(im, col, amt):
     return Image.blend(im, Image.new('RGB', im.size, col), amt)
@@ -126,12 +140,13 @@ def bg(col): return Image.new('RGB', (W, H), col)
 
 def make(t):
     n = round(t * FPS); im = frame(n)
+    if im is not None and not (4.9 <= t < 7.6 or 12 <= t < 19.5 or 28 <= t < 37.5 or 41.9 <= t < 53 or t >= 66.6): im = scrim(im)
     # ---- hook
     if t < 2.4:
         kinetic(im, ['IF I OPENED', 'A RESTAURANT', 'IN *MILAN*'], .1, t)
     elif t < 4.9:
         kinetic(im, ["I'D NEVER HAVE", 'AN *EMPTY* TABLE'], 2.4, t)
-        small(im, 'and not with discounts', 3.8, t, 1580, 58)
+        kinetic(im, ['AND NOT WITH', '*DISCOUNTS*'], 3.7, t, y=1380, size=72)
     elif t < 7.6:
         im = bg(NAVY); d = ImageDraw.Draw(im, 'RGBA')
         for i in range(3):
@@ -156,7 +171,9 @@ def make(t):
         if t >= 16.0:
             d.text((px + 50, py + 110), 'Wallet', font=F(K, 66), fill=INK)
             cw = pw - 60; bank(d, px + 30, py + 210, cw, (60, 64, 80), 'DEBIT'); bank(d, px + 30, py + 300, cw, (120, 40, 50), 'CREDIT')
-            k = ease((t - 16.5) / .6); pi = passimg(6, cw); im.paste(pi, (px + 30, int(py + 400 + (1 - k) * 900)), pi)
+            k = ease((t - 16.5) / .6); pi = passimg(6, cw); top = int(py + 400 + (1 - k) * 900)
+            vis = int(py + ph - 40) - top   # keep the pass inside the screen while it slides up
+            if vis > 0: c = pi.crop((0, 0, pi.width, min(pi.height, vis))); im.paste(c, (px + 30, top), c)
         kinetic(im, ["IT'S IN HIS", '*WALLET*'], 16.2, t, y=110, size=92)
     elif t < 24:
         kinetic(im, ['HE COMES IN'], 19.6, t, y=230, size=90, hold=20.9)
@@ -213,8 +230,8 @@ def make(t):
             kinetic(im, ['10 CELEBRATE', 'WITH YOU'], 58.4, t, y=220, size=86)
             money(im, 59.0, t, '10 × 7 people × €25', 1750, y=1240)
     elif t < 66.6:
-        kinetic(im, ['NOT PER *MEAL*.'], 62.9, t, y=420, size=104)
-        kinetic(im, ['PER *CLIENT*.'], 64.4, t, y=600, size=120)
+        kinetic(im, ['NOT PER *MEAL*.'], 62.9, t, y=200, size=104)
+        kinetic(im, ['PER *CLIENT*.'], 64.4, t, y=370, size=120)
     else:
         im = bg(BLUE); d = ImageDraw.Draw(im, 'RGBA'); k = ease((t - 66.6) / .5)
         d.text((W / 2, 420), 'COMMENT', font=F(K, 100), fill=WHITE, anchor='mm')

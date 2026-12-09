@@ -74,6 +74,9 @@ def person(n, coat, skin='#f2c4a0', hair='#3b2a20', legs='#2a2a2e', long_hair=Fa
         h = empty(f'{n}h{s}', (s * .1, 0, .86), r); P[f'hip{s}'] = h
         part(f'{n}l{s}', 'cyl', h, (s * .1, 0, .47), (.075, .075, .4), legs)
         part(f'{n}f{s}', 'sphere', h, (s * .1, -.05, .05), (.08, .14, .055), '#1c1c20')
+        part(f'{n}Sth{s}', 'cyl', h, (s * .1, 0, .65), (.08, .08, .21), legs)
+        part(f'{n}Ssh{s}', 'cyl', h, (s * .1, .21, .44), (.07, .07, .21), legs, rot=(D(90), 0, 0))
+        part(f'{n}Sft{s}', 'sphere', h, (s * .1, .44, .38), (.08, .055, .14), '#1c1c20')
     b = empty(f'{n}b', (0, 0, .86), r); P['body'] = b
     part(f'{n}t', 'sphere', b, (0, 0, 1.2), (.23, .15, .38), coat)
     if apron: part(f'{n}ap', 'cube', b, (0, -.13, 1.0), (.17, .03, .25), '#1c1c20', sub=1)
@@ -94,15 +97,16 @@ def person(n, coat, skin='#f2c4a0', hair='#3b2a20', legs='#2a2a2e', long_hair=Fa
     part(f'{n}m', 'sphere', hd, (0, -.138, 1.64), (.035, .008, .012), '#8a3a3a')
     P['objs'] = [o for o in bpy.data.objects if o.name.startswith(n) and o.type == 'MESH']
     P['legs'] = [o for o in P['objs'] if o.name.startswith((f'{n}l', f'{n}f')) and not o.name.startswith(f'{n}lh')]
+    P['sit'] = [o for o in P['objs'] if o.name.startswith(f'{n}S')]
     P['seated'] = False
     return P
 
 def place(P, at, rz=0, seated=False):
-    P['root'].location = Vector(at) + Vector((0, 0, -.36 if seated else 0)); P['root'].rotation_euler = (0, 0, D(rz))
+    P['root'].location = Vector(at) + Vector((0, 0, -.38 if seated else 0)); P['root'].rotation_euler = (0, 0, D(rz))
     for s in (-1, 1): P[f'hip{s}'].rotation_euler = (D(-88) if seated else 0, 0, 0)
     P['seated'] = seated
 def show(P, v):
-    for o in P['objs']: o.hide_render = not v or (P['seated'] and o in P['legs'])
+    for o in P['objs']: o.hide_render = not v or (o in P['legs'] if P['seated'] else o in P['sit'])
 
 MAN = person('man', '#22305e', '#f2c4a0', '#4a3022', scarf='#b23a48')
 PHONE = part('phone', 'cube', MAN['arm1'], (.27, -.05, .86), (.04, .008, .075), '#5a7cff')
@@ -141,18 +145,23 @@ for i, (x, y) in enumerate(TABLES):
     table(f'T{i}', (x, y))
     for j, (dy, rz) in enumerate(((.7, 0), (-.7, 180))):
         box(f'T{i}ch{j}', (x - .22, y + dy - .2, .44), (x + .22, y + dy + .2, .5), '#6b3f27')
-        if rz == 0: box(f'T{i}bk{j}', (x - .22, y + dy + .17, .5), (x + .22, y + dy + .21, 1.05), '#6b3f27')
+        by = y + dy + (.17 if rz == 0 else -.21); box(f'T{i}bk{j}', (x - .22, by, .5), (x + .22, by + .04, 1.0), '#6b3f27')
         k = len(DINERS); p = person(f'd{k}_', COATS[k % len(COATS)], random.choice(SKINS), random.choice(HAIRS), long_hair=k % 2 == 0)
-        place(p, (x, y + dy * 1.05, .5), rz, seated=True); p['seat'] = (x, y + dy * 1.05); DINERS.append(p)
+        place(p, (x, y + dy * 1.05, 0), rz, seated=True); p['seat'] = (x, y + dy * 1.05); DINERS.append(p)
 
 # ---------------- long table (birthday) ----------------
 L = 45
 room(L, 'B')
-table('LT', (L, .8), 1.3, .45, round_=False)
+table('LT', (L, .8), 1.6, .45, round_=False)
 GUESTS = []
-for k, (x, y, rz) in enumerate(((L - .8, 1.45, 0), (L, 1.45, 0), (L + .8, 1.45, 0), (L - 1.75, .8, 90), (L + 1.75, .8, -90), (L - .45, .1, 180), (L + .45, .1, 180))):
-    p = person(f'g{k}_', COATS[(k * 5) % len(COATS)], SKINS[k % len(SKINS)], HAIRS[k % len(HAIRS)], long_hair=k % 2 == 1)
-    place(p, (x, y, .5), rz, seated=True); show(p, True); GUESTS.append(p)
+SEATS = ((L - 1.24, 1.5, 0), (L - .62, 1.5, 0), (L, 1.5, 0), (L + .62, 1.5, 0), (L + 1.24, 1.5, 0), (L - 2.05, .8, 90), (L + 2.05, .8, -90))
+for k, (x, y, rz) in enumerate(SEATS):
+    p = person(f'g{k}_', COATS[(k * 5 + 1) % len(COATS)], SKINS[k % len(SKINS)], HAIRS[k % len(HAIRS)], long_hair=k % 2 == 1, scarf='#c9a227' if k == 2 else None)
+    place(p, (x, y, 0), rz, seated=True); show(p, True); GUESTS.append(p)
+    ux, uy = round(-math.sin(D(rz)), 3), round(math.cos(D(rz)), 3)   # direction behind the guest
+    box(f'gch{k}', (x - .22, y - .2, .44), (x + .22, y + .2, .5), '#6b3f27')
+    bx, by = x + ux * .19, y + uy * .19
+    box(f'gbk{k}', (bx - (.02 if ux else .22), by - (.22 if ux else .02), .5), (bx + (.02 if ux else .22), by + (.22 if ux else .02), 1.0), '#6b3f27')
 WAITER = person('wt', '#ffffff', '#e0a882', '#17171c', legs='#1c1c20', apron=True)
 CAKE = empty('cake', (0, 0, 0))
 part('ctray', 'cyl', CAKE, (0, 0, 0), (.25, .25, .01), '#c0c6cc')
@@ -166,7 +175,9 @@ for k in range(5):
 # ---------------- motion ----------------
 def ease(x): x = max(0., min(1., x)); return x * x * (3 - 2 * x)
 def lerp(a, b, k): return Vector(a).lerp(Vector(b), k)
+TGT = [Vector()]
 def look(pos, tgt, lens):
+    TGT[0] = Vector(tgt)
     cam.location = pos; cam.rotation_euler = (Vector(tgt) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler(); cam.data.lens = lens
 def walk(P, t, speed=1.0, amp=24):
     ph = t * 2 * math.pi * speed
@@ -179,9 +190,14 @@ def still(P):
 def chat(P, t, k, cheer=0.):
     P['head'].rotation_euler = (D(4 * math.sin(t * 1.7 + k)), 0, D(14 * math.sin(t * .9 + k * 2)))
     P['body'].rotation_euler = (D(3 * math.sin(t * 2.3 + k)), 0, 0)
-    for s in (-1, 1):
-        up = cheer * (150 + 15 * math.sin(t * 6 + k + s))
-        P[f'arm{s}'].rotation_euler = (D(-35 - up + 8 * math.sin(t * 2 + k + s)), 0, D(s * 8 * cheer))
+    for s in (-1, 1):   # forearms resting on the table; a cheer lifts them up and out
+        talk = 10 * max(0, math.sin(t * 1.1 + k * 3 + s)) ** 4
+        up = cheer * (78 + 10 * math.sin(t * 7 + k + s))
+        P[f'arm{s}'].rotation_euler = (D(-60 - talk - up), 0, D(s * 28 * cheer))
+def pop(x):
+    if x <= 0: return 0.
+    x = min(1., x); return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2
+ORDER = [8, 9, 6, 7, 10, 11, 2, 3, 0, 1, 4, 5]
 def mood(sky, night=False):
     W.color = hexc(sky)[:3]
     mat(WIN).diffuse_color = hexc('#ffd36b' if night else WIN)
@@ -196,9 +212,11 @@ def pose(t):
     for r in (RING, RING2): r.hide_render = not (8.5 <= t < 24)
     if 8.5 <= t < 24:
         k = ((t - 8.5) % 1.4) / 1.4; RING.scale = (1, 1, 1); RING2.scale = (1 + k * .6,) * 3
-    full = t >= 3.4 and not (24 <= t < 28)
     for i, p in enumerate(DINERS):
-        show(p, full or (24 <= t < 28 and i in (4, 5)))
+        if 24 <= t < 28: v = 1. if i in (8, 9) else 0.
+        elif t < 4.9: v = pop((t - 3.3 - ORDER.index(i) * .07) / .3)
+        else: v = 1.
+        show(p, v > 0); p['root'].scale = (max(v, .001),) * 3
         chat(p, t, i)
     cheer = ease((t - 58.6) / .6) if t > 58.6 else 0
     for i, p in enumerate(GUESTS):
@@ -226,24 +244,24 @@ def pose(t):
     # waiter and cake
     show(WAITER, t >= 53)
     if t < 58.4:
-        x = L - 4.2 + 3.4 * ease((t - 54.2) / 4.0); place(WAITER, (x, 2.25, 0), -90 + 0)
+        x = L - 4.2 + 3.89 * ease((t - 54.2) / 4.0); place(WAITER, (x, 2.25, 0), -90 + 0)
         if t < 58.2: WAITER['root'].location.z += walk(WAITER, t, 1.0, 18)
         for s in (-1, 1): WAITER[f'arm{s}'].rotation_euler = (D(-75), 0, 0)
         CAKE.location = Vector((x, 2.25 - .42, 1.32)) ; CAKE.rotation_euler = (0, 0, 0)
         WAITER['root'].rotation_euler = (0, 0, D(0))
     else:
-        place(WAITER, (L - .8, 2.25, 0), 0); still(WAITER)
-        k = ease((t - 58.4) / .5); CAKE.location = lerp((L - .8, 1.83, 1.32), (L, .8, .8), k)
+        place(WAITER, (L - .31, 2.25, 0), 0); still(WAITER)
+        k = ease((t - 58.4) / .6); CAKE.location = lerp((L - .31, 1.83, 1.32), (L, .75, .8), k) + Vector((0, 0, .45 * math.sin(math.pi * k)))
         for s in (-1, 1): WAITER[f'arm{s}'].rotation_euler = (D(-75 * (1 - k)), 0, 0)
     # camera and mood
     if t < 2.4: mood('#f2a978'); look(lerp((0, -10.5, 1.6), (0, -7.2, 1.9), ease(t / 2.4)), (0, 0, 2.2), 30)
-    elif t < 4.9: look(lerp((X - 2.6, -2.6, 1.75), (X - 2.1, -2.2, 1.65), ease((t - 2.4) / 2.5)), (X, -.3, .95), 34)
-    elif t < 12: mood('#bfe0f5'); look(lerp((-1.6, -7.6, 1.5), (-.6, -6.6, 1.5), ease((t - 7.6) / 4.4)), lerp((-1.6, 0, 1.3), (-.3, 0, 1.4), ease((t - 7.6) / 4.4)), 30)
-    elif t < 24: mood('#bfe0f5'); look(lerp((1.8, -5.2, 1.5), (1.2, -4.6, 1.6), ease((t - 19.5) / 4.5)), (-.1, -.4, 1.3), 30)
-    elif t < 28: look(lerp((X - 1.2, -4.6, 2.3), (X - .6, -4.0, 2.1), ease((t - 24) / 4)), (X, .8, .9), 26)
-    elif t < 41.9: look(lerp((X + 1.2, -5.2, 2.7), (X + .4, -4.6, 2.5), ease((t - 37.5) / 4.4)), (X, .9, .8), 26)
+    elif t < 4.9: look(lerp((X - .6, -4.7, 2.2), (X - .2, -4.1, 2.0), ease((t - 2.4) / 2.5)), (X, .4, 1.0), 22)
+    elif t < 12: mood('#bfe0f5'); look(lerp((-1.6, -8.0, 1.7), (-.6, -7.0, 1.7), ease((t - 7.6) / 4.4)), lerp((-1.6, 0, 2.0), (-.3, 0, 2.0), ease((t - 7.6) / 4.4)), 30)
+    elif t < 24: mood('#bfe0f5'); look(lerp((2.6, -7.4, 1.7), (2.0, -6.6, 1.7), ease((t - 19.5) / 4.5)), (-.2, -.4, 1.5), 30)
+    elif t < 28: look(lerp((X + 3.4, -2.6, 1.75), (X + 2.8, -2.0, 1.6), ease((t - 24) / 4)), (X, -.3, 1.05), 30)
+    elif t < 41.9: look(lerp((X - 5.6, -4.6, 2.9), (X - 4.9, -3.9, 2.7), ease((t - 37.5) / 4.4)), (X + .4, .6, .8), 22)
     elif t < 62.6:
-        k = ease((t - 56) / 6); look(lerp((L - 1.4, -2.6, 2.1), (L, -3.9, 2.3), k), lerp((L - .3, 1.1, 1.0), (L, .9, .95), k), 30)
+        k = ease((t - 58.6) / 4); look(lerp((L - .3, -4.4, 1.9), (L, -2.7, 1.6), k), lerp((L, .9, 1.05), (L, .8, .95), k), lerp((24, 0, 0), (28, 0, 0), k).x)
     else: mood('#1E2A78', night=True); look(lerp((0, -5.2, 1.7), (0, -12, 2.8), ease((t - 62.6) / 4)), (0, 0, 2.2), 30)
 
 if __name__ == '__main__':

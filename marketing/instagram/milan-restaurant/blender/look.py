@@ -9,17 +9,18 @@ D = math.radians; sc = S.sc
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 F0, F1 = (int(argv[0]), int(argv[1])) if len(argv) >= 2 else (0, 0)
 PCT = int(argv[2]) if len(argv) >= 3 else 50
-OUT = os.path.join(HERE, '..', 'frames-hq'); os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get('HQ_OUT') or os.path.join(HERE, '..', 'frames-hq'); os.makedirs(OUT, exist_ok=True)
+ONLY = [int(v) for v in os.environ.get('HQ_FRAMES', '').split(',') if v]
 
 # ---------- render settings ----------
 sc.render.engine = 'BLENDER_EEVEE'; e = sc.eevee
 sc.render.resolution_percentage = PCT
-e.taa_render_samples = 16; e.use_bloom = True; e.bloom_threshold = .9; e.bloom_intensity = .12; e.bloom_radius = 5
+e.taa_render_samples = int(os.environ.get('HQ_SAMPLES', 16)); e.use_bloom = True; e.bloom_threshold = .9; e.bloom_intensity = .12; e.bloom_radius = 5
 e.use_gtao = True; e.gtao_distance = .6; e.use_soft_shadows = True; e.shadow_cube_size = '1024'; e.shadow_cascade_size = '2048'
 e.use_ssr = True; e.use_motion_blur = True; e.motion_blur_shutter = .4
 sc.view_settings.view_transform = 'Filmic'; sc.view_settings.look = 'Medium High Contrast'
 sc.render.film_transparent = False
-S.cam.data.dof.use_dof = True; S.cam.data.dof.aperture_fstop = 2.8
+S.cam.data.dof.use_dof = True; S.cam.data.dof.aperture_fstop = 5.6
 
 # ---------- materials: node based, a few textured ----------
 def principled(m):
@@ -98,19 +99,18 @@ def pose(t):
     if 2.4 <= t < 4.9 or 24 <= t < 62.6 and not (t < 37.5 and t >= 28):
         bg.inputs['Color'].default_value = (.08, .05, .03, 1); bg.inputs['Strength'].default_value = .4; SUN.data.energy = 0
     # focus on what the camera looks at
-    S.cam.data.dof.focus_distance = max(1.0, (S.cam.location - S.cam.matrix_world @ Vector((0, 0, -1))).length * 0 + FOCUS(t))
+    S.cam.data.dof.focus_distance = max(1.0, FOCUS(t) or (S.cam.location - S.TGT[0]).length)
+    # quiet nights: only the lamp over the one busy table stays on
+    for xx in (-3, 3): bpy.data.objects[f'pend{xx}'].data.energy = 60 if 24 <= t < 28 else 260
     # a little handheld drift
     S.cam.location.x += .02 * math.sin(t * 1.3); S.cam.location.z += .015 * math.sin(t * 1.7 + 1)
 def FOCUS(t):
     if t < 2.4: return 8.5
-    if t < 4.9: return 3.0
-    if t < 24: return 6.0 if t < 12 else 4.4
-    if t < 41.9: return 5.0
-    if t < 62.6: return 3.6
-    return 7.0
+    if 62.6 <= t: return 7.0
+    return None   # the point the camera looks at
 
 if __name__ == '__main__':
-    for n in range(F0, F1 + 1):
+    for n in (ONLY or range(F0, F1 + 1)):
         t = n / S.FPS
         if not any(a <= t < b for a, b in S.SHOTS): continue
         p = os.path.join(OUT, f'{n:04d}.png')
