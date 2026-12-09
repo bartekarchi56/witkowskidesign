@@ -2,7 +2,7 @@
 #   python3 compose.py
 import os, json, subprocess, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-HERE = os.path.dirname(os.path.abspath(__file__)); FR = os.path.join(HERE, 'frames')
+HERE = os.path.dirname(os.path.abspath(__file__)); FR = os.path.join(HERE, 'frames-hq')
 W, H, FPS = 1080, 1920, 30
 DUR = 74.6
 K = '/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'; B = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'; M = '/usr/share/fonts/opentype/inter/Inter-Medium.otf'
@@ -55,9 +55,23 @@ def grade(im, col, amt):
 # ---- phone and Wallet bits ----
 def phone(im, t_in, t, screen='#0b1030', y0=360):
     d = ImageDraw.Draw(im, 'RGBA'); k = ease((t - t_in) / .5); px, pw, ph = 190, 700, 1420; py = y0 + (1 - k) * 1100
-    d.rounded_rectangle((px - 18, py - 18, px + pw + 18, py + ph + 18), 100, fill=(15, 15, 18))
-    d.rounded_rectangle((px, py, px + pw, py + ph), 84, fill=screen)
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((px - 10, py + 30, px + pw + 30, py + ph + 60), 110, fill=(0, 0, 0, 120))
+    im.paste(sh.filter(ImageFilter.GaussianBlur(30)), (0, 0), sh.filter(ImageFilter.GaussianBlur(30)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.rounded_rectangle((px - 22, py - 22, px + pw + 22, py + ph + 22), 104, fill=(58, 60, 66))
+    d.rounded_rectangle((px - 16, py - 16, px + pw + 16, py + ph + 16), 100, fill=(12, 12, 14))
+    if isinstance(screen, str) and screen == 'lock':
+        g = Image.new('RGB', (pw, ph)); gd = ImageDraw.Draw(g)
+        for yy in range(ph): k2 = yy / ph; gd.line((0, yy, pw, yy), fill=(int(30 + 60 * k2), int(40 + 20 * k2), int(120 - 30 * k2)))
+        m = Image.new('L', (pw, ph), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, pw - 1, ph - 1), 84, fill=255); im.paste(g, (px, int(py)), m)
+        fg = WHITE
+    else:
+        d.rounded_rectangle((px, py, px + pw, py + ph), 84, fill=screen); fg = INK if screen == '#f2f2f4' else WHITE
+    d = ImageDraw.Draw(im, 'RGBA')
     d.rounded_rectangle((px + pw / 2 - 95, py + 22, px + pw / 2 + 95, py + 72), 25, fill=(0, 0, 0))
+    if screen != 'lock': d.text((px + 70, py + 32), '9:41', font=F(B, 30), fill=fg)
+    for i in range(4): d.rounded_rectangle((px + pw - 170 + i * 12, py + 54 - 6 - i * 5, px + pw - 162 + i * 12, py + 54), 2, fill=fg)
+    d.rounded_rectangle((px + pw - 108, py + 34, px + pw - 60, py + 56), 7, outline=fg, width=3); d.rectangle((px + pw - 103, py + 39, px + pw - 72, py + 51), fill=fg)
     return d, px, py, pw, ph
 
 def notif(d, x, y, w, title, body, a=1.0, icon=GREEN):
@@ -86,6 +100,12 @@ def card(d, x, y, w, stamps, total=10, a=255, double=False):
         else: d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(230, 225, 210, a), width=4)
     d.text((x + 40, y + h - 62), f'{stamps} / {total}  ·  10th: free dessert', font=F(B, 30), fill=(240, 235, 220, a))
 
+PASS = {}
+def passimg(n, w):
+    k = (n, w)
+    if k not in PASS:
+        im = Image.open(os.path.join(HERE, 'passes', f'pass-{n}.png')).convert('RGBA'); PASS[k] = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+    return PASS[k]
 def bank(d, x, y, w, col, label, a=255):
     h = int(w * .62); d.rounded_rectangle((x, y, x + w, y + h), 34, fill=col + (a,))
     d.text((x + 40, y + 40), label, font=F(B, 36), fill=(255, 255, 255, a))
@@ -95,7 +115,7 @@ def bank(d, x, y, w, col, label, a=255):
 _cache = {}
 def frame(n):
     p = os.path.join(FR, f'{n:04d}.png')
-    if os.path.exists(p): return Image.open(p).convert('RGB')
+    if os.path.exists(p): return Image.open(p).convert('RGB').resize((W, H), Image.LANCZOS)
     return None
 def still(t):
     n = round(t * FPS)
@@ -125,7 +145,7 @@ def make(t):
     elif t < 12:
         kinetic(im, ['WHEN A REGULAR', '*WALKS PAST*'], 7.7, t)
     elif t < 16:
-        im = still(11.9); d, px, py, pw, ph = phone(im, 12.0, t)
+        im = still(11.9); d, px, py, pw, ph = phone(im, 12.0, t, screen='lock')
         d.text((px + pw / 2, py + 170), '12:47', font=F(K, 150), fill=WHITE, anchor='ma')
         d.text((px + pw / 2, py + 140), 'Tuesday 9 December', font=F(M, 34), fill=(220, 225, 255), anchor='ma')
         if t > 12.7:
@@ -135,10 +155,8 @@ def make(t):
         im = still(11.9); d, px, py, pw, ph = phone(im, 16.0, t, screen='#f2f2f4', y0=360)
         if t >= 16.0:
             d.text((px + 50, py + 110), 'Wallet', font=F(K, 66), fill=INK)
-            cw = pw - 80; bank(d, px + 40, py + 220, cw, (60, 64, 80), 'DEBIT')
-            k = ease((t - 16.5) / .6); yy = py + 340 + (1 - k) * 700
-            bank(d, px + 40, py + 340 + 120 * k + 260, cw, (120, 40, 50), 'CREDIT')
-            card(d, px + 40, int(yy), cw, 6)
+            cw = pw - 60; bank(d, px + 30, py + 210, cw, (60, 64, 80), 'DEBIT'); bank(d, px + 30, py + 300, cw, (120, 40, 50), 'CREDIT')
+            k = ease((t - 16.5) / .6); pi = passimg(6, cw); im.paste(pi, (px + 30, int(py + 400 + (1 - k) * 900)), pi)
         kinetic(im, ["IT'S IN HIS", '*WALLET*'], 16.2, t, y=110, size=92)
     elif t < 24:
         kinetic(im, ['HE COMES IN'], 19.6, t, y=230, size=90, hold=20.9)
@@ -149,14 +167,14 @@ def make(t):
     elif t < 34:
         im = bg(NAVY); d = ImageDraw.Draw(im, 'RGBA')
         st = min(10, max(0, int((t - 28.8) / .33) + 1)) if t > 28.8 else 0
-        card(d, 110, 520, 860, st)
+        pi = passimg(st, 580); im.paste(pi, (250, 400), pi); d = ImageDraw.Draw(im, 'RGBA')
         days = ['MON', 'TUE', 'WED', 'THU', 'FRI']
         for i, dname in enumerate(days):
             on = i < 4 and t > 31.2 + i * .15; x = 110 + i * 176
-            d.rounded_rectangle((x, 1110, x + 150, 1210), 26, fill=BLUE if on else (40, 46, 90))
-            d.text((x + 75, 1160), dname, font=F(K, 42), fill=WHITE if on else (110, 116, 160), anchor='mm')
-        if t > 32: small(im, 'DOUBLE STAMPS MON TO THU', 32, t, 1250, 50, (255, 210, 63))
-        kinetic(im, ['10 STAMPS =', '*1 FREE DESSERT*'], 28.2, t, y=200, size=92)
+            d.rounded_rectangle((x, 1310, x + 150, 1410), 26, fill=BLUE if on else (40, 46, 90))
+            d.text((x + 75, 1360), dname, font=F(K, 42), fill=WHITE if on else (110, 116, 160), anchor='mm')
+        if t > 32: small(im, 'DOUBLE STAMPS MON TO THU', 32, t, 1450, 50, (255, 210, 63))
+        kinetic(im, ['10 STAMPS =', '*1 FREE DESSERT*'], 28.2, t, y=130, size=88)
     elif t < 37.5:
         im = bg(NAVY); d = ImageDraw.Draw(im, 'RGBA')
         for i in range(21):
@@ -176,14 +194,14 @@ def make(t):
     elif t < 47:
         im = still(40.0); d, px, py, pw, ph = phone(im, 42.0, t, screen='#f2f2f4')
         d.text((px + 50, py + 120), 'Your card', font=F(K, 60), fill=INK)
-        card(d, px + 40, py + 230, pw - 80, 1)
-        d.text((px + 50, py + 700), 'Birthday', font=F(B, 38), fill=INK)
-        d.rounded_rectangle((px + 40, py + 760, px + pw - 40, py + 860), 24, fill=WHITE, outline=BLUE if t > 44 else (200, 200, 205), width=5)
+        pi = passimg(1, 360); im.paste(pi, (int(px + pw / 2 - 180), int(py + 210)), pi); d = ImageDraw.Draw(im, 'RGBA')
+        d.text((px + 50, py + 720), 'Birthday', font=F(B, 38), fill=INK)
+        d.rounded_rectangle((px + 40, py + 780, px + pw - 40, py + 880), 24, fill=WHITE, outline=BLUE if t > 44 else (200, 200, 205), width=5)
         typed = '14 March'[:max(0, int((t - 44.2) / .12))] if t > 44.2 else ''
-        d.text((px + 70, py + 787), typed or 'Day and month', font=F(M, 40), fill=INK if typed else (160, 160, 165))
+        d.text((px + 70, py + 807), typed or 'Day and month', font=F(M, 40), fill=INK if typed else (160, 160, 165))
         kinetic(im, ['ASK FOR', '*ONE DATE*'], 42.2, t, y=110, size=92)
     elif t < 53:
-        im = still(40.0); d, px, py, pw, ph = phone(im, 47.0, t)
+        im = still(40.0); d, px, py, pw, ph = phone(im, 47.0, t, screen='lock')
         d.text((px + pw / 2, py + 170), '19:30', font=F(K, 150), fill=WHITE, anchor='ma')
         d.text((px + pw / 2, py + 140), 'Friday 6 March', font=F(M, 34), fill=(220, 225, 255), anchor='ma')
         if t > 48.0:

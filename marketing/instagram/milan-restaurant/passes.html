@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Renders the restaurant's real Timbro pass (the same renderer as the site) for the reel: make-passes.js screenshots it. -->
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<style>body{margin:0;background:transparent}#p{width:380px;padding:10px}</style></head>
+<body><div id="p"></div>
+<script src="../../../assets/vendor/qrcode.js"></script>
+<script src="../../../assets/js/config.js"></script>
+<script src="../../../assets/js/i18n.js"></script>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/ui.js"></script>
+<script src="../../../assets/js/stamps.js"></script>
+<script>
+I18N.set && I18N.set('en');
+const card = { business: 'Trattoria Milano', title: 'Dinner card', reward: 'a free dessert', stampsNeeded: 10, icon: 'cup',
+  color: '#1F4D3A', ink: '#D4A72C', stamp: 'stella', font: 'serif', strip: '' };
+window.show = n => { document.getElementById('p').innerHTML = UI.renderPass(card, null, { stamps: n, platform: 'apple' }); };
+show(0);
+</script></body></html>
