@@ -37,6 +37,11 @@
         en: 'This card isn\'t active yet: the café needs to choose a plan first.',
         pl: 'Ta karta nie jest jeszcze aktywna: lokal musi najpierw wybrać plan.'
       })[(window.I18N && I18N.lang) || 'en'] || 'This card isn\'t active yet.');
+      if (/CARD_LIMIT/.test(error.message || '')) throw new Error(({
+        it: 'Il piano Start ha un modello di carta. Passa a Pro per gestirne di più.',
+        en: 'The Start plan has one card design. Switch to Pro to run more.',
+        pl: 'Plan Start ma jeden wzór karty. Przejdź na Pro, aby mieć ich więcej.'
+      })[(window.I18N && I18N.lang) || 'en']);
       throw new Error(error.message || 'Something went wrong. Try again.');
     }
     return data;
