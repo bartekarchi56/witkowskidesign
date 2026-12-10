@@ -383,11 +383,28 @@ I18N.add({
     { business: 'Brzytwa', city: 'Kraków', tagline: 'barber', title: 'Karta barbera', reward: 'darmowe strzyżenie', stampsNeeded: 6, color: '#1C2638', ink: '#F3EDE2', stamp: 'punto', font: 'wide', on: 3, k: 's.made6' },
     { business: 'Studio Mięta', city: 'Gdańsk', title: 'Karta salonu', reward: 'darmowy zabieg', stampsNeeded: 6, color: '#EEE5D8', ink: '#6B7262', stamp: 'albero', font: 'serif', on: 4, k: 's.made7' }
   ];
+  // Their swirl: white wavy rings on green.
+  function swirl(bg, line) {
+    let d = '';
+    for (let r = 30; r < 700; r += 34) {
+      let q = '';
+      for (let k = 0; k <= 360; k += 6) {
+        const a = k * Math.PI / 180, rr = r + 9 * Math.sin(a * 5 + r / 40);
+        q += `${k ? 'L' : 'M'}${(510 + rr * Math.cos(a)).toFixed(1)},${(225 + rr * Math.sin(a) * .8).toFixed(1)}`;
+      }
+      d += `<path d="${q}Z"/>`;
+    }
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 450"><rect width="1020" height="450" fill="${bg}"/><g fill="none" stroke="${line}" stroke-width="11">${d}</g></svg>`);
+  }
+  const PZ = '../assets/demo/parzymy/real/';
+  const PARZYMY = { id: 'parzymy-real', business: 'Parzymy Tutaj', city: 'Bydgoszcz', title: 'Karta kawowa', reward: 'kawa gratis', stampsNeeded: 8, lang: 'pl',
+    font: 'sans', hideReward: true, hideCount: true, noShift: true, color: '#FFFFFF', ink: '#1A1A1A', strip: '#528E36', stripImage: swirl('#528E36', '#FFFFFF'),
+    logo: PZ + 'logo-parzymy-black-wide.png', stampImage: PZ + 'pieczatka-parzymy.png', emptyImage: PZ + 'pusta-pieczatka-parzymy.png' };
   function gallery() {
     const g = $('gallery');
-    // Parzymy Tutaj, Bydgoszcz: a real client, first.
-    const pz = Store.getCard('parzymy');
-    g.innerHTML = (pz ? `<figure class="g-item"><div class="fit">${UI.renderPass(pz, null, { stamps: 4, platform: 'apple' })}</div>
+    // Parzymy Tutaj, Bydgoszcz: a real client, first. Their card as it is (print/parzymy-logo-board.html, option 1).
+    const pz = PARZYMY;
+    g.innerHTML = (pz ? `<figure class="g-item"><div class="fit">${UI.renderPass(pz, null, { stamps: 5, platform: 'apple' })}</div>
         <figcaption><b>${esc(pz.business)}</b><span>${esc(t('s.client'))}</span></figcaption></figure>` : '') + EX.map((c, i) => `<figure class="g-item"><div class="fit">${UI.renderPass({ id: 'ex' + i, icon: 'star', strip: '', ...c }, null, { stamps: c.on, platform: 'apple' })}</div>
         <figcaption><b>${esc(c.business)}</b><span>${esc(t(c.k))}</span></figcaption></figure>`).join('');
     g.querySelectorAll('.fit').forEach(b => { ro.observe(b); fit(b); });
