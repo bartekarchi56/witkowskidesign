@@ -94,7 +94,7 @@
     const s0 = id => `<defs><filter id="w${id}" x="0" y="0" width="200" height="200" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".3 .8" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 9.2"/><feComposite in="SourceGraphic" operator="in"/></filter>`;
     // Both rings break around the words; the words sit across them, as on a real postmark.
     const roma = word('ROMA', ink, true, 73.5, 25.5), nuda = word('NUDA', ink, false, 99, 25.5), P = Math.PI;
-    const ring = (r, w) => { const g = 9 / r, t = roma.half * 73.5 / r + g, u = nuda.half * 99 / r + g;
+    const ring = (r, w) => { const g = 9 / r, t = roma.half + g, u = nuda.half * 1.1 + g;
       return `<path fill="none" stroke="${ink}" stroke-width="${w}" stroke-linecap="round" d="${arc(r, -P / 2 + t, P / 2 - u)} ${arc(r, P / 2 + u, 1.5 * P - t)}"/>`; };
     // Postmark lines: an easy S from upper left to lower right, behind the building, stopping short of the ring.
     const wave = d => `<path d="M20 ${f2(53 + d)} C78 ${f2(50 + d)} 112 ${f2(88 + d)} 182 ${f2(84 + d)}"/>`;
