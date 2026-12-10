@@ -81,7 +81,8 @@ window.CONFIG = {
   // design: 'self'   = the café customises logo, colours, background and stamp;
   //                    every change is approved by Witkowski Design first.
   //         'custom' = Witkowski Design designs the card; the café asks for changes.
-  // cards: 0 = unlimited (every plan: as many customer cards as people want; shown as ∞).
+  // cards: how many card designs the café can run (0 = unlimited, shown as ∞). Customers are
+  //        unlimited on every plan. Start's 1 is checked in owner_save_card (update 35).
   // contact: true = not sold online: the price is "from", per location, and the
   //                 button opens WhatsApp. Witkowski Design sets the plan in Studio.
   // A plan's monthly price for n locations (Pro: graduated tiers).
@@ -90,16 +91,16 @@ window.CONFIG = {
     // Start: one location. Pro: the first location €39, locations 2 to 5 €25 each, from the 6th €10 each
     // (Stripe: one graduated price, quantity = locations). Chains (11+): agreed in a conversation, no price shown.
     { id: 'start', design: 'self', month: 19, locations: 1, cards: 1, staff: 3,
-      it: { name: 'Start', for: 'Una sede', extras: ['1 sede, 1 carta', 'Apple Wallet e Google Wallet', 'Messaggi ai clienti', 'Promemoria quando passano vicino', 'Statistiche di base', 'Personalizzi tu logo, colori e timbro', 'Poster e QR da stampare', 'Assistenza via email'] },
-      en: { name: 'Start', for: 'One location', extras: ['1 location, 1 card', 'Apple Wallet and Google Wallet', 'Messages to your customers', 'Reminders when they walk past', 'Basic stats', 'You set the logo, colours and stamp', 'Printable poster and QR code', 'Email support'] },
-      pl: { name: 'Start', for: 'Jeden lokal', extras: ['1 lokal, 1 karta', 'Apple Wallet i Google Wallet', 'Wiadomości do klientów', 'Przypomnienia, gdy przechodzą obok', 'Podstawowe statystyki', 'Sam ustawiasz logo, kolory i pieczątkę', 'Plakat i kod QR do wydruku', 'Wsparcie mailowe'] } },
+      it: { name: 'Start', for: 'Una sede', extras: ['1 sede, 1 modello di carta', 'Apple Wallet e Google Wallet', 'Messaggi ai clienti', 'Promemoria quando passano vicino', 'Statistiche di base', 'Personalizzi tu logo, colori e timbro', 'Poster e QR da stampare', 'Assistenza via email'] },
+      en: { name: 'Start', for: 'One location', extras: ['1 location, 1 card design', 'Apple Wallet and Google Wallet', 'Messages to your customers', 'Reminders when they walk past', 'Basic stats', 'You set the logo, colours and stamp', 'Printable poster and QR code', 'Email support'] },
+      pl: { name: 'Start', for: 'Jeden lokal', extras: ['1 lokal, 1 wzór karty', 'Apple Wallet i Google Wallet', 'Wiadomości do klientów', 'Przypomnienia, gdy przechodzą obok', 'Podstawowe statystyki', 'Sam ustawiasz logo, kolory i pieczątkę', 'Plakat i kod QR do wydruku', 'Wsparcie mailowe'] } },
     // Plus: no longer sold; kept so cafés already on it still see their plan's name.
     { id: 'plus', hidden: true, design: 'custom', month: 39, locations: 3, cards: 0, staff: 10,
       it: { name: 'Plus', for: 'Ci pensiamo noi', extras: [] }, en: { name: 'Plus', for: 'We handle it', extras: [] }, pl: { name: 'Plus', for: 'Zajmujemy się wszystkim', extras: [] } },
     { id: 'pro', design: 'custom', month: 39, tiers: [[1, 39], [5, 25], [Infinity, 10]], locations: 10, cards: 0, staff: 10, popular: true,   // staff: per location
-      it: { name: 'Pro', for: 'Prezzo per 1 sede', extras: ['Tutto di Start, più:', 'Più sedi, ognuna costa meno', 'Carte e clienti illimitati', 'Carta disegnata da noi', 'Kit stampato a casa tua', 'Statistiche per sede', 'Esporta i clienti in Excel', 'Più telefoni per lo staff', 'Assistenza prioritaria su WhatsApp'] },
-      en: { name: 'Pro', for: 'Price for 1 location', extras: ['Everything in Start, plus:', 'More locations, cheaper with each one', 'Unlimited cards and customers', 'Card designed by us', 'Printed kit sent to you', 'Stats per location', 'Export customers to Excel', 'More staff phones', 'Priority WhatsApp support'] },
-      pl: { name: 'Pro', for: 'Cena za 1 lokal', extras: ['Wszystko z Start, plus:', 'Więcej lokali, każdy taniej', 'Bez limitu kart i klientów', 'Karta zaprojektowana przez nas', 'Wydrukowane materiały z wysyłką', 'Statystyki dla każdego lokalu', 'Eksport klientów do Excela', 'Więcej telefonów obsługi', 'Priorytetowe wsparcie na WhatsAppie'] } },
+      it: { name: 'Pro', for: 'Prezzo per 1 sede', extras: ['Tutto di Start, più:', 'Più sedi, ognuna costa meno', 'Modelli di carta e clienti illimitati', 'Carta disegnata da noi', 'Kit stampato a casa tua (piano annuale)', 'Statistiche per sede', 'Esporta i clienti in Excel', 'Più telefoni per lo staff', 'Assistenza prioritaria su WhatsApp'] },
+      en: { name: 'Pro', for: 'Price for 1 location', extras: ['Everything in Start, plus:', 'More locations, cheaper with each one', 'Unlimited card designs and customers', 'Card designed by us', 'Printed kit sent to you (yearly plan)', 'Stats per location', 'Export customers to Excel', 'More staff phones', 'Priority WhatsApp support'] },
+      pl: { name: 'Pro', for: 'Cena za 1 lokal', extras: ['Wszystko z Start, plus:', 'Więcej lokali, każdy taniej', 'Bez limitu wzorów kart i klientów', 'Karta zaprojektowana przez nas', 'Wydrukowane materiały z wysyłką (plan roczny)', 'Statystyki dla każdego lokalu', 'Eksport klientów do Excela', 'Więcej telefonów obsługi', 'Priorytetowe wsparcie na WhatsAppie'] } },
     { id: 'chain', design: 'custom', month: 8, contact: true, locations: 0, cards: 0, staff: 0,
       it: { name: 'Catene', for: 'Da 11 sedi in su', extras: ['Tutto di Pro, più:', 'Un prezzo per tutta l\'organizzazione', 'Prova in alcune sedi prima di partire', 'Avvio, formazione e kit per ogni sede', 'Contratto, fattura e accordo GDPR'] },
       en: { name: 'Chains', for: '11 locations or more', extras: ['Everything in Pro, plus:', 'One price for the whole organisation', 'Pilot in a few locations first', 'Setup, training and a kit for every location', 'Contract, invoice and GDPR agreement'] },

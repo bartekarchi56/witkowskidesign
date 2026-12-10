@@ -744,7 +744,8 @@ I18N.add({
     'd.titleEn': 'Nome della carta in inglese', 'd.rewardEn': 'Premio in inglese',
     'd.save': 'Salva la carta', 'd.saved': 'Carta salvata. I clienti vedono subito la modifica.', 'd.unsaved': 'Modifiche non salvate',
     'd.created': 'Carta creata. Controlla i dettagli e salva.',
-    'd.helpDesign': '<span><b>Vuoi che la disegniamo noi?</b> Con il piano Plus prepariamo la carta con il tuo logo e i tuoi colori, e ti spediamo il kit stampato.</span>',
+    'd.cardLimit': 'Il piano Start ha un modello di carta. Passa a Pro per gestirne di più.',
+    'd.helpDesign': '<span><b>Vuoi che la disegniamo noi?</b> Con il piano Pro prepariamo la carta con il tuo logo e i tuoi colori. Con l\'annuale ti spediamo anche il kit stampato.</span>',
     'd.preview': 'Come la vede il cliente',
     'd.pTitle': 'Il poster per la cassa', 'd.pSub': 'È il modo in cui i clienti si iscrivono: inquadrano il QR e la carta è sul loro telefono. Formato A5, nella lingua della carta con le frasi in inglese per i turisti.',
     'd.pPrint': 'Stampa il poster', 'd.pPrintEn': 'Versione solo inglese', 'd.pQr': 'Scarica solo il QR',
@@ -866,7 +867,8 @@ I18N.add({
     'd.titleEn': 'Card name in English', 'd.rewardEn': 'Reward in English',
     'd.save': 'Save card', 'd.saved': 'Card saved. Customers see the change straight away.', 'd.unsaved': 'Unsaved changes',
     'd.created': 'Card created. Check the details and save.',
-    'd.helpDesign': '<span><b>Want us to design it?</b> On the Plus plan we make the card with your logo and colours, and post you the printed kit.</span>',
+    'd.cardLimit': 'The Start plan has one card design. Switch to Pro to run more.',
+    'd.helpDesign': '<span><b>Want us to design it?</b> On the Pro plan we make the card with your logo and colours. With yearly billing we also post you the printed kit.</span>',
     'd.preview': 'What your customer sees',
     'd.pTitle': 'The poster for your till', 'd.pSub': 'This is how customers join: they scan the QR code and the card is on their phone. A5 size, in the card\'s language with English lines for tourists.',
     'd.pPrint': 'Print the poster', 'd.pPrintEn': 'English-only version', 'd.pQr': 'Download the QR code only',
@@ -989,7 +991,8 @@ I18N.add({
     'd.titleEn': 'Nazwa karty po angielsku', 'd.rewardEn': 'Nagroda po angielsku',
     'd.save': 'Zapisz kartę', 'd.saved': 'Karta zapisana. Klienci od razu widzą zmianę.', 'd.unsaved': 'Niezapisane zmiany',
     'd.created': 'Karta utworzona. Sprawdź dane i zapisz.',
-    'd.helpDesign': '<span><b>Chcesz, żebyśmy ją zaprojektowali?</b> W planie Plus robimy kartę z Twoim logo i kolorami i wysyłamy Ci wydrukowany zestaw.</span>',
+    'd.cardLimit': 'Plan Start ma jeden wzór karty. Przejdź na Pro, aby mieć ich więcej.',
+    'd.helpDesign': '<span><b>Chcesz, żebyśmy ją zaprojektowali?</b> W planie Pro robimy kartę z Twoim logo i kolorami. W planie rocznym wysyłamy Ci też wydrukowany zestaw.</span>',
     'd.preview': 'Co widzi Twój klient',
     'd.pTitle': 'Plakat przy kasie', 'd.pSub': 'Tak dołączają klienci: skanują kod QR i karta jest w ich telefonie. Format A5, w języku karty, z krótkim tekstem po angielsku dla turystów.',
     'd.pPrint': 'Drukuj plakat', 'd.pPrintEn': 'Wersja tylko po angielsku', 'd.pQr': 'Pobierz sam kod QR',
@@ -1203,7 +1206,19 @@ I18N.add({
   }
   $('card-select').addEventListener('change', e => loadCard(e.target.value));
 
+  // Start: one card design. Pro, Plus, chains, free cafés and admins: as many as they like
+  // (the database checks the same in owner_save_card, update 35).
+  function cardLimitReached() {
+    if (!Store.remote || Remote.demo || isAdmin) return false;
+    const mine = Store.listCards();
+    if (!mine.length) return false;
+    const b = billing || {};
+    if (b.free || (['plus', 'pro'].includes(b.plan) && ['trialing', 'active', 'past_due'].includes(b.status))) return false;
+    if (mine.some(c => ['plus', 'pro', 'chain'].includes(c.plan))) return false;
+    return true;
+  }
   function createCard(opts = {}) {
+    if (cardLimitReached()) { UI.toast(I18N.t('d.cardLimit')); showTab('plan'); return; }
     const tp = CONFIG.templates.find(x => x.id === opts.type) || CONFIG.templates[0];
     const lang = I18N.langs.includes(opts.lang) ? opts.lang : I18N.lang, main = tp[lang] || tp.en;
     const reward = opts.reward || main.reward;

@@ -53,7 +53,7 @@ create or replace function owner_save_card(p_card jsonb) returns jsonb
 language plpgsql security definer set search_path = timbro
 as $$
 declare
-  v_biz uuid := _my_business(); c cards; v_id text := lower(p_card->>'id');
+  v_biz uuid := _my_business(); c cards; v_id text := lower(p_card->>'id'); v_plan text;
 begin
   if auth.uid() is null then raise exception 'Not logged in.' using errcode = '28000'; end if;
   if v_biz is null then
@@ -62,7 +62,13 @@ begin
   select * into c from cards where id = v_id;
   if found and c.business_id <> v_biz then raise exception 'This card belongs to another café.' using errcode = '42501'; end if;
   if not found then
-    insert into cards (id, business_id, design) values (v_id, v_biz, _clean_design(p_card->'design'));
+    select plan into v_plan from cards where business_id = v_biz
+      order by case plan when 'chain' then 0 when 'pro' then 1 when 'plus' then 2 else 3 end limit 1;
+    if v_plan is not null and v_plan = 'start' and not _is_admin() and not exists (select 1 from businesses b where b.id = v_biz
+        and (b.billing_free or (b.billing_plan in ('plus', 'pro') and b.billing_status in ('trialing', 'active', 'past_due')))) then
+      raise exception 'CARD_LIMIT: the Start plan has one card design' using errcode = 'P0001';
+    end if;
+    insert into cards (id, business_id, design, plan) values (v_id, v_biz, _clean_design(p_card->'design'), coalesce(v_plan, 'start'));
   end if;
   update cards set
     business = left(coalesce(p_card->>'business', business), 40),

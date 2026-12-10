@@ -189,6 +189,7 @@ body{overflow-x:clip}
 .plan .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:26px}
 .plan .price b{font-size:46px;font-weight:800;font-stretch:112%;letter-spacing:-.04em;line-height:1}
 .plan .price span{color:var(--muted)}
+.plan .price b.long{font-size:34px;line-height:46px}   /* Polish "Porozmawiajmy" fits the Chains box */
 .plan .billed{font-size:14px;color:var(--muted);min-height:1.5em;margin:8px 0 22px}
 .limits{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-radius:12px;margin-bottom:22px}
 .limits div{padding:12px 4px;text-align:center}
@@ -699,7 +700,7 @@ I18N.add({
     'h.label': 'Cosa facciamo noi', 'h.title': 'Non serve essere grafici. Né esperti di marketing.',
     'h.lede': 'Gli altri ti danno uno strumento e ti lasciano da solo. Con Timbro hai qualcuno che ti aiuta, dall\'idea al primo cliente.',
     'h.1': 'Disegniamo la carta con te', 'h.1p': 'Con il tuo logo e i tuoi colori, per Apple Wallet e Google Wallet. Scegli tu il premio, al resto pensiamo noi.',
-    'h.2': 'Il kit stampato, su carta vera', 'h.2p': 'Poster per la cassa, adesivo per la vetrina e cartellini per i tavoli. Arrivano pronti da appendere.',
+    'h.2': 'Il kit stampato, su carta vera', 'h.2p': 'Poster per la cassa, adesivo per la vetrina e cartellini per i tavoli. Arrivano pronti da appendere, con il piano Pro annuale.',
     'h.3': 'Post e messaggi già scritti', 'h.3p': 'Instagram, storie, WhatsApp e Google. Copi, incolli, pubblichi.',
     'h.4': 'Un piano di lancio di 7 giorni', 'h.4p': 'Cosa fare ogni giorno della prima settimana. L\'obiettivo: 30 iscritti.',
     'h.5': 'La carta parla inglese ai turisti', 'h.5p': 'Chi ha il telefono in inglese vede la carta in inglese. Utile a Milano.',
@@ -714,7 +715,7 @@ I18N.add({
     'p.label': 'Prezzi', 'p.title': 'Un abbonamento. Tutto incluso.', 'p.lede': 'I piani cambiano solo per quante sedi hai e quanto aiuto vuoi da noi.',
     'p.billing': 'Periodo di pagamento', 'p.monthly': 'Mensile', 'p.yearly': 'Annuale', 'p.save': '2 mesi gratis',
     'p.month': '/ mese', 'p.year': '/ anno', 'p.billedM': 'Pagamento mensile', 'p.billedY': 'Pari a {x} al mese',
-    'p.loc': 'sedi', 'p.loc1': 'sede', 'p.cards': 'carte', 'p.cards1': 'carta', 'p.staff': 'baristi',
+    'p.loc': 'sedi', 'p.loc1': 'sede', 'p.cards': 'modelli di carta', 'p.cards1': 'modello di carta', 'p.staff': 'baristi',
     'p.popular': 'Il più scelto', 'p.cta': 'Prova 30 giorni gratis',
     'p.forN': ({ n }) => +n === 1 ? 'Prezzo per 1 sede' : `Prezzo per ${n} sedi`, 'p.from': 'da', 'p.perLoc': '/ sede al mese', 'p.chainBilled': 'Prima una prova in alcune sedi', 'p.contact': 'Parliamone',
     'p.waText': 'Ciao! Vorrei sapere di più sul piano Catene di Timbro.',
@@ -767,7 +768,7 @@ I18N.add({
     'h.label': 'What we do for you', 'h.title': 'You don\'t need to be a designer. Or a marketer.',
     'h.lede': 'Other services hand you a tool and leave you to it. With Timbro you get someone who helps, from the idea to your first customer.',
     'h.1': 'We design the card with you', 'h.1p': 'With your logo and colours, for Apple Wallet and Google Wallet. You choose the reward, we handle the rest.',
-    'h.2': 'A printed kit, on real paper', 'h.2p': 'Poster for the till, window sticker and table cards. They arrive ready to put up.',
+    'h.2': 'A printed kit, on real paper', 'h.2p': 'Poster for the till, window sticker and table cards. They arrive ready to put up, with the yearly Pro plan.',
     'h.3': 'Posts and messages, already written', 'h.3p': 'Instagram, stories, WhatsApp and Google. Copy, paste, publish.',
     'h.4': 'A 7-day launch plan', 'h.4p': 'What to do each day of the first week. The goal: 30 members.',
     'h.5': 'The card speaks Italian and English', 'h.5p': 'Customers with an English phone see the card in English. Handy for tourists.',
@@ -782,7 +783,7 @@ I18N.add({
     'p.label': 'Pricing', 'p.title': 'One subscription. Everything included.', 'p.lede': 'Plans only differ in how many locations you have and how much help you want from us.',
     'p.billing': 'Billing period', 'p.monthly': 'Monthly', 'p.yearly': 'Yearly', 'p.save': '2 months free',
     'p.month': '/ month', 'p.year': '/ year', 'p.billedM': 'Billed monthly', 'p.billedY': 'Works out at {x} a month',
-    'p.loc': 'locations', 'p.loc1': 'location', 'p.cards': 'cards', 'p.cards1': 'card', 'p.staff': 'staff',
+    'p.loc': 'locations', 'p.loc1': 'location', 'p.cards': 'card designs', 'p.cards1': 'card design', 'p.staff': 'staff',
     'p.popular': 'Most popular', 'p.cta': 'Try 30 days free',
     'p.forN': ({ n }) => +n === 1 ? 'Price for 1 location' : `Price for ${n} locations`, 'p.from': 'from', 'p.perLoc': '/ location a month', 'p.chainBilled': 'A pilot in a few locations first', 'p.contact': 'Let\'s talk',
     'p.waText': 'Hi! I\'d like to know more about the Timbro Chains plan.',
@@ -836,7 +837,7 @@ I18N.add({
     'h.label': 'Co robimy dla Ciebie', 'h.title': 'Nie musisz być grafikiem. Ani marketingowcem.',
     'h.lede': 'Inni dają Ci narzędzie i zostawiają Cię z nim samego. Z Timbro masz kogoś, kto pomaga Ci od pomysłu aż do pierwszego klienta.',
     'h.1': 'Projektujemy kartę z Tobą', 'h.1p': 'Z Twoim logo i kolorami, dla Apple Wallet i Google Wallet. Ty wybierasz nagrodę, resztą zajmujemy się my.',
-    'h.2': 'Zestaw materiałów drukowanych', 'h.2p': 'Plakat przy kasie, naklejka na witrynę i karteczki na stoliki. Dostajesz je gotowe do powieszenia.',
+    'h.2': 'Zestaw materiałów drukowanych', 'h.2p': 'Plakat przy kasie, naklejka na witrynę i karteczki na stoliki. Dostajesz je gotowe do powieszenia w rocznym planie Pro.',
     'h.3': 'Posty i wiadomości już napisane', 'h.3p': 'Instagram, relacje, WhatsApp i Google. Kopiujesz, wklejasz, publikujesz.',
     'h.4': '7-dniowy plan startu', 'h.4p': 'Co robić dzień po dniu przez pierwszy tydzień. Cel: 30 osób z kartą.',
     'h.5': 'Turyści widzą kartę po angielsku', 'h.5p': 'Jeśli ktoś ma telefon ustawiony na angielski, karta też wyświetla się po angielsku.',
@@ -852,7 +853,7 @@ I18N.add({
     'p.billing': 'Okres rozliczeniowy', 'p.monthly': 'Miesięcznie', 'p.yearly': 'Rocznie', 'p.save': '2 miesiące gratis',
     'p.month': '/ miesiąc', 'p.year': '/ rok', 'p.billedM': 'Płatność co miesiąc', 'p.billedY': 'Czyli {x} miesięcznie',
     'p.loc': ({ n }) => I18N.plural(+n || 5, ['lokal', 'lokale', 'lokali']), 'p.loc1': 'lokal',
-    'p.cards': ({ n }) => I18N.plural(+n || 5, ['karta', 'karty', 'kart']), 'p.cards1': 'karta',
+    'p.cards': ({ n }) => I18N.plural(+n || 5, ['wzór karty', 'wzory kart', 'wzorów kart']), 'p.cards1': 'wzór karty',
     'p.staff': ({ n }) => I18N.plural(+n || 5, ['osoba z obsługi', 'osoby z obsługi', 'osób z obsługi']),
     'p.popular': 'Najczęściej wybierany', 'p.cta': 'Wypróbuj 30 dni za darmo',
     'p.forN': ({ n }) => `Cena za ${n} ${I18N.plural(+n, ['lokal', 'lokale', 'lokali'])}`, 'p.from': 'od', 'p.perLoc': '/ lokal miesięcznie', 'p.chainBilled': 'Najpierw pilotaż w kilku lokalach', 'p.contact': 'Porozmawiajmy',
@@ -900,7 +901,7 @@ I18N.add({
     ['g', { it: 'Design e materiali', en: 'Design and print', pl: 'Projekt i materiały' }],
     [{ it: 'Logo, colori e timbro', en: 'Logo, colours and stamp', pl: 'Logo, kolory i pieczątka' }, { it: 'Fai da te', en: 'You set it', pl: 'Sam ustawiasz' }, { it: 'Lo facciamo noi', en: 'We design it', pl: 'Projektujemy my' }, { it: 'Lo facciamo noi', en: 'We design it', pl: 'Projektujemy my' }],
     [{ it: 'Poster e QR da stampare', en: 'Printable poster and QR code', pl: 'Plakat i kod QR do wydruku' }, true, true, true],
-    [{ it: 'Kit stampato a casa tua', en: 'Printed kit sent to you', pl: 'Wydrukowane materiały z wysyłką' }, false, true, true],
+    [{ it: 'Kit stampato a casa tua', en: 'Printed kit sent to you', pl: 'Wydrukowane materiały z wysyłką' }, false, { it: 'Con l\'annuale', en: 'Yearly plan', pl: 'Plan roczny' }, true],
     ['g', { it: 'Carte regalo', en: 'Gift cards', pl: 'Karty podarunkowe' }],
     [{ it: 'Carte regalo nel Wallet, vendute online', en: 'Gift cards in Wallet, sold online', pl: 'Karty podarunkowe w Wallet, sprzedaż online' }, 'soon', 'soon', 'soon'],
     ['g', { it: 'Assistenza', en: 'Support', pl: 'Wsparcie' }],
@@ -990,7 +991,7 @@ I18N.add({
       // Chains: a price per location, agreed in a conversation.
       if (p.contact) return `<article class="plan chain${n > 10 ? ' popular' : ''}">
         <h3>${tx.name}</h3><p class="for">${tx.for}</p>
-        <div class="price"><b>${I18N.t('p.contact')}</b></div>
+        <div class="price"><b${I18N.t('p.contact').length > 10 ? ' class="long"' : ''}>${I18N.t('p.contact')}</b></div>
         <p class="billed">${I18N.t('p.chainBilled')}</p>
         <div class="limits"><div><b>11+</b><span>${I18N.t('p.loc', { n: 11 })}</span></div><div><b>∞</b><span>${I18N.t('p.cards', { n: 5 })}</span></div><div><b>∞</b><span>${I18N.t('p.staff', { n: 5 })}</span></div></div>
         <ul>${tx.extras.map(x => `<li>${x}</li>`).join('')}</ul>
