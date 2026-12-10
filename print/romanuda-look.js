@@ -40,22 +40,33 @@
     [44.2, 41.2], [45.2, 34.4], [47, 33], [50, 32.6], [53, 33.6], [56, 32.6], [58.5, 33.8], [61, 34.4], [64, 33.6], [66, 34.6],
     [69, 33.8], [74, 33.4], [80, 32.4], [86, 30.6], [91, 28], [95, 24.8], [98, 20.8], [99.6, 16.4], [100, 0]];
   const topAt = x => { for (let k = 1; k < PROFILE.length; k++) { const [x1, h1] = PROFILE[k], [x0, h0] = PROFILE[k - 1]; if (x <= x1 && x1 > x0) return h0 + (h1 - h0) * (x - x0) / (x1 - x0); } return 0; };
-  const COLOSSEUM = (ink, bg, X = x => 54 + x * .92, Y = h => 128 - h * .92) => {
+  // The oval seen from a little above: every storey bends like a smile (lower in the middle), and
+  // the arches crowd and narrow towards both ends, where the wall turns away.
+  const COLOSSEUM = (ink, bg, X = x => 54 + x * .92, Y = h => 128 - h * .92, sag = 7) => {
     const f = n => +n.toFixed(2);
-    const body = 'M' + PROFILE.map(([x, h]) => `${f(X(x))} ${f(Y(h))}`).join(' L') + ' Z';
+    const dip = x => sag * (1 - ((x - 50) / 50) ** 2);
+    const pt = (x, h) => `${f(X(x))} ${f(Y(h - dip(x)))}`;
+    const base = [];
+    for (let x = 100; x >= 0; x -= 4) base.push(pt(x, 0));
+    const body = 'M' + PROFILE.slice(1, -1).map(([x, h]) => pt(x, h)).join(' L') + ' L' + base.join(' L') + ' Z';
     let holes = '';
-    // One row of arches between two heights. They narrow near the ends, where the oval turns away.
-    const arches = (h0, h1, size = 4.9, from = 1.4, pitch = 7.65) => {
-      for (let x = from; x < 98.5; x += pitch) {
-        const t = Math.min(1, Math.max(0, (x + 2.4) / 100)), w = size * (0.45 + 0.55 * Math.sin(Math.PI * t)) ** 0.7;
-        if (Math.min(topAt(x - .8), topAt(x + w + .8)) < h1 + 2.2) continue;
-        const r = w / 2, xa = f(X(x)), xb = f(X(x + w)), yb = f(Y(h0)), ys = f(Y(h1 - r));
-        holes += `M${xa} ${yb} V${ys} A${f(r * .92)} ${f(r * .92)} 0 0 1 ${xb} ${ys} V${yb} Z `;
+    // One row of arches between two heights, spaced as on a turning cylinder.
+    const arches = (h0, h1, n, fill = .62) => {
+      for (let k = 0; k < n; k++) {
+        const a0 = Math.PI * k / n, a1 = Math.PI * (k + 1) / n, c0 = 50 - 50 * Math.cos(a0), c1 = 50 - 50 * Math.cos(a1);
+        const m = (c0 + c1) / 2, w = (c1 - c0) * fill, xa = m - w / 2, xb = m + w / 2;
+        if (w < 1.3 || Math.min(topAt(xa - .8), topAt(xb + .8)) < h1 + 2.2) continue;
+        const d = dip(m), r = w / 2;
+        const ya = Y(h0 - d), ys = Y(h1 - r - d), rx = Math.abs(X(xb) - X(xa)) / 2;
+        holes += `M${f(X(xa))} ${f(ya)} V${f(ys)} A${f(rx)} ${f(rx * 1.05)} 0 0 1 ${f(X(xb))} ${f(ys)} V${f(ya)} Z `;
       }
     };
-    arches(-1, 13); arches(19, 28.4, 4.2, 1.8); arches(34.4, 41.6, 3.5, 2.2);
-    // The top storey: small windows.
-    for (let x = 3.4; x < 40; x += 7.65) if (Math.min(topAt(x - 1), topAt(x + 3)) > 50.5) holes += `M${f(X(x + .7))} ${f(Y(48.4))} h${f(1.9 * .92)} v${f(4 * .92)} h${f(-1.9 * .92)} Z `;
+    arches(-1, 13.5, 16); arches(19, 29, 16, .58); arches(34.6, 42, 16, .55);
+    // The top storey: small square windows.
+    for (let k = 1; k < 16; k += 2) {
+      const m = 50 - 50 * Math.cos(Math.PI * (k + .5) / 16), w = 2.2 * Math.sin(Math.PI * (k + .5) / 16) + .6;
+      if (Math.min(topAt(m - 1.6), topAt(m + 1.6)) > 51.5) holes += `M${pt(m - w / 2, 52.4)} L${pt(m + w / 2, 52.4)} L${pt(m + w / 2, 48.2)} L${pt(m - w / 2, 48.2)} Z `;
+    }
     // A thin gap in the paper colour around the building, so the postmark lines stop short of it.
     return `<path fill="none" stroke="${bg}" stroke-width="5" stroke-linejoin="round" d="${body}"/><path fill="${ink}" d="${body}"/><path fill="${bg}" d="${holes}"/>`;
   };
@@ -94,7 +105,7 @@
     + ring(95, 4.6) + ring(83, 2.2)
     + roma.svg + nuda.svg
     + `<g clip-path="url(#c${id})" fill="none" stroke="${ink}" stroke-width="1.5">${[0, 7, 14, 21, 28, 35].map(wave).join('')}</g>`
-    + COLOSSEUM(ink, bg, x => 36 + x * 1.27, h => 145 - h * 1.23)
+    + COLOSSEUM(ink, bg, x => 36 + x * 1.27, h => 140 - h * 1.23)
     + `</g></svg>`;
   };
   const seal = (ink, bg, size) => svgUrl(sealSvg(ink, bg, 's', size));
