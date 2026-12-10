@@ -237,6 +237,7 @@ body{min-height:100svh;overflow-x:hidden}
 <script src="../assets/js/stamps.js"></script>
 <script src="../assets/js/ui.js"></script>
 <script src="../assets/js/remote.js"></script>
+<script src="../assets/js/examples.js"></script>
 <script>
 I18N.add({
   it: {
@@ -345,6 +346,9 @@ I18N.add({
 
   // ---------- answers ----------
   const a = { mode: Remote.enabled ? 'search' : 'manual', q: '', place: null, type: '', name: '', city: '', colorIx: -1, logo: '', reward: '', rewardTouched: false, stamps: 0, goal: '', role: '', when: '' };
+  // ?name= (the homepage, brochure QR codes): start with that name.
+  const preName = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 40);
+  if (preName) { a.q = preName; a.name = preName; }
   const TYPES = CONFIG.templates.map(tp => tp.id).concat('altro');
   const tpl = id => CONFIG.templates.find(x => x.id === id);
   const L = () => I18N.lang;
@@ -372,40 +376,14 @@ I18N.add({
   }
   const ro = new ResizeObserver(entries => entries.forEach(e => fit(e.target)));
 
-  // ---------- landing gallery: example cards ----------
-  // Made-up places only, drawn with Timbro's own styles and stamps (no real brand appears here).
-  const EX = [
-    { business: 'Caffè Aurora', city: 'Milano', title: 'Carta caffè', reward: 'un caffè gratis', stampsNeeded: 10, color: '#FFFFFF', ink: '#2B32FF', stamp: 'sole', font: 'sans', on: 6, k: 's.made1' },
-    { business: 'Forno Mirto', city: 'Torino', tagline: 'pasticceria', title: 'Carta dolce', reward: 'una brioche gratis', stampsNeeded: 8, color: '#F3EEE4', ink: '#4A2E21', stamp: 'ramo', font: 'serif', on: 5, k: 's.made2' },
-    { business: 'Notte Blu', city: 'Milano', title: 'Aperitivo card', reward: 'a free spritz', stampsNeeded: 8, color: '#0B0B0C', ink: '#C9A24A', stamp: 'stella', font: 'wide', on: 4, k: 's.made3' },
-    { business: 'Gelato Lune', city: 'Bologna', title: 'Carta gelato', reward: 'una coppetta gratis', stampsNeeded: 8, color: '#FBE3E3', ink: '#C8323C', stamp: 'fiore', font: 'sans', on: 6, k: 's.made4' },
-    { business: 'Pizzeria Brace', city: 'Napoli', title: 'Carta pizza', reward: 'una margherita gratis', stampsNeeded: 10, color: '#FFF4D6', ink: '#E07A12', stamp: 'sole', font: 'wide', on: 7, k: 's.made5' },
-    { business: 'Brzytwa', city: 'Kraków', tagline: 'barber', title: 'Karta barbera', reward: 'darmowe strzyżenie', stampsNeeded: 6, color: '#1C2638', ink: '#F3EDE2', stamp: 'punto', font: 'wide', on: 3, k: 's.made6' },
-    { business: 'Studio Mięta', city: 'Gdańsk', title: 'Karta salonu', reward: 'darmowy zabieg', stampsNeeded: 6, color: '#EEE5D8', ink: '#6B7262', stamp: 'albero', font: 'serif', on: 4, k: 's.made7' }
-  ];
-  // Their swirl: white wavy rings on green.
-  function swirl(bg, line) {
-    let d = '';
-    for (let r = 30; r < 700; r += 34) {
-      let q = '';
-      for (let k = 0; k <= 360; k += 6) {
-        const a = k * Math.PI / 180, rr = r + 9 * Math.sin(a * 5 + r / 40);
-        q += `${k ? 'L' : 'M'}${(510 + rr * Math.cos(a)).toFixed(1)},${(225 + rr * Math.sin(a) * .8).toFixed(1)}`;
-      }
-      d += `<path d="${q}Z"/>`;
-    }
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 450"><rect width="1020" height="450" fill="${bg}"/><g fill="none" stroke="${line}" stroke-width="11">${d}</g></svg>`);
-  }
-  const PZ = '../assets/demo/parzymy/real/';
-  const PARZYMY = { id: 'parzymy-real', business: 'Parzymy Tutaj', city: 'Bydgoszcz', title: 'Karta kawowa', reward: 'kawa gratis', stampsNeeded: 8, lang: 'pl',
-    font: 'sans', hideReward: true, hideCount: true, noShift: true, color: '#FFFFFF', ink: '#1A1A1A', strip: '#528E36', stripImage: swirl('#528E36', '#FFFFFF'),
-    logo: PZ + 'logo-parzymy-black-wide.png', stampImage: PZ + 'pieczatka-parzymy.png', emptyImage: PZ + 'pusta-pieczatka-parzymy.png' };
+  // ---------- landing gallery: Parzymy Tutaj, then made-up examples (assets/js/examples.js) ----------
+  const EX = EXAMPLES.list, PARZYMY = EXAMPLES.client;
   function gallery() {
     const g = $('gallery');
     // Parzymy Tutaj, Bydgoszcz: a real client, first. Their card as it is (print/parzymy-logo-board.html, option 1).
     const pz = PARZYMY;
     g.innerHTML = (pz ? `<figure class="g-item"><div class="fit">${UI.renderPass(pz, null, { stamps: 5, platform: 'apple' })}</div>
-        <figcaption><b>${esc(pz.business)}</b><span>${esc(t('s.client'))}</span></figcaption></figure>` : '') + EX.map((c, i) => `<figure class="g-item"><div class="fit">${UI.renderPass({ id: 'ex' + i, icon: 'star', strip: '', ...c }, null, { stamps: c.on, platform: 'apple' })}</div>
+        <figcaption><b>${esc(pz.business)}</b><span>${esc(t('s.client'))}</span></figcaption></figure>` : '') + EX.map((c, i) => `<figure class="g-item"><div class="fit">${UI.renderPass(c, null, { stamps: c.on, platform: 'apple' })}</div>
         <figcaption><b>${esc(c.business)}</b><span>${esc(t(c.k))}</span></figcaption></figure>`).join('');
     g.querySelectorAll('.fit').forEach(b => { ro.observe(b); fit(b); });
     const io = new IntersectionObserver(es => es.forEach(e => {
