@@ -11,8 +11,10 @@
 <script src="../../../assets/js/ui.js"></script>
 <script src="../../../assets/js/stamps.js"></script>
 <script>
-I18N.set && I18N.set('en');
-const card = { business: 'Trattoria Milano', title: 'Dinner card', reward: 'a free dessert', stampsNeeded: 10, icon: 'cup',
+const LANG = new URLSearchParams(location.search).get('lang') || 'en';
+I18N.set && I18N.set(LANG);
+const IT = LANG === 'it';
+const card = { business: 'Trattoria Milano', title: IT ? 'Carta cena' : 'Dinner card', reward: IT ? 'un dolce in omaggio' : 'a free dessert', stampsNeeded: 10, icon: 'cup',
   color: '#1F4D3A', ink: '#D4A72C', stamp: 'stella', font: 'serif', strip: '' };
 window.show = n => { document.getElementById('p').innerHTML = UI.renderPass(card, null, { stamps: n, platform: 'apple' }); };
 show(0);

@@ -4,7 +4,11 @@ import os, json, subprocess, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); FR = os.path.join(HERE, 'frames-hq')
 W, H, FPS = 1080, 1920, 30
-DUR = 74.6
+LANG = os.environ.get('REEL_LANG', 'en')          # REEL_LANG=it python3 compose.py  -> reel-milan-it.mp4
+IT = LANG == 'it'
+def L(en, it): return it if IT else en
+DUR = float(os.environ.get('REEL_DUR', 74.6))
+VOICE = os.path.join(HERE, 'voice-it-final.wav' if IT else 'voice-en-final.wav')
 K = '/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'; B = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'; M = '/usr/share/fonts/opentype/inter/Inter-Medium.otf'
 _f = {}
 def F(p, s):
@@ -17,7 +21,10 @@ def pop(x): x = max(0., min(1., x)); return max(.01, 1 + 2.7 * (x - 1) ** 3 + 1.
 def kinetic(im, lines, t0, t, y=260, size=96, step=.13, hold=None):
     """Big white words that pop in one by one; *word* is drawn in Timbro blue on a white chip."""
     if t < t0 or (hold and t > hold): return
-    d = ImageDraw.Draw(im, 'RGBA'); f = F(K, size); i = 0
+    d = ImageDraw.Draw(im, 'RGBA')
+    widest = max(d.textlength(l.replace('*', ''), font=F(K, size)) + size * .34 * l.count(' ') for l in lines)
+    if widest > W - 110: size = int(size * (W - 110) / widest)   # longer words (Italian) shrink to fit
+    f = F(K, size); i = 0
     for line in lines:
         words, hls, on = [], [], False
         for w in line.split(' '):
@@ -40,6 +47,7 @@ def small(im, s, t0, t, y, size=46, col=WHITE):
     d = ImageDraw.Draw(im, 'RGBA'); a = int(255 * ease((t - t0) / .3)); f = F(B, size)
     d.text((W / 2, y), s, font=f, fill=col + (a,), anchor='ma', stroke_width=4, stroke_fill=(10, 12, 30, int(a * .8)))
 
+def eur(n): return '€' + (f'{n:,}'.replace(',', '.') if IT else f'{n:,}')
 def money(im, t0, t, calc, total, y=1260):
     """A calculation line, then the total counting up in a white panel."""
     if t < t0: return
@@ -47,8 +55,8 @@ def money(im, t0, t, calc, total, y=1260):
     d.rounded_rectangle((70, y - 40 + (1 - k) * 60, W - 70, y + 360 + (1 - k) * 60), 44, fill=(255, 255, 255, int(240 * k)))
     d.text((W / 2, y + (1 - k) * 60), calc, font=F(B, 50), fill=(90, 92, 110, int(255 * k)), anchor='ma')
     n = total * ease((t - t0 - .5) / 1.3)
-    d.text((W / 2, y + 80 + (1 - k) * 60), f'€{int(round(n)):,}', font=F(K, 170), fill=BLUE + (int(255 * k),), anchor='ma')
-    d.text((W / 2, y + 285 + (1 - k) * 60), 'A MONTH', font=F(K, 44), fill=INK + (int(255 * k),), anchor='ma')
+    d.text((W / 2, y + 80 + (1 - k) * 60), eur(int(round(n))), font=F(K, 170), fill=BLUE + (int(255 * k),), anchor='ma')
+    d.text((W / 2, y + 285 + (1 - k) * 60), L('A MONTH', 'AL MESE'), font=F(K, 44), fill=INK + (int(255 * k),), anchor='ma')
 
 _scrim = {}
 def scrim(im, top=760, a=150, bottom=0):
@@ -98,7 +106,7 @@ def notif(d, x, y, w, title, body, a=1.0, icon=GREEN):
     d.rounded_rectangle((x + 30, y + 34, x + 120, y + 124), 22, fill=icon + (int(255 * a),))
     d.text((x + 75, y + 79), 'T', font=F(K, 52), fill=GOLD + (int(255 * a),), anchor='mm')
     d.text((x + 148, y + 30), title, font=F(B, 34), fill=INK + (int(255 * a),))
-    d.text((x + w - 36, y + 34), 'now', font=F(M, 28), fill=(130, 130, 135, int(255 * a)), anchor='ra')
+    d.text((x + w - 36, y + 34), L('now', 'ora'), font=F(M, 28), fill=(130, 130, 135, int(255 * a)), anchor='ra')
     for i, ln in enumerate(lines): d.text((x + 148, y + 78 + i * 44), ln, font=f, fill=INK + (int(255 * a),))
 
 def card(d, x, y, w, stamps, total=10, a=255, double=False):
@@ -118,7 +126,7 @@ PASS = {}
 def passimg(n, w):
     k = (n, w)
     if k not in PASS:
-        im = Image.open(os.path.join(HERE, 'passes', f'pass-{n}.png')).convert('RGBA'); PASS[k] = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+        im = Image.open(os.path.join(HERE, 'passes-it' if IT else 'passes', f'pass-{n}.png')).convert('RGBA'); PASS[k] = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
     return PASS[k]
 def bank(d, x, y, w, col, label, a=255):
     h = int(w * .62); d.rounded_rectangle((x, y, x + w, y + h), 34, fill=col + (a,))
@@ -143,10 +151,10 @@ def make(t):
     if im is not None and not (4.9 <= t < 7.6 or 12 <= t < 19.5 or 28 <= t < 37.5 or 41.9 <= t < 53 or t >= 66.6): im = scrim(im)
     # ---- hook
     if t < 2.4:
-        kinetic(im, ['IF I OPENED', 'A RESTAURANT', 'IN *MILAN*'], .1, t)
+        kinetic(im, L(['IF I OPENED', 'A RESTAURANT', 'IN *MILAN*'], ['SE APRISSI', 'UN RISTORANTE', 'A *MILANO*']), .1, t)
     elif t < 4.9:
-        kinetic(im, ["I'D NEVER HAVE", 'AN *EMPTY* TABLE'], 2.4, t)
-        kinetic(im, ['AND NOT WITH', '*DISCOUNTS*'], 3.7, t, y=1380, size=72)
+        kinetic(im, L(["I'D NEVER HAVE", 'AN *EMPTY* TABLE'], ['NON AVREI MAI', 'UN TAVOLO *VUOTO*']), 2.4, t)
+        kinetic(im, L(['AND NOT WITH', '*DISCOUNTS*'], ['E SENZA FARE', '*SCONTI*']), 3.7, t, y=1380, size=72)
     elif t < 7.6:
         im = bg(NAVY); d = ImageDraw.Draw(im, 'RGBA')
         for i in range(3):
@@ -155,43 +163,43 @@ def make(t):
             cx = 230 + i * 310; s = 120 * k
             d.rounded_rectangle((cx - s, 760 - s * 1.2, cx + s, 760 + s * 1.2), 40, fill=WHITE if i else BLUE)
             d.text((cx, 760), str(i + 1), font=F(K, max(1, int(200 * k))), fill=BLUE if i else WHITE, anchor='mm')
-        kinetic(im, ['*3* IDEAS'], 5.0, t, y=1120, size=130)
+        kinetic(im, L(['*3* IDEAS'], ['*3* IDEE']), 5.0, t, y=1120, size=130)
     # ---- 1: walk-past
     elif t < 12:
-        kinetic(im, ['WHEN A REGULAR', '*WALKS PAST*'], 7.7, t)
+        kinetic(im, L(['WHEN A REGULAR', '*WALKS PAST*'], ['QUANDO UN CLIENTE', '*PASSA DAVANTI*']), 7.7, t)
     elif t < 16:
         im = still(11.9); d, px, py, pw, ph = phone(im, 12.0, t, screen='lock')
         d.text((px + pw / 2, py + 170), '12:47', font=F(K, 150), fill=WHITE, anchor='ma')
-        d.text((px + pw / 2, py + 140), 'Tuesday 9 December', font=F(M, 34), fill=(220, 225, 255), anchor='ma')
+        d.text((px + pw / 2, py + 140), L('Tuesday 9 December', 'martedì 9 dicembre'), font=F(M, 34), fill=(220, 225, 255), anchor='ma')
         if t > 12.7:
-            k = ease((t - 12.7) / .35); notif(d, px + 30, py + 420 - (1 - k) * 200, pw - 60, 'Trattoria', 'Passing by? Your table is ready, the pasta is on.', k)
-        kinetic(im, ['*NO APP*'], 14.4, t, y=150, size=90)
+            k = ease((t - 12.7) / .35); notif(d, px + 30, py + 420 - (1 - k) * 200, pw - 60, 'Trattoria', L('Passing by? Your table is ready, the pasta is on.', 'Passi di qui? Il tuo tavolo è pronto, la pasta è in pentola.'), k)
+        kinetic(im, L(['*NO APP*'], ['*NESSUNA APP*']), 14.4, t, y=150, size=90)
     elif t < 19.5:
         im = still(11.9); d, px, py, pw, ph = phone(im, 16.0, t, screen='#f2f2f4', y0=360)
         if t >= 16.0:
             d.text((px + 50, py + 110), 'Wallet', font=F(K, 66), fill=INK)
-            cw = pw - 60; bank(d, px + 30, py + 210, cw, (60, 64, 80), 'DEBIT'); bank(d, px + 30, py + 300, cw, (120, 40, 50), 'CREDIT')
+            cw = pw - 60; bank(d, px + 30, py + 210, cw, (60, 64, 80), L('DEBIT', 'DEBITO')); bank(d, px + 30, py + 300, cw, (120, 40, 50), L('CREDIT', 'CREDITO'))
             k = ease((t - 16.5) / .6); pi = passimg(6, cw); top = int(py + 400 + (1 - k) * 900)
             vis = int(py + ph - 40) - top   # keep the pass inside the screen while it slides up
             if vis > 0: c = pi.crop((0, 0, pi.width, min(pi.height, vis))); im.paste(c, (px + 30, top), c)
-        kinetic(im, ["IT'S IN HIS", '*WALLET*'], 16.2, t, y=110, size=92)
+        kinetic(im, L(["IT'S IN HIS", '*WALLET*'], ['È NEL SUO', '*WALLET*']), 16.2, t, y=110, size=92)
     elif t < 24:
-        kinetic(im, ['HE COMES IN'], 19.6, t, y=230, size=90, hold=20.9)
-        money(im, 21.0, t, '10 lunches × €20 × 4 weeks', 800, y=1240)
+        kinetic(im, L(['HE COMES IN'], ['E ENTRA']), 19.6, t, y=230, size=90, hold=20.9)
+        money(im, 21.0, t, L('10 lunches × €20 × 4 weeks', '10 pranzi × €20 × 4 settimane'), 800, y=1240)
     # ---- 2: quiet nights
     elif t < 28:
-        im = grade(im, (20, 40, 140), .38); kinetic(im, ['*QUIET* NIGHTS?'], 24.1, t, y=300, size=110)
+        im = grade(im, (20, 40, 140), .38); kinetic(im, L(['*QUIET* NIGHTS?'], ['SERATE *VUOTE*?']), 24.1, t, y=300, size=110)
     elif t < 34:
         im = bg(NAVY); d = ImageDraw.Draw(im, 'RGBA')
         st = min(10, max(0, int((t - 28.8) / .33) + 1)) if t > 28.8 else 0
         pi = passimg(st, 580); im.paste(pi, (250, 400), pi); d = ImageDraw.Draw(im, 'RGBA')
-        days = ['MON', 'TUE', 'WED', 'THU', 'FRI']
+        days = L(['MON', 'TUE', 'WED', 'THU', 'FRI'], ['LUN', 'MAR', 'MER', 'GIO', 'VEN'])
         for i, dname in enumerate(days):
             on = i < 4 and t > 31.2 + i * .15; x = 110 + i * 176
             d.rounded_rectangle((x, 1310, x + 150, 1410), 26, fill=BLUE if on else (40, 46, 90))
             d.text((x + 75, 1360), dname, font=F(K, 42), fill=WHITE if on else (110, 116, 160), anchor='mm')
-        if t > 32: small(im, 'DOUBLE STAMPS MON TO THU', 32, t, 1450, 50, (255, 210, 63))
-        kinetic(im, ['10 STAMPS =', '*1 FREE DESSERT*'], 28.2, t, y=130, size=88)
+        if t > 32: small(im, L('DOUBLE STAMPS MON TO THU', 'TIMBRI DOPPI DA LUNEDÌ A GIOVEDÌ'), 32, t, 1450, 50, (255, 210, 63))
+        kinetic(im, L(['10 STAMPS =', '*1 FREE DESSERT*'], ['10 TIMBRI =', '*1 DOLCE GRATIS*']), 28.2, t, y=130, size=88)
     elif t < 37.5:
         im = bg(NAVY); d = ImageDraw.Draw(im, 'RGBA')
         for i in range(21):
@@ -199,57 +207,57 @@ def make(t):
             d.rounded_rectangle((x, y, x + 95, y + 95), 18, fill=(40, 46, 90))
             d.text((x + 47, y + 47), str(i + 1), font=F(B, 36), fill=(150, 156, 200), anchor='mm')
             if t > 34.2 + i * .07: d.line((x + 18, y + 18, x + 77, y + 77), fill=(255, 90, 90), width=8); d.line((x + 77, y + 18, x + 18, y + 77), fill=(255, 90, 90), width=8)
-        kinetic(im, ['3 WEEKS,', '*NO VISIT?*'], 34.0, t, y=200, size=100)
+        kinetic(im, L(['3 WEEKS,', '*NO VISIT?*'], ['3 SETTIMANE', '*SENZA VISITE?*']), 34.0, t, y=200, size=100)
         if t > 35.8:
-            k = ease((t - 35.8) / .35); notif(d, 90, 1000 + (1 - k) * 300, W - 180, 'Trattoria', 'We miss you. Your free dessert is 2 stamps away.', k)
-            kinetic(im, ['TIMBRO *REMINDS THEM*'], 36.1, t, y=1420, size=70)
+            k = ease((t - 35.8) / .35); notif(d, 90, 1000 + (1 - k) * 300, W - 180, 'Trattoria', L('We miss you. Your free dessert is 2 stamps away.', 'Ci manchi. Il tuo dolce gratis è a 2 timbri.'), k)
+            kinetic(im, L(['TIMBRO *REMINDS THEM*'], ['TIMBRO *GLIELO RICORDA*']), 36.1, t, y=1420, size=70)
     elif t < 41.9:
-        kinetic(im, ['100 REGULARS', '+1 VISIT A MONTH'], 37.6, t, y=230, size=88)
-        money(im, 38.8, t, '100 × 1 × €25 a head', 2500, y=1240)
-        small(im, 'EXTRA', 40.8, t, 1640, 64, (255, 210, 63))
+        kinetic(im, L(['100 REGULARS', '+1 VISIT A MONTH'], ['100 CLIENTI ABITUALI', '+1 VISITA AL MESE']), 37.6, t, y=230, size=88)
+        money(im, 38.8, t, L('100 × 1 × €25 a head', '100 × 1 × €25 a testa'), 2500, y=1240)
+        small(im, L('EXTRA', 'IN PIÙ'), 40.8, t, 1640, 64, (255, 210, 63))
     # ---- 3: birthdays
     elif t < 47:
         im = still(40.0); d, px, py, pw, ph = phone(im, 42.0, t, screen='#f2f2f4')
-        d.text((px + 50, py + 120), 'Your card', font=F(K, 60), fill=INK)
+        d.text((px + 50, py + 120), L('Your card', 'La tua carta'), font=F(K, 60), fill=INK)
         pi = passimg(1, 360); im.paste(pi, (int(px + pw / 2 - 180), int(py + 210)), pi); d = ImageDraw.Draw(im, 'RGBA')
-        d.text((px + 50, py + 720), 'Birthday', font=F(B, 38), fill=INK)
+        d.text((px + 50, py + 720), L('Birthday', 'Compleanno'), font=F(B, 38), fill=INK)
         d.rounded_rectangle((px + 40, py + 780, px + pw - 40, py + 880), 24, fill=WHITE, outline=BLUE if t > 44 else (200, 200, 205), width=5)
-        typed = '14 March'[:max(0, int((t - 44.2) / .12))] if t > 44.2 else ''
-        d.text((px + 70, py + 807), typed or 'Day and month', font=F(M, 40), fill=INK if typed else (160, 160, 165))
-        kinetic(im, ['ASK FOR', '*ONE DATE*'], 42.2, t, y=110, size=92)
+        typed = L('14 March', '14 marzo')[:max(0, int((t - 44.2) / .12))] if t > 44.2 else ''
+        d.text((px + 70, py + 807), typed or L('Day and month', 'Giorno e mese'), font=F(M, 40), fill=INK if typed else (160, 160, 165))
+        kinetic(im, L(['ASK FOR', '*ONE DATE*'], ['CHIEDI', '*UNA DATA*']), 42.2, t, y=110, size=92)
     elif t < 53:
         im = still(40.0); d, px, py, pw, ph = phone(im, 47.0, t, screen='lock')
         d.text((px + pw / 2, py + 170), '19:30', font=F(K, 150), fill=WHITE, anchor='ma')
-        d.text((px + pw / 2, py + 140), 'Friday 6 March', font=F(M, 34), fill=(220, 225, 255), anchor='ma')
+        d.text((px + pw / 2, py + 140), L('Friday 6 March', 'venerdì 6 marzo'), font=F(M, 34), fill=(220, 225, 255), anchor='ma')
         if t > 48.0:
-            k = ease((t - 48) / .35); notif(d, px + 30, py + 420 - (1 - k) * 200, pw - 60, 'Trattoria', "Marco, your birthday's next Friday. Bring the gang, the cake's on us.", k)
-        kinetic(im, ['*A WEEK* BEFORE'], 47.2, t, y=150, size=92)
+            k = ease((t - 48) / .35); notif(d, px + 30, py + 420 - (1 - k) * 200, pw - 60, 'Trattoria', L("Marco, your birthday's next Friday. Bring the gang, the cake's on us.", 'Marco, venerdì è il tuo compleanno. Porta gli amici, la torta la offriamo noi.'), k)
+        kinetic(im, L(['*A WEEK* BEFORE'], ['*UNA SETTIMANA* PRIMA']), 47.2, t, y=150, size=92)
     elif t < 62.6:
-        kinetic(im, ['500 CLIENTS', '≈ *40 BIRTHDAYS*', 'A MONTH'], 53.3, t, y=220, size=86, hold=58.2)
+        kinetic(im, L(['500 CLIENTS', '≈ *40 BIRTHDAYS*', 'A MONTH'], ['500 CLIENTI', '≈ *40 COMPLEANNI*', 'AL MESE']), 53.3, t, y=220, size=86, hold=58.2)
         if t > 58.4:
-            kinetic(im, ['10 CELEBRATE', 'WITH YOU'], 58.4, t, y=220, size=86)
-            money(im, 59.0, t, '10 × 7 people × €25', 1750, y=1240)
+            kinetic(im, L(['10 CELEBRATE', 'WITH YOU'], ['10 FESTEGGIANO', 'DA TE']), 58.4, t, y=220, size=86)
+            money(im, 59.0, t, L('10 × 7 people × €25', '10 × 7 persone × €25'), 1750, y=1240)
     elif t < 66.6:
-        kinetic(im, ['NOT PER *MEAL*.'], 62.9, t, y=200, size=104)
-        kinetic(im, ['PER *CLIENT*.'], 64.4, t, y=370, size=120)
+        kinetic(im, L(['NOT PER *MEAL*.'], ['NON SUL *PIATTO*.']), 62.9, t, y=200, size=104)
+        kinetic(im, L(['PER *CLIENT*.'], ['SUL *CLIENTE*.']), 64.4, t, y=370, size=120)
     else:
         im = bg(BLUE); d = ImageDraw.Draw(im, 'RGBA'); k = ease((t - 66.6) / .5)
-        d.text((W / 2, 420), 'COMMENT', font=F(K, 100), fill=WHITE, anchor='mm')
+        d.text((W / 2, 420), L('COMMENT', 'COMMENTA'), font=F(K, 100), fill=WHITE, anchor='mm')
         s = pop((t - 66.9) / .4)
         d.rounded_rectangle((W / 2 - 400 * s, 520, W / 2 + 400 * s, 740), 40, fill=WHITE)
         if s > .5: d.text((W / 2, 630), 'TIMBRO', font=F(K, int(170 * min(1, s))), fill=BLUE, anchor='mm')
         if t > 67.4:
-            d.text((W / 2, 860), "We'll build your restaurant", font=F(B, 56), fill=WHITE, anchor='mm')
-            d.text((W / 2, 935), 'a loyalty card, for free.', font=F(B, 56), fill=WHITE, anchor='mm')
+            d.text((W / 2, 860), L("We'll build your restaurant", 'Creiamo gratis la tessera'), font=F(B, 56), fill=WHITE, anchor='mm')
+            d.text((W / 2, 935), L('a loyalty card, for free.', 'fedeltà del tuo ristorante.'), font=F(B, 56), fill=WHITE, anchor='mm')
         if t > 69.5:
             d.rounded_rectangle((110, 1100, W - 110, 1330), 40, fill=(255, 255, 255, 40))
-            d.text((W / 2, 1170), 'Know a restaurant owner?', font=F(B, 52), fill=WHITE, anchor='mm')
-            d.text((W / 2, 1255), 'Send them this.', font=F(K, 64), fill=(255, 210, 63), anchor='mm')
+            d.text((W / 2, 1170), L('Know a restaurant owner?', 'Conosci un ristoratore?'), font=F(B, 52), fill=WHITE, anchor='mm')
+            d.text((W / 2, 1255), L('Send them this.', 'Mandagli questo video.'), font=F(K, 64), fill=(255, 210, 63), anchor='mm')
         d.text((W / 2, 1600), 'timbro.witkowskidesign.com', font=F(M, 40), fill=(220, 225, 255), anchor='mm')
     return im
 
 def main():
-    out = os.path.join(HERE, 'reel-milan-en.mp4'); tmp = os.path.join(HERE, 'video-only.mp4')
+    out = os.path.join(HERE, f'reel-milan-{LANG}.mp4'); tmp = os.path.join(HERE, 'video-only.mp4')
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     last = None
@@ -261,7 +269,7 @@ def main():
         last = im; ff.stdin.write(im.tobytes())
     ff.stdin.close(); ff.wait()
     subprocess.run(['node', '-e', f"require({json.dumps(os.path.join(HERE, '..', 'music.js'))}).addMusic({json.dumps(tmp)})"], check=True)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', os.path.join(HERE, 'voice-en-final.wav'), '-filter_complex',
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', VOICE, '-filter_complex',
                     '[0:a]volume=0.25[m];[1:a]volume=1.5[v];[m][v]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]',
                     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
     os.remove(tmp); print(out)
@@ -269,5 +277,5 @@ def main():
 if __name__ == '__main__':
     import sys
     if len(sys.argv) > 1:  # preview stills: python3 compose.py 1.0 13 ...
-        for a in sys.argv[1:]: make(float(a)).save(f'/tmp/claude-0/-home-user-witkowskidesign/98d1207c-f2c5-5f06-832b-f7aa4eb354e0/scratchpad/c{a}.png')
+        for a in sys.argv[1:]: make(float(a)).save(os.path.join(os.environ.get('PREVIEW_DIR', '/tmp'), f'c{LANG}{a}.png'))
     else: main()
