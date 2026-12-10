@@ -35,14 +35,19 @@ body{display:grid;place-items:center;min-height:100vh;font-family:var(--font)}
 .view{position:absolute;inset:0;opacity:0}
 /* the pass */
 .pass{position:absolute;width:358px;border-radius:14px;overflow:hidden;color:#FAFAF8;font-family:-apple-system,"Archivo",sans-serif}
-.pass.abit{background:#1B1B19;height:470px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.pass.abit{background:#1B1B19;height:490px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.pass.tb{background:#1F4FE0;height:490px}
 .pass .hd{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px 0}
 .pass .hd img{height:30px}
-.pass .lb{font-size:10.5px;font-weight:600;letter-spacing:.06em;color:rgb(150,150,146);text-transform:uppercase}
+.pass .lb{font:500 10.5px/1.2 var(--mono);letter-spacing:.04em;color:rgb(150,150,146);text-transform:uppercase}
+.pass.tb .lb{color:rgb(200,214,255)}
 .pass .pv{font-size:27px;font-weight:400;letter-spacing:-.01em;margin-top:2px}
-.pass .row{display:flex;justify-content:space-between;padding:0 16px}
-.pass .v{font-size:14px;margin-top:3px;white-space:nowrap}
-.pass .qr{position:absolute;left:50%;bottom:20px;width:154px;height:154px;margin-left:-77px;background:#fff;border-radius:8px;padding:9px}
+.pass .row{display:flex;justify-content:space-between;padding:0 14px}
+.pass .v{font-size:14px;margin-top:2px;white-space:nowrap}
+.pass .row>div+div{margin-left:12px}
+.pass .qr{position:absolute;left:50%;bottom:12px;width:134px;height:134px;margin-left:-67px;background:#fff;border-radius:4px;padding:8px}
+.dots{position:absolute;left:0;right:0;top:576px;display:flex;justify-content:center;gap:9px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#5a5a5e}
 .pass .qr svg{width:100%;height:100%;display:block}
 .role{display:inline-block;position:relative}
 /* La Mare team cards (eventTicket with the photo strip) */
@@ -75,7 +80,11 @@ body{display:grid;place-items:center;min-height:100vh;font-family:var(--font)}
 .pill{position:absolute;left:50%;top:560px;transform:translateX(-50%);background:#FFD60A;color:#000;font:600 15px/1 -apple-system,var(--font);padding:11px 16px;border-radius:12px;white-space:nowrap;display:flex;gap:8px;align-items:center}
 .shut{position:absolute;left:50%;bottom:46px;width:74px;height:74px;margin-left:-37px;border-radius:50%;border:4px solid #fff;box-shadow:inset 0 0 0 4px #000;background:#fff}
 /* the card's page */
-.pg{background:#1B1B19;font-family:var(--font)}
+.pg{background:#1F4FE0;font-family:var(--font)}
+.pg .card{background:#2F5FE8 !important;box-shadow:0 20px 40px rgba(0,0,40,.25)}
+.pg .card .k{color:#c8d6ff !important}
+.pg .wide{border-color:#fff !important}
+.pg .btn{border-color:#000 !important}
 .pg .card{position:absolute;left:20px;right:20px;top:86px;border-radius:22px;background:#262624;padding:26px 24px 24px;color:#fff}
 .pg .card img{height:36px;display:block}
 .pg .card .k{font:600 11px/1 var(--font);letter-spacing:.14em;color:#a3a39e;margin-top:26px}
@@ -174,7 +183,8 @@ body{display:grid;place-items:center;min-height:100vh;font-family:var(--font)}
 
     <!-- Wallet: the selected card, other passes below -->
     <div class="view wall" id="vWallet">
-      <div class="pass abit" id="wpass" style="left:16px;top:70px"></div>
+      <div id="wcar" style="position:absolute;left:0;top:70px;width:800px;height:490px"><div class="pass tb" id="wtb" style="left:20px;top:0"></div><div class="pass abit" id="wab" style="left:386px;top:0"></div></div>
+      <div class="dots" id="dots"><i></i><i></i></div>
       <div class="mini" id="wcoffee" style="top:770px;background:#fff;color:#111"><div class="t">THE COFFEE</div><div class="s">Stamps<b>3/10</b></div></div>
       <div class="mini" style="top:790px;background:#e9e4da;color:#111"><div class="t">BZG → MXP</div><div class="s">Gate<b>B4</b></div></div>
     </div>
@@ -191,14 +201,15 @@ body{display:grid;place-items:center;min-height:100vh;font-family:var(--font)}
         <div class="mini" style="top:432px;height:200px;background:#e9e4da;color:#111"><div class="t">BZG → MXP</div><div class="s">Gate<b>B4</b></div></div>
         <div class="mini" style="top:488px;height:200px;background:#fff;color:#111"><div class="t">THE COFFEE</div><div class="s">Stamps<b>3/10</b></div></div>
         <div class="mini" style="top:544px;height:200px;background:#7a1f2b;color:#fff"><div class="t">CINEMA · ROW F</div><div class="s">Seat<b>12</b></div></div>
-        <div class="mini" id="listAbit" style="top:600px;height:240px;background:#1B1B19;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 -8px 18px rgba(0,0,0,.45)"><img src="../../wallet/bizcard/logo@3x.png" style="position:absolute;left:16px;top:12px;height:28px" alt=""><div class="s" style="color:#969692">Founder of Timbro<b style="color:#fff">Bartosz Witkowski</b></div></div>
+        <div class="mini" style="top:600px;height:240px;background:#1B1B19;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 -8px 18px rgba(0,0,0,.45)"><img src="../../wallet/bizcard/logo@3x.png" style="position:absolute;left:16px;top:10px;height:30px" alt=""><div class="s" style="color:#969692">Założyciel Timbro<b style="color:#fff">Bartosz Witkowski</b></div></div>
+        <div class="mini" id="listAbit" style="top:656px;height:240px;background:#1F4FE0;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 -8px 18px rgba(0,0,0,.45)"><img src="../../wallet/bizcard/timbro/logo@3x.png" style="position:absolute;left:16px;top:14px;height:22px" alt=""><div class="s" style="color:#c8d6ff">Founder<b style="color:#fff">Bartosz Witkowski</b></div></div>
       </div>
     </div>
 
     <!-- camera scanning the card -->
     <div class="view cam" id="vCam">
       <div class="scene"></div>
-      <div class="held" id="held"><img src="../../wallet/bizcard/logo@3x.png" alt=""><div class="nm">Bartosz<br>Witkowski</div><div class="qr" id="qr2"></div></div>
+      <div class="held" id="held" style="background:#1F4FE0"><img src="../../wallet/bizcard/timbro/logo@3x.png" alt="" style="height:17px"><div class="nm">Bartosz<br>Witkowski</div><div class="qr" id="qr2"></div></div>
       <div class="bracket" id="brk"><i></i><i></i><i></i><i></i></div>
       <div class="pill" id="pill"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#000" stroke-width="1.6"/><path d="M1 8h14M8 1c2.5 2.6 2.5 11.4 0 14M8 1c-2.5 2.6-2.5 11.4 0 14" fill="none" stroke="#000" stroke-width="1.3"/></svg>timbro.witkowskidesign.com</div>
       <div class="shut"></div>
@@ -207,10 +218,11 @@ body{display:grid;place-items:center;min-height:100vh;font-family:var(--font)}
     <!-- the card's page (wizytowka/) -->
     <div class="view pg" id="vPage">
       <div class="card">
-        <img src="../../wizytowka/abit-white.png" alt="">
-        <div class="k">FOUNDER OF TIMBRO</div>
+        <img src="../../wizytowka/timbro/timbro-white.png" alt="" style="height:26px">
+        <div class="k">FOUNDER</div>
         <div class="n">Bartosz Witkowski</div>
-        <span class="l">abit.</span>
+        <span class="l">Timbro</span>
+        <span class="l" style="color:#c8d6ff">Loyalty cards in Apple and Google Wallet</span>
         <span class="l" id="lPhone"><i class="hl"></i>+48 530 340 988</span>
         <span class="l" id="lMail"><i class="hl"></i>abit@witkowskidesign.com</span>
         <span class="l">timbro.witkowskidesign.com</span>
@@ -229,7 +241,7 @@ body{display:grid;place-items:center;min-height:100vh;font-family:var(--font)}
       <div class="ok"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="av">BW</div>
       <div class="nm">Bartosz Witkowski</div>
-      <div class="sub">Founder of Timbro · abit.</div>
+      <div class="sub">Founder · Timbro</div>
       <div class="acts"><i></i><i></i><i></i><i></i></div>
       <div class="f" style="top:452px">mobile<b>+48 530 340 988</b></div>
       <div class="f" style="top:522px">work<b>abit@witkowskidesign.com</b></div>
@@ -245,13 +257,13 @@ body{display:grid;place-items:center;min-height:100vh;font-family:var(--font)}
 
     <!-- link menu over the card -->
     <div class="dim" id="dim2" style="z-index:40"></div>
-    <div class="menu" id="menu" style="z-index:41;opacity:0"><div class="u">https://timbro.witkowskidesign.com/<br>wizytowka/</div><div class="i">Open in Safari</div><div class="i">Add to Reading List</div><div class="i">Copy Link</div><div class="i">Share…</div></div>
+    <div class="menu" id="menu" style="z-index:41;opacity:0"><div class="u">https://timbro.witkowskidesign.com/<br>wizytowka/timbro/</div><div class="i">Open in Safari</div><div class="i">Add to Reading List</div><div class="i">Copy Link</div><div class="i">Share…</div></div>
     <div class="tap" id="tap"></div>
   </div></div>
 
   <div class="fan" id="fan"></div>
   <div id="ups"></div>
-  <div class="rch" id="rch"><s>Designer</s><span>→</span><b>Founder of Timbro</b></div>
+  <div class="rch" id="rch"><s>Designer</s><span>→</span><b>Founder</b></div>
   <div class="price" id="price">
     <div class="big" id="pBig">€12</div><div class="once">once. No subscription.</div>
     <div class="tiles">
@@ -278,14 +290,20 @@ const lerp = (a, b, x) => a + (b - a) * x;
 const show = (el, o) => { el.style.opacity = o; el.style.visibility = o > .001 ? 'visible' : 'hidden'; };
 
 // The card's QR: the same link as on the real pass (wallet/bizcard.js pageUrl).
-const qr = (() => { const q = qrcode(0, 'M'); q.addData('https://timbro.witkowskidesign.com/wizytowka/'); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); })();
-const ABIT = role => `<div class="hd"><img src="../../wallet/bizcard/logo@3x.png" alt=""></div>
-  <div style="padding:18px 16px 0"><div class="lb role">${role}</div><div class="pv">Bartosz Witkowski</div></div>
-  <div class="row" style="margin-top:14px"><div><div class="lb">Company</div><div class="v">abit.</div></div></div>
-  <div class="row" style="margin-top:12px"><div><div class="lb">Phone</div><div class="v">+48 530 340 988</div></div><div style="text-align:right"><div class="lb">E-mail</div><div class="v">abit@witkowskidesign.com</div></div></div>
-  <div class="qr">${qr}</div>`;
-$('wpass').innerHTML = ABIT('Founder of Timbro');
-$('qr2').innerHTML = qr;
+const qrOf = url => { const q = qrcode(0, 'M'); q.addData(url); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
+const QR = { abit: qrOf('https://timbro.witkowskidesign.com/wizytowka/'), tb: qrOf('https://timbro.witkowskidesign.com/wizytowka/timbro/') };
+// The two real cards (wallet/bizcard.js): abit. in Polish, Timbro in English. Laid out as on the phone.
+const CARD = (kind, role) => {
+  const pl = kind === 'abit', lb = (p, e) => pl ? p : e;
+  return `<div style="position:absolute;left:12px;top:${pl ? 10 : 16}px"><img src="../../wallet/bizcard/${pl ? '' : 'timbro/'}logo@3x.png" alt="" style="height:${pl ? 34 : 29}px;display:block"></div>
+  <div style="position:absolute;left:14px;top:66px"><div class="lb role">${role || lb('Założyciel Timbro', 'Founder')}</div><div class="pv">Bartosz Witkowski</div></div>
+  <div style="position:absolute;left:14px;top:152px"><div class="lb">${lb('Firma', 'Company')}</div><div class="v">${pl ? 'abit.' : 'Timbro'}</div></div>
+  <div class="row" style="position:absolute;left:0;right:0;top:188px"><div><div class="lb">${lb('Telefon', 'Phone')}</div><div class="v">+48 530 340 988</div></div><div style="text-align:right"><div class="lb">E-mail</div><div class="v">abit@witkowskidesign.com</div></div></div>
+  <div class="qr">${QR[kind]}</div>`;
+};
+const ABIT = role => CARD('abit', role);
+$('wtb').innerHTML = CARD('tb'); $('wab').innerHTML = CARD('abit');
+$('qr2').innerHTML = QR.tb;
 
 // The La Mare team (wallet/bizcard.js), each card with its own photo strip.
 const TEAM = [['witold-witkowski', 'Witold Witkowski', 'CEO'], ['michal-witkowski', 'Michał Witkowski', 'Sales'], ['malgorzata-witkowska', 'Małgorzata Witkowska', 'Designer'], ['bartosz-witkowski-lamare', 'Bartosz Witkowski', 'Designer'], ['teresa-erbetta', 'Teresa Erbetta', 'Advisor']];
@@ -295,7 +313,7 @@ $('fan').innerHTML = TEAM.map(([id, n, r]) => `<div class="pass lm"><div class="
 const fanCards = [...$('fan').children];
 
 // Three phones that already have the card: the role changes on all of them.
-$('ups').innerHTML = [0, 1, 2].map(i => `<div class="mph" style="left:${30 + i * 170}px;top:330px"><div class="in"><div class="pass abit">${ABIT('<span class="o">Designer</span>')}</div><div class="toast"><i></i><span>abit.<br><span style="font-weight:400">Founder of Timbro</span></span></div></div></div>`).join('');
+$('ups').innerHTML = [0, 1, 2].map(i => `<div class="mph" style="left:${30 + i * 170}px;top:330px"><div class="in"><div class="pass tb">${CARD('tb', '<span class="o">Designer</span>')}</div><div class="toast"><i style="background:#1F4FE0"></i><span>Timbro<br><span style="font-weight:400">Founder</span></span></div></div></div>`).join('');
 const mph = [...$('ups').children];
 
 // Captions: [from, kicker, text]
@@ -387,12 +405,20 @@ function renderAt(t) {
 
   // wallet: when the card arrives (Step 2) it slides in from below
   const arr = eo(k(t, pageEnd, pageEnd + .55));
-  $('wpass').style.transform = t > S[3] && t < S[4] + .2 ? `translateY(${(1 - arr) * 700}px)` : '';
+  const arriving = t > S[3] && t < S[4] + .2;
+  $('wtb').style.transform = arriving ? `translateY(${(1 - arr) * 700}px)` : '';
+  // which card is in front: abit. first, a swipe to Timbro (the one they scan); at the end, to abit. and back
+  const sw = (a) => eio(k(t, a, a + .5));
+  const idx = t < S[3] ? 1 - sw(S[1] + 1.3) : t < S[16] ? 0 : sw(S[16] + 2.4) - sw(S[16] + 5.2);
+  $('wcar').style.transform = `translateX(${-366 * idx}px)`;
+  show($('wab'), arriving ? 0 : 1);
+  [...$('dots').children].forEach((d, i) => d.style.background = Math.abs(idx - i) < .5 ? '#f2f2f2' : '#5a5a5e');
+  show($('dots'), arriving ? 0 : 1);
   $('wcoffee').parentNode.querySelectorAll('.mini').forEach(m => m.style.transform = t > S[3] && t < S[4] + .2 ? `translateY(${(1 - arr) * 80}px)` : '');
 
   // list: the passes group lights up
   const lp = k(t, S[4] + 2.2, S[4] + 2.8);
-  $('listAbit').style.transform = `translateY(${-(eo(k(t, S[4] + .4, S[4] + 1.2))) * 60}px)`;
+  $('listAbit').style.transform = `translateY(${(1 - eo(k(t, S[4] + .4, S[4] + 1.2))) * 60}px)`;
   $('gpass').style.color = lp > 0 ? `rgb(${lerp(142, 244, lp)},${lerp(142, 241, lp)},${lerp(147, 234, lp)})` : '#8e8e93';
 
   // camera: card held, brackets snap, the link pill
@@ -477,7 +503,7 @@ function renderAt(t) {
     const p = eo(k(t, S[11] - .2 + i * .12, S[11] + .4 + i * .12)), o = 1 - k(t, S[12] - .35, S[12]);
     m.style.opacity = uIn ? p * o : 0; m.style.transform = `translateY(${(1 - p) * 60}px) rotateY(${(i - 1) * -12}deg)`;
     const ch = k(t, S[11] + 1.6 + i * .25, S[11] + 1.9 + i * .25);
-    const role = m.querySelector('.o'); role.textContent = ch > .5 ? 'Founder of Timbro' : 'Designer';
+    const role = m.querySelector('.o'); role.textContent = ch > .5 ? 'Founder' : 'Designer';
     role.style.filter = `blur(${Math.sin(ch * Math.PI) * 3}px)`; role.style.color = ch > 0 && ch < 1 ? '#fff' : '';
     const ts = eo(k(t, S[11] + 1.9 + i * .25, S[11] + 2.2 + i * .25));
     const toast = m.querySelector('.toast'); toast.style.opacity = ts; toast.style.transform = `translateY(${(1 - ts) * -30}px)`;
