@@ -462,6 +462,13 @@
       "post": "reel-milan-restaurant",
       "type": "reel",
       "cta": false
+    },
+    {
+      "at": "2026-12-10 10:50",
+      "post": "reel-milan-restaurant-it",
+      "type": "reel",
+      "lang": "it",
+      "cta": false
     }
   ]
 }
