@@ -35,10 +35,12 @@
   // Left: the tall outer wall, four storeys, rounded at the top left corner, its top worn and
   // jagged up to the peak, then the ragged break down to the low middle. Right: the lower inner
   // ring, two storeys, a gentle hump that rounds off at the far end.
-  const PROFILE = [[0.6, 0], [-0.4, 16], [-0.6, 30], [0, 38.5], [1.2, 43.6], [3, 47], [5.4, 49.2], [9, 50.6], [14, 52.4], [19, 54.6], [24, 56.8], [27, 58.6], [29, 58],
-    [31, 60], [33, 59], [35, 60.6], [37, 59.4], [38.6, 60.2], [39.4, 55.4], [40.4, 55.8], [41.4, 49.6], [42.4, 48.2], [43.2, 43],
-    [44.2, 41.2], [45.2, 34.4], [47, 33], [50, 32.6], [53, 33.6], [56, 32.6], [58.5, 33.8], [61, 34.4], [64, 33.6], [66, 34.6],
-    [69, 33.8], [74, 33.4], [80, 32.4], [86, 30.6], [91, 28], [95, 24.8], [98, 20.8], [99.6, 16.4], [100, 0]];
+  // The real ruin seen from the north west: the outer wall still stands four storeys high on the left,
+  // breaks off in steps, and the lower inner ring carries on to the right before the oval turns away.
+  const PROFILE = [[0.6, 0], [-0.4, 16], [-0.6, 30], [0, 40], [1.5, 44], [4, 46.5], [8, 49], [13, 53], [18, 56.5], [22, 58.6],
+    [26, 60], [29, 59.4], [32, 60.6], [36, 60], [39, 60.8], [41, 59], [42, 55.5], [44, 54.5], [45.5, 50], [47, 49], [48.5, 44],
+    [50.5, 43], [52, 38.5], [53.5, 37.5], [55, 34.6], [57, 33.8], [60, 34.6], [64, 33.6], [68, 34.8], [72, 33.8], [77, 34.6],
+    [82, 33.8], [87, 33.6], [91, 32], [94.5, 28.5], [97.5, 23], [99.4, 16], [100, 0]];
   const topAt = x => { for (let k = 1; k < PROFILE.length; k++) { const [x1, h1] = PROFILE[k], [x0, h0] = PROFILE[k - 1]; if (x <= x1 && x1 > x0) return h0 + (h1 - h0) * (x - x0) / (x1 - x0); } return 0; };
   // The oval seen from a little above: every storey bends like a smile (lower in the middle), and
   // the arches crowd and narrow towards both ends, where the wall turns away.
@@ -105,7 +107,7 @@
     + ring(95, 4.6) + ring(83, 2.2)
     + roma.svg + nuda.svg
     + `<g clip-path="url(#c${id})" fill="none" stroke="${ink}" stroke-width="1.5">${[0, 7, 14, 21, 28, 35].map(wave).join('')}</g>`
-    + COLOSSEUM(ink, bg, x => 36 + x * 1.27, h => 140 - h * 1.23)
+    + COLOSSEUM(ink, bg, x => 36 + x * 1.27, h => 142 - h * 1.23, 4)
     + `</g></svg>`;
   };
   const seal = (ink, bg, size) => svgUrl(sealSvg(ink, bg, 's', size));
