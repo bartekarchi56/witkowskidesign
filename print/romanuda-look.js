@@ -35,7 +35,7 @@
   // Left: the tall outer wall, four storeys, rounded at the top left corner, its top worn and
   // jagged up to the peak, then the ragged break down to the low middle. Right: the lower inner
   // ring, two storeys, a gentle hump that rounds off at the far end.
-  const PROFILE = [[0, 0], [0, 38], [0.8, 44], [2.5, 47.6], [5, 49.4], [9, 50.6], [14, 52.4], [19, 54.6], [24, 56.8], [27, 58.6], [29, 58],
+  const PROFILE = [[0.6, 0], [-0.4, 16], [-0.6, 30], [0, 38.5], [1.2, 43.6], [3, 47], [5.4, 49.2], [9, 50.6], [14, 52.4], [19, 54.6], [24, 56.8], [27, 58.6], [29, 58],
     [31, 60], [33, 59], [35, 60.6], [37, 59.4], [38.6, 60.2], [39.4, 55.4], [40.4, 55.8], [41.4, 49.6], [42.4, 48.2], [43.2, 43],
     [44.2, 41.2], [45.2, 34.4], [47, 33], [50, 32.6], [53, 33.6], [56, 32.6], [58.5, 33.8], [61, 34.4], [64, 33.6], [66, 34.6],
     [69, 33.8], [74, 33.4], [80, 32.4], [86, 30.6], [91, 28], [95, 24.8], [98, 20.8], [99.6, 16.4], [100, 0]];
@@ -80,16 +80,21 @@
   // The seal: thick outer ring broken by ROMA (top) and NUDA (bottom), a thin ring inside, postmark
   // lines behind the Colosseum, and worn ink over all of it.
   const sealSvg = (ink, bg, id = 'a', size = 200) => {
-    const roma = word('ROMA', ink, true, 80), nuda = word('NUDA', ink, false, 101), gap = .1, P = Math.PI;
+    const s0 = id => `<defs><filter id="w${id}" x="0" y="0" width="200" height="200" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".3 .8" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 9.2"/><feComposite in="SourceGraphic" operator="in"/></filter>`;
+    // Both rings break around the words; the words sit across them, as on a real postmark.
+    const roma = word('ROMA', ink, true, 73.5, 25.5), nuda = word('NUDA', ink, false, 99, 25.5), P = Math.PI;
+    const ring = (r, w) => { const g = 9 / r, t = roma.half * 73.5 / r + g, u = nuda.half * 99 / r + g;
+      return `<path fill="none" stroke="${ink}" stroke-width="${w}" stroke-linecap="round" d="${arc(r, -P / 2 + t, P / 2 - u)} ${arc(r, P / 2 + u, 1.5 * P - t)}"/>`; };
+    // Postmark lines: an easy S from upper left to lower right, behind the building, stopping short of the ring.
+    const wave = d => `<path d="M20 ${f2(53 + d)} C78 ${f2(50 + d)} 112 ${f2(88 + d)} 182 ${f2(84 + d)}"/>`;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200">`
-    + `<defs><filter id="w${id}" x="0" y="0" width="200" height="200" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".3 .8" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 9.2"/><feComposite in="SourceGraphic" operator="in"/></filter>`
-    + `<clipPath id="c${id}"><circle cx="100" cy="100" r="72"/></clipPath></defs>`
+    + s0(id)
+    + `<clipPath id="c${id}"><circle cx="100" cy="100" r="76"/></clipPath></defs>`
     + `<g filter="url(#w${id})">`
-    + `<path fill="none" stroke="${ink}" stroke-width="6.5" stroke-linecap="round" d="${arc(90, -P / 2 + roma.half + gap, P / 2 - nuda.half - gap)} ${arc(90, P / 2 + nuda.half + gap, 1.5 * P - roma.half - gap)}"/>`
-    + `<circle cx="100" cy="100" r="76" fill="none" stroke="${ink}" stroke-width="2.4"/>`
+    + ring(95, 4.6) + ring(83, 2.2)
     + roma.svg + nuda.svg
-    + `<g clip-path="url(#c${id})" fill="none" stroke="${ink}" stroke-width="2">${[0, 5, 10, 15, 20, 25].map(d => `<path d="M22 ${f2(64 + d)} C62 ${f2(50 + d)} 112 ${f2(86 + d)} 178 ${f2(90 + d)}"/>`).join('')}</g>`
-    + COLOSSEUM(ink, bg, x => 44 + x * 1.12, h => 146 - h * 1.12)
+    + `<g clip-path="url(#c${id})" fill="none" stroke="${ink}" stroke-width="1.5">${[0, 7, 14, 21, 28, 35].map(wave).join('')}</g>`
+    + COLOSSEUM(ink, bg, x => 36 + x * 1.27, h => 145 - h * 1.23)
     + `</g></svg>`;
   };
   const seal = (ink, bg, size) => svgUrl(sealSvg(ink, bg, 's', size));
