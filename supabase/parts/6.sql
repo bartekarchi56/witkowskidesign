@@ -51,9 +51,23 @@ begin
   -- Each card comes with its owner's contact details, so you can get in touch.
   return coalesce((select jsonb_agg(_card_json(c, true) || jsonb_build_object('contact', jsonb_build_object(
       'name', b.contact_name, 'email', u.email, 'phone', b.phone, 'city', b.city, 'address', b.address, 'instagram', b.instagram),
-      'billing', _billing_json(b))
+      'billing', _billing_json(b), 'customerCount', (select count(*) from customers x where x.card_id = c.id))
     order by c.created_at)
     from cards c join businesses b on b.id = c.business_id left join auth.users u on u.id = b.owner_id), '[]'::jsonb);
+end $$;
+
+create or replace function admin_delete_cards(p_ids text[]) returns jsonb
+language plpgsql security definer set search_path = timbro
+as $$
+declare v_kept text[]; v_done int;
+begin
+  if not _is_admin() then raise exception 'Only Witkowski Design can delete cards.' using errcode = '42501'; end if;
+  select coalesce(array_agg(c.id), '{}') into v_kept from cards c join businesses b on b.id = c.business_id
+    where c.id = any(p_ids) and b.stripe_subscription is not null and not b.billing_canceling
+      and b.billing_status in ('trialing', 'active', 'past_due', 'unpaid');
+  delete from cards where id = any(p_ids) and not (id = any(v_kept));
+  get diagnostics v_done = row_count;
+  return jsonb_build_object('deleted', v_done, 'kept', to_jsonb(v_kept));
 end $$;
 
 create or replace function admin_publish(p_card_id text, p_design jsonb) returns jsonb
@@ -77,15 +91,5 @@ begin
   if not _is_admin() then raise exception 'Only Witkowski Design can reply.' using errcode = '42501'; end if;
   update cards set review = coalesce(review, '{}'::jsonb) || jsonb_build_object('status', 'changes', 'reply', left(coalesce(p_reply, ''), 2000), 'at', (extract(epoch from now()) * 1000)::bigint)
   where id = lower(p_card_id) returning * into c;
-  return _card_json(c, true);
-end $$;
-
-create or replace function admin_set_plan(p_card_id text, p_plan text) returns jsonb
-language plpgsql security definer set search_path = timbro
-as $$
-declare c cards;
-begin
-  if not _is_admin() then raise exception 'Only Witkowski Design can change plans.' using errcode = '42501'; end if;
-  update cards set plan = p_plan where id = lower(p_card_id) returning * into c;
   return _card_json(c, true);
 end $$;

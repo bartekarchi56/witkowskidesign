@@ -149,6 +149,7 @@
     publish: (cardId, design) => rpc('admin_publish', { p_card_id: cardId, p_design: design }),
     askChanges: (cardId, reply) => rpc('admin_ask_changes', { p_card_id: cardId, p_reply: reply }),
     setPlan: (cardId, plan) => rpc('admin_set_plan', { p_card_id: cardId, p_plan: plan }),
+    deleteCards: ids => rpc('admin_delete_cards', { p_ids: ids }),
     stripeSetup: plans => edge('stripe-setup', { plans }),
     // Google Maps search for the questionnaire (start/, function places): public, no login.
     places: body => edge('places', body),

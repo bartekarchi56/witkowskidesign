@@ -16,6 +16,16 @@ main{max-width:1320px;margin:0 auto;padding:24px 24px 72px;display:grid;grid-tem
 .badge{font:600 11px/1 var(--font);padding:5px 8px;border-radius:999px;background:var(--pop);color:#fff;white-space:nowrap}
 .badge.changes{background:#B5442E}
 .empty-list{color:var(--muted);font-size:14px;margin:0 0 24px}
+.side .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}
+.side .head h2{margin:0}
+.linkbtn{border:0;background:none;padding:4px 0;font:600 13px/1.2 var(--font);color:var(--pop);cursor:pointer}
+.list .pick{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;transition:background-color 150ms ease,border-color 150ms ease}
+.list button[aria-pressed="true"]{border-color:#B5442E;background:#FBF1EE}
+.list button[aria-pressed="true"] .pick{background:#B5442E;border-color:#B5442E}
+.list button[aria-pressed="true"] .pick::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.delbar{position:sticky;bottom:12px;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 10px 10px 14px;border-radius:14px;background:var(--ink);color:#fff;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.btn.danger{background:#B5442E;border-color:#B5442E;color:#fff}
+.btn.danger-line{border-color:#B5442E;color:#B5442E}
 .work{display:grid;grid-template-columns:minmax(380px,1fr) 520px;gap:28px;align-items:start}
 .work h1{font-size:28px;font-stretch:112%;font-weight:800}
 .work .sub{color:var(--ink-2);margin:6px 0 20px}
@@ -55,8 +65,9 @@ main{max-width:1320px;margin:0 auto;padding:24px 24px 72px;display:grid;grid-tem
   <aside class="side">
     <h2 data-i18n="s.toReview"></h2>
     <ul class="list" id="pending"></ul>
-    <h2 data-i18n="s.all"></h2>
+    <div class="head"><h2 data-i18n="s.all"></h2><button class="linkbtn" type="button" id="pick" hidden data-i18n="s.select"></button></div>
     <ul class="list" id="all"></ul>
+    <div class="delbar" id="delbar" hidden><span id="del-n"></span><button class="btn danger small" type="button" id="del-many" data-i18n="s.delete"></button></div>
   </aside>
 
   <section class="work" id="work">
@@ -74,6 +85,7 @@ main{max-width:1320px;margin:0 auto;padding:24px 24px 72px;display:grid;grid-tem
         <label class="btn line small" for="import" style="cursor:pointer" data-i18n="s.import"></label>
         <input type="file" id="import" accept="application/json" class="sr-only">
         <button class="btn line small" type="button" id="stripe-setup" hidden data-i18n="s.stripeSetup"></button>
+        <button class="btn line small danger-line" type="button" id="del-one" hidden data-i18n="s.delOne"></button>
       </div>
     </div>
     <div class="compare">
@@ -105,6 +117,10 @@ main{max-width:1320px;margin:0 auto;padding:24px 24px 72px;display:grid;grid-tem
 <script>
 I18N.add({
   it: {
+    's.select': 'Seleziona', 's.done': 'Fine', 's.delete': 'Elimina', 's.delOne': 'Elimina questa carta', 's.nSel': ({ n }) => `${n} selezionate`,
+    's.confirm1': ({ name, n }) => `Eliminare la carta di ${name}${+n ? ` e i suoi ${n} clienti` : ''}? Non si può annullare.`,
+    's.confirmN': ({ n, c }) => `Eliminare ${n} carte${+c ? ` e ${c} clienti` : ''}? Non si può annullare.`,
+    's.deleted': ({ n }) => +n === 1 ? 'Carta eliminata.' : `${n} carte eliminate.`, 's.keptPaid': ({ list }) => `Non eliminate, hanno un piano attivo (annullalo prima in Stripe): ${list}`,
     's.plan': 'Piano', 's.planSet': 'Piano aggiornato.', 's.toReview': 'Da approvare', 's.all': 'Tutte le carte', 's.none': 'Niente da approvare.',
     's.sub': 'Qui disegni la carta su misura, oppure controlli e sistemi le modifiche proposte dal locale. I clienti vedono il nuovo design solo dopo "Approva e pubblica".',
     's.from': 'Messaggio dal locale', 's.pics': 'Immagini e ispirazioni (clicca per scaricare)', 's.links': 'Link di ispirazione', 's.download': 'Scarica', 's.live': 'Ora, per i clienti', 's.new': 'Nuovo design',
@@ -115,6 +131,10 @@ I18N.add({
     's.pending': 'Da approvare', 's.changes': 'Modifica chiesta', 's.export': 'Esporta il design', 's.import': 'Importa un design', 's.imported': 'Design importato. Controlla e pubblica.'
   },
   en: {
+    's.select': 'Select', 's.done': 'Done', 's.delete': 'Delete', 's.delOne': 'Delete this card', 's.nSel': ({ n }) => `${n} selected`,
+    's.confirm1': ({ name, n }) => `Delete the card of ${name}${+n ? ` and its ${n} customer${+n === 1 ? '' : 's'}` : ''}? This can't be undone.`,
+    's.confirmN': ({ n, c }) => `Delete ${n} cards${+c ? ` and ${c} customer${+c === 1 ? '' : 's'}` : ''}? This can't be undone.`,
+    's.deleted': ({ n }) => +n === 1 ? 'Card deleted.' : `${n} cards deleted.`, 's.keptPaid': ({ list }) => `Not deleted, they have a plan that still renews (cancel it in Stripe first): ${list}`,
     's.plan': 'Plan', 's.planSet': 'Plan updated.', 's.toReview': 'To review', 's.all': 'All cards', 's.none': 'Nothing to review.',
     's.sub': 'Design the card from scratch here, or check and fix the changes a café proposed. Customers only see the new design after "Approve and publish".',
     's.from': 'Message from the café', 's.pics': 'Images and inspiration (click to download)', 's.links': 'Inspiration links', 's.download': 'Download', 's.live': 'Live now', 's.new': 'New design',
@@ -125,6 +145,10 @@ I18N.add({
     's.pending': 'To review', 's.changes': 'Change asked', 's.export': 'Export design', 's.import': 'Import a design', 's.imported': 'Design imported. Check it and publish.'
   },
   pl: {
+    's.select': 'Zaznacz', 's.done': 'Gotowe', 's.delete': 'Usuń', 's.delOne': 'Usuń tę kartę', 's.nSel': ({ n }) => `Zaznaczone: ${n}`,
+    's.confirm1': ({ name, n }) => `Usunąć kartę ${name}${+n ? ` i ${n} ${I18N.plural(+n, ['klienta', 'klientów', 'klientów'])}` : ''}? Tego nie można cofnąć.`,
+    's.confirmN': ({ n, c }) => `Usunąć ${n} ${I18N.plural(+n, ['kartę', 'karty', 'kart'])}${+c ? ` i ${c} ${I18N.plural(+c, ['klienta', 'klientów', 'klientów'])}` : ''}? Tego nie można cofnąć.`,
+    's.deleted': ({ n }) => +n === 1 ? 'Karta usunięta.' : `Usunięto ${n} ${I18N.plural(+n, ['kartę', 'karty', 'kart'])}.`, 's.keptPaid': ({ list }) => `Nie usunięto, mają aktywny plan (najpierw anuluj go w Stripe): ${list}`,
     's.plan': 'Plan', 's.planSet': 'Plan zmieniony.', 's.toReview': 'Do zatwierdzenia', 's.all': 'Wszystkie karty', 's.none': 'Nic do zatwierdzenia.',
     's.sub': 'Tutaj projektujesz kartę od zera albo sprawdzasz i poprawiasz zmiany zaproponowane przez lokal. Klienci widzą nowy wygląd dopiero po kliknięciu „Zatwierdź i opublikuj”.',
     's.from': 'Wiadomość od lokalu', 's.pics': 'Zdjęcia i inspiracje (kliknij, aby pobrać)', 's.links': 'Linki do inspiracji', 's.download': 'Pobierz', 's.live': 'Teraz u klientów', 's.new': 'Nowy wygląd',
@@ -138,7 +162,8 @@ I18N.add({
 
 (() => {
   const $ = id => document.getElementById(id);
-  let card = null, design = null;
+  let card = null, design = null, picking = false;
+  const picked = new Set();
   const editor = DesignEditor.mount($('editor'), { mode: 'designer', onChange: d => { design = d; previews(); } });
 
   function lists() {
@@ -146,13 +171,17 @@ I18N.add({
     const item = c => {
       const st = c.review && c.review.status;
       const badge = st === 'pending' ? `<span class="badge">${I18N.t('s.pending')}</span>` : st === 'changes' ? `<span class="badge changes">${I18N.t('s.changes')}</span>` : '';
-      return `<li><button type="button" data-id="${c.id}" aria-current="${card && c.id === card.id}"><span>${UI.esc(c.business)}<small>${UI.esc(c.title)}</small></span>${badge}</button></li>`;
+      const sel = picking ? ` aria-pressed="${picked.has(c.id)}"` : '';
+      return `<li><button type="button" data-id="${c.id}" aria-current="${card && c.id === card.id}"${sel}><span>${UI.esc(c.business)}<small>${UI.esc(c.title)}</small></span>${picking ? '<span class="pick" aria-hidden="true"></span>' : badge}</button></li>`;
     };
     $('pending').innerHTML = pending.length ? pending.map(item).join('') : '';
     $('pending').insertAdjacentHTML('afterend', '');
     document.querySelector('.empty-list')?.remove();
     if (!pending.length) $('pending').insertAdjacentHTML('afterend', `<p class="empty-list">${I18N.t('s.none')}</p>`);
     $('all').innerHTML = Store.listCards().map(item).join('');
+    $('pick').textContent = I18N.t(picking ? 's.done' : 's.select');
+    $('delbar').hidden = !picking || !picked.size;
+    $('del-n').textContent = I18N.t('s.nSel', { n: picked.size });
   }
 
   function open(id) {
@@ -195,7 +224,39 @@ I18N.add({
     if (!card.review && !Store.remote) Store.proposeDesign(card.id, design, '');
     Store.askChanges(card.id, reply); UI.toast(I18N.t('s.asked')); open(card.id);
   });
-  document.addEventListener('click', e => { const b = e.target.closest('.list button'); if (b) open(b.dataset.id); });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.list button'); if (!b) return;
+    if (picking && b.closest('#all')) { picked.has(b.dataset.id) ? picked.delete(b.dataset.id) : picked.add(b.dataset.id); lists(); return; }
+    open(b.dataset.id);
+  });
+
+  // Delete test cards (connected mode only). Cafés with a plan that still renews keep theirs (update 36).
+  $('pick').addEventListener('click', () => { picking = !picking; picked.clear(); lists(); });
+  async function removeCards(ids) {
+    const r = await Remote.deleteCards(ids);
+    if (r.deleted) UI.toast(I18N.t('s.deleted', { n: r.deleted }));
+    if (r.kept && r.kept.length) alert(I18N.t('s.keptPaid', { list: r.kept.map(id => (Store.getCard(id) || {}).business || id).join(', ') }));
+    picked.clear(); picking = false;
+    Store.attachRemote({ cards: withContacts(await Remote.adminCards()), customers: [] });
+    const left = Store.listCards();
+    if (!left.length) { $('work').innerHTML = `<p class="muted">${I18N.t('s.none')}</p>`; lists(); return; }
+    open(left.some(c => card && c.id === card.id) ? card.id : (Store.listPending()[0] || left[0]).id);
+  }
+  const customersOf = id => +(counts[id] || 0);
+  $('del-one').addEventListener('click', async e => {
+    const btn = e.currentTarget;
+    if (!confirm(I18N.t('s.confirm1', { name: card.business, n: customersOf(card.id) }))) return;
+    btn.disabled = true;
+    try { await removeCards([card.id]); } catch (err) { UI.toast(err.message); }
+    btn.disabled = false;
+  });
+  $('del-many').addEventListener('click', async e => {
+    const btn = e.currentTarget, ids = [...picked], c = ids.reduce((a, id) => a + customersOf(id), 0);
+    if (!ids.length || !confirm(I18N.t('s.confirmN', { n: ids.length, c }))) return;
+    btn.disabled = true;
+    try { await removeCards(ids); } catch (err) { UI.toast(err.message); }
+    btn.disabled = false;
+  });
 
   // Export / import a design as a small JSON file, to move it between devices.
   $('export').addEventListener('click', () => {
@@ -217,8 +278,8 @@ I18N.add({
   document.addEventListener('storeerror', e => UI.toast(e.detail));
   Store.onChange(() => { lists(); });
 
-  const contacts = {}, bills = {};   // card id → owner's contact details, subscription
-  const withContacts = cards => { cards.forEach(c => { if (c.contact) contacts[c.id] = c.contact; if (c.billing) bills[c.id] = c.billing; }); return cards; };
+  const contacts = {}, bills = {}, counts = {};   // card id → owner's contact details, subscription, customers
+  const withContacts = cards => { cards.forEach(c => { if (c.contact) contacts[c.id] = c.contact; if (c.billing) bills[c.id] = c.billing; counts[c.id] = c.customerCount; }); return cards; };
   const billLabel = b => {
     const names = I18N.t('s.bill'), plan = CONFIG.plans.find(p => p.id === b.plan);
     return (names[b.status] ?? b.status) + (plan && b.status !== 'canceled' && b.status ? ' · ' + I18N.pick(plan).name + (b.interval === 'year' ? ' / yr' : '') : '')
@@ -231,6 +292,7 @@ I18N.add({
       catch (err) { document.querySelector('main').innerHTML = `<p class="help" style="grid-column:1/-1">${UI.esc(err.message)}</p>`; return; }
       // Creates the Stripe products and prices from the plans in config.js (Chains is invoiced, not in Stripe).
       $('stripe-setup').hidden = false;
+      $('pick').hidden = false; $('del-one').hidden = false;
       $('stripe-setup').addEventListener('click', async e => {
         const btn = e.currentTarget; btn.disabled = true;
         try {

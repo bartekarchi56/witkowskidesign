@@ -529,9 +529,24 @@ begin
   -- Each card comes with its owner's contact details, so you can get in touch.
   return coalesce((select jsonb_agg(_card_json(c, true) || jsonb_build_object('contact', jsonb_build_object(
       'name', b.contact_name, 'email', u.email, 'phone', b.phone, 'city', b.city, 'address', b.address, 'instagram', b.instagram),
-      'billing', _billing_json(b))
+      'billing', _billing_json(b), 'customerCount', (select count(*) from customers x where x.card_id = c.id))
     order by c.created_at)
     from cards c join businesses b on b.id = c.business_id left join auth.users u on u.id = b.owner_id), '[]'::jsonb);
+end $$;
+
+-- Studio: delete test cards and their customers (update 36). Cafés with a plan that still renews keep theirs.
+create or replace function admin_delete_cards(p_ids text[]) returns jsonb
+language plpgsql security definer set search_path = timbro
+as $$
+declare v_kept text[]; v_done int;
+begin
+  if not _is_admin() then raise exception 'Only Witkowski Design can delete cards.' using errcode = '42501'; end if;
+  select coalesce(array_agg(c.id), '{}') into v_kept from cards c join businesses b on b.id = c.business_id
+    where c.id = any(p_ids) and b.stripe_subscription is not null and not b.billing_canceling
+      and b.billing_status in ('trialing', 'active', 'past_due', 'unpaid');
+  delete from cards where id = any(p_ids) and not (id = any(v_kept));
+  get diagnostics v_done = row_count;
+  return jsonb_build_object('deleted', v_done, 'kept', to_jsonb(v_kept));
 end $$;
 
 -- Publish a design (approving a proposal, or the designer's own work).
@@ -1104,7 +1119,7 @@ grant execute on function get_card(text), join_card(text, text, text, text, date
 grant execute on function owner_data(), owner_save_card(jsonb), owner_save_messages(text, jsonb), owner_send_design(text, text, jsonb, text, jsonb, jsonb),
   owner_link_code(), owner_remove_device(uuid), owner_set_device_location(uuid, text), owner_send_news(text, text), owner_news_targets(text),
   owner_import_orders(text, jsonb), owner_online_orders(text), owner_clear_orders(text, text), owner_delete_account(),
-  admin_cards(), admin_publish(text, jsonb), admin_ask_changes(text, text), admin_set_plan(text, text)
+  admin_cards(), admin_publish(text, jsonb), admin_ask_changes(text, text), admin_set_plan(text, text), admin_delete_cards(text[])
   to authenticated;
 
 -- The Stripe functions (supabase/functions/) use the service role.

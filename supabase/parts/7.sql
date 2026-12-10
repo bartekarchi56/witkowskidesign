@@ -1,6 +1,16 @@
 -- Timbro database, part 7 of 12. Run the parts in order.
 set search_path = timbro, extensions;
 
+create or replace function admin_set_plan(p_card_id text, p_plan text) returns jsonb
+language plpgsql security definer set search_path = timbro
+as $$
+declare c cards;
+begin
+  if not _is_admin() then raise exception 'Only Witkowski Design can change plans.' using errcode = '42501'; end if;
+  update cards set plan = p_plan where id = lower(p_card_id) returning * into c;
+  return _card_json(c, true);
+end $$;
+
 create or replace function _clean_messages(m jsonb) returns jsonb
 language sql immutable
 as $$
@@ -79,15 +89,3 @@ alter table businesses add column if not exists trial_used          boolean not 
 alter table businesses add column if not exists billing_canceling   boolean not null default false;  -- cancelled, ends at billing_period_end
 
 create unique index if not exists businesses_stripe_customer on businesses(stripe_customer);
-
-create or replace function stripe_business(p_user uuid) returns jsonb
-language sql stable security definer set search_path = timbro
-as $$
-  select jsonb_build_object('id', b.id, 'name', b.name, 'email', u.email, 'phone', b.phone,
-    'customer', b.stripe_customer, 'subscription', b.stripe_subscription, 'status', b.billing_status, 'trialUsed', b.trial_used)
-  from businesses b left join auth.users u on u.id = b.owner_id where b.owner_id = p_user
-$$;
-
-create or replace function stripe_is_admin(p_user uuid) returns boolean
-language sql stable security definer set search_path = timbro
-as $$ select exists (select 1 from admins where user_id = p_user) $$;
