@@ -50,8 +50,17 @@
     const pt = (x, h) => `${f(X(x))} ${f(Y(h - dip(x)))}`;
     const base = [];
     for (let x = 100; x >= 0; x -= 4) base.push(pt(x, 0));
-    const body = 'M' + PROFILE.slice(1, -1).map(([x, h]) => pt(x, h)).join(' L') + ' L' + base.join(' L') + ' Z';
-    let holes = '';
+    // A crumbling top: small fixed notches between the outline points, deeper along the break.
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const top = [];
+    PROFILE.slice(1, -1).forEach(([x, h], k, a) => {
+      top.push(pt(x, h));
+      const n = a[k + 1]; if (!n || h < 20 || n[1] < 20) return;
+      const steps = Math.floor(Math.hypot(n[0] - x, n[1] - h) / 1.3), deep = x > 40 && x < 56 ? 2.2 : 1;
+      for (let i = 1; i < steps; i++) { const t = i / steps; top.push(pt(x + (n[0] - x) * t + (rnd() - .5) * .5, h + (n[1] - h) * t - rnd() * deep)); }
+    });
+    const body = 'M' + top.join(' L') + ' L' + base.join(' L') + ' Z';
+    let holes = '', rims = '';
     // One row of arches between two heights, spaced as on a turning cylinder.
     const arches = (h0, h1, n, fill = .62) => {
       for (let k = 0; k < n; k++) {
@@ -61,16 +70,21 @@
         const d = dip(m), r = w / 2;
         const ya = Y(h0 - d), ys = Y(h1 - r - d), rx = Math.abs(X(xb) - X(xa)) / 2;
         holes += `M${f(X(xa))} ${f(ya)} V${f(ys)} A${f(rx)} ${f(rx * 1.05)} 0 0 1 ${f(X(xb))} ${f(ys)} V${f(ya)} Z `;
+        const o = .9; rims += `M${f(X(xa) - o)} ${f(ya)} V${f(ys)} A${f(rx + o)} ${f((rx + o) * 1.05)} 0 0 1 ${f(X(xb) + o)} ${f(ys)} V${f(ya)} `;
       }
     };
-    arches(-1, 13.5, 16); arches(19, 29, 16, .58); arches(34.6, 42, 16, .55);
+    arches(-1, 13.8, 16, .7); arches(18.6, 29.4, 16, .66); arches(34.4, 42.4, 16, .6);
     // The top storey: small square windows.
     for (let k = 1; k < 16; k += 2) {
       const m = 50 - 50 * Math.cos(Math.PI * (k + .5) / 16), w = 2.2 * Math.sin(Math.PI * (k + .5) / 16) + .6;
       if (Math.min(topAt(m - 1.6), topAt(m + 1.6)) > 51.5) holes += `M${pt(m - w / 2, 52.4)} L${pt(m + w / 2, 52.4)} L${pt(m + w / 2, 48.2)} L${pt(m - w / 2, 48.2)} Z `;
     }
     // A thin gap in the paper colour around the building, so the postmark lines stop short of it.
-    return `<path fill="none" stroke="${bg}" stroke-width="5" stroke-linejoin="round" d="${body}"/><path fill="${ink}" d="${body}"/><path fill="${bg}" d="${holes}"/>`;
+    // Cornices between the storeys, bending with the oval: thin lines in the paper colour.
+    let bands = '';
+    [[15.6, 100], [31, 100], [45.2, 47]].forEach(([h, to]) => { const p = []; for (let x = 0; x <= to; x += 2) if (topAt(x) > h + 1.4) p.push(pt(x, h)); if (p.length > 1) bands += 'M' + p.join(' L') + ' '; });
+    return `<path fill="none" stroke="${bg}" stroke-width="5" stroke-linejoin="round" d="${body}"/><path fill="${ink}" d="${body}"/><path fill="${bg}" d="${holes}"/>`
+      + `<path fill="none" stroke="${bg}" stroke-width=".9" d="${bands}"/><path fill="none" stroke="${bg}" stroke-width=".45" d="${rims}"/>`;
   };
   const f2 = n => +n.toFixed(2);
   // Letters for ROMA and NUDA as outlines (Roboto Slab ExtraBold, SIL Open Font License), so the
@@ -102,12 +116,13 @@
     const wave = d => `<path d="M20 ${f2(53 + d)} C78 ${f2(50 + d)} 112 ${f2(88 + d)} 182 ${f2(84 + d)}"/>`;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200">`
     + s0(id)
+    + `<filter id="b${id}" x="0" y="0" width="200" height="200" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -40 27.5"/><feComposite in="SourceGraphic" operator="in"/></filter>`
     + `<clipPath id="c${id}"><circle cx="100" cy="100" r="76"/></clipPath></defs>`
     + `<g filter="url(#w${id})">`
     + ring(95, 4.6) + ring(83, 2.2)
     + roma.svg + nuda.svg
     + `<g clip-path="url(#c${id})" fill="none" stroke="${ink}" stroke-width="1.5">${[0, 7, 14, 21, 28, 35].map(wave).join('')}</g>`
-    + COLOSSEUM(ink, bg, x => 36 + x * 1.27, h => 142 - h * 1.23, 4)
+    + `<g filter="url(#b${id})">` + COLOSSEUM(ink, bg, x => 36 + x * 1.27, h => 142 - h * 1.23, 4) + `</g>`
     + `</g></svg>`;
   };
   const seal = (ink, bg, size) => svgUrl(sealSvg(ink, bg, 's', size));
