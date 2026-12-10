@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Timbro">
+<title>Timbro for owners</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<style>
+/*
+ * Timbro for owners: the café's phone app (installable from the browser).
+ * Same account, data and functions as the dashboard (app/dashboard.html), arranged for one hand:
+ * Today (results), Till (scan and stamp), Customers, Card, More.
+ * Motion: only for state changes (tab swap, sheets, press feedback, a stamp landing). Strong ease-out,
+ * under 250ms except sheets. Nothing animates on keyboard actions.
+ */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--bar:64px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+html,body{background:var(--wash)}
+body{min-height:100svh;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button,a{touch-action:manipulation}
+.app{max-width:640px;margin:0 auto;padding:calc(var(--safe-t) + 8px) 16px calc(var(--bar) + var(--safe-b) + 28px)}
+
+/* header */
+.hd{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:10px 0 12px;margin:0 -16px;padding-left:16px;padding-right:16px;background:color-mix(in srgb,var(--wash) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hd .who{flex:1;min-width:0}
+.hd h1{font-size:22px;font-weight:800;font-stretch:108%;letter-spacing:-.02em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd small{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.cardsel{font:600 14px/1 var(--font);border:1.5px solid var(--line);border-radius:999px;padding:9px 30px 9px 12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0C' stroke-width='2.4'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center/16px;appearance:none;max-width:44%}
+.demo-tag{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--pop-wash);color:var(--pop);border-radius:999px;padding:6px 9px}
+
+/* bottom bar (left rail on wide screens) */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);height:calc(var(--bar) + var(--safe-b));padding-bottom:var(--safe-b);background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:4px;font:600 11px/1 var(--font);color:var(--muted);position:relative}
+.tabs button svg{width:24px;height:24px;transition:transform 160ms var(--ease-out)}
+.tabs button:active svg{transform:scale(.9)}
+.tabs button[aria-selected="true"]{color:var(--ink)}
+.tabs button[aria-selected="true"] svg{color:var(--pop)}
+.tabs button:focus-visible{outline:2px solid var(--pop);outline-offset:-6px;border-radius:12px}
+.tabs .scan{color:var(--ink)}
+.tabs .scan i{width:46px;height:46px;border-radius:16px;background:var(--ink);color:#fff;display:grid;place-items:center;margin-top:-10px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6);transition:transform 160ms var(--ease-out),background .2s}
+.tabs .scan i svg{color:#fff!important}
+.tabs .scan[aria-selected="true"] i{background:var(--pop)}
+.tabs .scan:active i{transform:scale(.94)}
+@media (min-width:960px){
+  .tabs{top:0;right:auto;width:92px;height:auto;grid-template-columns:none;grid-auto-rows:84px;align-content:start;padding-top:24px;border-top:0;border-right:1px solid var(--line)}
+  .app{padding-bottom:40px}
+}
+
+/* views */
+.view{animation:viewIn 220ms var(--ease-out) both}
+.view[hidden]{display:none}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}}
+h2{font-size:15px;font-weight:700;margin:26px 0 10px}
+h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
+.box{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.box + .box{margin-top:12px}
+.muted{color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin:6px 0 0}
+.press{transition:transform 140ms var(--ease-out)}
+.press:active{transform:scale(.97)}
+.btn{transition:transform 140ms var(--ease-out),background .15s,border-color .15s}
+.btn:active{transform:scale(.97)}
+.seg{display:inline-flex;background:#fff;border-radius:999px;padding:3px;gap:2px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.seg button{all:unset;cursor:pointer;font:600 13px/1 var(--font);padding:8px 12px;border-radius:999px;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--pop)}
+
+/* Today */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:#fff;border-radius:18px;padding:14px 14px 12px;display:grid;gap:4px;min-height:96px}
+.kpi.hero{grid-column:1/-1;background:var(--ink);color:#fff}
+.kpi .lab{font-size:13px;color:var(--muted);font-weight:600}
+.kpi.hero .lab{color:#A9A9AE}
+.kpi .val{font-size:30px;font-weight:800;font-stretch:108%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi.hero .val{font-size:44px}
+.kpi .d{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .d.up{color:#1A7F37}.kpi .d.down{color:#B42318}.kpi .d.flat{color:var(--muted)}
+.kpi.hero .d{color:#C9C9CD}
+.kpi.hero .d b{color:#fff}
+.chart{position:relative;outline:none;margin-top:8px}
+.chart svg{display:block;overflow:visible;width:100%}
+.chart g:focus{outline:none}
+.chart g.on .col,.chart g:focus .col{opacity:.75}
+.chart-tip{position:absolute;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;pointer-events:none;white-space:nowrap;font-size:13px;line-height:1.3;z-index:2}
+.chart-tip b{display:block;font-size:15px}
+.chart-tip span{color:#C9C9CD}
+.sample{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--pop-wash);color:var(--ink);border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.sample button{all:unset;cursor:pointer;font-weight:700;color:var(--pop);white-space:nowrap}
+
+/* lists */
+.list{list-style:none;margin:0;padding:0;background:#fff;border-radius:20px;overflow:hidden}
+.list li + li{border-top:1px solid var(--line)}
+.row{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;transition:background .15s}
+.row:active{background:var(--wash)}
+.row:focus-visible{outline:2px solid var(--pop);outline-offset:-2px}
+.row.static{cursor:default;grid-template-columns:minmax(0,1fr) auto}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--wash);color:var(--ink-2)}
+.row b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{display:block;color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{font:600 13px/1 var(--font);font-variant-numeric:tabular-nums;color:var(--ink-2);display:grid;justify-items:end;gap:6px}
+.prog i{display:block;width:56px;height:5px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.prog i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--pop);border-radius:3px}
+.ready{font:700 12px/1 var(--font);color:#fff;background:var(--pop);border-radius:999px;padding:6px 9px}
+.empty{text-align:center;padding:34px 18px;background:#fff;border-radius:20px}
+.empty h3{font-size:18px;margin:0 0 6px}
+.empty p{color:var(--muted);margin:0 0 16px}
+.search{position:relative;margin-bottom:12px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.search input{width:100%;font:500 16px/1 var(--font);padding:14px 14px 14px 42px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.search input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--pop)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{all:unset;cursor:pointer;white-space:nowrap;font:600 14px/1 var(--font);padding:10px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+
+/* Till */
+.cam{position:relative;aspect-ratio:1;max-height:56svh;width:100%;border-radius:24px;overflow:hidden;background:#111;display:grid;place-items:center;color:#fff}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .frame{position:absolute;inset:18%;border-radius:22px;box-shadow:0 0 0 999px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.9)}
+.cam .start{display:grid;justify-items:center;gap:12px;text-align:center;padding:20px;position:relative}
+.cam .start svg{width:40px;height:40px}
+.codeform{display:flex;gap:8px;margin-top:12px}
+.codeform input{flex:1;min-width:0;font:600 20px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:14px 16px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.codeform input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--pop)}
+.err{font-size:14px;font-weight:600;color:#B42318;min-height:1.3em;margin:8px 2px 0}
+
+/* sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(10,10,12,.38);opacity:0;transition:opacity 300ms ease;pointer-events:none}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{visibility:hidden;position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;margin:0 auto;max-height:92svh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px calc(20px + var(--safe-b));transform:translateY(105%);transition:transform 420ms var(--ease-drawer),visibility 0s 420ms;overscroll-behavior:contain;touch-action:pan-y}
+.sheet.on{transform:none;visibility:visible;transition:transform 420ms var(--ease-drawer),visibility 0s}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-size:22px;font-weight:800;font-stretch:108%;margin:0}
+.sheet .sub{color:var(--muted);margin:4px 0 14px;font-size:14px}
+.sheet .x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--wash);display:grid;place-items:center;cursor:pointer}
+.sheet .x svg{width:18px;height:18px}
+.passbox{display:grid;justify-items:center;margin:6px 0 14px}
+.fit{position:relative;width:100%;max-width:340px}
+.fit > .pass{position:absolute;left:0;top:0;width:340px;max-width:none;transform-origin:0 0}
+.acts{display:grid;gap:8px}
+.acts .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{font-size:18px;padding:18px}
+.hist{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.hist li span:last-child{color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:4px 0 8px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;overflow-wrap:anywhere}
+
+/* forms */
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld span{font-size:14px;font-weight:600}
+.fld input,.fld textarea,.fld select{font:500 16px/1.3 var(--font);padding:13px 14px;border:0;border-radius:12px;background:var(--wash);color:var(--ink)}
+.fld input:focus,.fld textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--pop);background:#fff}
+.fld textarea{resize:vertical;min-height:90px}
+.stepper{display:inline-flex;align-items:center;background:var(--wash);border-radius:12px}
+.stepper button{all:unset;cursor:pointer;width:46px;height:46px;display:grid;place-items:center;font-size:22px;font-weight:600}
+.stepper output{min-width:34px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;cursor:pointer}
+.toggle b{display:block;font-weight:600;font-size:15px}
+.toggle small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.sw{appearance:none;flex:0 0 46px;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background 200ms ease;margin:0}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform 220ms var(--ease-out)}
+.sw:checked{background:var(--pop)}
+.sw:checked::after{transform:translateX(18px)}
+.sw:focus-visible{outline:2px solid var(--pop);outline-offset:2px}
+.count{font-size:13px;color:var(--muted);text-align:right;margin-top:-8px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.qr svg{width:100%;height:auto;display:block}
+.qrrow{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.code{font:700 28px/1 var(--mono);letter-spacing:.14em}
+.plan{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.plan b{font-size:18px}
+.linkrow{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 14px;font-weight:600;font-size:15px}
+.linkrow svg{width:18px;height:18px;color:var(--muted);flex:0 0 18px}
+.linkrow:active{background:var(--wash)}
+.linkrow:focus-visible{outline:2px solid var(--pop);outline-offset:-2px}
+.linkrow .r{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:500;font-size:14px}
+.skel{height:96px;border-radius:18px;background:linear-gradient(90deg,#fff 0,#F7F7F5 50%,#fff 100%);background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.toast{bottom:calc(var(--bar) + var(--safe-b) + 16px)!important}
+@media (hover:hover) and (pointer:fine){.row:hover,.linkrow:hover{background:#FAFAF8}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}.sheet{transition:none}.scrim{transition:none}.skel{animation:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="hd">
+    <div class="who"><small id="hd-sub"></small><h1 id="hd-name">Timbro</h1></div>
+    <span class="demo-tag" id="demo-tag" hidden>Demo</span>
+    <select class="cardsel" id="cardsel" aria-label="Card" hidden></select>
+  </header>
+
+  <section class="view" id="v-today" aria-labelledby="t-today"></section>
+  <section class="view" id="v-till" aria-labelledby="t-till" hidden></section>
+  <section class="view" id="v-people" aria-labelledby="t-people" hidden></section>
+  <section class="view" id="v-card" aria-labelledby="t-card" hidden></section>
+  <section class="view" id="v-more" aria-labelledby="t-more" hidden></section>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="Timbro">
+  <button role="tab" id="t-today" data-v="today" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="o.tToday"></span></button>
+  <button role="tab" id="t-people" data-v="people" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.7c2 .6 3.1 2.4 3.5 5.3"/></svg><span data-i18n="o.tPeople"></span></button>
+  <button role="tab" id="t-till" data-v="till" class="scan" aria-selected="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg></i><span data-i18n="o.tTill"></span></button>
+  <button role="tab" id="t-card" data-v="card" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/></svg><span data-i18n="o.tCard"></span></button>
+  <button role="tab" id="t-more" data-v="more" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span data-i18n="o.tMore"></span></button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t"></div>
+
+<script src="../assets/vendor/qrcode.js"></script>
+<script src="../assets/vendor/supabase.js"></script>
+<script src="../assets/js/config.js?v=20261120b"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/stamps.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/remote.js"></script>
+<script src="../assets/js/analytics.js"></script>
+<script>
+I18N.add({
+  en: {
+    'o.tToday': 'Today', 'o.tPeople': 'Customers', 'o.tTill': 'Till', 'o.tCard': 'Card', 'o.tMore': 'More',
+    'o.hello': 'Good morning', 'o.helloA': 'Good afternoon', 'o.helloE': 'Good evening',
+    'o.r7': '7 days', 'o.r30': '30 days', 'o.r90': '90 days', 'o.rAll': 'All',
+    'o.kMembers': 'Customers with your card', 'o.kNew': 'new', 'o.kVisits': 'Visits', 'o.kRewards': 'Rewards given', 'o.kReturning': 'Come back', 'o.kPer': 'Visits each',
+    'o.vsPrev': 'vs previous', 'o.cVisits': 'Visits', 'o.cDays': 'Busiest days', 'o.cHours': 'Busiest hours', 'o.cGrowth': 'Customers with the card',
+    'o.close': 'Close to a reward', 'o.closeN': 'One or two stamps to go: a good moment for a message.', 'o.lapsed': 'Haven\'t been back in 30 days', 'o.nobody': 'Nobody right now.', 'o.more': '{n} more',
+    'o.sample': 'Example data: your results appear after the first visits.', 'o.sampleDemo': 'Demo: example data.', 'o.showMine': 'Show mine', 'o.showEx': 'Show example',
+    'o.loading': 'Loading', 'o.loadErr': 'Can\'t load your data: {msg}', 'o.retry': 'Try again',
+    'o.scanT': 'Scan the customer\'s card', 'o.scanP': 'Point the camera at the QR code on their phone.', 'o.camOn': 'Open the camera', 'o.camBlocked': 'The camera is blocked. Allow it in the browser settings, or type the code.', 'o.code': 'Code', 'o.codePh': 'e.g. K7M2QX', 'o.find': 'Open',
+    'o.notFound': 'No card with code {code}.', 'o.offline': 'No connection. Try again in a moment.',
+    'o.tillLinkT': 'Use this phone at the till', 'o.tillLinkP': 'Link this phone to your place once, then scan cards and add stamps here.', 'o.tillLink': 'Link this phone', 'o.tillName': 'Name of this phone', 'o.tillNamePh': 'e.g. Owner\'s phone',
+    'o.add': 'Add a stamp', 'o.give': 'Give the reward: {reward}', 'o.undo': 'Remove one', 'o.next': 'Next customer', 'o.bday': 'Birthday gift: {reward}',
+    'o.tAdded': 'Stamp added: {have}/{need}', 'o.tFull': 'Card full: the reward is ready', 'o.tGiven': 'Reward given', 'o.tRemoved': 'Stamp removed', 'o.tDouble': 'Double stamps hour: two stamps', 'o.tFriend': 'Friend\'s first visit: a stamp for whoever invited them too', 'o.tGift': 'Birthday gift given',
+    'o.vT': 'Gift card', 'o.vBal': 'Balance', 'o.vAmt': 'Amount to take off (€)', 'o.vSpend': 'Take off', 'o.vDone': '{x} taken off', 'o.vExpired': 'This gift card has expired.',
+    'o.search': 'Search by name, email, phone or code', 'o.fAll': 'All', 'o.fReady': 'Reward ready', 'o.fClose': 'Close', 'o.fLapsed': 'Not back in 30 days', 'o.fNew': 'New this week',
+    'o.noPeopleT': 'No customers yet', 'o.noPeopleP': 'Put the QR poster by the till: customers scan it and save the card in their Wallet.', 'o.noPeopleB': 'Get the poster', 'o.noMatch': 'Nobody matches.',
+    'o.export': 'Export to Excel', 'o.exportPro': 'Export is in the Pro plan.', 'o.csvHead': 'Name;Email;Phone;Birthday;Offers;Code;Stamps;Rewards;Joined;Last visit', 'o.yes': 'yes', 'o.no': 'no',
+    'o.joined': 'Joined', 'o.last': 'Last visit', 'o.email': 'Email', 'o.phone': 'Phone', 'o.birth': 'Birthday', 'o.offers': 'Offers', 'o.offersYes': 'Agreed to receive offers', 'o.rewards': 'Rewards', 'o.history': 'History',
+    'o.hJoined': 'Joined', 'o.hStamp': '+{n} stamp', 'o.hUnstamp': '-{n} stamp', 'o.hRedeem': 'Reward', 'o.hBonus': '+{n} bonus', 'o.hGift': 'Birthday gift',
+    'o.cardT': 'Your card', 'o.cardP': 'Texts change straight away on every customer\'s card.', 'o.bizName': 'Name on the card', 'o.title': 'Card name', 'o.reward': 'Reward', 'o.stamps': 'Stamps for the reward', 'o.save': 'Save', 'o.saved': 'Saved', 'o.design': 'Change logo, colours and stamp',
+    'o.shareT': 'Get customers', 'o.shareP': 'Customers scan this QR to save your card.', 'o.copy': 'Copy link', 'o.dlQr': 'Download QR', 'o.poster': 'Print the poster', 'o.tryCard': 'Open the card as a customer',
+    'o.newsT': 'Message to all customers', 'o.newsP': 'It shows on their card and phone for 3 days. One a day.', 'o.newsPh': 'e.g. Fresh croissants from 8 today', 'o.send': 'Send', 'o.sent': 'Sent to your customers', 'o.daily': 'One message a day: try again tomorrow.', 'o.live': 'On the cards now: "{text}"',
+    'o.autoT': 'Automatic messages', 'o.mClose': 'Almost there', 'o.mCloseP': 'When one stamp is left', 'o.mReady': 'Reward ready', 'o.mReadyP': 'When the card is full', 'o.mRemind': 'We miss you', 'o.mRemindP': 'After {n} days away', 'o.mBirthday': 'Birthday gift', 'o.mBirthdayP': 'Their reward in their birthday week', 'o.mFriend': 'Bring a friend', 'o.mFriendP': 'A stamp for both on the friend\'s first visit', 'o.mEdit': 'Edit texts, double-stamp hours and more',
+    'o.planT': 'Plan', 'o.billTrial': 'Free trial until {date}', 'o.billActive': 'Active until {date}', 'o.billCanceling': 'Ends on {date}', 'o.billPastDue': 'Payment failed: update your card', 'o.billNone': 'No plan yet: {days} days free to start', 'o.billCanceled': 'Plan ended', 'o.billDemo': 'Demo: no payments', 'o.billChain': 'Chains plan: invoiced',
+    'o.manage': 'Manage payment', 'o.choose': 'Choose {plan}', 'o.perMonth': '/ month', 'o.vat': 'excl. VAT',
+    'o.staffT': 'Till phones', 'o.staffP': 'Staff scan cards with their own phone. Link one with this code.', 'o.addPhone': 'Link a staff phone', 'o.codeValid': 'Valid for 10 minutes. On their phone: open the QR, or Till and type the code.', 'o.remove': 'Remove', 'o.removeQ': 'Remove {name}? It won\'t add stamps any more.', 'o.noPhones': 'No phones linked yet.', 'o.lastUsed': 'used {ago}', 'o.notUsed': 'not used yet', 'o.thisPhone': 'this phone',
+    'o.giftT': 'Gift cards', 'o.giftOn': 'On sale', 'o.giftOff': 'Not on sale', 'o.giftSold': '{n} sold', 'o.giftSet': 'Set up gift cards',
+    'o.otherT': 'Other', 'o.dash': 'Full dashboard on the computer', 'o.lang': 'Language', 'o.install': 'Add to home screen', 'o.installP': 'In Safari: Share, then Add to Home Screen. In Chrome: menu, then Install app.', 'o.help': 'Help on WhatsApp', 'o.logout': 'Log out', 'o.logoutQ': 'Log out of Timbro on this phone?',
+    'o.newCard': 'New card', 'o.close2': 'Close'
+  },
+  it: {
+    'o.tToday': 'Oggi', 'o.tPeople': 'Clienti', 'o.tTill': 'Cassa', 'o.tCard': 'Carta', 'o.tMore': 'Altro',
+    'o.hello': 'Buongiorno', 'o.helloA': 'Buon pomeriggio', 'o.helloE': 'Buonasera',
+    'o.r7': '7 giorni', 'o.r30': '30 giorni', 'o.r90': '90 giorni', 'o.rAll': 'Tutto',
+    'o.kMembers': 'Clienti con la tua carta', 'o.kNew': 'nuovi', 'o.kVisits': 'Visite', 'o.kRewards': 'Premi dati', 'o.kReturning': 'Tornano', 'o.kPer': 'Visite a testa',
+    'o.vsPrev': 'rispetto a prima', 'o.cVisits': 'Visite', 'o.cDays': 'Giorni più pieni', 'o.cHours': 'Ore più piene', 'o.cGrowth': 'Clienti con la carta',
+    'o.close': 'Vicini al premio', 'o.closeN': 'Mancano uno o due timbri: il momento giusto per un messaggio.', 'o.lapsed': 'Non tornano da 30 giorni', 'o.nobody': 'Nessuno al momento.', 'o.more': 'altri {n}',
+    'o.sample': 'Dati di esempio: i tuoi risultati arrivano dopo le prime visite.', 'o.sampleDemo': 'Demo: dati di esempio.', 'o.showMine': 'Mostra i miei', 'o.showEx': 'Mostra esempio',
+    'o.loading': 'Caricamento', 'o.loadErr': 'Non riesco a caricare i dati: {msg}', 'o.retry': 'Riprova',
+    'o.scanT': 'Inquadra la carta del cliente', 'o.scanP': 'Punta la fotocamera sul QR nel suo telefono.', 'o.camOn': 'Apri la fotocamera', 'o.camBlocked': 'La fotocamera è bloccata. Permettila nelle impostazioni del browser, o scrivi il codice.', 'o.code': 'Codice', 'o.codePh': 'es. K7M2QX', 'o.find': 'Apri',
+    'o.notFound': 'Nessuna carta con il codice {code}.', 'o.offline': 'Niente connessione. Riprova tra un attimo.',
+    'o.tillLinkT': 'Usa questo telefono alla cassa', 'o.tillLinkP': 'Collega il telefono al locale una volta, poi qui inquadri le carte e metti i timbri.', 'o.tillLink': 'Collega questo telefono', 'o.tillName': 'Nome del telefono', 'o.tillNamePh': 'es. Telefono del titolare',
+    'o.add': 'Aggiungi un timbro', 'o.give': 'Dai il premio: {reward}', 'o.undo': 'Togline uno', 'o.next': 'Cliente successivo', 'o.bday': 'Regalo di compleanno: {reward}',
+    'o.tAdded': 'Timbro aggiunto: {have}/{need}', 'o.tFull': 'Carta piena: il premio è pronto', 'o.tGiven': 'Premio dato', 'o.tRemoved': 'Timbro tolto', 'o.tDouble': 'Ora dei timbri doppi: due timbri', 'o.tFriend': 'Prima visita di un amico: un timbro anche a chi l\'ha invitato', 'o.tGift': 'Regalo di compleanno dato',
+    'o.vT': 'Carta regalo', 'o.vBal': 'Saldo', 'o.vAmt': 'Importo da scalare (€)', 'o.vSpend': 'Scala', 'o.vDone': '{x} scalati', 'o.vExpired': 'Questa carta regalo è scaduta.',
+    'o.search': 'Cerca per nome, email, telefono o codice', 'o.fAll': 'Tutti', 'o.fReady': 'Premio pronto', 'o.fClose': 'Vicini', 'o.fLapsed': 'Non tornano da 30 giorni', 'o.fNew': 'Nuovi questa settimana',
+    'o.noPeopleT': 'Ancora nessun cliente', 'o.noPeopleP': 'Metti il poster con il QR vicino alla cassa: i clienti lo inquadrano e salvano la carta nel Wallet.', 'o.noPeopleB': 'Prendi il poster', 'o.noMatch': 'Nessun risultato.',
+    'o.export': 'Esporta in Excel', 'o.exportPro': 'L\'esportazione è nel piano Pro.', 'o.csvHead': 'Nome;Email;Telefono;Compleanno;Offerte;Codice;Timbri;Premi;Iscritto;Ultima visita', 'o.yes': 'sì', 'o.no': 'no',
+    'o.joined': 'Iscritto', 'o.last': 'Ultima visita', 'o.email': 'Email', 'o.phone': 'Telefono', 'o.birth': 'Compleanno', 'o.offers': 'Offerte', 'o.offersYes': 'Accetta di ricevere offerte', 'o.rewards': 'Premi', 'o.history': 'Storico',
+    'o.hJoined': 'Iscritto', 'o.hStamp': '+{n} timbro', 'o.hUnstamp': '-{n} timbro', 'o.hRedeem': 'Premio', 'o.hBonus': '+{n} bonus', 'o.hGift': 'Regalo di compleanno',
+    'o.cardT': 'La tua carta', 'o.cardP': 'I testi cambiano subito sulla carta di ogni cliente.', 'o.bizName': 'Nome sulla carta', 'o.title': 'Nome della carta', 'o.reward': 'Premio', 'o.stamps': 'Timbri per il premio', 'o.save': 'Salva', 'o.saved': 'Salvato', 'o.design': 'Cambia logo, colori e timbro',
+    'o.shareT': 'Trova clienti', 'o.shareP': 'I clienti inquadrano questo QR per salvare la carta.', 'o.copy': 'Copia il link', 'o.dlQr': 'Scarica il QR', 'o.poster': 'Stampa il poster', 'o.tryCard': 'Apri la carta come un cliente',
+    'o.newsT': 'Messaggio a tutti i clienti', 'o.newsP': 'Appare sulla carta e sul telefono per 3 giorni. Uno al giorno.', 'o.newsPh': 'es. Oggi cornetti caldi dalle 8', 'o.send': 'Invia', 'o.sent': 'Inviato ai tuoi clienti', 'o.daily': 'Un messaggio al giorno: riprova domani.', 'o.live': 'Ora sulle carte: "{text}"',
+    'o.autoT': 'Messaggi automatici', 'o.mClose': 'Ci sei quasi', 'o.mCloseP': 'Quando manca un timbro', 'o.mReady': 'Premio pronto', 'o.mReadyP': 'Quando la carta è piena', 'o.mRemind': 'Ci manchi', 'o.mRemindP': 'Dopo {n} giorni di assenza', 'o.mBirthday': 'Regalo di compleanno', 'o.mBirthdayP': 'Il premio nella settimana del compleanno', 'o.mFriend': 'Porta un amico', 'o.mFriendP': 'Un timbro a entrambi alla prima visita dell\'amico', 'o.mEdit': 'Modifica testi, ore dei timbri doppi e altro',
+    'o.planT': 'Piano', 'o.billTrial': 'Prova gratuita fino al {date}', 'o.billActive': 'Attivo fino al {date}', 'o.billCanceling': 'Termina il {date}', 'o.billPastDue': 'Pagamento non riuscito: aggiorna la carta', 'o.billNone': 'Nessun piano: {days} giorni gratis per iniziare', 'o.billCanceled': 'Piano terminato', 'o.billDemo': 'Demo: nessun pagamento', 'o.billChain': 'Piano Catene: con fattura',
+    'o.manage': 'Gestisci il pagamento', 'o.choose': 'Scegli {plan}', 'o.perMonth': '/ mese', 'o.vat': 'IVA esclusa',
+    'o.staffT': 'Telefoni della cassa', 'o.staffP': 'Lo staff inquadra le carte con il proprio telefono. Collegalo con questo codice.', 'o.addPhone': 'Collega un telefono dello staff', 'o.codeValid': 'Valido 10 minuti. Sul suo telefono: apri il QR, o Cassa e scrivi il codice.', 'o.remove': 'Togli', 'o.removeQ': 'Togliere {name}? Non potrà più mettere timbri.', 'o.noPhones': 'Nessun telefono collegato.', 'o.lastUsed': 'usato {ago}', 'o.notUsed': 'mai usato', 'o.thisPhone': 'questo telefono',
+    'o.giftT': 'Carte regalo', 'o.giftOn': 'In vendita', 'o.giftOff': 'Non in vendita', 'o.giftSold': '{n} vendute', 'o.giftSet': 'Imposta le carte regalo',
+    'o.otherT': 'Altro', 'o.dash': 'Pannello completo sul computer', 'o.lang': 'Lingua', 'o.install': 'Aggiungi alla schermata Home', 'o.installP': 'In Safari: Condividi, poi Aggiungi alla schermata Home. In Chrome: menu, poi Installa app.', 'o.help': 'Aiuto su WhatsApp', 'o.logout': 'Esci', 'o.logoutQ': 'Uscire da Timbro su questo telefono?',
+    'o.newCard': 'Nuova carta', 'o.close2': 'Chiudi'
+  },
+  pl: {
+    'o.tToday': 'Dziś', 'o.tPeople': 'Klienci', 'o.tTill': 'Kasa', 'o.tCard': 'Karta', 'o.tMore': 'Więcej',
+    'o.hello': 'Dzień dobry', 'o.helloA': 'Dzień dobry', 'o.helloE': 'Dobry wieczór',
+    'o.r7': '7 dni', 'o.r30': '30 dni', 'o.r90': '90 dni', 'o.rAll': 'Wszystko',
+    'o.kMembers': 'Klienci z Twoją kartą', 'o.kNew': 'nowych', 'o.kVisits': 'Wizyty', 'o.kRewards': 'Wydane nagrody', 'o.kReturning': 'Wracają', 'o.kPer': 'Wizyt na osobę',
+    'o.vsPrev': 'wobec poprzednich', 'o.cVisits': 'Wizyty', 'o.cDays': 'Najruchliwsze dni', 'o.cHours': 'Najruchliwsze godziny', 'o.cGrowth': 'Klienci z kartą',
+    'o.close': 'Blisko nagrody', 'o.closeN': 'Brakuje jednej lub dwóch pieczątek: dobry moment na wiadomość.', 'o.lapsed': 'Nie wrócili od 30 dni', 'o.nobody': 'Na razie nikt.', 'o.more': 'i {n} więcej',
+    'o.sample': 'Przykładowe dane: Twoje wyniki pojawią się po pierwszych wizytach.', 'o.sampleDemo': 'Demo: przykładowe dane.', 'o.showMine': 'Pokaż moje', 'o.showEx': 'Pokaż przykład',
+    'o.loading': 'Ładowanie', 'o.loadErr': 'Nie mogę wczytać danych: {msg}', 'o.retry': 'Spróbuj ponownie',
+    'o.scanT': 'Zeskanuj kartę klienta', 'o.scanP': 'Skieruj aparat na kod QR w jego telefonie.', 'o.camOn': 'Włącz aparat', 'o.camBlocked': 'Aparat jest zablokowany. Zezwól na niego w ustawieniach przeglądarki albo wpisz kod.', 'o.code': 'Kod', 'o.codePh': 'np. K7M2QX', 'o.find': 'Otwórz',
+    'o.notFound': 'Nie ma karty z kodem {code}.', 'o.offline': 'Brak połączenia. Spróbuj za chwilę.',
+    'o.tillLinkT': 'Używaj tego telefonu przy kasie', 'o.tillLinkP': 'Połącz telefon z lokalem raz, a potem skanuj tu karty i dodawaj pieczątki.', 'o.tillLink': 'Połącz ten telefon', 'o.tillName': 'Nazwa telefonu', 'o.tillNamePh': 'np. Telefon właściciela',
+    'o.add': 'Dodaj pieczątkę', 'o.give': 'Wydaj nagrodę: {reward}', 'o.undo': 'Odejmij jedną', 'o.next': 'Następny klient', 'o.bday': 'Prezent urodzinowy: {reward}',
+    'o.tAdded': 'Pieczątka dodana: {have}/{need}', 'o.tFull': 'Karta pełna: nagroda czeka', 'o.tGiven': 'Nagroda wydana', 'o.tRemoved': 'Pieczątka odjęta', 'o.tDouble': 'Godzina podwójnych pieczątek: dwie pieczątki', 'o.tFriend': 'Pierwsza wizyta znajomego: pieczątka także dla zapraszającego', 'o.tGift': 'Prezent urodzinowy wydany',
+    'o.vT': 'Karta podarunkowa', 'o.vBal': 'Saldo', 'o.vAmt': 'Kwota do odjęcia (€)', 'o.vSpend': 'Odejmij', 'o.vDone': 'Odjęto {x}', 'o.vExpired': 'Ta karta podarunkowa wygasła.',
+    'o.search': 'Szukaj po imieniu, e-mailu, telefonie lub kodzie', 'o.fAll': 'Wszyscy', 'o.fReady': 'Nagroda czeka', 'o.fClose': 'Blisko', 'o.fLapsed': 'Nie wrócili od 30 dni', 'o.fNew': 'Nowi w tym tygodniu',
+    'o.noPeopleT': 'Jeszcze nie ma klientów', 'o.noPeopleP': 'Postaw plakat z kodem QR przy kasie: klienci go skanują i zapisują kartę w Wallet.', 'o.noPeopleB': 'Pobierz plakat', 'o.noMatch': 'Nikt nie pasuje.',
+    'o.export': 'Eksportuj do Excela', 'o.exportPro': 'Eksport jest w planie Pro.', 'o.csvHead': 'Imię;E-mail;Telefon;Urodziny;Oferty;Kod;Pieczątki;Nagrody;Dołączył;Ostatnia wizyta', 'o.yes': 'tak', 'o.no': 'nie',
+    'o.joined': 'Dołączył', 'o.last': 'Ostatnia wizyta', 'o.email': 'E-mail', 'o.phone': 'Telefon', 'o.birth': 'Urodziny', 'o.offers': 'Oferty', 'o.offersYes': 'Zgoda na oferty', 'o.rewards': 'Nagrody', 'o.history': 'Historia',
+    'o.hJoined': 'Dołączył', 'o.hStamp': '+{n} pieczątka', 'o.hUnstamp': '-{n} pieczątka', 'o.hRedeem': 'Nagroda', 'o.hBonus': '+{n} bonus', 'o.hGift': 'Prezent urodzinowy',
+    'o.cardT': 'Twoja karta', 'o.cardP': 'Teksty zmieniają się od razu na karcie każdego klienta.', 'o.bizName': 'Nazwa na karcie', 'o.title': 'Nazwa karty', 'o.reward': 'Nagroda', 'o.stamps': 'Pieczątki do nagrody', 'o.save': 'Zapisz', 'o.saved': 'Zapisano', 'o.design': 'Zmień logo, kolory i pieczątkę',
+    'o.shareT': 'Zdobywaj klientów', 'o.shareP': 'Klienci skanują ten kod QR, żeby zapisać Twoją kartę.', 'o.copy': 'Kopiuj link', 'o.dlQr': 'Pobierz QR', 'o.poster': 'Drukuj plakat', 'o.tryCard': 'Otwórz kartę jako klient',
+    'o.newsT': 'Wiadomość do wszystkich klientów', 'o.newsP': 'Widać ją na karcie i w telefonie przez 3 dni. Jedna dziennie.', 'o.newsPh': 'np. Dziś świeże rogaliki od 8', 'o.send': 'Wyślij', 'o.sent': 'Wysłano do klientów', 'o.daily': 'Jedna wiadomość dziennie: spróbuj jutro.', 'o.live': 'Teraz na kartach: „{text}”',
+    'o.autoT': 'Wiadomości automatyczne', 'o.mClose': 'Już blisko', 'o.mCloseP': 'Gdy brakuje jednej pieczątki', 'o.mReady': 'Nagroda czeka', 'o.mReadyP': 'Gdy karta jest pełna', 'o.mRemind': 'Tęsknimy', 'o.mRemindP': 'Po {n} dniach nieobecności', 'o.mBirthday': 'Prezent urodzinowy', 'o.mBirthdayP': 'Nagroda w tygodniu urodzin', 'o.mFriend': 'Przyprowadź znajomego', 'o.mFriendP': 'Pieczątka dla obu przy pierwszej wizycie znajomego', 'o.mEdit': 'Edytuj teksty, godziny podwójnych pieczątek i więcej',
+    'o.planT': 'Plan', 'o.billTrial': 'Okres próbny do {date}', 'o.billActive': 'Aktywny do {date}', 'o.billCanceling': 'Kończy się {date}', 'o.billPastDue': 'Płatność nie przeszła: zaktualizuj kartę', 'o.billNone': 'Brak planu: {days} dni za darmo na start', 'o.billCanceled': 'Plan zakończony', 'o.billDemo': 'Demo: bez płatności', 'o.billChain': 'Plan Sieci: na fakturę',
+    'o.manage': 'Zarządzaj płatnością', 'o.choose': 'Wybierz {plan}', 'o.perMonth': '/ miesiąc', 'o.vat': 'netto',
+    'o.staffT': 'Telefony przy kasie', 'o.staffP': 'Obsługa skanuje karty własnym telefonem. Połącz go tym kodem.', 'o.addPhone': 'Połącz telefon obsługi', 'o.codeValid': 'Ważny 10 minut. Na jego telefonie: otwórz kod QR albo Kasę i wpisz kod.', 'o.remove': 'Usuń', 'o.removeQ': 'Usunąć {name}? Nie będzie już dodawać pieczątek.', 'o.noPhones': 'Brak połączonych telefonów.', 'o.lastUsed': 'używany {ago}', 'o.notUsed': 'jeszcze nieużywany', 'o.thisPhone': 'ten telefon',
+    'o.giftT': 'Karty podarunkowe', 'o.giftOn': 'W sprzedaży', 'o.giftOff': 'Nie w sprzedaży', 'o.giftSold': 'Sprzedane: {n}', 'o.giftSet': 'Ustaw karty podarunkowe',
+    'o.otherT': 'Inne', 'o.dash': 'Pełny panel na komputerze', 'o.lang': 'Język', 'o.install': 'Dodaj do ekranu głównego', 'o.installP': 'W Safari: Udostępnij, potem Do ekranu początkowego. W Chrome: menu, potem Zainstaluj aplikację.', 'o.help': 'Pomoc na WhatsAppie', 'o.logout': 'Wyloguj się', 'o.logoutQ': 'Wylogować się z Timbro na tym telefonie?',
+    'o.newCard': 'Nowa karta', 'o.close2': 'Zamknij'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const t = (k, v) => I18N.t(k, v);
+  const esc = UI.esc;
+  const DAY = 864e5;
+  const KEY_CARD = 'timbro:owner:card', KEY_VIEW = 'timbro:owner:view';
+  const store = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const ICON = {
+    chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+    cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg>'
+  };
+
+  // ---------- state ----------
+  let current = null, devices = [], billing = null, profile = {}, days = 30, useExample = false, filter = 'all', query = '';
+  const connected = () => Store.remote && !Remote.demo;
+  const fmt = n => Math.round(n).toLocaleString(I18N.locale());
+  const pct = n => Math.round(n * 100) + '%';
+  const date = (ts, long) => new Date(ts).toLocaleDateString(I18N.locale(), long ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short' });
+  const planOf = c => CONFIG.plans.find(p => p.id === (c && c.plan)) || CONFIG.plans[0];
+  const reward = c => (I18N.lang === 'en' && c.rewardEn) || c.reward;
+  const initials = n => (n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const customers = () => current ? Store.listCustomers(current.id) : [];
+  // Demo: only The Coffee and cards made in this browser (the other example cards are proposals, not for show).
+  const CONCEPTS = ['orsonero', 'sowa', 'sisu', 'parzymy', 'younique', 'cafezal', 'velvet'];
+  const cardList = () => Store.listCards().filter(c => connected() || !CONCEPTS.includes(c.id));
+  // Demo: a few customers so the till and the list can be tried straight away.
+  function seedDemo(card) {
+    if (Store.listCustomers(card.id).length) return;
+    [['Giulia R.', 7], ['Marco', 9], ['Sara B.', 3], ['Luca', 10], ['Anna K.', 1], ['Davide', 5], ['Chiara', 8], ['Tomek', 2]].forEach(([name, n]) => {
+      try { const c = Store.join(card.id, { name }); for (let i = 0; i < n; i++) Store.stamp(c.id, 1); } catch (e) {}
+    });
+  }
+
+  // ---------- views ----------
+  const VIEWS = ['today', 'people', 'till', 'card', 'more'];
+  let view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : (store(KEY_VIEW) || 'today');
+  const RENDER = { today: renderToday, people: renderPeople, till: renderTill, card: renderCard, more: renderMore };
+  function show(v, opts = {}) {
+    if (v !== 'till') stopCamera();
+    view = v; keep(KEY_VIEW, v);
+    document.querySelectorAll('.tabs [role=tab]').forEach(b => { const on = b.dataset.v === v; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+    VIEWS.forEach(x => { const el = $('v-' + x); el.hidden = x !== v; });
+    const el = $('v-' + v);
+    if (!opts.keep) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+    RENDER[v]();
+    history.replaceState(null, '', location.pathname + location.search + '#' + v);
+    if (!opts.keep) window.scrollTo(0, 0);
+  }
+  document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) show(b.dataset.v); });
+  document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { closeSheet(); show(g.dataset.go); } });
+
+  function header() {
+    const h = new Date().getHours();
+    $('hd-sub').textContent = t(h < 12 ? 'o.hello' : h < 18 ? 'o.helloA' : 'o.helloE');
+    $('hd-name').textContent = current ? current.business : 'Timbro';
+    const cards = cardList();
+    $('cardsel').hidden = cards.length < 2;
+    $('cardsel').innerHTML = cards.map(c => `<option value="${esc(c.id)}"${current && c.id === current.id ? ' selected' : ''}>${esc((I18N.lang === 'en' && c.titleEn) || c.title)}</option>`).join('');
+    $('demo-tag').hidden = connected();
+  }
+  $('cardsel').addEventListener('change', e => { current = Store.getCard(e.target.value); keep(KEY_CARD, current.id); header(); show(view); });
+
+  // ---------- Today ----------
+  function delta(now, prev, show) {
+    if (!show) return '';
+    if (!prev && !now) return `<span class="d flat">0 ${t('o.vsPrev')}</span>`;
+    const d = prev ? (now - prev) / prev : 1;
+    const cls = Math.abs(d) < .02 ? 'flat' : d > 0 ? 'up' : 'down';
+    return `<span class="d ${cls}">${d > 0 ? '+' : ''}${Math.round(d * 100)}% ${t('o.vsPrev')}</span>`;
+  }
+  function renderToday() {
+    const v = $('v-today');
+    if (!current) { v.innerHTML = ''; return; }
+    const real = customers();
+    const demo = !connected();
+    const ex = demo || useExample || real.length < 3;
+    const list = ex ? ANALYTICS.sample(current) : real;
+    const r = ANALYTICS.compute(current, list, { days });
+    const hasBefore = days > 0 && list.some(c => (c.joinedAt || 0) < r.from);
+    const range = `<div class="seg" role="group" aria-label="Period">${[[7, 'o.r7'], [30, 'o.r30'], [90, 'o.r90'], [0, 'o.rAll']].map(([d, k]) => `<button type="button" data-days="${d}" aria-pressed="${d === days}">${t(k)}</button>`).join('')}</div>`;
+    const people = (arr, empty) => arr.length ? `<ul class="list">${arr.slice(0, 4).map(c => personRow(c)).join('')}</ul>${arr.length > 4 ? `<p class="note">${t('o.more', { n: arr.length - 4 })}</p>` : ''}` : `<p class="note">${empty}</p>`;
+    v.innerHTML = `
+      ${ex ? `<div class="sample"><span>${t(demo ? 'o.sampleDemo' : 'o.sample')}</span>${!demo && real.length >= 3 ? `<button type="button" id="ex-off">${t('o.showMine')}</button>` : ''}</div>`
+        : `${real.length >= 3 ? '' : ''}`}
+      <div style="margin-bottom:12px">${range}</div>
+      <div class="kpis">
+        <div class="kpi hero"><span class="lab">${t('o.kMembers')}</span><span class="val" data-k="m"></span><span class="d"><b>+${fmt(r.newMembers)}</b> ${t('o.kNew')}</span></div>
+        <div class="kpi"><span class="lab">${t('o.kVisits')}</span><span class="val" data-k="v"></span>${delta(r.visits, r.prevVisits, hasBefore)}</div>
+        <div class="kpi"><span class="lab">${t('o.kRewards')}</span><span class="val" data-k="r"></span>${delta(r.rewards, r.prevRewards, hasBefore)}</div>
+        <div class="kpi"><span class="lab">${t('o.kReturning')}</span><span class="val" data-k="ret"></span></div>
+        <div class="kpi"><span class="lab">${t('o.kPer')}</span><span class="val" data-k="per"></span></div>
+      </div>
+      <h2>${t('o.cVisits')}</h2><div class="box"><div class="chart" id="ch-visits"></div></div>
+      <h2>${t('o.cHours')}</h2><div class="box"><div class="chart" id="ch-hours"></div></div>
+      <h2>${t('o.cDays')}</h2><div class="box"><div class="chart" id="ch-days"></div></div>
+      <h2>${t('o.close')}</h2><p class="note" style="margin:-4px 0 10px">${t('o.closeN')}</p>${people(r.close, t('o.nobody'))}
+      <h2>${t('o.lapsed')}</h2>${people(r.lapsed, t('o.nobody'))}
+      ${!demo && !ex && real.length >= 3 ? `<p class="note" style="text-align:center;margin-top:20px"><button type="button" class="link" id="ex-on">${t('o.showEx')}</button></p>` : ''}`;
+    const q = s => v.querySelector(s);
+    ANALYTICS.countUp(q('[data-k=m]'), r.members, fmt);
+    ANALYTICS.countUp(q('[data-k=v]'), r.visits, fmt);
+    ANALYTICS.countUp(q('[data-k=r]'), r.rewards, fmt);
+    q('[data-k=ret]').textContent = pct(r.returningRate);
+    q('[data-k=per]').textContent = r.perVisitor.toLocaleString(I18N.locale(), { maximumFractionDigits: 1 });
+    const dlab = p => r.bucket === 'month' ? new Date(p.t).toLocaleDateString(I18N.locale(), { month: 'short' }) : date(p.t);
+    ANALYTICS.columns($('ch-visits'), r.visitSeries.map(p => ({ v: p.v, label: dlab(p), title: dlab(p) })), { label: t('o.cVisits'), fmt, height: 170 });
+    const open = r.hours.map((x, h) => ({ v: x, h })).filter((x, i, a) => a.slice(0, i + 1).some(y => y.v) && a.slice(i).some(y => y.v));
+    ANALYTICS.columns($('ch-hours'), (open.length ? open : [{ v: 0, h: 9 }]).map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: t('o.cHours'), fmt, height: 150 });
+    const wd = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2024, 0, i + 1)));
+    ANALYTICS.columns($('ch-days'), r.weekday.map((x, i) => ({ v: x, label: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'narrow', timeZone: 'UTC' }), title: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'long', timeZone: 'UTC' }) })), { label: t('o.cDays'), fmt, height: 150 });
+    v.querySelectorAll('[data-days]').forEach(b => b.addEventListener('click', () => { days = +b.dataset.days; renderToday(); }));
+    const on = $('ex-on'), off = $('ex-off');
+    if (on) on.addEventListener('click', () => { useExample = true; renderToday(); });
+    if (off) off.addEventListener('click', () => { useExample = false; renderToday(); });
+    v.querySelectorAll('[data-person]').forEach(b => b.addEventListener('click', () => { const c = list.find(x => x.id === b.dataset.person); if (c) personSheet(c, ex); }));
+  }
+
+  // ---------- Customers ----------
+  function personRow(c) {
+    const need = current.stampsNeeded || 10;
+    const right = c.stamps >= need ? `<span class="ready">${esc(t('o.fReady'))}</span>` : `<span class="prog">${c.stamps}/${need}<i style="--w:${Math.round(c.stamps / need * 100)}%"></i></span>`;
+    return `<li><button type="button" class="row" data-person="${esc(c.id)}"><span class="av">${esc(initials(c.name))}</span><span><b>${esc(c.name || c.id)}</b><small>${esc(UI.timeAgo(c.lastVisit || c.joinedAt))} · ${esc(c.id)}</small></span>${right}</button></li>`;
+  }
+  const FILTERS = {
+    all: () => true,
+    ready: c => c.stamps >= (current.stampsNeeded || 10),
+    close: c => c.stamps > 0 && c.stamps < current.stampsNeeded && c.stamps >= current.stampsNeeded - 2,
+    lapsed: c => Date.now() - (c.lastVisit || c.joinedAt || 0) > 30 * DAY,
+    new: c => Date.now() - (c.joinedAt || 0) < 7 * DAY
+  };
+  const canExport = () => !connected() || ['pro', 'chain', 'plus'].includes(planOf(current).id);
+  function renderPeople(keepFocus) {
+    const v = $('v-people');
+    if (!current) { v.innerHTML = ''; return; }
+    const all = customers();
+    if (!all.length) {
+      v.innerHTML = `<div class="empty"><h3>${t('o.noPeopleT')}</h3><p>${t('o.noPeopleP')}</p><button class="btn pop" type="button" data-go="card">${t('o.noPeopleB')}</button></div>`;
+      return;
+    }
+    const q = query.trim().toLowerCase();
+    const list = all.filter(FILTERS[filter]).filter(c => !q || [c.name, c.email, c.phone, c.id].some(x => (x || '').toLowerCase().includes(q)));
+    const head = keepFocus && $('p-search');
+    if (!head) {
+      v.innerHTML = `<div class="search">${ICON.search}<input id="p-search" type="search" autocomplete="off" placeholder="${esc(t('o.search'))}" aria-label="${esc(t('o.search'))}" value="${esc(query)}"></div>
+        <div class="chips" role="group">${[['all', 'o.fAll'], ['ready', 'o.fReady'], ['close', 'o.fClose'], ['new', 'o.fNew'], ['lapsed', 'o.fLapsed']].map(([k, l]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${k === filter}">${t(l)} <span class="muted">${all.filter(FILTERS[k]).length}</span></button>`).join('')}</div>
+        <div id="p-list"></div>
+        <p class="note" style="text-align:center;margin-top:18px"><button type="button" class="btn line small" id="p-export"${canExport() ? '' : ' disabled'}>${t('o.export')}</button>${canExport() ? '' : `<br><span>${t('o.exportPro')}</span>`}</p>`;
+      $('p-search').addEventListener('input', e => { query = e.target.value; renderPeople(true); });
+      v.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; v.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderPeople(true); }));
+      $('p-export').addEventListener('click', exportCsv);
+    }
+    $('p-list').innerHTML = list.length ? `<ul class="list">${list.slice(0, 300).map(personRow).join('')}</ul>${list.length > 300 ? `<p class="note">${t('o.more', { n: list.length - 300 })}</p>` : ''}` : `<div class="empty"><p style="margin:0">${t('o.noMatch')}</p></div>`;
+    $('p-list').querySelectorAll('[data-person]').forEach(b => b.addEventListener('click', () => personSheet(Store.getCustomer(b.dataset.person) || all.find(x => x.id === b.dataset.person))));
+  }
+  function exportCsv() {
+    if (!canExport()) return;
+    const cell = v => { const x = String(v ?? ''); return /[";\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };
+    const day = ts => ts ? new Date(ts).toISOString().slice(0, 10) : '';
+    const rows = [t('o.csvHead')].concat(customers().map(c => [c.name, c.email, c.phone, c.birthDate || '', c.marketing ? t('o.yes') : t('o.no'), c.id, c.stamps, c.redeemed, day(c.joinedAt), day(c.lastVisit)].map(cell).join(';')));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = `${current.business.replace(/\W+/g, '-').toLowerCase()}-${day(Date.now())}.csv`;
+    a.click();
+  }
+  function personSheet(c, example) {
+    if (!c) return;
+    const need = current.stampsNeeded || 10;
+    const H = { joined: () => t('o.hJoined'), stamp: h => t('o.hStamp', { n: h.n || 1 }), unstamp: h => t('o.hUnstamp', { n: h.n || 1 }), redeem: () => t('o.hRedeem'), bonus: h => t('o.hBonus', { n: h.n || 1 }), gift: () => t('o.hGift') };
+    const hist = (c.history || []).slice().reverse().slice(0, 30);
+    openSheet(`<h3 id="sheet-t">${esc(c.name || c.id)}</h3><p class="sub">${esc(c.id)} · ${c.stamps}/${need}</p>
+      <div class="passbox"><div class="fit" id="sh-pass">${UI.renderPass(current, c, { compact: true })}</div></div>
+      <dl class="kv">
+        ${c.email ? `<dt>${t('o.email')}</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd>` : ''}
+        ${c.phone ? `<dt>${t('o.phone')}</dt><dd><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></dd>` : ''}
+        ${c.birthDate ? `<dt>${t('o.birth')}</dt><dd>${esc(new Date(c.birthDate + 'T12:00:00').toLocaleDateString(I18N.locale(), { day: 'numeric', month: 'long' }))}</dd>` : ''}
+        <dt>${t('o.joined')}</dt><dd>${esc(date(c.joinedAt || Date.now(), true))}</dd>
+        <dt>${t('o.last')}</dt><dd>${esc(UI.timeAgo(c.lastVisit || c.joinedAt))}</dd>
+        <dt>${t('o.rewards')}</dt><dd>${c.redeemed || 0}</dd>
+        ${c.marketing ? `<dt>${t('o.offers')}</dt><dd>${t('o.offersYes')}</dd>` : ''}
+      </dl>
+      ${example ? '' : `<button class="btn pop block" type="button" id="sh-till">${t('o.add')}</button>`}
+      ${hist.length ? `<h2>${t('o.history')}</h2><ul class="hist">${hist.map(h => `<li><span>${esc((H[h.type] || (() => h.type))(h))}</span><span>${esc(date(h.t))} ${new Date(h.t).toLocaleTimeString(I18N.locale(), { hour: '2-digit', minute: '2-digit' })}</span></li>`).join('')}</ul>` : ''}`);
+    fitIn($('sh-pass'));
+    const b = $('sh-till'); if (b) b.addEventListener('click', () => { closeSheet(); show('till'); openCode(c.id); });
+  }
+
+  // ---------- sheet ----------
+  let lastFocus = null;
+  function openSheet(html) {
+    lastFocus = document.activeElement;
+    const s = $('sheet');
+    s.innerHTML = `<div class="grab" aria-hidden="true"></div><button class="x" type="button" aria-label="${esc(t('o.close2'))}" data-close>${ICON.x}</button>${html}`;
+    s.scrollTop = 0;
+    requestAnimationFrame(() => { $('scrim').classList.add('on'); s.classList.add('on'); });
+    s.querySelector('[data-close]').addEventListener('click', closeSheet);
+    setTimeout(() => { const f = s.querySelector('input,button.btn'); (f || s.querySelector('[data-close]')).focus({ preventScroll: true }); }, 60);
+  }
+  function closeSheet() {
+    if (!$('sheet').classList.contains('on')) return;
+    $('scrim').classList.remove('on'); $('sheet').classList.remove('on');
+    $('sheet').style.transform = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  $('scrim').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+  // Drag down to close: follows the finger, a quick flick is enough.
+  (function () {
+    const s = $('sheet'); let y0 = 0, dy = 0, t0 = 0, dragging = false;
+    s.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' || s.scrollTop > 0 || e.target.closest('input,textarea,select,button,a,.chart')) return;
+      dragging = true; y0 = e.clientY; dy = 0; t0 = Date.now(); s.style.transition = 'none';
+    });
+    s.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      dy = e.clientY - y0;
+      s.style.transform = `translateY(${dy > 0 ? dy : dy / 6}px)`;
+    });
+    const end = () => {
+      if (!dragging) return; dragging = false; s.style.transition = '';
+      const v = dy / Math.max(1, Date.now() - t0);
+      if (dy > 120 || v > 0.5) closeSheet(); else s.style.transform = '';
+    };
+    s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end);
+  })();
+
+  function fitIn(box) {
+    const p = box && box.querySelector('.pass'); if (!p) return;
+    const k = Math.min(1, box.clientWidth / 340);
+    p.style.transform = `scale(${k})`; box.style.height = (p.offsetHeight * k) + 'px';
+  }
+
+  // ---------- Till ----------
+  let tillState = null, voucher = null, stream = null, scanning = false, busy = false, detector = null;
+  const api = connected() ? {
+    lookup: code => Remote.lookup(code), stamp: (code, d) => Remote.stamp(code, d), redeem: code => Remote.redeem(code), gift: code => Remote.gift(code)
+  } : {
+    lookup: async code => { const c = Store.getCustomer(code); return c ? { customer: c, card: Store.getCard(c.cardId) } : null; },
+    stamp: async (code, d) => { const { extra } = Store.stamp(code, d); return { ...await api.lookup(code), extra }; },
+    redeem: async code => { Store.redeem(code); return api.lookup(code); },
+    gift: async code => { Store.gift(code); return api.lookup(code); }
+  };
+  function renderTill() {
+    const v = $('v-till');
+    if (connected() && !Remote.device()) {
+      v.innerHTML = `<div class="box" style="padding:22px"><h2 style="margin:0 0 6px;font-size:20px">${t('o.tillLinkT')}</h2><p class="note" style="margin:0 0 18px">${t('o.tillLinkP')}</p>
+        <form id="link-form"><label class="fld"><span>${t('o.tillName')}</span><input name="name" maxlength="40" value="${esc(profile.name ? profile.name.split(' ')[0] : '')}" placeholder="${esc(t('o.tillNamePh'))}"></label>
+        <button class="btn pop block" type="submit">${t('o.tillLink')}</button><p class="err" id="link-err" role="alert"></p></form></div>`;
+      $('link-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const btn = e.target.querySelector('button'); btn.disabled = true;
+        try {
+          const r = await Remote.linkCode();
+          await Remote.linkDevice(r.code, e.target.name.value.trim() || t('o.tillNamePh').replace(/^\S+\s/, ''));
+          refresh(); renderTill();
+        } catch (err) { $('link-err').textContent = err.message; btn.disabled = false; }
+      });
+      return;
+    }
+    if (voucher) return drawVoucher();
+    if (tillState) return drawStamp();
+    v.innerHTML = `<div class="cam" id="cam"><div class="start" id="cam-start">${ICON.cam}<b>${t('o.scanT')}</b><span class="muted" style="color:#C9C9CD">${t('o.scanP')}</span><button class="btn white" type="button" id="cam-on">${t('o.camOn')}</button></div></div>
+      <form class="codeform" id="code-form" autocomplete="off"><input name="code" maxlength="12" autocapitalize="characters" spellcheck="false" placeholder="${esc(t('o.codePh'))}" aria-label="${esc(t('o.code'))}"><button class="btn pop" type="submit">${t('o.find')}</button></form>
+      <p class="err" id="till-err" role="alert"></p>`;
+    $('cam-on').addEventListener('click', startCamera);
+    $('code-form').addEventListener('submit', e => { e.preventDefault(); openCode(e.target.code.value); });
+  }
+  const fail = err => { const m = navigator.onLine === false ? t('o.offline') : err.message; const el = $('till-err'); if (el) el.textContent = m; UI.toast(m); };
+  async function openCode(raw) {
+    const code = String(raw || '').trim().toUpperCase().replace(/^.*[?&]c(?:ode)?=([A-Z0-9]+).*$/i, '$1');
+    if (!code) return false;
+    if (/^G[A-Z0-9]{9}$/.test(code) && connected()) {
+      try { const v = await Remote.voucher(code); if (!v) { $('till-err').textContent = t('o.notFound', { code }); return false; } stopCamera(); voucher = v; drawVoucher(); return true; }
+      catch (err) { fail(err); return false; }
+    }
+    let r;
+    try { r = await api.lookup(code); } catch (err) { if (/not linked/i.test(err.message)) { Remote.unlinkDevice(); renderTill(); return false; } fail(err); return false; }
+    if (!r) { const el = $('till-err'); if (el) el.textContent = t('o.notFound', { code }); return false; }
+    stopCamera(); tillState = r; drawStamp(); return true;
+  }
+  function drawStamp(pop) {
+    const { customer: c, card } = tillState, v = $('v-till');
+    const full = c.stamps >= card.stampsNeeded;
+    const bday = UI.messagesOf(card).birthday.on && c.birthday;
+    v.innerHTML = `<div class="box"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h2 style="margin:0;font-size:22px">${esc(c.name)}</h2><span class="muted">${esc(c.id)}</span></div>
+      <div class="passbox" style="margin-top:12px"><div class="fit" id="till-pass">${UI.renderPass(card, c, { pop, compact: true })}</div></div>
+      <div class="acts">
+        ${bday ? `<button class="btn line block" type="button" id="till-gift">${esc(t('o.bday', { reward: reward(card) }))}</button>` : ''}
+        <button class="btn pop block big" type="button" id="till-main">${esc(full ? t('o.give', { reward: reward(card) }) : t('o.add'))}</button>
+        <div class="two"><button class="btn line block" type="button" id="till-undo"${c.stamps ? '' : ' disabled'}>${t('o.undo')}</button><button class="btn line block" type="button" id="till-next">${t('o.next')}</button></div>
+      </div></div>`;
+    fitIn($('till-pass'));
+    $('till-main').addEventListener('click', () => act(async () => {
+      const code = c.id;
+      if (full) { tillState = await api.redeem(code); drawStamp(); UI.toast(t('o.tGiven')); return; }
+      tillState = await api.stamp(code, 1);
+      const { customer: n, card: k, extra = {} } = tillState;
+      drawStamp(n.stamps - 1);
+      navigator.vibrate && navigator.vibrate(extra.double || extra.friend ? [30, 60, 30] : 30);
+      UI.toast(n.stamps >= k.stampsNeeded ? t('o.tFull') : extra.friend ? t('o.tFriend') : extra.double ? t('o.tDouble') : t('o.tAdded', { have: n.stamps, need: k.stampsNeeded }));
+    }));
+    $('till-undo').addEventListener('click', () => act(async () => { tillState = await api.stamp(c.id, -1); drawStamp(); UI.toast(t('o.tRemoved')); }));
+    const g = $('till-gift'); if (g) g.addEventListener('click', () => act(async () => { tillState = await api.gift(c.id); drawStamp(); UI.toast(t('o.tGift')); }));
+    $('till-next').addEventListener('click', () => { tillState = null; renderTill(); const i = document.querySelector('#code-form input'); if (i && matchMedia('(pointer:fine)').matches) i.focus(); });
+  }
+  async function act(fn) {
+    if (busy) return; busy = true;
+    document.querySelectorAll('#v-till .acts button').forEach(b => b.disabled = true);
+    try { await fn(); refreshSoon(); } catch (err) { fail(err); if (tillState) drawStamp(); } finally { busy = false; }
+  }
+  const eur = c => (c / 100).toLocaleString(I18N.locale(), { style: 'currency', currency: 'EUR' });
+  function drawVoucher() {
+    const v = $('v-till');
+    v.innerHTML = `<div class="box" style="padding:22px"><small class="muted">${t('o.vT')}${voucher.recipient ? ' · ' + esc(voucher.recipient) : ''}</small>
+      <div style="font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;margin:6px 0 2px">${eur(voucher.balance)}</div><p class="note" style="margin-top:0">${t('o.vBal')}</p>
+      ${voucher.expired ? `<p class="err">${t('o.vExpired')}</p>` : voucher.balance ? `<form id="v-form" style="margin-top:14px"><label class="fld"><span>${t('o.vAmt')}</span><input name="eur" inputmode="decimal" required></label><button class="btn pop block" type="submit">${t('o.vSpend')}</button></form>` : ''}
+      <p class="err" id="till-err" role="alert"></p>
+      <button class="btn line block" type="button" id="v-next" style="margin-top:8px">${t('o.next')}</button></div>`;
+    const f = $('v-form');
+    if (f) f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const cents = Math.round(parseFloat(String(f.eur.value).replace(',', '.')) * 100);
+      if (!(cents > 0)) return;
+      try { voucher = await Remote.voucherSpend(voucher.code, cents); navigator.vibrate && navigator.vibrate(40); UI.toast(t('o.vDone', { x: eur(cents) })); drawVoucher(); } catch (err) { $('till-err').textContent = err.message; }
+    });
+    $('v-next').addEventListener('click', () => { voucher = null; renderTill(); });
+  }
+  async function startCamera() {
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); }
+    catch (e) { $('till-err').textContent = t('o.camBlocked'); return; }
+    const cam = $('cam'); if (!cam) { stopCamera(); return; }
+    $('cam-start').hidden = true;
+    const video = document.createElement('video'); video.setAttribute('playsinline', ''); video.muted = true; video.srcObject = stream;
+    const frame = document.createElement('div'); frame.className = 'frame';
+    cam.append(video, frame);
+    await video.play();
+    if (!detector && 'BarcodeDetector' in window) { try { detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = null; } }
+    if (!detector && !window.jsQR) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../assets/vendor/jsQR.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+    scanning = true;
+    const tick = async () => {
+      if (!scanning) return;
+      if (video.readyState >= 2) {
+        let text = null;
+        if (detector) { const r = await detector.detect(video).catch(() => []); text = r[0] && r[0].rawValue; }
+        else { canvas.width = video.videoWidth; canvas.height = video.videoHeight; ctx.drawImage(video, 0, 0); const r = jsQR(ctx.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height); text = r && r.data; }
+        if (text && !busy) { busy = true; const ok = await openCode(text); busy = false; if (ok) { navigator.vibrate && navigator.vibrate(40); return; } }
+      }
+      requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  function stopCamera() {
+    scanning = false;
+    if (stream) stream.getTracks().forEach(tr => tr.stop());
+    stream = null;
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden && stream) { stopCamera(); if (view === 'till' && !tillState && !voucher) renderTill(); } });
+
+  // ---------- Card ----------
+  function renderCard() {
+    const v = $('v-card');
+    if (!current) { v.innerHTML = ''; return; }
+    const url = UI.publicJoinUrl(current.id);
+    const plang = UI.cardLang(current);
+    v.innerHTML = `
+      <div style="display:grid;justify-items:center;gap:12px;margin:6px 0 4px"><div class="platform" id="c-plat"></div><div class="fit" id="c-pass"></div></div>
+      <h2>${t('o.cardT')}</h2>
+      <form class="box" id="c-form" novalidate>
+        <label class="fld"><span>${t('o.bizName')}</span><input name="business" maxlength="40" value="${esc(current.business)}"></label>
+        <label class="fld"><span>${t('o.title')}</span><input name="title" maxlength="40" value="${esc(current.title)}"></label>
+        <label class="fld"><span>${t('o.reward')}</span><input name="reward" maxlength="40" value="${esc(current.reward)}"></label>
+        <div class="fld"><span id="c-st-l">${t('o.stamps')}</span><div class="stepper" role="group" aria-labelledby="c-st-l"><button type="button" data-st="-1" aria-label="-1">−</button><output id="c-st">${current.stampsNeeded}</output><button type="button" data-st="1" aria-label="+1">+</button></div></div>
+        <p class="note" style="margin:0 0 14px">${t('o.cardP')}</p>
+        <button class="btn pop block" type="submit" id="c-save">${t('o.save')}</button>
+      </form>
+      <ul class="list" style="margin-top:12px"><li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#design">${t('o.design')}${ICON.chev}</a></li></ul>
+      <h2>${t('o.shareT')}</h2>
+      <div class="box"><div class="qrrow"><div class="qr">${UI.qrSvg(url)}</div><div><p class="note" style="margin:0 0 10px">${t('o.shareP')}</p><p style="margin:0;font-size:13px;overflow-wrap:anywhere" class="muted">${esc(url)}</p></div></div>
+        <div class="acts" style="margin-top:14px"><div class="two"><button class="btn line block" type="button" id="c-copy">${t('o.copy')}</button><button class="btn line block" type="button" id="c-dl">${t('o.dlQr')}</button></div>
+        <a class="btn pop block" href="../app/poster.html?card=${encodeURIComponent(current.id)}&lang=${plang}" target="_blank" rel="noopener">${t('o.poster')}</a>
+        <a class="btn line block" href="${esc(UI.joinUrl(current.id))}" target="_blank" rel="noopener">${t('o.tryCard')}</a></div></div>`;
+    let st = current.stampsNeeded;
+    const draw = () => {
+      const f = $('c-form');
+      const draft = { ...current, business: f.business.value.trim() || current.business, title: f.title.value.trim() || current.title, reward: f.reward.value.trim() || current.reward, stampsNeeded: st };
+      $('c-pass').innerHTML = UI.renderPass(draft, null, { stamps: Math.min(3, st) });
+      $('c-st').textContent = st; fitIn($('c-pass'));
+    };
+    UI.platformSwitch($('c-plat'), draw);
+    draw();
+    $('c-form').addEventListener('input', draw);
+    v.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => { st = Math.max(3, Math.min(20, st + +b.dataset.st)); draw(); }));
+    $('c-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      const patch = { id: current.id, business: f.business.value.trim() || current.business, title: f.title.value.trim() || current.title, reward: f.reward.value.trim() || current.reward, stampsNeeded: st };
+      if (patch.title !== current.title) patch.titleEn = current.lang === 'en' ? patch.title : current.titleEn;
+      if (patch.reward !== current.reward && current.lang !== 'en') patch.rewardEn = '';
+      current = Store.saveCard(patch);
+      header(); UI.toast(t('o.saved'));
+    });
+    $('c-copy').addEventListener('click', () => UI.copy(url));
+    $('c-dl').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = UI.qrCanvas(url, 1200).toDataURL('image/png');
+      a.download = `${current.business.replace(/\W+/g, '-').toLowerCase()}-qr.png`; a.click();
+    });
+  }
+
+  // ---------- More ----------
+  const AUTO = [['close', 'o.mClose', 'o.mCloseP'], ['ready', 'o.mReady', 'o.mReadyP'], ['remind', 'o.mRemind', 'o.mRemindP'], ['birthday', 'o.mBirthday', 'o.mBirthdayP'], ['friend', 'o.mFriend', 'o.mFriendP']];
+  const LIVE = ['trialing', 'active', 'past_due'];
+  function billText() {
+    const b = billing || {}, v = { date: b.periodEnd ? date(b.periodEnd, true) : '', days: CONFIG.trialDays };
+    if (current && current.plan === 'chain') return t('o.billChain');
+    if (!connected()) return t('o.billDemo');
+    if (LIVE.includes(b.status) && b.canceling) return t('o.billCanceling', v);
+    return b.status === 'trialing' ? t('o.billTrial', v) : b.status === 'active' ? t('o.billActive', v) : ['past_due', 'unpaid'].includes(b.status) ? t('o.billPastDue') : b.status === 'canceled' ? t('o.billCanceled') : t('o.billNone', v);
+  }
+  function renderMore() {
+    const v = $('v-more');
+    if (!current) { v.innerHTML = ''; return; }
+    const msgs = UI.messagesOf(current), news = UI.newsOf(current);
+    const b = billing || {}, live = LIVE.includes(b.status);
+    const money = n => new Intl.NumberFormat(I18N.lang === 'en' ? 'en-IE' : I18N.locale(), { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+    const planName = I18N.pick(planOf(live ? { plan: b.plan } : current)).name;
+    const wa = (CONFIG.contact.phone || '').replace(/\D/g, '');
+    v.innerHTML = `
+      <h2 style="margin-top:6px">${t('o.newsT')}</h2>
+      <form class="box" id="m-news">
+        ${news ? `<p class="note" style="margin:0 0 10px">${esc(t('o.live', { text: news }))}</p>` : ''}
+        <label class="fld" style="margin-bottom:4px"><span class="muted" style="font-weight:400">${t('o.newsP')}</span><textarea name="text" maxlength="140" placeholder="${esc(t('o.newsPh'))}"></textarea></label>
+        <div class="count" id="m-count">0/140</div>
+        <button class="btn pop block" type="submit">${t('o.send')}</button>
+      </form>
+      <h2>${t('o.autoT')}</h2>
+      <ul class="list">${AUTO.map(([k, l, p]) => `<li><label class="toggle"><span><b>${t(l)}</b><small>${t(p, { n: msgs.remind.days || 21 })}</small></span><input class="sw" type="checkbox" data-msg="${k}"${msgs[k].on ? ' checked' : ''}></label></li>`).join('')}
+        <li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#notify">${t('o.mEdit')}${ICON.chev}</a></li></ul>
+
+      <h2>${t('o.planT')}</h2>
+      <div class="box"><div class="plan"><span><b>${esc(planName)}</b><span class="note" style="display:block">${esc(billText())}</span></span></div>
+        ${connected() && current.plan !== 'chain' ? (live && b.customer
+          ? `<button class="btn line block" type="button" id="b-manage" style="margin-top:14px">${t('o.manage')}</button>`
+          : `<div class="acts" style="margin-top:14px">${CONFIG.plans.filter(p => !p.hidden && !p.contact).map(p => `<button class="btn ${p.popular ? 'pop' : 'line'} block" type="button" data-buy="${p.id}">${esc(t('o.choose', { plan: I18N.pick(p).name }))} · ${money(CONFIG.planPrice(p, 1))} ${t('o.perMonth')}</button>`).join('')}<p class="note" style="text-align:center">${t('o.vat')}</p></div>`) : ''}
+      </div>
+
+      <h2>${t('o.staffT')}</h2>
+      <div class="box" style="padding:0;overflow:hidden">
+        <ul class="list" id="m-devs" style="border-radius:0">${!connected() ? `<li><a class="linkrow" href="../app/stamper.html?demo">${t('o.tTill')}${ICON.chev}</a></li>` : devices.length ? devices.map(d => `<li><div class="row static"><span><b>${esc(d.name)}${Remote.device() && Remote.device().name === d.name ? ` <span class="muted">· ${t('o.thisPhone')}</span>` : ''}</b><small>${d.lastUsed ? esc(t('o.lastUsed', { ago: UI.timeAgo(d.lastUsed) })) : t('o.notUsed')}${d.location ? ' · ' + esc(d.location) : ''}</small></span><button class="btn line small" type="button" data-dev="${esc(d.id)}">${t('o.remove')}</button></div></li>`).join('') : `<li><p class="note" style="padding:14px;margin:0">${t('o.noPhones')}</p></li>`}</ul>
+        ${connected() ? `<div style="padding:14px;border-top:1px solid var(--line)"><p class="note" style="margin:0 0 10px">${t('o.staffP')}</p><div id="m-link"></div><button class="btn line block" type="button" id="m-addphone">${t('o.addPhone')}</button></div>` : ''}
+      </div>
+
+      <h2>${t('o.giftT')}</h2>
+      <ul class="list"><li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#gift"><span>${t('o.giftSet')}</span><span class="r"><span id="m-gift"></span>${ICON.chev}</span></a></li></ul>
+
+      <h2>${t('o.otherT')}</h2>
+      <ul class="list">
+        <li><div class="linkrow" style="cursor:default"><span>${t('o.lang')}</span><div class="lang" id="m-lang"></div></div></li>
+        <li><button class="linkrow" type="button" id="m-install">${t('o.install')}${ICON.chev}</button></li>
+        <li><a class="linkrow" href="../app/dashboard.html${connected() ? '' : '?demo'}">${t('o.dash')}${ICON.chev}</a></li>
+        ${wa ? `<li><a class="linkrow" href="https://wa.me/${wa}" target="_blank" rel="noopener">${t('o.help')}${ICON.chev}</a></li>` : ''}
+        ${connected() ? `<li><button class="linkrow" type="button" id="m-logout" style="color:#B42318">${t('o.logout')}</button></li>` : ''}
+      </ul>
+      <p class="note" style="text-align:center;margin-top:22px">Timbro · Witkowski Design</p>`;
+
+    // news
+    const nf = $('m-news');
+    nf.text.addEventListener('input', () => { $('m-count').textContent = `${nf.text.value.length}/140`; });
+    nf.addEventListener('submit', async e => {
+      e.preventDefault();
+      const text = nf.text.value.trim(); if (!text) return;
+      const btn = nf.querySelector('button'); btn.disabled = true;
+      try { current = await Store.sendNews(current.id, text); UI.toast(t('o.sent')); renderMore(); }
+      catch (err) { UI.toast(err.message === 'daily' ? t('o.daily') : err.message); btn.disabled = false; }
+    });
+    // automatic messages
+    v.querySelectorAll('[data-msg]').forEach(inp => inp.addEventListener('change', () => {
+      const m = UI.messagesOf(current); m[inp.dataset.msg] = { ...m[inp.dataset.msg], on: inp.checked };
+      current = Store.saveMessages(current.id, m) || current; UI.toast(t('o.saved'));
+    }));
+    // billing
+    const stripe = async (call, btn) => { btn.disabled = true; try { const { url } = await call(); location.href = url; } catch (err) { UI.toast(err.message); btn.disabled = false; } };
+    const bm = $('b-manage'); if (bm) bm.addEventListener('click', e => stripe(() => Remote.billingPortal(), e.currentTarget));
+    v.querySelectorAll('[data-buy]').forEach(x => x.addEventListener('click', () => stripe(() => Remote.checkout(x.dataset.buy, 'month', 1), x)));
+    // phones
+    const add = $('m-addphone');
+    if (add) add.addEventListener('click', async () => {
+      add.disabled = true;
+      try {
+        const r = await Remote.linkCode();
+        const url = new URL('../app/stamper.html?link=' + r.code, location.href).href;
+        $('m-link').innerHTML = `<div class="qrrow" style="margin-bottom:12px"><div class="qr">${UI.qrSvg(url)}</div><div><div class="code">${esc(r.code)}</div><p class="note">${t('o.codeValid')}</p></div></div>`;
+        setTimeout(() => { const l = $('m-link'); if (l) l.innerHTML = ''; add.disabled = false; }, Math.max(1000, r.expiresAt - Date.now()));
+      } catch (err) { UI.toast(err.message); add.disabled = false; }
+    });
+    $('m-devs').addEventListener('click', async e => {
+      const b = e.target.closest('[data-dev]'); if (!b) return;
+      const d = devices.find(x => x.id === b.dataset.dev);
+      if (!d || !confirm(t('o.removeQ', { name: d.name }))) return;
+      try { await Remote.removeDevice(d.id); devices = devices.filter(x => x.id !== d.id); if (Remote.device() && Remote.device().name === d.name) Remote.unlinkDevice(); renderMore(); } catch (err) { UI.toast(err.message); }
+    });
+    // gift cards status
+    if (connected()) Remote.gifts().then(g => { const el = $('m-gift'); if (el && g) el.textContent = (g.gift && g.gift.on ? t('o.giftOn') : t('o.giftOff')) + ((g.sold || []).length ? ' · ' + t('o.giftSold', { n: g.sold.length }) : ''); }).catch(() => {});
+    // other
+    I18N.switchers();
+    $('m-install').addEventListener('click', async () => {
+      if (installEvt) { installEvt.prompt(); installEvt = null; return; }
+      openSheet(`<h3 id="sheet-t">${t('o.install')}</h3><p class="sub" style="margin-bottom:0">${t('o.installP')}</p>`);
+    });
+    const lo = $('m-logout');
+    if (lo) lo.addEventListener('click', async () => { if (!confirm(t('o.logoutQ'))) return; await Remote.signOut(); location.href = '../app/login.html?next=' + encodeURIComponent('owner/'); });
+  }
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+
+  // ---------- data ----------
+  async function refresh() {
+    if (!connected()) return;
+    try { const d = await Remote.ownerData(); devices = d.devices || []; billing = d.billing; Store.refresh(d); current = Store.getCard(current && current.id) || Store.listCards()[0] || null; } catch (e) {}
+  }
+  let refreshTimer;
+  function refreshSoon() { clearTimeout(refreshTimer); refreshTimer = setTimeout(async () => { await refresh(); if (view === 'today' || view === 'people') RENDER[view](true); }, 1500); }
+
+  async function start() {
+    I18N.apply();
+    VIEWS.forEach(x => { $('v-' + x).innerHTML = x === view ? `<div class="kpis" aria-label="${t('o.loading')}"><div class="skel" style="grid-column:1/-1;height:130px"></div><div class="skel"></div><div class="skel"></div></div>` : ''; });
+    if (Remote.enabled) {
+      const s = await Remote.session();
+      if (!s) { location.replace('../app/login.html?next=' + encodeURIComponent('owner/' + location.hash)); return; }
+      try {
+        const data = await Remote.ownerData();
+        Store.attachRemote(data);
+        devices = data.devices || []; billing = data.billing; profile = data.profile || {};
+      } catch (err) {
+        $('v-' + view).innerHTML = `<div class="empty"><h3>${esc(t('o.loadErr', { msg: err.message }))}</h3><button class="btn pop" type="button" onclick="location.reload()">${t('o.retry')}</button></div>`;
+        return;
+      }
+      setInterval(async () => { if (document.visibilityState !== 'visible' || $('sheet').classList.contains('on')) return; await refresh(); if (view === 'today') renderToday(); if (view === 'people') renderPeople(true); if (view === 'more') { /* keep drafts */ } }, 60000);
+    }
+    const cards = cardList();
+    if (!cards.length) { location.replace('../app/dashboard.html' + (Remote.enabled ? '' : '?demo')); return; }
+    current = Store.getCard(store(KEY_CARD)) || cards.find(c => c.id === 'the-coffee') || cards[0];
+    if (!connected()) seedDemo(current);
+    header();
+    show(view);
+  }
+  document.addEventListener('langchange', () => { header(); show(view, { keep: true }); });
+  document.addEventListener('storeerror', e => UI.toast((e.detail && e.detail.message) || 'Error'));
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  start();
+})();
+</script>
+</body>
+</html>
