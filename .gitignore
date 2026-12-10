@@ -13,3 +13,4 @@ marketing/instagram/milan-restaurant/frames-hq/
 # Local secrets written by `elevenlabs onboard`
 /.env
 marketing/instagram/milan-restaurant/voice-it-final.wav
+__pycache__/
