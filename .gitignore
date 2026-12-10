@@ -10,3 +10,5 @@ marketing/instagram/inna/blender/anim.json
 marketing/instagram/milan-restaurant/voice-en-final.wav
 marketing/instagram/milan-restaurant/frames/
 marketing/instagram/milan-restaurant/frames-hq/
+# Local secrets written by `elevenlabs onboard`
+/.env
