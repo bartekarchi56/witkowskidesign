@@ -27,14 +27,25 @@
   // The Colosseum in a round stamp: a filled disc, the monument drawn on it.
   const stamp = (disc, ink) => svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="${disc}"/><g transform="translate(18 20) scale(.64)" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${SMALL}</g></svg>`);
   // Behind the stamps: plain colour with a faint row of arches along the bottom, like a frieze.
-  const strip = (bg, line) => svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 450"><rect width="1020" height="450" fill="${bg}"/><g fill="none" stroke="${line}" stroke-width="3" opacity=".12">${Array.from({ length: 15 }, (_, i) => `<path d="M${i * 70 + 12} 450 V402 A23 23 0 0 1 ${i * 70 + 58} 402 V450"/>`).join('')}<path d="M0 372 H1020"/></g></svg>`);
+  // Behind the stamps: an old brick wall, like the osteria's, faint and lit warm from below. Each brick
+  // varies a little in tone and size, with grain from a noise filter, so it reads as real masonry.
+  const strip = (bg, line) => {
+    let seed = 3, bricks = ''; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let y = 0, row = 0; y < 450; y += 34, row++) {
+      for (let x = row % 2 ? -48 : -4; x < 1020; ) {
+        const w = 84 + rnd() * 18, o = (.05 + rnd() * .11).toFixed(3);
+        bricks += `<rect x="${(x + 3).toFixed(1)}" y="${y + 3}" width="${(w - 6).toFixed(1)}" height="28" rx="2.5" fill-opacity="${o}"/>`;
+        x += w;
+      }
+    }
+    return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 450"><defs>`
+      + `<filter id="g" x="0" y="0" width="1020" height="450" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".9 .5" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75"/><feComposite in="SourceGraphic" operator="in"/></filter>`
+      + `<radialGradient id="l" cx=".5" cy="1.05" r=".75"><stop offset="0" stop-color="${line}" stop-opacity=".14"/><stop offset="1" stop-color="${line}" stop-opacity="0"/></radialGradient></defs>`
+      + `<rect width="1020" height="450" fill="${bg}"/><g fill="${line}" filter="url(#g)">${bricks}</g><rect width="1020" height="450" fill="url(#l)"/></svg>`);
+  };
   // The seal (the style Riccardo picked: a round rubber stamp with the Colosseum and postmark
   // lines), drawn here from scratch: ROMA along the top, NUDA along the bottom, worn ink.
   // id makes the filter and text-path ids unique when several seals sit in one page.
-  // Drawn in its own units: x 0 to 100 left to right, h = height above the ground, same scale.
-  // Left: the tall outer wall, four storeys, rounded at the top left corner, its top worn and
-  // jagged up to the peak, then the ragged break down to the low middle. Right: the lower inner
-  // ring, two storeys, a gentle hump that rounds off at the far end.
   // The Colosseum, drawn from a 3D model: an oval wall in perspective, the outer ring standing four
   // storeys on the left, broken off in steps, the lower part running on to the right, and the inside of
   // the far wall showing over it. Baked once into outlines (the drawing is fixed), placed in the seal.
