@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your business card, in the phone</title>
+<link rel="stylesheet" href="../../assets/css/base.css">
+<style>
+/* "I stopped handing out paper business cards": a 64-second reel about the Wallet business card,
+   with Bartek's own abit. card. The real flow from a phone: the card in Wallet, the QR, the card's page
+   (wizytowka/), "Add to Wallet", the saved contact, the website; then a whole team with the same card
+   (La Mare), the card that updates itself, the price, the drawer, the end card. Timed to the voice in
+   wizytowki.json (ElevenLabs, one clip per line). Vertical 540 x 960 (1080 x 1920 at 2x), English.
+   make.js calls window.renderAt(t). */
+html,body{margin:0;background:#0d0d0c}
+body{display:grid;place-items:center;min-height:100vh;font-family:var(--font)}
+*{box-sizing:border-box}
+.stage{width:540px;height:960px;position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 62%,#2a2926 0%,#161614 55%,#0e0e0d 100%);perspective:1400px}
+.abs{position:absolute}
+/* caption */
+.top{position:absolute;top:58px;left:0;right:0;text-align:center;padding:0 30px;z-index:20}
+.cap{font-size:37px;line-height:1.1;font-weight:800;font-stretch:112%;letter-spacing:-.018em;color:#F4F1EA;text-wrap:balance}
+.cap mark{background:#F4F1EA;color:#161614;padding:0 9px;border-radius:9px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cap mark.b{background:#1F4FE0;color:#fff}
+.kick{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#b9b6ad;margin-bottom:14px}
+/* phone */
+.phone{position:absolute;left:50%;top:0;width:410px;height:864px;margin-left:-205px;border-radius:66px;background:#0a0a0a;
+  box-shadow:0 0 0 2px #3a3936,0 0 0 4px #121211,0 60px 90px rgba(0,0,0,.55),inset 0 0 0 1px #2b2b2b;transform-origin:50% 50%;transform-style:preserve-3d}
+.screen{position:absolute;left:10px;top:10px;width:390px;height:844px;border-radius:56px;overflow:hidden;background:#000}
+.island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:50}
+.status{position:absolute;left:0;right:0;top:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 46px;font:600 16px/1 -apple-system,var(--font);color:#fff;z-index:49}
+.status .r{display:flex;gap:6px;align-items:center}
+.status .bat{width:26px;height:13px;border-radius:4px;border:1.5px solid rgba(255,255,255,.5);position:relative}
+.status .bat:after{content:"";position:absolute;inset:1.5px;right:5px;background:#fff;border-radius:2px}
+.view{position:absolute;inset:0;opacity:0}
+/* the pass */
+.pass{position:absolute;width:358px;border-radius:14px;overflow:hidden;color:#FAFAF8;font-family:-apple-system,"Archivo",sans-serif}
+.pass.abit{background:#1B1B19;height:470px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.pass .hd{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px 0}
+.pass .hd img{height:30px}
+.pass .lb{font-size:10.5px;font-weight:600;letter-spacing:.06em;color:rgb(150,150,146);text-transform:uppercase}
+.pass .pv{font-size:27px;font-weight:400;letter-spacing:-.01em;margin-top:2px}
+.pass .row{display:flex;justify-content:space-between;padding:0 16px}
+.pass .v{font-size:14px;margin-top:3px;white-space:nowrap}
+.pass .qr{position:absolute;left:50%;bottom:20px;width:154px;height:154px;margin-left:-77px;background:#fff;border-radius:8px;padding:9px}
+.pass .qr svg{width:100%;height:100%;display:block}
+.role{display:inline-block;position:relative}
+/* La Mare team cards (eventTicket with the photo strip) */
+.pass.lm{background:#0f1c2b;height:300px}
+.pass.lm .strip{height:112px;background-size:cover;background-position:center;margin-top:10px}
+.pass.lm .hd img{height:30px}
+/* wallet list */
+.wall{background:#000}
+.wtitle{position:absolute;left:22px;top:62px;font:700 34px/1 -apple-system,var(--font);color:#fff}
+.wplus{position:absolute;right:22px;top:62px;width:34px;height:34px;border-radius:50%;background:#1c1c1e;color:#fff;font:400 26px/32px var(--font);text-align:center}
+.mini{position:absolute;left:16px;width:358px;height:150px;border-radius:14px;overflow:hidden;box-shadow:0 -1px 0 rgba(255,255,255,.08),0 -8px 18px rgba(0,0,0,.45)}
+.mini .t{position:absolute;left:16px;top:13px;font:600 15px/1.1 -apple-system,var(--font)}
+.mini .s{position:absolute;right:16px;top:9px;text-align:right;font:600 10px/1.2 -apple-system,var(--font);letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.mini .s b{display:block;font-size:17px;letter-spacing:0;font-weight:500;opacity:1;text-transform:none}
+.grp{position:absolute;left:22px;font:600 13px/1 -apple-system,var(--font);letter-spacing:.04em;color:#8e8e93;text-transform:uppercase}
+/* camera */
+.cam{background:#2b2925}
+.cam .scene{position:absolute;inset:-40px;background:radial-gradient(80% 50% at 50% 55%,#5a554c,#24221f 70%);filter:blur(1.5px)}
+.cam .held{position:absolute;left:50%;top:190px;width:250px;margin-left:-125px;height:330px;border-radius:12px;background:#1B1B19;box-shadow:0 30px 50px rgba(0,0,0,.5)}
+.cam .held .qr{position:absolute;left:50%;bottom:16px;width:112px;height:112px;margin-left:-56px;background:#fff;border-radius:6px;padding:7px}
+.cam .held .qr svg{width:100%;height:100%;display:block}
+.cam .held img{position:absolute;left:14px;top:14px;height:22px}
+.cam .held .nm{position:absolute;left:14px;top:60px;font:400 19px/1.1 -apple-system,var(--font);color:#fff}
+.bracket{position:absolute;width:150px;height:150px;left:50%;margin-left:-75px;top:366px}
+.bracket i{position:absolute;width:30px;height:30px;border:4px solid #FFD60A}
+.bracket i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:10px}
+.bracket i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:10px}
+.bracket i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:10px}
+.bracket i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:10px}
+.pill{position:absolute;left:50%;top:560px;transform:translateX(-50%);background:#FFD60A;color:#000;font:600 15px/1 -apple-system,var(--font);padding:11px 16px;border-radius:12px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.shut{position:absolute;left:50%;bottom:46px;width:74px;height:74px;margin-left:-37px;border-radius:50%;border:4px solid #fff;box-shadow:inset 0 0 0 4px #000;background:#fff}
+/* the card's page */
+.pg{background:#1B1B19;font-family:var(--font)}
+.pg .card{position:absolute;left:20px;right:20px;top:86px;border-radius:22px;background:#262624;padding:26px 24px 24px;color:#fff}
+.pg .card img{height:36px;display:block}
+.pg .card .k{font:600 11px/1 var(--font);letter-spacing:.14em;color:#a3a39e;margin-top:26px}
+.pg .card .n{font:700 29px/1.1 var(--font);letter-spacing:-.01em;margin-top:6px}
+.pg .card .l{font:400 15.5px/1 var(--font);margin-top:15px;position:relative;display:block;width:max-content}
+.pg .card .l:first-of-type{margin-top:22px}
+.pg .btn{position:absolute;left:50%;transform:translateX(-50%);height:52px;border-radius:12px;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 17px/1 -apple-system,var(--font);color:#fff;background:#000;border:1px solid #5d5d5a;white-space:nowrap}
+.pg .btn small{display:block;font-size:11px;margin-bottom:2px}
+.pg .btn .wl{width:36px;height:26px;border-radius:5px;background:linear-gradient(#f2f2f2 0 22%,#ff5a4f 22% 38%,#ffb52e 38% 54%,#4fcf6e 54% 70%,#3aa0ff 70%)}
+.pg .btn.g .wl{background:linear-gradient(#ea4335 0 30%,#fbbc04 30% 55%,#34a853 55% 78%,#4285f4 78%);border-radius:7px}
+.pg .wide{position:absolute;left:20px;right:20px;height:56px;border-radius:12px;border:1px solid #4a4a47;color:#fff;font:700 17px/56px var(--font);text-align:center}
+.glow{box-shadow:0 0 0 3px #F4F1EA,0 0 26px rgba(244,241,234,.45)}
+.hl{position:absolute;left:-8px;right:-8px;top:-6px;bottom:-6px;border-radius:8px;background:rgba(244,241,234,.16);box-shadow:0 0 0 2px #F4F1EA;opacity:0}
+.safari{position:absolute;left:0;right:0;bottom:0;height:96px;background:rgba(28,28,30,.96);border-top:1px solid #2c2c2e}
+.safari .url{position:absolute;left:14px;right:14px;top:10px;height:44px;border-radius:14px;background:#3a3a3c;color:#fff;font:500 16px/44px -apple-system,var(--font);text-align:center}
+.safari .bar{position:absolute;left:0;right:0;bottom:28px;height:3px}
+/* sheet: Safari wants to add a pass */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0}
+.sheet{position:absolute;left:24px;right:24px;top:300px;border-radius:30px;background:rgba(44,44,46,.97);padding:22px 18px 16px;color:#fff;font-family:-apple-system,var(--font)}
+.sheet p{margin:0 6px 18px;font:500 17px/1.3 -apple-system,var(--font)}
+.sheet div{height:50px;border-radius:25px;background:#3a3a3c;text-align:center;font:500 17px/50px -apple-system,var(--font);margin-top:10px}
+.sheet div.p{background:#0A84FF;margin-top:0}
+/* long-press link menu */
+.menu{position:absolute;left:60px;top:360px;width:270px;border-radius:16px;background:rgba(58,58,60,.96);color:#fff;font:400 16px/1 -apple-system,var(--font);overflow:hidden}
+.menu .u{padding:14px 16px;font-size:12px;line-height:1.35;color:#a1a1a6;border-bottom:1px solid #4a4a4c}
+.menu .i{padding:14px 16px;border-bottom:1px solid #4a4a4c}
+.menu .i:last-child{border-bottom:0}
+/* contact */
+.ct{background:linear-gradient(180deg,#6a5a9a 0%,#4b3f74 45%,#2c2645 100%);font-family:-apple-system,var(--font);color:#fff}
+.ct .av{position:absolute;left:50%;top:110px;width:170px;height:170px;margin-left:-85px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#a99bd0,#6d5e9e);display:grid;place-items:center;font:500 76px/1 -apple-system,var(--font);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.ct .nm{position:absolute;left:0;right:0;top:304px;text-align:center;font:700 28px/1 -apple-system,var(--font)}
+.ct .sub{position:absolute;left:0;right:0;top:342px;text-align:center;font:500 14px/1 -apple-system,var(--font);opacity:.8}
+.ct .acts{position:absolute;left:0;right:0;top:376px;display:flex;justify-content:center;gap:12px}
+.ct .acts i{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18)}
+.ct .f{position:absolute;left:16px;right:16px;border-radius:16px;background:rgba(255,255,255,.12);padding:12px 16px;font-size:13px}
+.ct .f b{display:block;font-weight:400;font-size:17px;margin-top:4px}
+.ct .ok{position:absolute;left:22px;top:58px;width:40px;height:40px;border-radius:50%;background:#0A84FF;display:grid;place-items:center}
+/* site */
+.site{background:#fff}
+.site img{position:absolute;left:0;top:0;width:390px}
+/* taps */
+.tap{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(255,255,255,.8);opacity:0;z-index:60}
+/* paper card */
+.paper{position:absolute;left:50%;top:0;width:340px;height:200px;margin-left:-170px;background:#f7f5f0;border-radius:6px;box-shadow:0 30px 50px rgba(0,0,0,.45);color:#1B1B19;padding:26px 28px;transform-style:preserve-3d}
+.paper img{height:34px}
+.paper .n{font:700 22px/1 var(--font);margin-top:40px}
+.paper .r{font:400 13px/1 var(--font);margin-top:8px;color:#55554f}
+.paper .c{position:absolute;right:28px;bottom:24px;text-align:right;font:400 11px/1.6 var(--mono);color:#55554f}
+/* drawer */
+.drawer{position:absolute;left:50%;width:420px;margin-left:-210px;height:170px}
+.drawer .back{position:absolute;left:24px;right:24px;top:-30px;height:80px;background:linear-gradient(#2a1d13,#3a2a1d);border-radius:6px 6px 0 0;transform-origin:50% 100%}
+.drawer .front{position:absolute;left:0;right:0;top:40px;height:130px;background:linear-gradient(#7a5a3d,#5e4430);border-radius:8px;box-shadow:0 30px 40px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12)}
+.drawer .front:after{content:"";position:absolute;left:50%;top:52px;width:90px;height:14px;margin-left:-45px;border-radius:7px;background:#2c2017;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.cabinet{position:absolute;left:50%;width:480px;margin-left:-240px;height:330px;background:linear-gradient(#55402c,#3e2d1f);border-radius:12px;box-shadow:0 40px 60px rgba(0,0,0,.5),inset 0 0 0 10px #4a3726}
+.cabinet:before{content:"";position:absolute;left:30px;right:30px;top:24px;height:134px;background:#1d140d;border-radius:6px}
+.cabinet:after{content:"";position:absolute;left:30px;right:30px;top:176px;height:130px;border-radius:8px;background:linear-gradient(#7a5a3d,#5e4430);box-shadow:inset 0 2px 0 rgba(255,255,255,.12)}
+/* team / update / price / end */
+.fan{position:absolute;left:50%;top:330px;width:0;height:0}
+.fan .pass{left:-179px;top:0;transform-origin:50% 140%}
+.mph{position:absolute;width:150px;height:310px;border-radius:26px;background:#0a0a0a;box-shadow:0 0 0 2px #3a3936,0 30px 50px rgba(0,0,0,.5)}
+.mph .in{position:absolute;inset:5px;border-radius:21px;background:#000;overflow:hidden}
+.mph .pass{transform:scale(.37);transform-origin:0 0;left:6px;top:30px}
+.rch{position:absolute;left:0;right:0;top:690px;display:flex;justify-content:center;gap:12px;align-items:center;font:700 24px/1 var(--font);color:#F4F1EA}
+.rch s{color:#8f8b82;text-decoration-thickness:3px}
+.rch b{background:#F4F1EA;color:#161614;padding:8px 12px;border-radius:10px}
+.toast{position:absolute;left:8px;right:8px;top:8px;border-radius:12px;background:rgba(60,60,62,.95);color:#fff;font:600 9.5px/1.25 -apple-system,var(--font);padding:7px 8px;display:flex;gap:6px;align-items:center}
+.toast i{width:16px;height:16px;border-radius:4px;background:#1B1B19;flex:none;box-shadow:inset 0 0 0 1px #555}
+.price{position:absolute;left:30px;right:30px;top:290px;text-align:center;color:#F4F1EA}
+.price .big{font:800 150px/1 var(--font);font-stretch:112%;letter-spacing:-.04em}
+.price .once{font:700 30px/1 var(--font);margin-top:4px;color:#c9c5bb}
+.tiles{display:flex;gap:10px;margin-top:40px}
+.tiles div{flex:1;border-radius:16px;background:#22211f;box-shadow:inset 0 0 0 1px #34332f;padding:16px 8px;text-align:center}
+.tiles b{display:block;font:800 30px/1 var(--font);color:#fff}
+.tiles span{display:block;font:500 12px/1.3 var(--mono);color:#a7a399;margin-top:8px;letter-spacing:.02em}
+.tiles em{display:block;font:700 15px/1 var(--font);font-style:normal;color:#F4F1EA;margin-bottom:10px}
+.fine{font:500 11.5px/1.5 var(--mono);color:#8f8b82;margin-top:18px}
+.lbl{position:absolute;font:800 26px/1 var(--font);font-stretch:112%;color:#F4F1EA;text-align:center;width:240px}
+.endc{position:absolute;left:0;right:0;bottom:92px;text-align:center}
+.endc .cta{display:inline-flex;gap:10px;align-items:center;background:#F4F1EA;color:#161614;font:700 21px/1 var(--font);padding:15px 22px;border-radius:16px}
+.endc .from{display:block;font:800 30px/1 var(--font);font-stretch:112%;color:#F4F1EA;margin-bottom:18px}
+.endc .by{display:block;margin-top:16px;font:500 12px/1 var(--mono);letter-spacing:.16em;color:#9a968c;text-transform:uppercase}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:screen;pointer-events:none;z-index:90;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="top" id="top"><div class="kick" id="kick"></div><div class="cap" id="cap"></div></div>
+
+  <div class="cabinet" id="cab"></div>
+  <div class="drawer" id="drawer"><div class="back"></div><div class="front" id="dfront"></div></div>
+  <div class="paper" id="paper"><img src="../../wizytowka/abit-black.png" alt=""><div class="n">Bartosz Witkowski</div><div class="r">Founder of Timbro</div><div class="c">+48 530 340 988<br>abit@witkowskidesign.com</div></div>
+
+  <div class="phone" id="phone"><div class="screen" id="screen">
+    <div class="status"><span>9:41</span><span class="r"><span style="letter-spacing:-2px">▂▄▆</span><span class="bat"></span></span></div>
+    <div class="island"></div>
+
+    <!-- Wallet: the selected card, other passes below -->
+    <div class="view wall" id="vWallet">
+      <div class="pass abit" id="wpass" style="left:16px;top:70px"></div>
+      <div class="mini" id="wcoffee" style="top:770px;background:#fff;color:#111"><div class="t">THE COFFEE</div><div class="s">Stamps<b>3/10</b></div></div>
+      <div class="mini" style="top:790px;background:#e9e4da;color:#111"><div class="t">BZG → MXP</div><div class="s">Gate<b>B4</b></div></div>
+    </div>
+
+    <!-- Wallet: the list, cards and passes apart -->
+    <div class="view wall" id="vList">
+      <div class="wtitle">Wallet</div><div class="wplus">+</div>
+      <div class="grp" style="top:122px">Cards</div>
+      <div class="mini" style="top:142px;height:70px;background:linear-gradient(120deg,#3c3c3e,#1d1d1f)"><div class="t" style="color:#ddd">Debit ·· 4021</div></div>
+      <div class="mini" style="top:186px;height:70px;background:linear-gradient(120deg,#5b6b7a,#2f3a45)"><div class="t" style="color:#eee">Credit ·· 7730</div></div>
+      <div class="mini" style="top:230px;height:150px;background:linear-gradient(120deg,#8a7a5a,#4d4331)"><div class="t" style="color:#fff">Card ·· 1188</div></div>
+      <div class="grp" style="top:412px" id="gpass">Passes</div>
+      <div id="listPasses">
+        <div class="mini" style="top:432px;height:200px;background:#e9e4da;color:#111"><div class="t">BZG → MXP</div><div class="s">Gate<b>B4</b></div></div>
+        <div class="mini" style="top:488px;height:200px;background:#fff;color:#111"><div class="t">THE COFFEE</div><div class="s">Stamps<b>3/10</b></div></div>
+        <div class="mini" style="top:544px;height:200px;background:#7a1f2b;color:#fff"><div class="t">CINEMA · ROW F</div><div class="s">Seat<b>12</b></div></div>
+        <div class="mini" id="listAbit" style="top:600px;height:240px;background:#1B1B19;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 -8px 18px rgba(0,0,0,.45)"><img src="../../wallet/bizcard/logo@3x.png" style="position:absolute;left:16px;top:12px;height:28px" alt=""><div class="s" style="color:#969692">Founder of Timbro<b style="color:#fff">Bartosz Witkowski</b></div></div>
+      </div>
+    </div>
+
+    <!-- camera scanning the card -->
+    <div class="view cam" id="vCam">
+      <div class="scene"></div>
+      <div class="held" id="held"><img src="../../wallet/bizcard/logo@3x.png" alt=""><div class="nm">Bartosz<br>Witkowski</div><div class="qr" id="qr2"></div></div>
+      <div class="bracket" id="brk"><i></i><i></i><i></i><i></i></div>
+      <div class="pill" id="pill"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#000" stroke-width="1.6"/><path d="M1 8h14M8 1c2.5 2.6 2.5 11.4 0 14M8 1c-2.5 2.6-2.5 11.4 0 14" fill="none" stroke="#000" stroke-width="1.3"/></svg>timbro.witkowskidesign.com</div>
+      <div class="shut"></div>
+    </div>
+
+    <!-- the card's page (wizytowka/) -->
+    <div class="view pg" id="vPage">
+      <div class="card">
+        <img src="../../wizytowka/abit-white.png" alt="">
+        <div class="k">FOUNDER OF TIMBRO</div>
+        <div class="n">Bartosz Witkowski</div>
+        <span class="l">abit.</span>
+        <span class="l" id="lPhone"><i class="hl"></i>+48 530 340 988</span>
+        <span class="l" id="lMail"><i class="hl"></i>abit@witkowskidesign.com</span>
+        <span class="l">timbro.witkowskidesign.com</span>
+      </div>
+      <div class="btn" id="bApple" style="top:446px"><span class="wl"></span><span><small>Add to</small>Apple Wallet</span></div>
+      <div class="btn g" style="top:510px"><span class="wl"></span><span><small>Add to</small>Google Wallet</span></div>
+      <div class="wide" id="bSave" style="top:582px">Save contact</div>
+      <div class="wide" id="bVisit" style="top:650px">Visit Timbro</div>
+      <div class="safari"><div class="url">timbro.witkowskidesign.com</div></div>
+      <div class="dim" id="dim"></div>
+      <div class="sheet" id="sheet"><p>“Safari” Wants to Add 1 Pass to Wallet</p><div class="p" id="sAdd">Add to Wallet</div><div>Review</div><div>Cancel</div></div>
+    </div>
+
+    <!-- the contact, saved -->
+    <div class="view ct" id="vContact">
+      <div class="ok"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="av">BW</div>
+      <div class="nm">Bartosz Witkowski</div>
+      <div class="sub">Founder of Timbro · abit.</div>
+      <div class="acts"><i></i><i></i><i></i><i></i></div>
+      <div class="f" style="top:452px">mobile<b>+48 530 340 988</b></div>
+      <div class="f" style="top:522px">work<b>abit@witkowskidesign.com</b></div>
+      <div class="f" style="top:592px">homepage<b>https://timbro.witkowskidesign.com</b></div>
+      <div class="f" style="top:662px">Instagram<b>@timbro.loyalty</b></div>
+    </div>
+
+    <!-- the website -->
+    <div class="view site" id="vSite">
+      <img src="wizytowki-site.jpg" alt="">
+      <div class="safari" style="background:rgba(245,245,247,.97);border-top-color:#ddd"><div class="url" style="background:#e3e3e8;color:#111">timbro.witkowskidesign.com</div><div class="bar" id="load" style="background:#0A84FF;width:0"></div></div>
+    </div>
+
+    <!-- link menu over the card -->
+    <div class="dim" id="dim2" style="z-index:40"></div>
+    <div class="menu" id="menu" style="z-index:41;opacity:0"><div class="u">https://timbro.witkowskidesign.com/<br>wizytowka/</div><div class="i">Open in Safari</div><div class="i">Add to Reading List</div><div class="i">Copy Link</div><div class="i">Share…</div></div>
+    <div class="tap" id="tap"></div>
+  </div></div>
+
+  <div class="fan" id="fan"></div>
+  <div id="ups"></div>
+  <div class="rch" id="rch"><s>Designer</s><span>→</span><b>Founder of Timbro</b></div>
+  <div class="price" id="price">
+    <div class="big" id="pBig">€12</div><div class="once">once. No subscription.</div>
+    <div class="tiles">
+      <div><em>Single</em><b>€12</b><span>one person</span></div>
+      <div><em>Team</em><b>€59</b><span>up to 10 people</span></div>
+      <div><em>Company</em><b>€5</b><span>per person, 11+</span></div>
+    </div>
+    <div class="fine">Prices excl. VAT. In your phone within 24 h.<br>Changes free the first year, then €3 each.</div>
+  </div>
+  <div class="lbl" id="lblA">Gets lost</div>
+  <div class="lbl" id="lblB">Gets kept</div>
+  <div class="endc" id="endc"><span class="from">From €12, once.</span><span class="cta">Link in bio →</span><span class="by">Timbro · by abit.</span></div>
+  <div class="grain"></div>
+</div>
+<script src="../../assets/vendor/qrcode.js"></script>
+<script>
+(async () => {
+const J = await (await fetch('wizytowki.json')).json(), S = J.starts, DURATION = J.duration;
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const k = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+const show = (el, o) => { el.style.opacity = o; el.style.visibility = o > .001 ? 'visible' : 'hidden'; };
+
+// The card's QR: the same link as on the real pass (wallet/bizcard.js pageUrl).
+const qr = (() => { const q = qrcode(0, 'M'); q.addData('https://timbro.witkowskidesign.com/wizytowka/'); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); })();
+const ABIT = role => `<div class="hd"><img src="../../wallet/bizcard/logo@3x.png" alt=""></div>
+  <div style="padding:18px 16px 0"><div class="lb role">${role}</div><div class="pv">Bartosz Witkowski</div></div>
+  <div class="row" style="margin-top:14px"><div><div class="lb">Company</div><div class="v">abit.</div></div></div>
+  <div class="row" style="margin-top:12px"><div><div class="lb">Phone</div><div class="v">+48 530 340 988</div></div><div style="text-align:right"><div class="lb">E-mail</div><div class="v">abit@witkowskidesign.com</div></div></div>
+  <div class="qr">${qr}</div>`;
+$('wpass').innerHTML = ABIT('Founder of Timbro');
+$('qr2').innerHTML = qr;
+
+// The La Mare team (wallet/bizcard.js), each card with its own photo strip.
+const TEAM = [['witold-witkowski', 'Witold Witkowski', 'CEO'], ['michal-witkowski', 'Michał Witkowski', 'Sales'], ['malgorzata-witkowska', 'Małgorzata Witkowska', 'Designer'], ['bartosz-witkowski-lamare', 'Bartosz Witkowski', 'Designer'], ['teresa-erbetta', 'Teresa Erbetta', 'Advisor']];
+$('fan').innerHTML = TEAM.map(([id, n, r]) => `<div class="pass lm"><div class="hd"><img src="../../wallet/bizcard/lamare/logo@3x.png" alt=""><span class="lb" style="color:#c9a24a">${r}</span></div>
+  <div class="strip" style="background-image:url('../../wallet/bizcard/lamare/strip-${id}@2x.png')"></div>
+  <div style="padding:10px 16px 0"><div class="lb" style="color:#c9a24a">La Mare Sp. z o.o.</div><div class="v" style="font-size:19px">${n}</div></div></div>`).join('');
+const fanCards = [...$('fan').children];
+
+// Three phones that already have the card: the role changes on all of them.
+$('ups').innerHTML = [0, 1, 2].map(i => `<div class="mph" style="left:${30 + i * 170}px;top:330px"><div class="in"><div class="pass abit">${ABIT('<span class="o">Designer</span>')}</div><div class="toast"><i></i><span>abit.<br><span style="font-weight:400">Founder of Timbro</span></span></div></div></div>`).join('');
+const mph = [...$('ups').children];
+
+// Captions: [from, kicker, text]
+const CAPS = [
+  [0, '', 'I stopped handing out <mark>paper business cards.</mark>'],
+  [S[1] - .1, '', 'This is what I <mark>hand out now.</mark>'],
+  [S[2] - .1, 'Step 1', 'They <mark>scan the QR</mark> on my card.'],
+  [S[3] - .1, 'Step 2', 'Five seconds later, <mark>it’s in their Wallet.</mark>'],
+  [S[4] - .1, '', 'Not with the credit cards. <mark>With the passes.</mark>'],
+  [S[5] - .1, '', 'It stays there. <mark>Not in a drawer.</mark>'],
+  [S[6] - .1, '', 'Tap the card: <mark>my page opens.</mark>'],
+  [S[7] - .1, '', 'Call. Email. <mark>Save contact.</mark> Website.'],
+  [S[8] - .1, '', 'One tap. <mark>No app.</mark>'],
+  [S[9] - .1, '', 'Not just for me.'],
+  [S[10] - .1, 'La Mare Houseboats', 'The whole team. <mark>Same design.</mark>'],
+  [S[11] - .1, '', 'Change it once. <mark>Every phone updates.</mark>'],
+  [S[12] - .1, '', 'Pay once. <mark>No subscription.</mark>'],
+  [S[14] - .1, '', ''],
+  [S[16] - .1, '', 'Your business card, <mark>in the phone.</mark>']
+];
+let lastCap = -1;
+
+// Phone pose: [t, x, y, scale, rotY, rotX]
+const POSE = [
+  [0, 0, 1100, .62, 0, 0],
+  [S[1] - .3, 0, 1100, .62, -10, 8],
+  [S[1] + .6, 0, 175, .7, -8, 4],
+  [S[2] + .2, 0, 175, .7, 6, 2],
+  [S[4] - .2, 0, 175, .7, 0, 0],
+  [S[4] + .6, 0, 165, .72, -6, 2],
+  [S[5] - .2, 0, 165, .72, 4, 2],
+  [S[5] + .6, 112, 200, .44, -14, 4],
+  [S[6] - .3, 112, 200, .44, -14, 4],
+  [S[6] + .5, 0, 175, .7, 0, 0],
+  [S[9] - .2, 0, 175, .7, 4, 0],
+  [S[9] + .4, 0, 1200, .5, 20, 10],
+  [S[14] - .4, 0, 1200, .5, 0, 0],
+  [S[14] + .3, 112, 220, .44, -12, 4],
+  [S[16] - .3, 112, 220, .44, -12, 4],
+  [S[16] + .5, 0, 160, .62, -10, 6],
+  [DURATION, 0, 150, .62, 8, 2]
+];
+function pose(t) {
+  let i = 0; while (i < POSE.length - 2 && t > POSE[i + 1][0]) i++;
+  const a = POSE[i], b = POSE[i + 1], x = eio(k(t, a[0], b[0]));
+  return a.slice(1).map((v, j) => lerp(v, b[j + 1], x));
+}
+
+function tapAt(t, t0, x, y) {
+  const p = k(t, t0 - .25, t0 + .35);
+  if (p <= 0 || p >= 1) return false;
+  const el = $('tap'); el.style.left = x + 'px'; el.style.top = y + 'px';
+  el.style.opacity = Math.sin(p * Math.PI) * .9; el.style.transform = `scale(${1.25 - .35 * Math.sin(p * Math.PI)})`;
+  return true;
+}
+
+function renderAt(t) {
+  // caption
+  let ci = 0; CAPS.forEach((c, i) => { if (t >= c[0]) ci = i; });
+  if (ci !== lastCap) { $('cap').innerHTML = CAPS[ci][2]; $('kick').textContent = CAPS[ci][1]; $('kick').style.display = CAPS[ci][1] ? '' : 'none'; lastCap = ci; }
+  const cin = eo(k(t, CAPS[ci][0], CAPS[ci][0] + .35));
+  const cend = ci + 1 < CAPS.length ? CAPS[ci + 1][0] : DURATION + 1;
+  const cout = 1 - k(t, cend - .18, cend);
+  $('top').style.opacity = Math.min(cin, cout); $('top').style.transform = `translateY(${(1 - cin) * 14}px)`;
+  $('top').style.filter = `blur(${(1 - Math.min(cin, cout)) * 4}px)`;
+
+  // phone
+  const [px, py, ps, ry, rx] = pose(t);
+  $('phone').style.transform = `translate(${px}px, ${py}px) scale(${ps}) rotateY(${ry}deg) rotateX(${rx}deg)`;
+  $('phone').style.top = '0px'; $('phone').style.marginTop = '-120px';
+
+  // which screen
+  const V = { vWallet: 0, vList: 0, vCam: 0, vPage: 0, vContact: 0, vSite: 0 };
+  const scanEnd = S[3] - .15, pageEnd = S[3] + 2.4;
+  if (t < S[2]) V.vWallet = 1;
+  else if (t < scanEnd) V.vCam = 1;
+  else if (t < pageEnd) V.vPage = 1;
+  else if (t < S[4] + .2) V.vWallet = 1;
+  else if (t < S[6]) V.vList = 1;
+  else if (t < S[7] - .1) V.vWallet = 1;
+  else if (t < S[8] + .25) V.vPage = 1;
+  else if (t < S[8] + 2.6) V.vContact = 1;
+  else if (t < S[8] + 2.9) V.vPage = 1;
+  else if (t < S[14]) V.vSite = 1;
+  else V.vWallet = 1;
+  // soft cross-fades: the new screen fades in over .2 s
+  for (const id in V) show($(id), V[id]);
+  ['vContact', 'vSite', 'vCam'].forEach(id => { if (V[id]) { const st = id === 'vContact' ? S[8] + .25 : id === 'vSite' ? S[8] + 2.9 : S[2]; const p = eo(k(t, st, st + .3)); $(id).style.opacity = p; $(id).style.transform = `translateY(${(1 - p) * 40}px)`; } });
+
+  // wallet: when the card arrives (Step 2) it slides in from below
+  const arr = eo(k(t, pageEnd, pageEnd + .55));
+  $('wpass').style.transform = t > S[3] && t < S[4] + .2 ? `translateY(${(1 - arr) * 700}px)` : '';
+  $('wcoffee').parentNode.querySelectorAll('.mini').forEach(m => m.style.transform = t > S[3] && t < S[4] + .2 ? `translateY(${(1 - arr) * 80}px)` : '');
+
+  // list: the passes group lights up
+  const lp = k(t, S[4] + 2.2, S[4] + 2.8);
+  $('listAbit').style.transform = `translateY(${-(eo(k(t, S[4] + .4, S[4] + 1.2))) * 60}px)`;
+  $('gpass').style.color = lp > 0 ? `rgb(${lerp(142, 244, lp)},${lerp(142, 241, lp)},${lerp(147, 234, lp)})` : '#8e8e93';
+
+  // camera: card held, brackets snap, the link pill
+  if (V.vCam) {
+    const sw = Math.sin(t * 2.1) * 4;
+    $('held').style.transform = `translate(${sw}px, ${Math.cos(t * 1.7) * 3}px) rotate(${sw * .3}deg)`;
+    const b = eo(k(t, S[2] + .6, S[2] + 1.1));
+    $('brk').style.transform = `scale(${lerp(1.5, 1, b)})`; $('brk').style.opacity = b;
+    const pl = eo(k(t, S[2] + 1.3, S[2] + 1.6));
+    $('pill').style.opacity = pl; $('pill').style.transform = `translateX(-50%) scale(${lerp(.9, 1, pl)})`;
+  }
+
+  // page: Add to Apple Wallet, the sheet, Add
+  let tapped = false;
+  const sh = eo(k(t, S[3] + .55, S[3] + .9)) * (1 - k(t, S[3] + 1.9, S[3] + 2.15));
+  if (t < S[4]) { show($('dim'), sh); $('sheet').style.transform = `translateY(${(1 - sh) * 500}px)`; $('sheet').style.opacity = sh; }
+  else { show($('dim'), 0); $('sheet').style.opacity = 0; }
+  if (V.vPage && t < S[4]) { tapped = tapAt(t, S[3] + .3, 195, 472) || tapAt(t, S[3] + 1.7, 195, 352); }
+  $('sAdd').style.filter = t > S[3] + 1.6 && t < S[3] + 1.9 ? 'brightness(.8)' : '';
+
+  // the link menu over the card (long press on the QR)
+  const mn = t > S[6] && t < S[7] ? eo(k(t, S[6] + .7, S[6] + 1.0)) * (1 - k(t, S[7] - .35, S[7] - .1)) : 0;
+  show($('dim2'), mn); $('menu').style.opacity = mn; $('menu').style.transform = `scale(${lerp(.85, 1, mn)})`;
+  if (t > S[6] && t < S[7]) { const p = k(t, S[6] + .1, S[6] + .9); if (p > 0 && p < 1) { const el = $('tap'); el.style.left = '195px'; el.style.top = '612px'; el.style.opacity = .8; el.style.transform = `scale(${1 - .3 * p})`; tapped = true; }
+    tapped = tapped || tapAt(t, S[7] - .45, 190, 470); }
+
+  // the page's highlights: phone, mail, save, visit
+  const hl = (el, a) => { const p = Math.sin(Math.PI * k(t, a, a + 1.0)); return p; };
+  if (V.vPage && t > S[7] - .2) {
+    $('lPhone').firstChild.style.opacity = hl(0, S[7] + .05);
+    $('lMail').firstChild.style.opacity = hl(0, S[7] + .75);
+    const sv = hl(0, S[7] + 1.55), vi = hl(0, S[7] + 2.4);
+    $('bSave').classList.toggle('glow', sv > .3); $('bVisit').classList.toggle('glow', vi > .3);
+    tapped = tapped || tapAt(t, S[8] + .1, 195, 610) || tapAt(t, S[8] + 2.75, 195, 678);
+  } else { $('lPhone').firstChild.style.opacity = 0; $('lMail').firstChild.style.opacity = 0; $('bSave').classList.remove('glow'); $('bVisit').classList.remove('glow'); }
+  $('load').style.width = `${eo(k(t, S[8] + 2.9, S[8] + 3.8)) * 100}%`; $('load').style.opacity = 1 - k(t, S[8] + 3.8, S[8] + 4);
+  if (!tapped) $('tap').style.opacity = 0;
+
+  // the paper card: opening, the drawer (twice)
+  const paper = $('paper'), cab = $('cab'), dr = $('drawer');
+  let pv = 0;
+  if (t < S[1] + .4) {
+    const fall = eio(k(t, S[1] - .5, S[1] + .4));
+    paper.style.transform = `translateY(${330 + Math.sin(t * 1.3) * 8 + fall * 900}px) rotateX(${18 + fall * 50}deg) rotateY(${-22 + t * 9 + fall * 30}deg) rotateZ(${-4 + fall * 20}deg)`;
+    pv = 1;
+  }
+  // drawer A: S[5] (paper falls in, drawer shuts)
+  const dA = t > S[5] && t < S[6], dB = t > S[14] && t < S[16];
+  if (dA || dB) {
+    const t0 = dA ? S[5] : S[14];
+    const cx = -110, top = 560;
+    const app = eo(k(t, t0 + .1, t0 + .5)), drop = eio(k(t, t0 + .5, t0 + 1.2)), shut = eio(k(t, t0 + 1.4, t0 + 2.0));
+    const out = 1 - k(t, (dA ? S[6] : S[16]) - .4, dA ? S[6] : S[16]);
+    paper.style.transform = `translate(${cx}px, ${top - 330 + drop * 330}px) scale(.5) rotateX(${50 + drop * 30}deg) rotateZ(${-8 + drop * 6}deg)`;
+    pv = (1 - k(t, t0 + 1.15, t0 + 1.35)) * app;
+    cab.style.top = `${top - 80}px`; cab.style.transform = `translateX(${cx}px) scale(.62)`;
+    dr.style.top = `${top + lerp(60, -48, shut)}px`; dr.style.transform = `translateX(${cx}px) scale(${lerp(.7, .62, shut)})`;
+    dr.querySelector('.back').style.transform = `scaleY(${1 - shut})`;
+    show(cab, app * out); show(dr, app * out);
+    paper.style.zIndex = 3; dr.style.zIndex = 4; cab.style.zIndex = 2;
+  } else { show(cab, 0); show(dr, 0); }
+  show(paper, pv);
+
+  // gets lost / gets kept
+  show($('lblA'), dB ? eo(k(t, S[14] + .3, S[14] + .7)) * (1 - k(t, S[16] - .4, S[16])) : 0);
+  show($('lblB'), dB ? eo(k(t, S[15], S[15] + .4)) * (1 - k(t, S[16] - .4, S[16])) : 0);
+  $('lblA').style.left = '40px'; $('lblA').style.top = '880px'; $('lblB').style.left = '262px'; $('lblB').style.top = '880px';
+
+  // team fan
+  const fIn = k(t, S[9] + .2, S[9] + 1.6), fOut = 1 - k(t, S[11] - .5, S[11] - .1);
+  fanCards.forEach((c, i) => {
+    const p = eo(k(t, S[9] + .2 + i * .14, S[9] + .9 + i * .14)), spread = eio(k(t, S[10] + .2, S[10] + 1.4));
+    const ang = (i - 2) * 6 * spread, dx = (i - 2) * 30 * spread, dy = Math.abs(i - 2) * 22 * spread;
+    c.style.transform = `translate(${dx}px, ${(1 - p) * 700 + dy - i * 6 * (1 - spread)}px) rotate(${ang}deg) scale(.82)`;
+    c.style.zIndex = 9 - i; c.style.opacity = fOut; c.style.boxShadow = '0 20px 40px rgba(0,0,0,.5)';
+  });
+  show($('fan'), fIn > 0 && fOut > 0 ? 1 : 0);
+
+  // updates on three phones
+  const uIn = t > S[11] - .3 && t < S[12];
+  mph.forEach((m, i) => {
+    const p = eo(k(t, S[11] - .2 + i * .12, S[11] + .4 + i * .12)), o = 1 - k(t, S[12] - .35, S[12]);
+    m.style.opacity = uIn ? p * o : 0; m.style.transform = `translateY(${(1 - p) * 60}px) rotateY(${(i - 1) * -12}deg)`;
+    const ch = k(t, S[11] + 1.6 + i * .25, S[11] + 1.9 + i * .25);
+    const role = m.querySelector('.o'); role.textContent = ch > .5 ? 'Founder of Timbro' : 'Designer';
+    role.style.filter = `blur(${Math.sin(ch * Math.PI) * 3}px)`; role.style.color = ch > 0 && ch < 1 ? '#fff' : '';
+    const ts = eo(k(t, S[11] + 1.9 + i * .25, S[11] + 2.2 + i * .25));
+    const toast = m.querySelector('.toast'); toast.style.opacity = ts; toast.style.transform = `translateY(${(1 - ts) * -30}px)`;
+  });
+
+  const rc = uIn ? eo(k(t, S[11] + 1.4, S[11] + 1.8)) * (1 - k(t, S[12] - .35, S[12])) : 0;
+  show($('rch'), rc); $('rch').style.transform = `translateY(${(1 - rc) * 14}px)`;
+  $('rch').querySelector('s').style.textDecorationColor = k(t, S[11] + 1.8, S[11] + 2.1) > 0 ? '#F4F1EA' : 'transparent';
+
+  // price
+  const pIn = eo(k(t, S[12], S[12] + .5)), pOut = 1 - k(t, S[14] - .4, S[14]);
+  show($('price'), t > S[12] - .1 && t < S[14] ? pIn * pOut : 0);
+  $('pBig').style.transform = `scale(${lerp(.8, 1, pIn)})`;
+  [...$('price').querySelectorAll('.tiles div')].forEach((d, i) => { const p = eo(k(t, S[13] - .2 + i * .15, S[13] + .3 + i * .15)); d.style.opacity = p; d.style.transform = `translateY(${(1 - p) * 20}px)`; });
+  $('price').querySelector('.fine').style.opacity = eo(k(t, S[13] + .8, S[13] + 1.2));
+
+  // end
+  const e = eo(k(t, S[16] + 2.2, S[16] + 2.7));
+  $('endc').style.opacity = e; $('endc').style.transform = `translateY(${(1 - e) * 16}px)`;
+  const fade = k(t, DURATION - .6, DURATION);
+  $('stage').style.filter = fade > 0 ? `brightness(${1 - fade})` : '';
+}
+
+window.renderAt = renderAt;
+window.DURATION = DURATION;
+await document.fonts.ready;
+await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+renderAt(0);
+window.READY = true;
+if (!new URLSearchParams(location.search).has('capture')) { const t0 = performance.now(); const loop = () => { renderAt(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+})();
+</script>
+</body>
+</html>

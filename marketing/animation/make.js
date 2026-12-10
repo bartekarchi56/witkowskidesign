@@ -32,7 +32,10 @@ const server = http.createServer((req, res) => {
   await browser.close(); server.close();
   const out = path.join(__dirname, `timbro-${anim}-${lang}.mp4`);
   const wav = path.join(dir, 'sound.wav');
-  require('./sound.js').write(wav, anim.replace(/-bf$/, ''));   // a -bf version keeps the original's soundtrack
+  // a page whose <anim>.json has "bed" gets the music alone, as long as the film; a -bf version keeps the original's soundtrack
+  const meta = fs.existsSync(path.join(__dirname, `${anim}.json`)) ? require(`./${anim}.json`) : {};
+  if (meta.bed) require('./sound.js').write(wav, 'bed', { duration: total / FPS, ...meta.bed });
+  else require('./sound.js').write(wav, anim.replace(/-bf$/, ''));
   execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, 'f%04d.jpg'), '-i', wav,
     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out]);
   fs.rmSync(dir, { recursive: true });

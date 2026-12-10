@@ -17,6 +17,8 @@ const CUES = {
   'quanto-vale': require('./quanto-vale.json').voice || [],
   vicino: require('./vicino.json').voice || [],
   catene: require('./catene.json').voice || [],
+  // wizytowki: the voice comes already placed (one ElevenLabs clip per line at wizytowki.json starts), so it is laid on whole
+  wizytowki: [0],
   ritorno: require('./ritorno.json').voice || [],
   'tre-fatti': [
     .2,                         // Three facts about regulars that most cafés don't know.
@@ -32,7 +34,7 @@ const CUES = {
 
 const [anim, lang, voice, tempoArg] = process.argv.slice(2);
 if (!CUES[anim] || !['it', 'en'].includes(lang) || !voice) { console.error('usage: node marketing/animation/voice.js <' + Object.keys(CUES).join('|') + '> <it|en> <voice.mp3> [tempo]'); process.exit(1); }
-const tempo = +(tempoArg || { 'tre-clienti': 1, barista: require('./barista.json').tempo || 1, cinque: require('./cinque.json').tempo || 1, 'quanto-vale': require('./quanto-vale.json').tempo || 1 }[anim] || 1.08);
+const tempo = +(tempoArg || { wizytowki: 1, 'tre-clienti': 1, barista: require('./barista.json').tempo || 1, cinque: require('./cinque.json').tempo || 1, 'quanto-vale': require('./quanto-vale.json').tempo || 1 }[anim] || 1.08);
 const video = path.join(__dirname, `timbro-${anim}-${lang}.mp4`), out = path.join(__dirname, `timbro-${anim}-${lang}-voice.mp4`);
 
 // The sentences: the sound between pauses of a quarter of a second or more.
@@ -42,6 +44,7 @@ const starts = [...probe.matchAll(/silence_start: ([\d.]+)/g)].map(m => +m[1]), 
 const sentences = []; let from = 0;
 starts.forEach((s, i) => { if (s - from > .15) sentences.push([Math.max(0, from - .03), s + .05]); from = ends[i] ?? length; });
 if (length - from > .15) sentences.push([Math.max(0, from - .03), length]);
+if (anim === 'wizytowki') sentences.splice(0, sentences.length, [0, length]);
 const cues = CUES[anim];
 if (sentences.length !== cues.length) {
   console.error(`Found ${sentences.length} sentences in the voice, the script has ${cues.length}. Make the take again with a clear pause between sentences (or <break time="0.5s" />).`);
