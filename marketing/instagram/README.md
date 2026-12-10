@@ -1162,3 +1162,21 @@ Business cards in Apple Wallet and Google Wallet (abit.), with voice-over. No Ti
 > Apple Wallet and Google Wallet, no app, no paper cards.
 >
 > #loyaltycard #coffeeshop #cafeowner #applewallet #smallbusiness #cafemarketing
+
+### reel-milan-restaurant
+"If I opened a restaurant in Milan" (Blender, 3D trattoria), three ideas for restaurant owners, English narrator. Ends with "Comment TIMBRO"; the caption carries its own call to action ("cta": false).
+
+**EN**
+> If I opened a restaurant in Milan, I'd never have an empty table. And I wouldn't use a single discount 🍝
+>
+> 1. Catch your regulars when they walk past. A message from your card in their Wallet, no app needed.
+> 2. Fill the quiet nights. A stamp club, double stamps Monday to Thursday, and a reminder for anyone who hasn't been in for 3 weeks.
+> 3. Never miss a birthday. One date, one message a week before, one long table.
+>
+> A restaurant doesn't make money per meal. It makes money per client.
+>
+> Comment TIMBRO and we'll build your restaurant a loyalty card for free. Know a restaurant owner? Send them this.
+>
+> From €19 a month, 30 days free. timbro.witkowskidesign.com
+>
+> #milano #ristorantimilano #restaurantowner #restaurantmarketing #loyaltycard #applewallet
