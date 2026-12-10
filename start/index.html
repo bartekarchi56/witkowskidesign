@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make your card · Timbro</title>
+<meta name="description" content="Answer six questions and see your loyalty card for Apple Wallet and Google Wallet. Then create your account and start stamping.">
+<meta property="og:title" content="Make your loyalty card · Timbro">
+<meta property="og:description" content="Six questions, one minute: your card for Apple Wallet and Google Wallet.">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<style>
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.2,1.4,.4,1)}
+html,body{background:var(--paper)}
+body{min-height:100svh;overflow-x:hidden}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.top .brand{font-size:19px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pop);border-radius:0 3px 3px 0;transition:width .6s var(--ease)}
+.lang button{padding:6px 9px;font-size:12px}
+
+/* ---------- views ---------- */
+.view{max-width:1080px;margin:0 auto;padding:0 16px}
+.view[hidden]{display:none}
+.fade-in{animation:viewIn .6s var(--ease) both}
+.fade-out{animation:viewOut .35s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes viewOut{to{opacity:0;transform:translateY(-14px)}}
+
+/* ---------- landing ---------- */
+.hero{text-align:center;padding:56px 0 36px;max-width:640px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pop)}
+.hero h1{font-size:clamp(36px,7.4vw,64px);line-height:1.02;font-weight:800;font-stretch:112%;letter-spacing:-.035em;margin:0 0 18px}
+.hero h1 em{font-style:normal;color:var(--pop)}
+.hero p{font-size:18px;color:var(--ink-2);margin:0 auto 22px;max-width:520px}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.facts li{font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;background:var(--wash)}
+.go{font-size:17px;padding:19px 30px;box-shadow:0 14px 30px -14px rgba(43,50,255,.7)}
+.go svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.go:hover svg{transform:translateX(4px)}
+.hero .fine{font-size:14px;color:var(--muted);margin:14px 0 0}
+.hero > *{animation:viewIn .8s var(--ease) both}
+.hero > :nth-child(2){animation-delay:.06s}.hero > :nth-child(3){animation-delay:.12s}.hero > :nth-child(4){animation-delay:.18s}.hero > :nth-child(5){animation-delay:.24s}.hero > :nth-child(6){animation-delay:.3s}
+
+.made{padding:28px 0 80px}
+.made-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px;border-top:1.5px solid var(--line);padding-top:26px}
+.made-head h2{font-size:22px;font-weight:800;font-stretch:112%;margin:0}
+.made-head p{margin:0;color:var(--muted);font-size:15px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+@media (max-width:900px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.made-head{display:block}.made-head p{margin-top:6px}}
+.g-item{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.g-item.in{opacity:1;transform:none}
+.g-item figcaption{margin-top:10px;font-size:14px;line-height:1.3}
+.g-item figcaption b{display:block;font-weight:700}
+.g-item figcaption span{color:var(--muted)}
+.g-item{margin:0}
+/* A pass drawn at its real size (340px) and scaled to the column. */
+.fit{position:relative;width:100%}
+.fit > .pass{position:absolute;left:0;top:0;width:340px;max-width:none;transform-origin:0 0}
+.g-item .fit{transition:transform .35s var(--ease)}
+.g-item:hover .fit{transform:translateY(-4px) rotate(-.6deg)}
+.made .again{text-align:center;margin-top:44px}
+
+/* ---------- questionnaire ---------- */
+.q{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:start;padding:40px 0 60px;max-width:960px;margin:0 auto}
+.preview{position:sticky;top:84px;display:grid;justify-items:center;gap:12px;order:2}
+.preview .fit{max-width:340px}
+.preview .saved{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:16px}
+.preview .saved.ok{color:var(--pop)}
+.preview .saved.ok::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pop)}
+.swap{animation:swap .5s var(--ease)}
+@keyframes swap{0%{opacity:.2;transform:scale(.97)}100%{opacity:1;transform:none}}
+.stage{position:relative;min-height:420px}
+.step{animation:stepIn .5s var(--ease) both}
+.step.rev{animation-name:stepBack}
+.step.leave{animation:stepOut .22s ease-in both}
+.step.leave.rev{animation-name:stepOutBack}
+@keyframes stepIn{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+@keyframes stepOut{to{opacity:0;transform:translateX(-24px)}}
+@keyframes stepOutBack{to{opacity:0;transform:translateX(24px)}}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;min-height:24px}
+.back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--ink-2);padding:4px 2px;border-radius:6px}
+.back:hover{color:var(--ink)}
+.back:focus-visible{outline:2px solid var(--pop);outline-offset:3px}
+.back svg{width:16px;height:16px}
+.count{font:500 12px/1 var(--mono);color:var(--muted);letter-spacing:.06em}
+.step h2{font-size:clamp(26px,4.6vw,36px);line-height:1.08;font-weight:800;font-stretch:108%;letter-spacing:-.025em;margin:0 0 8px}
+.step .lede{color:var(--ink-2);margin:0 0 24px;font-size:16px}
+.step > *:not(.nav){animation:rise .55s var(--ease) both}
+.step > :nth-child(3){animation-delay:.04s}.step > :nth-child(4){animation-delay:.09s}.step > :nth-child(5){animation-delay:.14s}.step > :nth-child(6){animation-delay:.19s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:460px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile,.opt{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:16px;background:#fff;transition:border-color .2s,background .2s,transform .15s,box-shadow .2s}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:14px;min-height:104px;font-weight:600;font-size:15px;line-height:1.2}
+.tile svg{width:24px;height:24px}
+.tile .ic{width:40px;height:40px;border-radius:12px;background:var(--wash);display:grid;place-items:center;transition:background .2s,color .2s}
+.tile:hover,.opt:hover{border-color:var(--ink)}
+.tile:active,.opt:active{transform:scale(.98)}
+.tile:focus-visible,.opt:focus-visible{outline:2px solid var(--pop);outline-offset:2px}
+.tile[aria-pressed="true"],.opt[aria-pressed="true"]{border-color:var(--pop);box-shadow:0 0 0 1.5px var(--pop) inset;background:var(--pop-wash)}
+.tile[aria-pressed="true"] .ic{background:var(--pop);color:#fff}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 18px;font-weight:600;font-size:16px}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:3px}
+.opt .tick{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:all .2s}
+.opt[aria-pressed="true"] .tick{background:var(--pop);border-color:var(--pop);color:#fff;animation:tick .35s var(--spring)}
+.opt .tick svg{width:12px;height:12px;opacity:0}
+.opt[aria-pressed="true"] .tick svg{opacity:1}
+@keyframes tick{from{transform:scale(.4)}to{transform:scale(1)}}
+
+.input{width:100%;font:500 18px/1.2 var(--font);padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.input:focus{outline:0;border-color:var(--pop);box-shadow:0 0 0 4px var(--pop-wash)}
+.lbl{display:block;font-size:14px;font-weight:600;margin:0 0 8px}
+.lbl em{font-style:normal;font-weight:400;color:var(--muted)}
+.grp{margin-bottom:18px}
+.next{margin-top:8px}
+.more{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--pop);font-size:15px;margin:4px 0 16px;border-radius:6px}
+.more:focus-visible{outline:2px solid var(--pop);outline-offset:3px}
+.more svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.more[aria-expanded="true"] svg{transform:rotate(90deg)}
+.extra{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.extra.open{grid-template-rows:1fr}
+.extra > div{overflow:hidden}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;padding:3px}
+.sw{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:50%;position:relative;box-shadow:0 0 0 1.5px var(--line);transition:transform .2s var(--spring),box-shadow .2s}
+.sw::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--ink-c)}
+.sw:hover{transform:scale(1.08)}
+.sw:focus-visible{outline:2px solid var(--pop);outline-offset:3px}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.upload{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:15px;border:1.5px dashed var(--line);border-radius:12px;padding:12px 16px;transition:border-color .2s}
+.upload:hover{border-color:var(--ink)}
+.upload:focus-within{outline:2px solid var(--pop);outline-offset:2px}
+.upload input{position:absolute;opacity:0;width:1px;height:1px}
+.upload img{height:26px;max-width:120px;object-fit:contain}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 18px}
+.rm{all:unset;cursor:pointer;font-size:14px;color:var(--muted);text-decoration:underline;margin-left:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;min-width:52px;text-align:center;padding:11px 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;transition:all .2s}
+.chip:hover{border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--pop);outline-offset:2px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.err{font-size:15px;font-weight:600;min-height:1.4em;margin:12px 0 0}
+.err:not(:empty)::before{content:"!";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;margin-right:8px}
+.err a{color:var(--pop)}
+.pw{position:relative}
+.pw .input{padding-right:84px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:600 14px/1 var(--font);padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink-2);cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.agree{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.agree a{color:inherit}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin:0 0 14px;cursor:pointer}
+.check input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--pop);flex:0 0 18px}
+.done-mail{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--pop-wash);color:var(--pop);margin-bottom:18px;animation:tick .5s var(--spring)}
+.done-mail svg{width:28px;height:28px}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (max-width:860px){
+  .q{grid-template-columns:1fr;gap:18px;padding-top:12px}
+  .preview{position:relative;top:0;order:0}
+  .preview .fit{max-width:250px}
+  .stage{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .g-item{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Timbro</a>
+  <div class="lang"></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main>
+  <!-- Landing: the button, then cards we made -->
+  <section class="view" id="landing">
+    <div class="hero">
+      <div class="eyebrow" data-i18n="s.eyebrow"></div>
+      <h1 data-i18n-html="s.h1"></h1>
+      <p data-i18n="s.lede"></p>
+      <ul class="facts"><li data-i18n="s.f1"></li><li data-i18n="s.f2"></li><li id="f3"></li></ul>
+      <button class="btn pop go" type="button" id="go"><span data-i18n="s.go"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="fine" data-i18n="s.fine"></p>
+    </div>
+    <div class="made">
+      <div class="made-head"><h2 data-i18n="s.madeT"></h2><p data-i18n="s.madeP"></p></div>
+      <div class="gallery" id="gallery"></div>
+      <div class="again"><button class="btn pop go" type="button" id="go2"><span data-i18n="s.go"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </section>
+
+  <!-- The questions, with the card filling in as they are answered -->
+  <section class="view" id="quiz" hidden>
+    <div class="q">
+      <div class="preview" aria-live="polite">
+        <div class="fit" id="pv"></div>
+        <div class="saved" id="saved"></div>
+      </div>
+      <div class="stage" id="stage"></div>
+    </div>
+  </section>
+</main>
+
+<script src="../assets/vendor/qrcode.js"></script>
+<script src="../assets/vendor/supabase.js"></script>
+<script src="../assets/js/config.js?v=20261120b"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/stamps.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/remote.js"></script>
+<script>
+I18N.add({
+  it: {
+    's.eyebrow': 'Carte fedeltà per Apple e Google Wallet',
+    's.h1': 'Crea la carta fedeltà del tuo locale <em>in un minuto</em>',
+    's.lede': 'Rispondi a sei domande e guarda la tua carta prendere forma. Poi crei l\'account e inizi a timbrare.',
+    's.f1': '6 domande', 's.f2': '1 minuto', 's.f3': '{n} giorni gratis',
+    's.go': 'Crea la carta per il tuo locale', 's.fine': 'Nessuna carta di credito per iniziare.',
+    's.madeT': 'Carte che abbiamo fatto', 's.madeP': 'Locali veri, a Milano e in Polonia, negli ultimi mesi.',
+    's.back': 'Indietro', 's.of': '{a} di {b}', 's.next': 'Avanti',
+    's.q1': 'Che tipo di locale hai?', 's.q1p': 'Scegliamo il premio e il numero di timbri giusti.', 's.other': 'Altro',
+    's.oTitle': 'Carta fedeltà', 's.oReward': 'un omaggio',
+    's.q2': 'Come si chiama?', 's.q2p': 'Così apparirà sulla carta.', 's.name': 'Nome del locale', 's.namePh': 'Es. Bar Centrale', 's.city': 'Città',
+    's.more': 'Colore e logo (facoltativo)', 's.color': 'Scegli un colore', 's.logo': 'Il tuo logo', 's.logoPick': 'Carica il logo', 's.logoHint': 'PNG, JPG, WebP o SVG, fino a 5 MB. Meglio orizzontale, con lo sfondo trasparente.', 's.logoRm': 'Togli', 's.logoBig': 'Il file è troppo grande (massimo 5 MB).',
+    's.q3': 'Cosa ricevono i clienti?', 's.q3p': 'Il premio quando la carta è piena. Potrai cambiarlo quando vuoi.', 's.reward': 'Premio', 's.stamps': 'Timbri per il premio',
+    's.q4': 'Cosa deve fare la carta per te?', 's.q4p': 'Scegli la cosa più importante. Il resto lo aggiungi dopo.',
+    's.g1': 'Far tornare i clienti più spesso', 's.g2': 'Far spendere di più a ogni visita', 's.g3': 'Incassare prima: credito prepagato e carte regalo', 's.g4': 'Premiare i clienti migliori', 's.g5': 'Riempire le ore vuote',
+    's.q5': 'Qual è il tuo ruolo da {name}?', 's.q5n': 'il tuo locale', 's.r1': 'Titolare o socio', 's.r2': 'Manager', 's.r3': 'Ci lavoro', 's.r4': 'Mi occupo del marketing',
+    's.q6': 'Quando vuoi partire?', 's.w1': 'Questa settimana', 's.w2': 'Questo mese', 's.w3': 'Tra qualche mese', 's.w4': 'Sto solo guardando',
+    's.ready': 'La carta di {name} è pronta', 's.readyP': 'Crea l\'account: la trovi dentro, pronta da dare ai clienti. {n} giorni gratis, senza pagare adesso.',
+    's.email': 'La tua email', 's.pw': 'Scegli una password', 's.pwPh': 'Almeno 8 caratteri', 's.you': 'Nome e cognome', 's.phone': 'Telefono o WhatsApp', 's.phoneHint': 'Ti scriviamo su WhatsApp per aiutarti a partire.',
+    's.show': 'Mostra', 's.hide': 'Nascondi', 's.create': 'Crea il mio account',
+    's.agree': 'Creando l\'account accetti i <a href="../legal/#termini" target="_blank">Termini</a> e la <a href="../legal/#privacy" target="_blank">Privacy</a>. Il servizio è per attività commerciali.',
+    's.saved': 'Si salva nel tuo account', 's.yourBiz': 'Il tuo locale',
+    's.need': 'Compila: {f}.', 's.badEmail': 'Controlla l\'email.', 's.short': 'La password deve avere almeno 8 caratteri.', 's.needName': 'Scrivi il nome del locale.',
+    's.exists': 'Esiste già un account con questa email. <a href="{url}">Accedi</a>: la carta ti aspetta.',
+    's.mailT': 'Controlla la posta', 's.mailP': 'Ti abbiamo mandato un\'email a {email}. Apri il link per confermare: la carta di {name} ti aspetta nell\'account.', 's.mailAgain': 'Non è arrivata? Guarda nello spam.',
+    's.demoT': 'Questa è la versione demo', 's.demoP': 'Apri il pannello per vedere la tua carta.', 's.open': 'Apri il pannello',
+    's.made1': 'Il caffè col timbro dell\'orso', 's.made2': '80 anni di pasticceria', 's.made3': 'Strisce salvia, timbri crema', 's.made4': 'Il loro verde e il loro segno', 's.made5': 'Nero e oro, vinili come timbri', 's.made6': 'Le loro palme, di notte', 's.made7': 'Il disegno del locale', 's.made8': 'Minimal giapponese'
+  },
+  en: {
+    's.eyebrow': 'Loyalty cards for Apple and Google Wallet',
+    's.h1': 'Make your business\'s loyalty card <em>in a minute</em>',
+    's.lede': 'Answer six questions and watch your card come together. Then create your account and start stamping.',
+    's.f1': '6 questions', 's.f2': '1 minute', 's.f3': '{n} days free',
+    's.go': 'Make the card for your business', 's.fine': 'No credit card to start.',
+    's.madeT': 'Cards we made', 's.madeP': 'Real places in Milan and Poland, over the last few months.',
+    's.back': 'Back', 's.of': '{a} of {b}', 's.next': 'Next',
+    's.q1': 'What kind of place do you run?', 's.q1p': 'We pick the right reward and number of stamps.', 's.other': 'Something else',
+    's.oTitle': 'Loyalty card', 's.oReward': 'a free gift',
+    's.q2': 'What\'s it called?', 's.q2p': 'This is how it will appear on the card.', 's.name': 'Business name', 's.namePh': 'E.g. Corner Café', 's.city': 'City',
+    's.more': 'Colour and logo (optional)', 's.color': 'Pick a colour', 's.logo': 'Your logo', 's.logoPick': 'Add your logo', 's.logoHint': 'PNG, JPG, WebP or SVG, up to 5 MB. Wide, with a transparent background, works best.', 's.logoRm': 'Remove', 's.logoBig': 'The file is too big (5 MB at most).',
+    's.q3': 'What do customers get?', 's.q3p': 'The reward when the card is full. You can change it any time.', 's.reward': 'Reward', 's.stamps': 'Stamps for the reward',
+    's.q4': 'What should your card do?', 's.q4p': 'Pick the most important one. You can add more later.',
+    's.g1': 'Bring customers back more often', 's.g2': 'Get them to spend more per visit', 's.g3': 'Get paid upfront: prepaid balance and gift cards', 's.g4': 'Reward my best customers', 's.g5': 'Fill my quiet hours',
+    's.q5': 'What\'s your role at {name}?', 's.q5n': 'your business', 's.r1': 'Owner or partner', 's.r2': 'Manager', 's.r3': 'I work there', 's.r4': 'I run their marketing',
+    's.q6': 'When do you want it running?', 's.w1': 'This week', 's.w2': 'This month', 's.w3': 'In a few months', 's.w4': 'Just looking',
+    's.ready': '{name}\'s card is ready', 's.readyP': 'Create your account and it\'s waiting inside, ready to share with your customers. {n} days free, no payment now.',
+    's.email': 'Your email', 's.pw': 'Choose a password', 's.pwPh': 'At least 8 characters', 's.you': 'First and last name', 's.phone': 'Phone or WhatsApp', 's.phoneHint': 'We\'ll message you on WhatsApp to help you get it running.',
+    's.show': 'Show', 's.hide': 'Hide', 's.create': 'Create my account',
+    's.agree': 'By creating an account you accept the <a href="../legal/#terms" target="_blank">Terms</a> and the <a href="../legal/#privacy-en" target="_blank">Privacy policy</a>. The service is for businesses.',
+    's.saved': 'Saved in your account', 's.yourBiz': 'Your business',
+    's.need': 'Please fill in: {f}.', 's.badEmail': 'Check the email address.', 's.short': 'The password needs at least 8 characters.', 's.needName': 'Type the name of your business.',
+    's.exists': 'There is already an account with this email. <a href="{url}">Log in</a>: your card is waiting.',
+    's.mailT': 'Check your inbox', 's.mailP': 'We sent an email to {email}. Open the link to confirm: {name}\'s card is waiting in your account.', 's.mailAgain': 'Not there? Look in your spam folder.',
+    's.demoT': 'This is the demo', 's.demoP': 'Open the dashboard to see your card.', 's.open': 'Open the dashboard',
+    's.made1': 'Coffee with a bear stamp', 's.made2': '80 years of pastry', 's.made3': 'Sage stripes, cream stamps', 's.made4': 'Their green and their mark', 's.made5': 'Black and gold, vinyl stamps', 's.made6': 'Their palms, at night', 's.made7': 'A drawing of the café', 's.made8': 'Japanese minimal'
+  },
+  pl: {
+    's.eyebrow': 'Karty lojalnościowe do Apple i Google Wallet',
+    's.h1': 'Stwórz kartę lojalnościową swojego lokalu <em>w minutę</em>',
+    's.lede': 'Odpowiedz na sześć pytań i zobacz, jak powstaje Twoja karta. Potem załóż konto i zacznij przybijać pieczątki.',
+    's.f1': '6 pytań', 's.f2': '1 minuta', 's.f3': '{n} dni za darmo',
+    's.go': 'Stwórz kartę dla swojego lokalu', 's.fine': 'Bez karty płatniczej na start.',
+    's.madeT': 'Karty, które zrobiliśmy', 's.madeP': 'Prawdziwe lokale w Mediolanie i w Polsce, z ostatnich miesięcy.',
+    's.back': 'Wstecz', 's.of': '{a} z {b}', 's.next': 'Dalej',
+    's.q1': 'Jaki lokal prowadzisz?', 's.q1p': 'Dobierzemy nagrodę i liczbę pieczątek.', 's.other': 'Coś innego',
+    's.oTitle': 'Karta stałego klienta', 's.oReward': 'prezent',
+    's.q2': 'Jak się nazywa?', 's.q2p': 'Tak będzie widoczny na karcie.', 's.name': 'Nazwa lokalu', 's.namePh': 'Np. Kawiarnia pod Lipą', 's.city': 'Miasto',
+    's.more': 'Kolor i logo (opcjonalnie)', 's.color': 'Wybierz kolor', 's.logo': 'Twoje logo', 's.logoPick': 'Dodaj logo', 's.logoHint': 'PNG, JPG, WebP lub SVG, do 5 MB. Najlepiej poziome, z przezroczystym tłem.', 's.logoRm': 'Usuń', 's.logoBig': 'Plik jest za duży (maksymalnie 5 MB).',
+    's.q3': 'Co dostają klienci?', 's.q3p': 'Nagroda za pełną kartę. Możesz ją zmienić w każdej chwili.', 's.reward': 'Nagroda', 's.stamps': 'Pieczątki do nagrody',
+    's.q4': 'Co ma robić Twoja karta?', 's.q4p': 'Wybierz najważniejsze. Resztę dodasz później.',
+    's.g1': 'Sprawić, by klienci wracali częściej', 's.g2': 'Zwiększyć wydatki przy każdej wizycie', 's.g3': 'Dostać pieniądze z góry: saldo i karty podarunkowe', 's.g4': 'Nagradzać najlepszych klientów', 's.g5': 'Zapełnić spokojne godziny',
+    's.q5': 'Jaka jest Twoja rola w {name}?', 's.q5n': 'lokalu', 's.r1': 'Właściciel lub wspólnik', 's.r2': 'Menedżer', 's.r3': 'Pracuję tam', 's.r4': 'Zajmuję się ich marketingiem',
+    's.q6': 'Kiedy chcesz zacząć?', 's.w1': 'W tym tygodniu', 's.w2': 'W tym miesiącu', 's.w3': 'Za kilka miesięcy', 's.w4': 'Na razie się rozglądam',
+    's.ready': 'Karta {name} jest gotowa', 's.readyP': 'Załóż konto, a znajdziesz ją w środku, gotową dla klientów. {n} dni za darmo, bez płacenia teraz.',
+    's.email': 'Twój e-mail', 's.pw': 'Wybierz hasło', 's.pwPh': 'Co najmniej 8 znaków', 's.you': 'Imię i nazwisko', 's.phone': 'Telefon lub WhatsApp', 's.phoneHint': 'Napiszemy na WhatsAppie, żeby pomóc Ci wystartować.',
+    's.show': 'Pokaż', 's.hide': 'Ukryj', 's.create': 'Załóż konto',
+    's.agree': 'Zakładając konto, akceptujesz <a href="../legal/#regulamin" target="_blank">Regulamin</a> i <a href="../legal/#privacy-pl" target="_blank">Politykę prywatności</a>. Usługa jest dla firm.',
+    's.saved': 'Zapisana na Twoim koncie', 's.yourBiz': 'Twój lokal',
+    's.need': 'Uzupełnij: {f}.', 's.badEmail': 'Sprawdź adres e-mail.', 's.short': 'Hasło musi mieć co najmniej 8 znaków.', 's.needName': 'Wpisz nazwę lokalu.',
+    's.exists': 'Konto z tym e-mailem już istnieje. <a href="{url}">Zaloguj się</a>: karta na Ciebie czeka.',
+    's.mailT': 'Sprawdź skrzynkę', 's.mailP': 'Wysłaliśmy e-mail na {email}. Otwórz link, aby potwierdzić konto: karta {name} czeka w środku.', 's.mailAgain': 'Nie widzisz go? Zajrzyj do spamu.',
+    's.demoT': 'To wersja demo', 's.demoP': 'Otwórz panel, aby zobaczyć swoją kartę.', 's.open': 'Otwórz panel',
+    's.made1': 'Kawa z pieczątką niedźwiedzia', 's.made2': '80 lat cukierni', 's.made3': 'Szałwiowe pasy, kremowe pieczątki', 's.made4': 'Ich zieleń i ich znak', 's.made5': 'Czerń i złoto, winyle jako pieczątki', 's.made6': 'Ich palmy, nocą', 's.made7': 'Rysunek kawiarni', 's.made8': 'Japoński minimalizm'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const t = (k, v) => I18N.t(k, v);
+  const esc = UI.esc;
+  const DRAFT = 'timbro:draft';
+  const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+  const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  const MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg>';
+  const DOTS = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+
+  // Card colours: background, stamp ink.
+  const COLORS = [
+    ['#FFFFFF', '#2B32FF'], ['#FFFFFF', '#0B0B0C'], ['#F3EEE4', '#4A2E21'], ['#0B0B0C', '#C9A24A'],
+    ['#EEE5D8', '#6B7262'], ['#1C2638', '#F3EDE2'], ['#FBE3E3', '#C8323C'], ['#C9E3A3', '#2F4A2B'], ['#FFF4D6', '#E07A12']
+  ];
+
+  // ---------- answers ----------
+  const a = { type: '', name: '', city: '', colorIx: -1, logo: '', reward: '', rewardTouched: false, stamps: 0, goal: '', role: '', when: '' };
+  const TYPES = CONFIG.templates.map(tp => tp.id).concat('altro');
+  const tpl = id => CONFIG.templates.find(x => x.id === id);
+  const L = () => I18N.lang;
+  const main = () => { const tp = tpl(a.type); return tp ? (tp[L()] || tp.en) : { title: t('s.oTitle'), reward: t('s.oReward') }; };
+  const defaultStamps = () => (tpl(a.type) || {}).stamps || 10;
+
+  function card() {
+    const tp = tpl(a.type) || CONFIG.templates[0];
+    const st = CONFIG.styles[0].look;
+    const c = { id: 'preview', business: a.name || t('s.yourBiz'), title: main().title, reward: a.reward || main().reward,
+      stampsNeeded: a.stamps || defaultStamps(), icon: a.type === 'altro' ? 'star' : tp.icon, ...st };
+    if (a.colorIx >= 0) { c.color = COLORS[a.colorIx][0]; c.ink = COLORS[a.colorIx][1]; }
+    else if (tp && a.type && a.type !== 'altro' && tp.color === '#0B0B0C') { c.color = '#0B0B0C'; c.ink = '#FFFFFF'; }
+    if (a.logo) c.logo = a.logo;
+    if (c.color === '#0B0B0C' && c.ink === '#2B32FF') c.ink = '#FFFFFF';
+    return c;
+  }
+
+  // ---------- scaling a pass into its box ----------
+  function fit(box) {
+    const p = box.querySelector('.pass'); if (!p) return;
+    const k = box.clientWidth / 340;
+    p.style.transform = `scale(${k})`;
+    box.style.height = (p.offsetHeight * k) + 'px';
+  }
+  const ro = new ResizeObserver(entries => entries.forEach(e => fit(e.target)));
+
+  // ---------- landing gallery: cards we made ----------
+  const MADE = [['orsonero', 's.made1', 5], ['sowa', 's.made2', 6], ['sisu', 's.made3', 7], ['parzymy', 's.made4', 4], ['younique', 's.made5', 6], ['cafezal', 's.made6', 5], ['velvet', 's.made7', 6], ['the-coffee', 's.made8', 4]];
+  function gallery() {
+    const g = $('gallery');
+    g.innerHTML = MADE.map(([id, k, n]) => {
+      const c = Store.getCard(id); if (!c) return '';
+      return `<figure class="g-item"><div class="fit">${UI.renderPass(c, null, { stamps: n, platform: 'apple' })}</div>
+        <figcaption><b>${esc(c.business)}</b><span>${esc(c.city || '')} · ${esc(t(k))}</span></figcaption></figure>`;
+    }).join('');
+    g.querySelectorAll('.fit').forEach(b => { ro.observe(b); fit(b); });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const i = [...g.children].indexOf(e.target);
+      e.target.style.transitionDelay = (i % 4) * 70 + 'ms';
+      e.target.classList.add('in'); io.unobserve(e.target);
+    }), { threshold: .12 });
+    g.querySelectorAll('.g-item').forEach(x => io.observe(x));
+  }
+
+  // ---------- preview ----------
+  let shown = 0;
+  function preview(stampsOn, pop) {
+    const box = $('pv');
+    box.innerHTML = UI.renderPass(card(), null, { stamps: stampsOn, pop, compact: true, platform: 'apple' });
+    ro.observe(box); fit(box);
+    shown = stampsOn;
+  }
+
+  // ---------- steps ----------
+  const STEPS = ['type', 'name', 'reward', 'goal', 'role', 'when', 'account'];
+  const QUESTIONS = 6;
+  let at = -1, busy = false;
+
+  const nav = i => `<div class="nav"><button class="back" type="button" data-back>${ARROW}<span>${t('s.back')}</span></button>${i < QUESTIONS ? `<span class="count">${t('s.of', { a: i + 1, b: QUESTIONS })}</span>` : ''}</div>`;
+  const opt = (name, val, label) => `<button type="button" class="opt" data-${name}="${val}" aria-pressed="${a[name] === val}"><span>${esc(label)}</span><span class="tick">${TICK}</span></button>`;
+
+  const VIEWS = {
+    type: i => `${nav(i)}<h2>${t('s.q1')}</h2><p class="lede">${t('s.q1p')}</p>
+      <div class="tiles">${TYPES.map(id => {
+        const tp = tpl(id), label = tp ? (tp[L()] || tp.en).type : t('s.other');
+        return `<button type="button" class="tile" data-type="${id}" aria-pressed="${a.type === id}"><span class="ic">${tp ? UI.icon(tp.icon) : DOTS}</span><span>${esc(label)}</span></button>`;
+      }).join('')}</div>`,
+    name: i => `${nav(i)}<h2>${t('s.q2')}</h2><p class="lede">${t('s.q2p')}</p>
+      <form id="f-name" novalidate>
+        <div class="grp"><label class="lbl" for="in-name">${t('s.name')}</label><input class="input" id="in-name" maxlength="40" autocomplete="organization" placeholder="${esc(t('s.namePh'))}" value="${esc(a.name)}"></div>
+        <div class="grp"><label class="lbl" for="in-city">${t('s.city')}</label><input class="input" id="in-city" maxlength="40" autocomplete="address-level2" value="${esc(a.city)}"></div>
+        <button type="button" class="more" id="more" aria-expanded="${a.colorIx >= 0 || !!a.logo}" aria-controls="extra">${CHEV}${t('s.more')}</button>
+        <div class="extra${a.colorIx >= 0 || a.logo ? ' open' : ''}" id="extra"><div>
+          <span class="lbl">${t('s.color')}</span>
+          <div class="swatches" role="group" aria-label="${esc(t('s.color'))}">${COLORS.map(([bg, ink], k) => `<button type="button" class="sw" data-color="${k}" aria-pressed="${a.colorIx === k}" aria-label="${bg} ${ink}" style="background:${bg};--ink-c:${ink}"></button>`).join('')}</div>
+          <span class="lbl">${t('s.logo')}</span>
+          <label class="upload"><input type="file" id="in-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml">${a.logo ? `<img src="${esc(a.logo)}" alt="">` : '+'} <span>${t('s.logoPick')}</span></label>${a.logo ? `<button type="button" class="rm" id="logo-rm">${t('s.logoRm')}</button>` : ''}
+          <p class="hint">${t('s.logoHint')}</p>
+        </div></div>
+        <button class="btn pop block next" type="submit">${t('s.next')}</button>
+        <p class="err" id="err" role="alert"></p>
+      </form>`,
+    reward: i => `${nav(i)}<h2>${t('s.q3')}</h2><p class="lede">${t('s.q3p')}</p>
+      <form id="f-reward" novalidate>
+        <div class="grp"><label class="lbl" for="in-reward">${t('s.reward')}</label><input class="input" id="in-reward" maxlength="40" value="${esc(a.reward || main().reward)}"></div>
+        <div class="grp"><span class="lbl">${t('s.stamps')}</span>
+          <div class="chips" role="group" aria-label="${esc(t('s.stamps'))}">${[5, 6, 8, 10, 12].map(n => `<button type="button" class="chip" data-stamps="${n}" aria-pressed="${(a.stamps || defaultStamps()) === n}">${n}</button>`).join('')}</div></div>
+        <button class="btn pop block next" type="submit">${t('s.next')}</button>
+      </form>`,
+    goal: i => `${nav(i)}<h2>${t('s.q4')}</h2><p class="lede">${t('s.q4p')}</p>
+      <div class="opts">${['back', 'spend', 'prepaid', 'vip', 'quiet'].map((v, k) => opt('goal', v, t('s.g' + (k + 1)))).join('')}</div>`,
+    role: i => `${nav(i)}<h2>${t('s.q5', { name: a.name || t('s.q5n') })}</h2>
+      <div class="opts" style="margin-top:22px">${['owner', 'manager', 'staff', 'marketing'].map((v, k) => opt('role', v, t('s.r' + (k + 1)))).join('')}</div>`,
+    when: i => `${nav(i)}<h2>${t('s.q6')}</h2>
+      <div class="opts" style="margin-top:22px">${['week', 'month', 'later', 'looking'].map((v, k) => opt('when', v, t('s.w' + (k + 1)))).join('')}</div>`,
+    account: i => `${nav(i)}<h2>${t('s.ready', { name: esc(a.name) })}</h2><p class="lede">${t('s.readyP', { n: CONFIG.trialDays })}</p>
+      <form id="f-acc" novalidate autocomplete="on">
+        <div class="grp"><label class="lbl" for="in-email">${t('s.email')}</label><input class="input" id="in-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com"></div>
+        <div class="grp"><label class="lbl" for="in-pw">${t('s.pw')}</label><div class="pw"><input class="input" id="in-pw" name="password" type="password" autocomplete="new-password" placeholder="${esc(t('s.pwPh'))}"><button type="button" id="pw-show">${t('s.show')}</button></div></div>
+        <div class="row2">
+          <div class="grp"><label class="lbl" for="in-you">${t('s.you')}</label><input class="input" id="in-you" name="name" autocomplete="name"></div>
+          <div class="grp"><label class="lbl" for="in-phone">${t('s.phone')}</label><input class="input" id="in-phone" name="phone" type="tel" autocomplete="tel" placeholder="${{ it: '+39', pl: '+48' }[L()] || '+'}"></div>
+        </div>
+        <p class="hint" style="margin-top:-8px">${t('s.phoneHint')}</p>
+        <p class="agree">${t('s.agree')}</p>
+        <button class="btn pop block" type="submit" id="create">${t('s.create')}</button>
+        <p class="err" id="err" role="alert"></p>
+      </form>`
+  };
+
+  function progress() {
+    const p = at < 0 ? 0 : Math.min(1, (at + 1) / (STEPS.length));
+    $('bar').style.width = (p * 100) + '%';
+  }
+
+  // Each answered question puts one stamp on the card.
+  function stampsFor(i) { return Math.min(i, a.stamps || defaultStamps()); }
+
+  function show(i, dir = 1, push = true) {
+    if (busy) return;
+    const stage = $('stage');
+    const old = stage.firstElementChild;
+    const draw = () => {
+      at = i;
+      stage.innerHTML = `<div class="step${dir < 0 ? ' rev' : ''}" data-step="${STEPS[i]}">${VIEWS[STEPS[i]](i)}</div>`;
+      const want = stampsFor(i);
+      preview(want, want > shown ? want - 1 : undefined);
+      $('saved').textContent = STEPS[i] === 'account' ? t('s.saved') : '';
+      $('saved').classList.toggle('ok', STEPS[i] === 'account');
+      progress();
+      wire(stage.firstElementChild);
+      const first = stage.querySelector('input:not([type=file])');
+      if (first && matchMedia('(min-width:861px)').matches) first.focus({ preventScroll: true });
+      busy = false;
+    };
+    if (push) history.pushState({ step: i }, '', '#' + STEPS[i]);
+    busy = true;
+    if (old) { old.classList.add('leave'); if (dir < 0) old.classList.add('rev'); setTimeout(draw, 200); }
+    else draw();
+    if (window.scrollY > 80 && matchMedia('(max-width:860px)').matches) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const next = () => show(at + 1, 1);
+  const back = () => history.back();
+
+  function save() {
+    const c = card();
+    const d = { v: 1, type: a.type === 'altro' ? '' : a.type, name: a.name, city: a.city, title: c.title, reward: c.reward, stamps: c.stampsNeeded,
+      color: c.color, ink: c.ink, logo: a.logo || '', lang: L(), goal: a.goal, role: a.role, when: a.when, at: Date.now() };
+    try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) { try { const { logo, ...rest } = d; localStorage.setItem(DRAFT, JSON.stringify(rest)); } catch (e2) {} }
+    return d;
+  }
+
+  // Logos: scaled down in the browser so they stay light (max 640 × 240).
+  function readLogo(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onerror = rej;
+      r.onload = () => {
+        const img = new Image();
+        img.onerror = rej;
+        img.onload = () => {
+          const k = Math.min(1, 640 / img.width, 240 / img.height);
+          const cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(img.width * k)); cv.height = Math.max(1, Math.round(img.height * k));
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          res(cv.toDataURL('image/png'));
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+
+  function choose(btn, key, val) {
+    a[key] = val;
+    btn.parentElement.querySelectorAll('[aria-pressed]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    save();
+    setTimeout(next, 320);
+  }
+
+  function wire(el) {
+    el.querySelector('[data-back]').addEventListener('click', back);
+    const step = el.dataset.step;
+    if (step === 'type') el.querySelectorAll('[data-type]').forEach(b => b.addEventListener('click', () => {
+      const changed = a.type !== b.dataset.type;
+      a.type = b.dataset.type;
+      if (changed) { a.stamps = 0; if (!a.rewardTouched) a.reward = ''; }
+      el.querySelectorAll('[data-type]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      preview(shown); $('pv').classList.remove('swap'); void $('pv').offsetWidth; $('pv').classList.add('swap');
+      save(); setTimeout(next, 320);
+    }));
+    ['goal', 'role', 'when'].forEach(k => el.querySelectorAll(`[data-${k}]`).forEach(b => b.addEventListener('click', () => choose(b, k, b.dataset[k]))));
+
+    if (step === 'name') {
+      const n = $('in-name'), c = $('in-city');
+      const live = () => { a.name = n.value.trim(); a.city = c.value.trim(); preview(shown); };
+      n.addEventListener('input', live); c.addEventListener('input', live);
+      $('more').addEventListener('click', e => { const open = $('extra').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open)); });
+      el.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click', () => {
+        a.colorIx = +b.dataset.color;
+        el.querySelectorAll('[data-color]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        preview(shown); save();
+      }));
+      $('in-logo').addEventListener('change', async e => {
+        const f = e.target.files[0]; if (!f) return;
+        if (f.size > 5 * 1024 * 1024) { $('err').textContent = t('s.logoBig'); return; }
+        try { a.logo = await readLogo(f); } catch (err) { $('err').textContent = err.message || 'Error'; return; }
+        save(); redraw();
+      });
+      const rm = $('logo-rm'); if (rm) rm.addEventListener('click', () => { a.logo = ''; save(); redraw(); });
+      $('f-name').addEventListener('submit', e => {
+        e.preventDefault(); live();
+        if (!a.name) { $('err').textContent = t('s.needName'); n.focus(); return; }
+        save(); next();
+      });
+    }
+    if (step === 'reward') {
+      const r = $('in-reward');
+      r.addEventListener('input', () => { a.reward = r.value.trim(); a.rewardTouched = true; preview(shown); });
+      el.querySelectorAll('[data-stamps]').forEach(b => b.addEventListener('click', () => {
+        a.stamps = +b.dataset.stamps;
+        el.querySelectorAll('[data-stamps]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        preview(stampsFor(at)); save();
+      }));
+      $('f-reward').addEventListener('submit', e => { e.preventDefault(); a.reward = r.value.trim() || main().reward; a.stamps = a.stamps || defaultStamps(); save(); next(); });
+    }
+    if (step === 'account') account();
+  }
+  // Same step again, without the slide (e.g. after a logo upload).
+  function redraw() {
+    const st = $('stage').firstElementChild;
+    st.innerHTML = VIEWS[STEPS[at]](at);
+    st.classList.remove('rev');
+    st.style.animation = 'none';
+    wire(st); preview(shown);
+  }
+
+  // ---------- the account ----------
+  function account() {
+    const f = $('f-acc'), err = $('err');
+    $('pw-show').addEventListener('click', e => {
+      const show = f.password.type === 'password';
+      f.password.type = show ? 'text' : 'password';
+      e.currentTarget.textContent = t(show ? 's.hide' : 's.show');
+    });
+    const say = (html) => { err.innerHTML = html; };
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = f.email.value.trim(), password = f.password.value, name = f.name.value.trim(), phone = f.phone.value.trim();
+      const miss = [[email, 's.email', f.email], [password, 's.pw', f.password], [name, 's.you', f.name], [phone, 's.phone', f.phone]].filter(x => !x[0]);
+      if (miss.length) { miss[0][2].focus(); say(esc(t('s.need', { f: miss.map(x => t(x[1])).join(', ') }))); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { f.email.focus(); say(esc(t('s.badEmail'))); return; }
+      if (password.length < 8) { f.password.focus(); say(esc(t('s.short'))); return; }
+      say('');
+      const d = save();
+      const dash = '../app/dashboard.html?new=start';
+      if (!Remote.enabled) { done('demo', email); return; }
+      const btn = $('create'); btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>';
+      try {
+        const { logo, at: _, ...cardDraft } = d;
+        const r = await Remote.signUp(email, password, {
+          name, business: a.name, type: d.type || 'caffe', city: a.city, address: '', phone, instagram: '', lang: L(),
+          goal: a.goal, role: a.role, when: a.when, source: 'start', card: cardDraft
+        });
+        if (r.session) { location.href = dash; return; }
+        // Supabase answers an existing, confirmed email with a user that has no identities.
+        if (r.user && Array.isArray(r.user.identities) && !r.user.identities.length) throw new Error('already registered');
+        done('mail', email);
+      } catch (ex) {
+        btn.disabled = false; btn.textContent = t('s.create');
+        say(/already registered|already exists/i.test(ex.message)
+          ? t('s.exists', { url: '../app/login.html?next=' + encodeURIComponent('app/dashboard.html?new=start') })
+          : esc(ex.message));
+      }
+    });
+  }
+
+  function done(kind, email) {
+    const stage = $('stage');
+    preview(a.stamps || defaultStamps());
+    $('bar').style.width = '100%';
+    stage.innerHTML = kind === 'demo'
+      ? `<div class="step"><h2>${t('s.demoT')}</h2><p class="lede">${t('s.demoP')}</p><a class="btn pop block" href="../app/dashboard.html?demo&new=start">${t('s.open')}</a></div>`
+      : `<div class="step"><div class="done-mail">${MAIL}</div><h2>${t('s.mailT')}</h2><p class="lede">${esc(t('s.mailP', { email, name: a.name }))}</p><p class="hint">${t('s.mailAgain')}</p></div>`;
+    history.replaceState({ step: 'done' }, '', '#done');
+  }
+
+  // ---------- landing → questions ----------
+  function begin() {
+    const land = $('landing');
+    land.classList.add('fade-out');
+    setTimeout(() => {
+      land.hidden = true; land.classList.remove('fade-out');
+      $('quiz').hidden = false; $('quiz').classList.add('fade-in');
+      window.scrollTo(0, 0);
+      shown = 0; preview(0);
+      show(0, 1);
+    }, 300);
+  }
+  $('go').addEventListener('click', begin);
+  $('go2').addEventListener('click', begin);
+
+  // Phone back button: one step back; before the first question, the landing.
+  window.addEventListener('popstate', e => {
+    const s = e.state && e.state.step;
+    if (typeof s === 'number') { show(s, s < at ? -1 : 1, false); return; }
+    if (s === 'done') return;
+    if (!$('quiz').hidden) {
+      $('quiz').hidden = true; $('landing').hidden = false; $('landing').classList.add('fade-in');
+      $('stage').innerHTML = ''; at = -1; progress();
+    }
+  });
+
+  // ---------- language ----------
+  function texts() {
+    $('f3').textContent = t('s.f3', { n: CONFIG.trialDays });
+    document.title = t('s.go') + ' · Timbro';
+  }
+  I18N.switchers(); I18N.apply(); texts(); gallery();
+  document.addEventListener('langchange', () => {
+    texts(); gallery();
+    if (at >= 0 && !$('quiz').hidden) { redraw(); }
+  });
+  history.replaceState({ step: 'landing' }, '', location.pathname + location.search);
+})();
+</script>
+</body>
+</html>
