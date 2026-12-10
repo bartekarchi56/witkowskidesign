@@ -30,7 +30,7 @@ button,a{touch-action:manipulation}
 /* header */
 .hd{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:10px 0 12px;margin:0 -16px;padding-left:16px;padding-right:16px;background:color-mix(in srgb,var(--wash) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .hd .who{flex:1;min-width:0}
-.hd h1{font-size:22px;font-weight:800;font-stretch:108%;letter-spacing:-.02em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd h1{font-size:clamp(18px,5.4vw,22px);font-weight:800;font-stretch:108%;letter-spacing:-.02em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd small{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .cardsel{font:600 14px/1 var(--font);border:1.5px solid var(--line);border-radius:999px;padding:9px 30px 9px 12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0C' stroke-width='2.4'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center/16px;appearance:none;max-width:44%}
 .demo-tag{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--pop-wash);color:var(--pop);border-radius:999px;padding:6px 9px}
@@ -187,9 +187,108 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 .toast{bottom:calc(var(--bar) + var(--safe-b) + 16px)!important}
 @media (hover:hover) and (pointer:fine){.row:hover,.linkrow:hover{background:#FAFAF8}}
 @media (prefers-reduced-motion:reduce){.view{animation:none}.sheet{transition:none}.scrim{transition:none}.skel{animation:none}}
+
+/* ---------- welcome and sign-up (onboard.js) ---------- */
+body.ob-on .app,body.ob-on .tabs{display:none}
+.ob{min-height:100svh;background:var(--paper)}
+.ob-screen{max-width:560px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--safe-t) + 12px) 20px calc(var(--safe-b) + 20px)}
+.ob-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:8px}
+.ob-icon{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--wash)}
+.ob-icon svg{width:20px;height:20px}
+.ob-icon:focus-visible{outline:2px solid var(--pop)}
+.ob-body{flex:1;animation:obIn 260ms var(--ease-out) both}
+.ob-body.fwd{animation-name:obFwd}.ob-body.rev{animation-name:obRev}
+@keyframes obIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes obFwd{from{opacity:0;transform:translateX(24px)}}
+@keyframes obRev{from{opacity:0;transform:translateX(-24px)}}
+.ob-h{font-size:clamp(28px,7.6vw,36px);line-height:1.05;font-weight:800;font-stretch:108%;letter-spacing:-.02em;margin:0 0 10px}
+.ob-p{color:var(--muted);font-size:16px;line-height:1.45;margin:0 0 24px}
+.ob-stepn{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 10px}
+.ob-prog{display:grid;grid-auto-flow:column;gap:6px;margin-bottom:26px}
+.ob-prog i{height:4px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.ob-prog i::after{content:"";position:absolute;inset:0;background:var(--pop);transform:scaleX(0);transform-origin:left;transition:transform 360ms var(--ease-out)}
+.ob-prog i.on::after{transform:none}
+.ob-l{font-size:14px;font-weight:600;margin:22px 0 8px}
+.ob-hint{font-size:13px;line-height:1.45;color:var(--muted);margin:8px 0 16px}
+.ob-hint a,.ob-fine a,.ob-err a{color:var(--pop);font-weight:600}
+.ob-link{all:unset;cursor:pointer;color:var(--pop);font-weight:600}
+.ob-link:focus-visible{outline:2px solid var(--pop);outline-offset:2px;border-radius:4px}
+.ob-f{display:grid;gap:8px;margin-bottom:16px}
+.ob-f > span:first-child{font-size:14px;font-weight:600}
+.ob-f input,.ob-f select,.ob-phone select,.ob-phone input{font:500 16px/1.2 var(--font);color:var(--ink);padding:15px 16px;border:0;border-radius:14px;background:var(--wash);width:100%;box-sizing:border-box;appearance:none;-webkit-appearance:none}
+.ob-f select,.ob-phone select{background:var(--wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6B70' stroke-width='2.4'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center/18px;padding-right:38px}
+.ob-f input:focus,.ob-f select:focus,.ob-phone select:focus,.ob-phone input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--pop);background-color:#fff}
+.ob-f input:disabled{color:var(--ink-2);opacity:1;-webkit-text-fill-color:var(--ink-2)}
+.ob-phone{display:grid;grid-template-columns:104px 1fr;gap:8px}
+.ob-pw{position:relative;display:block}
+.ob-pw input{padding-right:76px}
+.ob-show{all:unset;cursor:pointer;position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:600;font-size:14px;color:var(--pop)}
+.ob-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ob-opt{all:unset;box-sizing:border-box;cursor:pointer;padding:15px 16px;border-radius:14px;background:var(--wash);font-weight:600;font-size:16px;box-shadow:inset 0 0 0 1.5px transparent;transition:transform 140ms var(--ease-out),box-shadow .15s,background .15s}
+.ob-opt:active,.ob-type:active,.ob-sw button:active{transform:scale(.97)}
+.ob-opt[aria-checked="true"]{background:var(--pop-wash);box-shadow:inset 0 0 0 1.5px var(--pop);color:var(--pop)}
+.ob-opt:focus-visible,.ob-type:focus-visible,.ob-sw button:focus-visible{outline:2px solid var(--pop);outline-offset:2px}
+.ob-types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ob-type{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:8px;padding:8px;border-radius:18px;background:var(--wash);box-shadow:inset 0 0 0 1.5px transparent;transition:transform 140ms var(--ease-out),box-shadow .15s,background .15s;min-width:0}
+.ob-type[aria-checked="true"]{background:var(--pop-wash);box-shadow:inset 0 0 0 2px var(--pop)}
+.mini{position:relative;display:block;width:100%;overflow:hidden;border-radius:12px;pointer-events:none}
+.mini > .pass{position:absolute;left:0;top:0;width:340px;max-width:none;transform-origin:0 0}
+.ob-type-n{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:600;font-size:14px;padding:0 4px 2px}
+.ob-type-n > span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ob-tick{flex:0 0 22px;width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1.5px #C9C9CD;display:grid;place-items:center;background:#fff;color:#fff;transition:background .15s,box-shadow .15s}
+.ob-tick svg{width:14px;height:14px;opacity:0;transition:opacity .15s}
+.ob-type[aria-checked="true"] .ob-tick{background:var(--pop);box-shadow:none}
+.ob-type[aria-checked="true"] .ob-tick svg{opacity:1}
+.ob-stepper{display:inline-flex;align-items:center;background:var(--wash);border-radius:14px;justify-self:start}
+.ob-stepper button{all:unset;cursor:pointer;width:50px;height:50px;display:grid;place-items:center;font-size:22px;font-weight:600}
+.ob-stepper output{min-width:34px;text-align:center;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.ob-res{display:grid;gap:6px}
+.ob-r{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--wash);animation:obIn 200ms var(--ease-out) both}
+.ob-r svg,.ob-picked svg{width:20px;height:20px;color:var(--pop);margin-top:2px}
+.ob-r b,.ob-picked b{display:block;font-weight:600}
+.ob-r small,.ob-picked small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.ob-r:active{transform:scale(.98)}
+.ob-r:focus-visible{outline:2px solid var(--pop)}
+.ob-picked{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:start;padding:14px;border-radius:14px;background:var(--pop-wash);margin-bottom:18px}
+.ob-sw{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:330px}
+.ob-sw button{all:unset;cursor:pointer;aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);position:relative;transition:transform 140ms var(--ease-out)}
+.ob-sw button::after{content:"";position:absolute;inset:30%;border-radius:50%;background:var(--ink)}
+.ob-sw button[aria-checked="true"]{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--pop)}
+.ob-logo{display:flex;align-items:center;gap:12px}
+.ob-logo img,.ob-logo-e{width:56px;height:56px;border-radius:14px;object-fit:contain;background:var(--wash)}
+.ob-logo-e{display:block;background:var(--wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9A9AE' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z'/%3E%3C/svg%3E") no-repeat center/24px}
+.ob-logo label{cursor:pointer}
+.ob-pv{display:grid;justify-items:center}
+.ob-fit{position:relative;width:100%;max-width:340px}
+.ob-fit > .pass{position:absolute;left:0;top:0;width:340px;max-width:none;transform-origin:0 0}
+.ob-err{font-size:14px;font-weight:600;color:#B42318;min-height:1.2em;margin:0 0 10px}
+.ob-bar{position:sticky;bottom:0;margin:20px -20px calc(-1 * (var(--safe-b) + 20px));padding:12px 20px calc(var(--safe-b) + 12px);background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.ob-bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ob-bar .btn{min-width:120px}
+.ob-bar .btn:disabled{opacity:.35;cursor:default;transform:none}
+.ob-back{all:unset;cursor:pointer;font-weight:600;padding:12px 4px;color:var(--ink-2)}
+.ob-back:focus-visible{outline:2px solid var(--pop);border-radius:6px}
+.ob-fine{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0}
+.ob-center{display:grid;align-content:center;justify-items:center;text-align:center;gap:4px}
+.ob-mail{width:72px;height:72px;border-radius:22px;background:var(--pop-wash);color:var(--pop);display:grid;place-items:center;margin-bottom:12px}
+.ob-mail svg{width:34px;height:34px}
+.welcome{justify-content:space-between}
+.w-fan{position:relative;height:clamp(250px,42svh,360px);margin:6px -20px 0;overflow:hidden}
+.w-c{position:absolute;left:50%;top:50%;width:340px;transform-origin:50% 50%;animation:wIn 600ms var(--ease-out) both}
+.w-c .pass{width:340px;max-width:none}
+.w-c0{--t:translate(-86%,-48%) rotate(-9deg) scale(.52);animation-delay:60ms}
+.w-c1{--t:translate(-14%,-48%) rotate(8deg) scale(.52);animation-delay:120ms}
+.w-c2{--t:translate(-50%,-50%) rotate(-2deg) scale(.6);z-index:2}
+.w-c{transform:var(--t)}
+@keyframes wIn{from{opacity:0;transform:var(--t) translateY(40px)}}
+.w-copy h1{font-size:clamp(32px,9vw,44px);line-height:1.02;font-weight:800;font-stretch:110%;letter-spacing:-.025em;margin:8px 0 12px}
+.w-copy p{color:var(--muted);font-size:16px;line-height:1.45;margin:0}
+.w-acts{display:grid;gap:10px;margin-top:24px}
+@media (prefers-reduced-motion:reduce){.ob-body,.ob-r,.w-c{animation:none}.ob-prog i::after{transition:none}}
 </style>
 </head>
 <body>
+<div id="ob" class="ob" hidden></div>
 <div class="app" id="app">
   <header class="hd">
     <div class="who"><small id="hd-sub"></small><h1 id="hd-name">Timbro</h1></div>
@@ -224,6 +323,8 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 <script src="../assets/js/ui.js"></script>
 <script src="../assets/js/remote.js"></script>
 <script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/examples.js"></script>
+<script src="onboard.js"></script>
 <script>
 I18N.add({
   en: {
@@ -557,13 +658,18 @@ I18N.add({
 
   // ---------- Till ----------
   let tillState = null, voucher = null, stream = null, scanning = false, busy = false, detector = null;
-  const api = connected() ? {
-    lookup: code => Remote.lookup(code), stamp: (code, d) => Remote.stamp(code, d), redeem: code => Remote.redeem(code), gift: code => Remote.gift(code)
-  } : {
+  // Chosen at each call: the data (and so the mode) arrives after the page loads.
+  const local = {
     lookup: async code => { const c = Store.getCustomer(code); return c ? { customer: c, card: Store.getCard(c.cardId) } : null; },
-    stamp: async (code, d) => { const { extra } = Store.stamp(code, d); return { ...await api.lookup(code), extra }; },
-    redeem: async code => { Store.redeem(code); return api.lookup(code); },
-    gift: async code => { Store.gift(code); return api.lookup(code); }
+    stamp: async (code, d) => { const { extra } = Store.stamp(code, d); return { ...await local.lookup(code), extra }; },
+    redeem: async code => { Store.redeem(code); return local.lookup(code); },
+    gift: async code => { Store.gift(code); return local.lookup(code); }
+  };
+  const api = {
+    lookup: code => connected() ? Remote.lookup(code) : local.lookup(code),
+    stamp: (code, d) => connected() ? Remote.stamp(code, d) : local.stamp(code, d),
+    redeem: code => connected() ? Remote.redeem(code) : local.redeem(code),
+    gift: code => connected() ? Remote.gift(code) : local.gift(code)
   };
   function renderTill() {
     const v = $('v-till');
@@ -834,7 +940,7 @@ I18N.add({
       openSheet(`<h3 id="sheet-t">${t('o.install')}</h3><p class="sub" style="margin-bottom:0">${t('o.installP')}</p>`);
     });
     const lo = $('m-logout');
-    if (lo) lo.addEventListener('click', async () => { if (!confirm(t('o.logoutQ'))) return; await Remote.signOut(); location.href = '../app/login.html?next=' + encodeURIComponent('owner/'); });
+    if (lo) lo.addEventListener('click', async () => { if (!confirm(t('o.logoutQ'))) return; await Remote.signOut(); location.href = './'; });
   }
   let installEvt = null;
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
@@ -847,12 +953,17 @@ I18N.add({
   let refreshTimer;
   function refreshSoon() { clearTimeout(refreshTimer); refreshTimer = setTimeout(async () => { await refresh(); if (view === 'today' || view === 'people') RENDER[view](true); }, 1500); }
 
+  // No account: the welcome and sign-up screens (onboard.js). Logged in without a card: the card steps.
+  const skeleton = () => VIEWS.forEach(x => { $('v-' + x).innerHTML = x === view ? `<div class="kpis" aria-label="${t('o.loading')}"><div class="skel" style="grid-column:1/-1;height:130px"></div><div class="skel"></div><div class="skel"></div></div>` : ''; });
+  let ticking = false;
   async function start() {
     I18N.apply();
-    VIEWS.forEach(x => { $('v-' + x).innerHTML = x === view ? `<div class="kpis" aria-label="${t('o.loading')}"><div class="skel" style="grid-column:1/-1;height:130px"></div><div class="skel"></div><div class="skel"></div></div>` : ''; });
+    skeleton();
+    const qs = new URLSearchParams(location.search);
+    if (!Remote.enabled && qs.has('welcome')) { ONBOARD.welcome({ onDone: r => enter(r && r.card) }); return; }
     if (Remote.enabled) {
       const s = await Remote.session();
-      if (!s) { location.replace('../app/login.html?next=' + encodeURIComponent('owner/' + location.hash)); return; }
+      if (!s) { ONBOARD.welcome({ onDone: () => { skeleton(); start(); } }); return; }
       try {
         const data = await Remote.ownerData();
         Store.attachRemote(data);
@@ -861,16 +972,30 @@ I18N.add({
         $('v-' + view).innerHTML = `<div class="empty"><h3>${esc(t('o.loadErr', { msg: err.message }))}</h3><button class="btn pop" type="button" onclick="location.reload()">${t('o.retry')}</button></div>`;
         return;
       }
-      setInterval(async () => { if (document.visibilityState !== 'visible' || $('sheet').classList.contains('on')) return; await refresh(); if (view === 'today') renderToday(); if (view === 'people') renderPeople(true); if (view === 'more') { /* keep drafts */ } }, 60000);
+      if (!ticking) { ticking = true; setInterval(async () => { if (document.visibilityState !== 'visible' || $('sheet').classList.contains('on') || !current) return; await refresh(); if (view === 'today') renderToday(); if (view === 'people') renderPeople(true); }, 60000); }
+      if (!Store.listCards().length) {
+        // The answers from sign-up: this phone's draft, or the ones saved with the account.
+        let d = null;
+        try { d = JSON.parse(localStorage.getItem('timbro:draft')); } catch (e) {}
+        const meta = s.user && s.user.user_metadata;
+        if (!(d && d.name) && meta && meta.card && meta.card.name) d = meta.card;
+        if (d && d.name) { enter(ONBOARD.cardFrom(d)); UI.toast(t('w.made')); return; }
+        ONBOARD.steps({ loggedIn: true, onDone: r => enter(r && r.card) });
+        return;
+      }
     }
+    enter();
+  }
+  function enter(made) {
     const cards = cardList();
-    if (!cards.length) { location.replace('../app/dashboard.html' + (Remote.enabled ? '' : '?demo')); return; }
-    current = Store.getCard(store(KEY_CARD)) || cards.find(c => c.id === 'the-coffee') || cards[0];
+    if (!cards.length) { ONBOARD.steps({ loggedIn: true, onDone: r => enter(r && r.card) }); return; }
+    current = (made && Store.getCard(made.id)) || Store.getCard(store(KEY_CARD)) || cards.find(c => c.id === 'the-coffee') || cards[0];
+    keep(KEY_CARD, current.id);
     if (!connected()) seedDemo(current);
     header();
-    show(view);
+    show(made ? 'card' : view);
   }
-  document.addEventListener('langchange', () => { header(); show(view, { keep: true }); });
+  document.addEventListener('langchange', () => { if (!current) return; header(); show(view, { keep: true }); });
   document.addEventListener('storeerror', e => UI.toast((e.detail && e.detail.message) || 'Error'));
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   start();

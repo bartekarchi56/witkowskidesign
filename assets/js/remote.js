@@ -79,8 +79,9 @@
     async session() { return (await sb.auth.getSession()).data.session; },
     async signIn(email, password) { const { data, error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw error; return data; },
     // details: name, business, type, city, address, phone, instagram (saved with the account).
-    async signUp(email, password, details = {}) {
-      const { data, error } = await sb.auth.signUp({ email, password, options: { data: details, emailRedirectTo: new URL('dashboard.html', location.href).href } });
+    // redirect: where the confirmation email's link lands, from the site root (default: the dashboard).
+    async signUp(email, password, details = {}, redirect = 'app/dashboard.html') {
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: details, emailRedirectTo: new URL(redirect, ROOT).href } });
       if (error) throw error; return data;
     },
     async resetPassword(email) { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL('login.html?reset=1', location.href).href }); if (error) throw error; },
