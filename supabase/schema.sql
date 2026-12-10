@@ -1063,6 +1063,25 @@ create or replace function leads_set(p_place text, p_status text) returns void
 language sql security definer set search_path = timbro
 as $$ update leads set status = p_status, sent_at = case when p_status = 'sent' then now() else sent_at end where place_id = p_place $$;
 
+-- Owners delete their own account (App Store rule). See updates/34-delete-account.sql.
+create or replace function owner_delete_account() returns jsonb
+language plpgsql security definer set search_path = timbro, public
+as $$
+declare
+  v_user uuid := auth.uid();
+  b businesses;
+begin
+  if v_user is null then raise exception 'Log in first.'; end if;
+  select * into b from businesses where owner_id = v_user;
+  if found and b.stripe_subscription is not null and b.billing_status in ('trialing', 'active', 'past_due', 'unpaid') and not b.billing_canceling then
+    return jsonb_build_object('error', 'subscription');
+  end if;
+  delete from businesses where owner_id = v_user;
+  delete from admins where user_id = v_user;
+  delete from auth.users where id = v_user;
+  return jsonb_build_object('ok', true);
+end $$;
+
 -- ----------------------------------------------------------- permissions --
 
 -- Only inside the timbro schema: other apps in this project are not touched.
@@ -1077,7 +1096,7 @@ grant execute on function get_card(text), join_card(text, text, text, text, date
 
 grant execute on function owner_data(), owner_save_card(jsonb), owner_save_messages(text, jsonb), owner_send_design(text, text, jsonb, text, jsonb, jsonb),
   owner_link_code(), owner_remove_device(uuid), owner_set_device_location(uuid, text), owner_send_news(text, text), owner_news_targets(text),
-  owner_import_orders(text, jsonb), owner_online_orders(text), owner_clear_orders(text, text),
+  owner_import_orders(text, jsonb), owner_online_orders(text), owner_clear_orders(text, text), owner_delete_account(),
   admin_cards(), admin_publish(text, jsonb), admin_ask_changes(text, text), admin_set_plan(text, text)
   to authenticated;
 

@@ -1,0 +1,11 @@
+{
+  "appId": "com.witkowskidesign.timbro",
+  "appName": "Timbro",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#F4F4F2",
+    "limitsNavigationsToAppBoundDomains": false,
+    "scheme": "Timbro"
+  }
+}
