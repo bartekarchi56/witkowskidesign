@@ -1180,3 +1180,21 @@ Business cards in Apple Wallet and Google Wallet (abit.), with voice-over. No Ti
 > From €19 a month, 30 days free. timbro.witkowskidesign.com
 >
 > #milano #ristorantimilano #restaurantowner #restaurantmarketing #loyaltycard #applewallet
+
+### reel-milan-restaurant-it
+The same reel in Italian (voice: Vittorio, ElevenLabs). The caption is in Italian, under the EN marker because the schedule's caption language is EN.
+
+**EN**
+> Se aprissi un ristorante a Milano, non avrei mai un tavolo vuoto. E senza fare un solo sconto 🍝
+>
+> 1. Intercetta i clienti abituali quando passano davanti. Un messaggio dalla tessera nel loro Wallet, nessuna app da scaricare.
+> 2. Riempi le serate vuote. Un club dei timbri, timbri doppi dal lunedì al giovedì, e un promemoria per chi non passa da 3 settimane.
+> 3. Non perdere mai un compleanno. Una data, un messaggio una settimana prima, una tavolata.
+>
+> Un ristorante non guadagna sul piatto. Guadagna sul cliente.
+>
+> Commenta TIMBRO e creiamo gratis la tessera fedeltà del tuo ristorante. Conosci un ristoratore? Mandagli questo video.
+>
+> Da €19 al mese, 30 giorni gratis. timbro.witkowskidesign.com
+>
+> #milano #ristorantimilano #ristoratori #marketingristorante #tesserafedelta #applewallet

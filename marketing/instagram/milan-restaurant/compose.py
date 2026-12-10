@@ -7,7 +7,19 @@ W, H, FPS = 1080, 1920, 30
 LANG = os.environ.get('REEL_LANG', 'en')          # REEL_LANG=it python3 compose.py  -> reel-milan-it.mp4
 IT = LANG == 'it'
 def L(en, it): return it if IT else en
-DUR = float(os.environ.get('REEL_DUR', 74.6))
+DUR = 79.4 if IT else 74.6
+# Italian voice (voice-it.mp3, Vittorio) is longer: each Italian second maps to a moment of the English cut,
+# anchored on the words (ElevenLabs speech-to-text timestamps), so cues land on the Italian words.
+WARP_IT = [(0, 0), (1.68, 2.4), (3.1, 3.7), (4.6, 4.9), (5.22, 5.2), (7.9, 7.6), (8.02, 7.7), (10.14, 10.4), (11.78, 12.7),
+           (15.68, 14.4), (17.3, 16.0), (20.0, 19.5), (21.5, 21.0), (24.42, 22.8), (26.5, 24.0), (29.6, 28.0), (31.66, 31.2),
+           (35.3, 34.0), (37.3, 35.9), (38.85, 37.5), (41.0, 38.8), (43.16, 40.6), (45.02, 40.8), (46.4, 41.9), (49.7, 44.2),
+           (50.8, 47.0), (53.0, 48.0), (57.6, 53.2), (60.4, 57.4), (61.7, 59.0), (64.0, 60.8), (66.7, 62.6), (66.8, 62.8),
+           (69.0, 64.4), (71.1, 66.6), (72.3, 67.4), (75.6, 69.5), (79.4, 74.6)]
+def warp(t):
+    if not IT: return t
+    for (a, ea), (b, eb) in zip(WARP_IT, WARP_IT[1:]):
+        if t <= b: return ea + (eb - ea) * (t - a) / (b - a)
+    return WARP_IT[-1][1]
 VOICE = os.path.join(HERE, 'voice-it-final.wav' if IT else 'voice-en-final.wav')
 K = '/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'; B = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'; M = '/usr/share/fonts/opentype/inter/Inter-Medium.otf'
 _f = {}
@@ -263,7 +275,7 @@ def main():
     last = None
     for n in range(int(DUR * FPS)):
         t = n / FPS
-        try: im = make(t)
+        try: im = make(warp(t))
         except AttributeError: im = None
         if im is None: im = last
         last = im; ff.stdin.write(im.tobytes())
@@ -277,5 +289,5 @@ def main():
 if __name__ == '__main__':
     import sys
     if len(sys.argv) > 1:  # preview stills: python3 compose.py 1.0 13 ...
-        for a in sys.argv[1:]: make(float(a)).save(os.path.join(os.environ.get('PREVIEW_DIR', '/tmp'), f'c{LANG}{a}.png'))
+        for a in sys.argv[1:]: make(warp(float(a))).save(os.path.join(os.environ.get('PREVIEW_DIR', '/tmp'), f'c{LANG}{a}.png'))
     else: main()
