@@ -1,6 +1,22 @@
 -- Timbro database, part 9 of 12. Run the parts in order.
 set search_path = timbro, extensions;
 
+create table if not exists wallet_devices (
+  device_id    text not null,
+  customer_id  text not null references customers(id) on delete cascade,
+  push_token   text not null,
+  created_at   timestamptz not null default now(),
+  primary key (device_id, customer_id)
+);
+
+create or replace function _pass_updated(m customers) returns bigint
+language sql stable set search_path = timbro
+as $$
+  select (extract(epoch from greatest(m.joined_at, c.updated_at, m.reminded_at,
+    coalesce((select max(e.created_at) from events e where e.customer_id = m.id), m.joined_at))) * 1000)::bigint
+  from cards c where c.id = m.card_id
+$$;
+
 create or replace function wallet_register(p_code text, p_secret text, p_device text, p_push text) returns int
 language plpgsql security definer set search_path = timbro
 as $$

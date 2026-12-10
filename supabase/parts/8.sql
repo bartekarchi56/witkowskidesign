@@ -1,6 +1,18 @@
 -- Timbro database, part 8 of 12. Run the parts in order.
 set search_path = timbro, extensions;
 
+create or replace function stripe_business(p_user uuid) returns jsonb
+language sql stable security definer set search_path = timbro
+as $$
+  select jsonb_build_object('id', b.id, 'name', b.name, 'email', u.email, 'phone', b.phone,
+    'customer', b.stripe_customer, 'subscription', b.stripe_subscription, 'status', b.billing_status, 'trialUsed', b.trial_used)
+  from businesses b left join auth.users u on u.id = b.owner_id where b.owner_id = p_user
+$$;
+
+create or replace function stripe_is_admin(p_user uuid) returns boolean
+language sql stable security definer set search_path = timbro
+as $$ select exists (select 1 from admins where user_id = p_user) $$;
+
 create or replace function stripe_set_customer(p_business uuid, p_customer text) returns void
 language sql security definer set search_path = timbro
 as $$ update businesses set stripe_customer = p_customer where id = p_business and stripe_customer is null $$;
@@ -78,19 +90,3 @@ create trigger need_plan before insert on devices for each row execute function 
 drop trigger if exists need_plan on link_codes;
 
 create trigger need_plan before insert on link_codes for each row execute function _need_plan();
-
-create table if not exists wallet_devices (
-  device_id    text not null,
-  customer_id  text not null references customers(id) on delete cascade,
-  push_token   text not null,
-  created_at   timestamptz not null default now(),
-  primary key (device_id, customer_id)
-);
-
-create or replace function _pass_updated(m customers) returns bigint
-language sql stable set search_path = timbro
-as $$
-  select (extract(epoch from greatest(m.joined_at, c.updated_at, m.reminded_at,
-    coalesce((select max(e.created_at) from events e where e.customer_id = m.id), m.joined_at))) * 1000)::bigint
-  from cards c where c.id = m.card_id
-$$;
