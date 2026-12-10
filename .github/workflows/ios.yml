@@ -1,0 +1,61 @@
+# The iPhone app (ios-app/): builds it on a Mac and sends it to App Store Connect (TestFlight).
+# Runs when the owner app or the shared files change on the live branch, or by hand (Actions, "iPhone app", Run workflow).
+# Without the secrets below it only checks that the app builds.
+# Secrets (GitHub, Settings, Secrets and variables, Actions):
+#   APPLE_TEAM_ID   the 10-character Team ID (developer.apple.com, Membership)
+#   ASC_KEY_ID      App Store Connect API key ID (App Store Connect, Users and Access, Integrations, Team keys; role Admin)
+#   ASC_ISSUER_ID   the Issuer ID shown on the same page
+#   ASC_KEY_P8      the whole text of the downloaded AuthKey_XXXX.p8 file
+name: iPhone app
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/loopy-loyalty-pricing-redesign-yg54mp, claude/busy-pasteur-1bp8sg]
+    paths: ['owner/**', 'assets/js/**', 'assets/css/**', 'app/**', 'ios-app/**', '.github/workflows/ios.yml']
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run: { shell: bash }   # bash with pipefail: a failing xcodebuild fails the step
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      HAS_KEY: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_KEY_P8 != '' && secrets.APPLE_TEAM_ID != '' }}
+      UPLOAD: ${{ github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/claude/loopy-loyalty-pricing-redesign-yg54mp' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
+      - name: Web files and native project
+        working-directory: ios-app
+        run: npm ci && npm run sync
+      - name: Check that it builds (no signing)
+        if: env.HAS_KEY != 'true' || env.UPLOAD != 'true'
+        working-directory: ios-app/ios/App
+        run: xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Build, sign and upload to App Store Connect
+        if: env.HAS_KEY == 'true' && env.UPLOAD == 'true'
+        working-directory: ios-app/ios/App
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          KEY="$RUNNER_TEMP/AuthKey_$KEY_ID.p8"; printf '%s' "$KEY_P8" > "$KEY"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          BUILD=$(( ${{ github.run_number }} + 100 ))
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Timbro.xcarchive" DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="$BUILD" \
+            "${AUTH[@]}" archive | tail -40
+          sed "s/TEAM_ID/$TEAM/" ../../ExportOptions.plist > "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Timbro.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/out" "${AUTH[@]}" | tail -40
+          rm -f "$KEY"
+          echo "Uploaded build $BUILD. It appears in App Store Connect, TestFlight, after Apple processes it (about 10 to 30 minutes)." >> "$GITHUB_STEP_SUMMARY"

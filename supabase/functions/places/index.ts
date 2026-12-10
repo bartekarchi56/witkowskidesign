@@ -6,7 +6,7 @@
 //   POST { action: 'place', id, lang, session }  → { id, address, city, lat, lng }
 // Autocomplete followed by one details call with the same session token is billed as one session.
 const GKEY = Deno.env.get('GOOGLE_MAPS_KEY') ?? '';
-const ORIGINS = ['https://timbro.witkowskidesign.com', 'http://localhost:8765'];
+const ORIGINS = ['https://timbro.witkowskidesign.com', 'http://localhost:8765', 'capacitor://localhost'];   // the last one: the iPhone app
 const LANGS = ['it', 'en', 'pl'];
 
 const hits = new Map<string, number[]>();   // ip → request times (per instance: a soft cap, not security)

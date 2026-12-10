@@ -17,6 +17,8 @@
   const sb = enabled ? supabase.createClient(cfg.url, cfg.anonKey, { db: { schema: 'timbro' } }) : null;
   const DEVICE = 'timbro:device';
   const ROOT = new URL('../../', document.currentScript.src);
+  // Links in emails always open the website (inside the iPhone app the pages are not on the web).
+  const WEB = /^https?:$/.test(location.protocol) ? ROOT : new URL(CONFIG.siteUrl);
 
   // After a stamp, ask the wallet server (CONFIG.walletApi) to update the customer's
   // pass in Apple Wallet. Fire and forget: the stamp itself is already saved.
@@ -81,10 +83,10 @@
     // details: name, business, type, city, address, phone, instagram (saved with the account).
     // redirect: where the confirmation email's link lands, from the site root (default: the dashboard).
     async signUp(email, password, details = {}, redirect = 'app/dashboard.html') {
-      const { data, error } = await sb.auth.signUp({ email, password, options: { data: details, emailRedirectTo: new URL(redirect, ROOT).href } });
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: details, emailRedirectTo: new URL(redirect, WEB).href } });
       if (error) throw error; return data;
     },
-    async resetPassword(email) { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL('login.html?reset=1', location.href).href }); if (error) throw error; },
+    async resetPassword(email) { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL('app/login.html?reset=1', WEB).href }); if (error) throw error; },
     async updatePassword(password) { const { error } = await sb.auth.updateUser({ password }); if (error) throw error; },
     async signOut() { await sb.auth.signOut(); },
     // Sends people who are not logged in to the login page.
@@ -100,6 +102,8 @@
 
     // ---- owner dashboard ----
     ownerData: () => rpc('owner_data'),
+    // Deletes the owner's business, cards, customers and login. { error: 'subscription' } while a plan still renews.
+    deleteAccount: () => rpc('owner_delete_account'),
     // Subscriptions (Stripe): each returns { url } to open.
     checkout: (plan, interval, locations = 1) => edge('stripe-checkout', { plan, interval, locations }),
     billingPortal: () => edge('stripe-portal'),
