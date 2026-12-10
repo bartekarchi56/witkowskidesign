@@ -59,7 +59,7 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:1.6mm;width:3.2mm;he
 .plan ul.ticks{grid-column:1;margin:2mm 0 0;gap:1.5mm}
 .plan ul.ticks li{font-size:10pt}
 .save{display:inline-block;font:600 8pt/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:#E9F0E2;color:#2F4A2B;padding:1.5mm 2.5mm;border-radius:99px;margin-top:2mm}
-.mark{width:22mm;height:22mm;display:block;margin:0 0 5mm}
+.mark{width:34mm;height:34mm;display:block;margin:-4mm 0 4mm}
 </style>
 </head>
 <body>
@@ -85,10 +85,10 @@ window.WAIT_READY = true;
 
   document.getElementById('doc').innerHTML = `
   <section class="page">
-    <img class="mark" src="${ROMANUDA_LOOK.mark('#6B1E2B', 200)}" alt="">
+    <img class="mark" src="${ROMANUDA_LOOK.seal('#6B1E2B', '#F4ECDF', 400)}" alt="">
     <p class="kicker">Proposta per Roma Nuda Osteria Moderna · Santa Úrsula, Tenerife</p>
     <h1>La carta fedeltà di Roma Nuda, sul telefono.</h1>
-    <p class="lede">Come ci hai chiesto, il timbro è il Colosseo, come nel vostro logo. I clienti raccolgono i timbri in Apple Wallet o Google Wallet: niente app da scaricare, niente cartoncini da perdere.</p>
+    <p class="lede">Come ci hai chiesto, il timbro è il Colosseo: un vero timbro di gomma, con ROMA in alto e NUDA in basso. I clienti raccolgono i timbri in Apple Wallet o Google Wallet: niente app da scaricare, niente cartoncini da perdere.</p>
     <div class="cards">
       ${pass(ROMANUDA_LOOK.wine, 'apple', 'Rosso vino · iPhone')}
       ${pass(ROMANUDA_LOOK.stone, 'google', 'Travertino · Android')}
