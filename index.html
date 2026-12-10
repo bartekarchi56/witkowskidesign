@@ -84,6 +84,32 @@ body{overflow-x:clip}
 
 /* ---------- builder (signature) ---------- */
 .builder{background:var(--ink);color:#fff}
+.starter .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.starter .head{margin-bottom:0}
+.ssteps{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px;counter-reset:s}
+.ssteps li{counter-increment:s;display:flex;align-items:center;gap:14px;font-size:17px;color:#E4E4E8}
+.ssteps li::before{content:counter(s);flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 var(--mono);background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+.sgo{font-size:17px;padding:19px 30px;box-shadow:0 16px 36px -14px rgba(43,50,255,.9)}
+.sgo svg{width:18px;height:18px;transition:transform .25s}
+.sgo:hover svg{transform:translateX(4px)}
+.starter .bnote{margin-top:14px}
+.fan{position:relative;display:block;height:560px;cursor:pointer}
+.fan .fc{position:absolute;left:50%;top:50%;width:300px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.fan .fc > .pass{width:340px;max-width:none;transform:scale(.882);transform-origin:0 0}
+.fan .fc .in{animation:fanfloat 6s ease-in-out infinite}
+.fan .f0{transform:translate(-50%,-50%) translate(-200px,40px) rotate(-12deg)}
+.fan .f1{transform:translate(-50%,-50%) translate(200px,50px) rotate(11deg)}
+.fan .f2{transform:translate(-50%,-50%) translate(-85px,-10px) rotate(-5deg)}
+.fan .f3{transform:translate(-50%,-50%) translate(75px,-4px) rotate(4deg);z-index:2}
+.fan:hover .f0{transform:translate(-50%,-50%) translate(-230px,50px) rotate(-16deg)}
+.fan:hover .f1{transform:translate(-50%,-50%) translate(230px,60px) rotate(15deg)}
+.fan:hover .f2{transform:translate(-50%,-50%) translate(-100px,-20px) rotate(-7deg)}
+.fan:hover .f3{transform:translate(-50%,-50%) translate(80px,-24px) rotate(3deg)}
+@keyframes fanfloat{50%{transform:translateY(-10px)}}
+@media (max-width:900px){.starter .sgrid{grid-template-columns:1fr;gap:10px}.fan{height:440px;margin:0 -16px;overflow:hidden}.fan .fc{width:230px}.fan .fc > .pass{transform:scale(.676)}
+  .fan .f0{transform:translate(-50%,-50%) translate(-105px,24px) rotate(-12deg)}.fan .f1{transform:translate(-50%,-50%) translate(105px,30px) rotate(11deg)}
+  .fan .f2{transform:translate(-50%,-50%) translate(-40px,-8px) rotate(-4deg)}.fan .f3{transform:translate(-50%,-50%) translate(40px,-4px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.fan .fc .in{animation:none}}
 .builder .label{color:#A9A9AE}
 .builder .head p{color:#C9C9CD}
 .bgrid{display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:start}
@@ -478,54 +504,18 @@ addEventListener('DOMContentLoaded', () => {
     </div>
   </section>
 
-  <!-- BUILDER -->
-  <section id="prova" class="builder">
-    <div class="wrap">
+  <!-- START: make your card (start/) -->
+  <section id="prova" class="builder starter">
+    <div class="wrap sgrid">
       <div class="head">
         <span class="label" data-i18n="b.label"></span>
         <h2 class="display" data-i18n="b.title"></h2>
         <p data-i18n="b.lede"></p>
+        <ol class="ssteps"><li data-i18n="b.s1"></li><li data-i18n="b.s2"></li><li data-i18n="b.s3"></li></ol>
+        <a class="btn pop sgo" id="b-go" href="start/"><span data-i18n="b.go"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="bnote" data-i18n="b.note"></p>
       </div>
-      <div class="bgrid">
-        <form class="bform" id="bform" autocomplete="off">
-          <label class="field"><span data-i18n="b.name"></span>
-            <input type="text" name="name" maxlength="28" value="The Coffee" data-i18n-attr="placeholder:b.namePh">
-          </label>
-          <fieldset class="field" style="border:0;padding:0;margin:0 0 18px">
-            <legend style="font-weight:600;font-size:15px;margin-bottom:8px;padding:0" data-i18n="b.type"></legend>
-            <div class="chips" id="types"></div>
-          </fieldset>
-          <label class="field"><span data-i18n="b.reward"></span>
-            <input type="text" name="reward" maxlength="40">
-          </label>
-          <div class="field">
-            <span id="stamps-l" data-i18n="b.stamps"></span>
-            <div class="stepper" role="group" aria-labelledby="stamps-l">
-              <button type="button" data-step="-1" aria-label="−1">−</button>
-              <output id="stamps" aria-live="polite">10</output>
-              <button type="button" data-step="1" aria-label="+1">+</button>
-            </div>
-          </div>
-          <a class="btn pop block" id="b-go" href="app/dashboard.html" data-i18n="b.go"></a>
-          <p class="bnote" data-i18n="b.note"></p>
-        </form>
-        <div>
-          <div class="ptabs" role="tablist" aria-label="Preview">
-            <button role="tab" aria-selected="true" aria-controls="pv-phone" id="pt-phone" data-i18n="b.tPhone"></button>
-            <button role="tab" aria-selected="false" aria-controls="pv-poster" id="pt-poster" data-i18n="b.tPoster" tabindex="-1"></button>
-            <button role="tab" aria-selected="false" aria-controls="pv-insta" id="pt-insta" data-i18n="b.tInsta" tabindex="-1"></button>
-          </div>
-          <div class="pview" role="tabpanel" id="pv-phone" aria-labelledby="pt-phone">
-            <div style="display:grid;justify-items:center;gap:16px"><div class="platform b-platform" id="b-platform"></div><div class="phone"><div class="phone-screen" id="b-pass"></div></div><p class="pcap" data-i18n="b.cPhone"></p></div>
-          </div>
-          <div class="pview" role="tabpanel" id="pv-poster" aria-labelledby="pt-poster" hidden>
-            <div style="width:100%;max-width:380px"><div id="b-poster"></div><p class="pcap" data-i18n="b.cPoster"></p></div>
-          </div>
-          <div class="pview" role="tabpanel" id="pv-insta" aria-labelledby="pt-insta" hidden>
-            <div style="width:100%;max-width:400px"><img id="b-insta" alt=""><p class="pcap" data-i18n="b.cInsta"></p></div>
-          </div>
-        </div>
-      </div>
+      <a class="fan" href="start/" id="b-fan" tabindex="-1" aria-hidden="true"></a>
     </div>
   </section>
 
@@ -669,6 +659,7 @@ addEventListener('DOMContentLoaded', () => {
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/marketing.js"></script>
 <script src="assets/js/analytics.js"></script>
+<script src="assets/js/examples.js"></script>
 <script>
 I18N.add({
   it: {
@@ -693,10 +684,10 @@ I18N.add({
     'how.s1': 'Disegniamo la tua carta', 'how.s1p': 'Ci racconti il locale e il premio. Noi disegniamo carta, timbro e poster su misura.', 'how.s1w': 'Tu, una volta',
     'how.s2': 'Il cliente inquadra il QR', 'how.s2p': 'Il poster alla cassa fa il lavoro. In 10 secondi la carta è sul suo telefono.', 'how.s2w': 'Il cliente, 10 secondi',
     'how.s3': 'Timbri dal telefono', 'how.s3p': 'Il barista inquadra la carta del cliente e tocca una volta. Carta piena? Si offre il premio.', 'how.s3w': 'Il barista, a ogni visita',
-    'b.label': 'Prova con il tuo locale', 'b.title': 'Scrivi il nome. Ecco la tua carta.',
-    'b.lede': 'Così la vedranno i tuoi clienti: sul telefono, alla cassa e su Instagram. Cambia quello che vuoi, si aggiorna subito.',
+    'b.label': 'Crea la tua carta', 'b.title': 'Sei domande. La tua carta in un minuto.',
+    'b.lede': 'Rispondi a qualche domanda sul tuo locale e guarda la carta prendere forma. Alla fine crei l\'account e la trovi lì, pronta per i clienti.', 'b.s1': 'Trova il tuo locale su Google Maps', 'b.s2': 'Scegli premio, colori e logo', 'b.s3': 'Crea l\'account: la carta è già dentro',
     'b.name': 'Nome del locale', 'b.namePh': 'Es. Bar Centrale', 'b.type': 'Che tipo di locale è?', 'b.style': 'Che stile?', 'b.reward': 'Il premio', 'b.stamps': 'Timbri per il premio',
-    'b.go': 'Crea questa carta', 'b.note': 'Questa è un\'anteprima. Il design definitivo lo disegniamo noi, su misura per il tuo locale.',
+    'b.go': 'Crea la carta per il tuo locale', 'b.note': '30 giorni gratis, senza carta di credito. Il design definitivo lo rifiniamo noi.',
     'b.tPhone': 'Sul telefono', 'b.tPoster': 'Poster per la cassa', 'b.tInsta': 'Post Instagram',
     'b.cPhone': 'Nel Wallet del cliente, accanto ai biglietti e alle carte d\'imbarco.', 'b.cPoster': 'Formato A5. Te lo spediamo stampato, oppure lo stampi tu.', 'b.cInsta': 'Pronto da pubblicare. Lo scarichi con un tocco.',
     'ds.label': 'Design su misura', 'ds.title': 'Ogni carta la disegniamo noi.',
@@ -761,10 +752,10 @@ I18N.add({
     'how.s1': 'We design your card', 'how.s1p': 'Tell us about your place and the reward. We design the card, the stamp and the poster for you.', 'how.s1w': 'You, once',
     'how.s2': 'Customers scan the QR', 'how.s2p': 'The poster at the till does the work. In 10 seconds the card is on their phone.', 'how.s2w': 'Your customer, 10 seconds',
     'how.s3': 'Stamp from your phone', 'how.s3p': 'Staff scan the customer\'s card and tap once. Full card? Hand over the reward.', 'how.s3w': 'Your staff, every visit',
-    'b.label': 'Try it with your place', 'b.title': 'Type your name. Here\'s your card.',
-    'b.lede': 'This is how your customers will see it: on their phone, at the till and on Instagram. Change anything, it updates right away.',
+    'b.label': 'Make your card', 'b.title': 'Six questions. Your card in a minute.',
+    'b.lede': 'Answer a few questions about your place and watch the card come together. At the end you create your account and it\'s waiting inside, ready for your customers.', 'b.s1': 'Find your place on Google Maps', 'b.s2': 'Pick the reward, colours and logo', 'b.s3': 'Create your account: the card is already there',
     'b.name': 'Name of your place', 'b.namePh': 'E.g. Corner Café', 'b.type': 'What kind of place is it?', 'b.style': 'Which style?', 'b.reward': 'The reward', 'b.stamps': 'Stamps for the reward',
-    'b.go': 'Create this card', 'b.note': 'This is a preview. We design the final card for your place.',
+    'b.go': 'Make the card for your business', 'b.note': '30 days free, no credit card. We polish the final design for you.',
     'b.tPhone': 'On the phone', 'b.tPoster': 'Poster for the till', 'b.tInsta': 'Instagram post',
     'b.cPhone': 'In your customer\'s Wallet, next to their tickets and boarding passes.', 'b.cPoster': 'A5 size. We post it to you printed, or you print it yourself.', 'b.cInsta': 'Ready to publish. Download it in one tap.',
     'ds.label': 'Custom design', 'ds.title': 'We design every card.',
@@ -830,10 +821,10 @@ I18N.add({
     'how.s1': 'Projektujemy Twoją kartę', 'how.s1p': 'Opowiadasz nam o lokalu i nagrodzie. My projektujemy kartę, pieczątkę i plakat specjalnie dla Ciebie.', 'how.s1w': 'Ty, tylko raz',
     'how.s2': 'Klient skanuje kod QR', 'how.s2p': 'Wystarczy plakat przy kasie. Po 10 sekundach karta jest w telefonie klienta.', 'how.s2w': 'Klient, 10 sekund',
     'how.s3': 'Pieczątki przez telefon', 'how.s3p': 'Obsługa skanuje kartę klienta i jednym dotknięciem dodaje pieczątkę. Karta pełna? Wydajesz nagrodę.', 'how.s3w': 'Obsługa, przy każdej wizycie',
-    'b.label': 'Wypróbuj ze swoim lokalem', 'b.title': 'Wpisz nazwę i zobacz swoją kartę.',
-    'b.lede': 'Tak zobaczą ją Twoi klienci: w telefonie, przy kasie i na Instagramie. Zmieniaj, co chcesz: podgląd od razu się aktualizuje.',
+    'b.label': 'Stwórz swoją kartę', 'b.title': 'Sześć pytań. Twoja karta w minutę.',
+    'b.lede': 'Odpowiedz na kilka pytań o swój lokal i zobacz, jak powstaje karta. Na końcu zakładasz konto, a karta czeka w środku, gotowa dla klientów.', 'b.s1': 'Znajdź swój lokal w Mapach Google', 'b.s2': 'Wybierz nagrodę, kolory i logo', 'b.s3': 'Załóż konto: karta już tam jest',
     'b.name': 'Nazwa lokalu', 'b.namePh': 'Np. Kawiarnia Rynek', 'b.type': 'Rodzaj lokalu', 'b.style': 'Styl', 'b.reward': 'Nagroda', 'b.stamps': 'Liczba pieczątek do nagrody',
-    'b.go': 'Stwórz tę kartę', 'b.note': 'To tylko podgląd. Ostateczną kartę dopracujemy dla Twojego lokalu.',
+    'b.go': 'Stwórz kartę dla swojego lokalu', 'b.note': '30 dni za darmo, bez karty płatniczej. Ostateczny wygląd dopracujemy za Ciebie.',
     'b.tPhone': 'W telefonie', 'b.tPoster': 'Plakat przy kasie', 'b.tInsta': 'Post na Instagramie',
     'b.cPhone': 'W Portfelu klienta, obok biletów i kart pokładowych.', 'b.cPoster': 'Format A5. Wysyłamy go już wydrukowany albo drukujesz go sam.', 'b.cInsta': 'Gotowy do publikacji. Pobierasz go jednym dotknięciem.',
     'ds.label': 'Projekt na miarę', 'ds.title': 'Karta zaprojektowana dla Twojego lokalu.',
@@ -967,80 +958,15 @@ I18N.add({
   });
   document.getElementById('hero-reset').addEventListener('click', () => { n = 0; hint = 'hero.h0'; hero(); });
 
-  // ---------- builder ----------
-  const form = document.getElementById('bform');
-  const typesBox = document.getElementById('types');
-  let stamps = 10, rewardTouched = false, typeId = 'caffe', styleId = 'timbro';
-  function drawTypes() {
-    typesBox.innerHTML = CONFIG.templates.map(tp =>
-      `<input type="radio" name="type" id="ty-${tp.id}" value="${tp.id}" ${tp.id === typeId ? 'checked' : ''}><label for="ty-${tp.id}">${UI.icon(tp.icon)}${UI.esc(I18N.pick(tp).type)}</label>`).join('');
+  // ---------- start: a fan of cards (assets/js/examples.js), the button opens start/ ----------
+  const bar = (new URLSearchParams(location.search).get('bar') || '').trim().slice(0, 40);
+  function starter() {
+    const cards = [EXAMPLES.list[2], EXAMPLES.list[1], EXAMPLES.list[3], EXAMPLES.client];
+    document.getElementById('b-fan').innerHTML = cards.map((c, i) =>
+      `<div class="fc f${i}"><div class="in" style="animation-delay:${-i * 1.4}s">${UI.renderPass(c, null, { stamps: c.on || 5, platform: 'apple', compact: true })}</div></div>`).join('');
+    const href = 'start/?' + new URLSearchParams({ lang: L(), ...(bar ? { name: bar } : {}) });
+    document.getElementById('b-go').href = href; document.getElementById('b-fan').href = href;
   }
-  function drawStyles() {
-    if (!document.getElementById('bstyles')) return;
-    document.getElementById('bstyles').innerHTML = CONFIG.styles.map(st =>
-      `<input type="radio" name="bstyle" id="bs-${st.id}" value="${st.id}" ${st.id === styleId ? 'checked' : ''}><label for="bs-${st.id}"><span style="width:14px;height:14px;border-radius:50%;background:${st.look.ink};box-shadow:0 0 0 2px ${st.look.color === '#FFFFFF' ? '#3A3A3F' : st.look.color}"></span>${UI.esc(I18N.pick(st))}</label>`).join('');
-  }
-  const tpl = () => CONFIG.templates.find(tp => tp.id === typeId);
-  function builderCard() {
-    const tp = tpl(), main = I18N.pick(tp);
-    const reward = form.reward.value.trim() || main.reward;
-    const card = {
-      id: 'preview',
-      business: form.name.value.trim() || I18N.t('b.namePh').replace(/^(Es\.|E\.g\.|Np\.)\s*/, ''),
-      title: main.title, reward, stampsNeeded: stamps, icon: tp.icon,
-      ...CONFIG.styles.find(st => st.id === styleId).look, style: styleId
-    };
-    if (styleId === 'giappone' && /coffee/i.test(card.business)) card.tagline = 'ザ・コーヒー';
-    if (L() !== 'en') { card.titleEn = tp.en.title; if (reward === main.reward) card.rewardEn = tp.en.reward; card.lang = L(); }
-    return card;
-  }
-  let instaTimer;
-  function builder() {
-    const card = builderCard();
-    document.getElementById('b-pass').innerHTML = UI.renderPass(card, null, { stamps: Math.min(3, stamps) });
-    document.getElementById('b-poster').innerHTML = MARKETING.poster(card, { url: UI.publicUrl(''), lang: L() });
-    document.getElementById('stamps').textContent = stamps;
-    const q = new URLSearchParams({ new: 1, name: card.business, type: typeId, style: styleId, reward: card.reward, stamps, lang: L() });
-    document.getElementById('b-go').href = 'app/dashboard.html?' + q;
-    clearTimeout(instaTimer);
-    instaTimer = setTimeout(async () => {
-      const cv = await MARKETING.instagram(card, L());
-      const img = document.getElementById('b-insta');
-      img.src = cv.toDataURL('image/png');
-      img.alt = I18N.t('b.tInsta') + ': ' + card.business;
-    }, 180);
-  }
-  form.addEventListener('input', e => { if (e.target.name === 'reward') rewardTouched = true; builder(); });
-  form.addEventListener('change', e => {
-    if (e.target.name === 'bstyle') { styleId = e.target.value; builder(); return; }
-    if (e.target.name === 'type') {
-      typeId = e.target.value;
-      stamps = tpl().stamps;
-      if (!rewardTouched) form.reward.value = I18N.pick(tpl()).reward;
-      builder();
-    }
-  });
-  form.addEventListener('submit', e => e.preventDefault());
-  form.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
-    stamps = Math.max(3, Math.min(15, stamps + +b.dataset.step)); builder();
-  }));
-
-  // preview tabs
-  const ptabs = [...document.querySelectorAll('.ptabs [role=tab]')];
-  function showTab(tab) {
-    ptabs.forEach(x => {
-      const on = x === tab;
-      x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
-      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
-    });
-  }
-  ptabs.forEach((x, i) => {
-    x.addEventListener('click', () => showTab(x));
-    x.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { const nx = ptabs[(i + d + ptabs.length) % ptabs.length]; nx.focus(); showTab(nx); }
-    });
-  });
 
   // ---------- kit ----------
   function kit() { document.getElementById('kit-poster').innerHTML = MARKETING.poster(Store.getCard('the-coffee'), { lang: L() === 'en' ? 'en' : 'it' }); }
@@ -1137,17 +1063,13 @@ I18N.add({
 
   function all() {
     I18N.apply();
-    hero(); drawTypes(); drawStyles();
-    if (!rewardTouched) form.reward.value = I18N.pick(tpl()).reward;
-    builder(); kit(); plans(); contact(); gallery(); numbers();
+    hero(); starter(); kit(); plans(); contact(); gallery(); numbers();
     document.title = { it: 'Timbro · La carta fedeltà digitale per il tuo bar', en: 'Timbro · The digital loyalty card for your café', pl: 'Timbro · Cyfrowa karta lojalnościowa dla Twojej kawiarni' }[L()];
   }
-  // ?bar=Name (used by the brochure QR) opens the builder with that name.
-  const bar = new URLSearchParams(location.search).get('bar');
-  if (bar) { form.name.value = bar.slice(0, 28); if (!location.hash) location.hash = '#prova'; }
+  // ?bar=Name (used by the brochure QR): the button starts the questionnaire with that name.
+  if (bar && !location.hash) location.hash = '#prova';
 
-  UI.platformSwitch(document.getElementById('hero-platform'), () => { hero(); builder(); });
-  UI.platformSwitch(document.getElementById('b-platform'), () => { hero(); builder(); });
+  UI.platformSwitch(document.getElementById('hero-platform'), () => hero());
   I18N.switchers();
   document.addEventListener('langchange', all);
   all();
