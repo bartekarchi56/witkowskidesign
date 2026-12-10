@@ -140,6 +140,8 @@
     askChanges: (cardId, reply) => rpc('admin_ask_changes', { p_card_id: cardId, p_reply: reply }),
     setPlan: (cardId, plan) => rpc('admin_set_plan', { p_card_id: cardId, p_plan: plan }),
     stripeSetup: plans => edge('stripe-setup', { plans }),
+    // Google Maps search for the questionnaire (start/, function places): public, no login.
+    places: body => edge('places', body),
     // Leads (studio/leads.html): find places, list, skip, preview and send the first e-mail.
     leads: body => edge('leads', body)
   };

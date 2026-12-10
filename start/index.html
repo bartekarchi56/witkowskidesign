@@ -31,8 +31,8 @@ body{min-height:100svh;overflow-x:hidden}
 
 /* ---------- landing ---------- */
 .hero{text-align:center;padding:56px 0 36px;max-width:640px;margin:0 auto}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pop)}
+.eyebrow{display:inline-flex;align-items:center;justify-content:center;text-align:left;max-width:100%;gap:8px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.eyebrow::before{content:"";flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--pop)}
 .hero h1{font-size:clamp(36px,7.4vw,64px);line-height:1.02;font-weight:800;font-stretch:112%;letter-spacing:-.035em;margin:0 0 18px}
 .hero h1 em{font-style:normal;color:var(--pop)}
 .hero p{font-size:18px;color:var(--ink-2);margin:0 auto 22px;max-width:520px}
@@ -146,6 +146,23 @@ body{min-height:100svh;overflow-x:hidden}
 .chip:hover{border-color:var(--ink)}
 .chip:focus-visible{outline:2px solid var(--pop);outline-offset:2px}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.search{position:relative}
+.search > svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.search .input{padding-left:46px}
+.status{font-size:13px;color:var(--muted);margin:-8px 0 10px;min-height:1.2em}
+.results{display:grid;gap:8px;margin-bottom:16px}
+.res{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:3px;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;animation:rise .35s var(--ease) both;transition:border-color .2s,background .2s}
+.res b{font-weight:700;font-size:15px}
+.res small{color:var(--muted);font-size:13px}
+.res:hover,.res:focus-visible{border-color:var(--pop);outline:0}
+.res.busy{background:var(--pop-wash);border-color:var(--pop)}
+.link-btn{all:unset;cursor:pointer;color:var(--pop);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;border-radius:4px;margin-top:6px}
+.link-btn:focus-visible{outline:2px solid var(--pop);outline-offset:3px}
+.picked{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--pop-wash);margin-bottom:18px;animation:rise .4s var(--ease) both}
+.picked > svg{width:20px;height:20px;color:var(--pop);flex:0 0 20px}
+.picked span{flex:1;display:grid;gap:2px;min-width:0}
+.picked small{color:var(--ink-2);font-size:13px}
+.picked .rm{margin:0}
 .err{font-size:15px;font-weight:600;min-height:1.4em;margin:12px 0 0}
 .err:not(:empty)::before{content:"!";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;margin-right:8px}
 .err a{color:var(--pop)}
@@ -233,7 +250,7 @@ I18N.add({
     's.q1': 'Che tipo di locale hai?', 's.q1p': 'Scegliamo il premio e il numero di timbri giusti.', 's.other': 'Altro',
     's.oTitle': 'Carta fedeltà', 's.oReward': 'un omaggio',
     's.q2': 'Come si chiama?', 's.q2p': 'Così apparirà sulla carta.', 's.name': 'Nome del locale', 's.namePh': 'Es. Bar Centrale', 's.city': 'Città',
-    's.more': 'Colore e logo (facoltativo)', 's.color': 'Scegli un colore', 's.logo': 'Il tuo logo', 's.logoPick': 'Carica il logo', 's.logoHint': 'PNG, JPG, WebP o SVG, fino a 5 MB. Meglio orizzontale, con lo sfondo trasparente.', 's.logoRm': 'Togli', 's.logoBig': 'Il file è troppo grande (massimo 5 MB).',
+    's.find': 'Trova il tuo locale su Google Maps', 's.findPh': 'Scrivi il nome del locale', 's.notThere': 'Non c\'è: scrivo il nome io', 's.useMap': 'Cerca su Google Maps', 's.change': 'Cambia', 's.searching': 'Cerco…', 's.results': '{n} risultati', 's.none': 'Nessun risultato. Prova un altro nome o scrivilo tu.', 's.client': 'Bydgoszcz · nostro cliente', 's.more': 'Colore e logo (facoltativo)', 's.color': 'Scegli un colore', 's.logo': 'Il tuo logo', 's.logoPick': 'Carica il logo', 's.logoHint': 'PNG, JPG, WebP o SVG, fino a 5 MB. Meglio orizzontale, con lo sfondo trasparente.', 's.logoRm': 'Togli', 's.logoBig': 'Il file è troppo grande (massimo 5 MB).',
     's.q3': 'Cosa ricevono i clienti?', 's.q3p': 'Il premio quando la carta è piena. Potrai cambiarlo quando vuoi.', 's.reward': 'Premio', 's.stamps': 'Timbri per il premio',
     's.q4': 'Cosa deve fare la carta per te?', 's.q4p': 'Scegli la cosa più importante. Il resto lo aggiungi dopo.',
     's.g1': 'Far tornare i clienti più spesso', 's.g2': 'Far spendere di più a ogni visita', 's.g3': 'Incassare prima: credito prepagato e carte regalo', 's.g4': 'Premiare i clienti migliori', 's.g5': 'Riempire le ore vuote',
@@ -261,7 +278,7 @@ I18N.add({
     's.q1': 'What kind of place do you run?', 's.q1p': 'We pick the right reward and number of stamps.', 's.other': 'Something else',
     's.oTitle': 'Loyalty card', 's.oReward': 'a free gift',
     's.q2': 'What\'s it called?', 's.q2p': 'This is how it will appear on the card.', 's.name': 'Business name', 's.namePh': 'E.g. Corner Café', 's.city': 'City',
-    's.more': 'Colour and logo (optional)', 's.color': 'Pick a colour', 's.logo': 'Your logo', 's.logoPick': 'Add your logo', 's.logoHint': 'PNG, JPG, WebP or SVG, up to 5 MB. Wide, with a transparent background, works best.', 's.logoRm': 'Remove', 's.logoBig': 'The file is too big (5 MB at most).',
+    's.find': 'Find your business on Google Maps', 's.findPh': 'Type your business name', 's.notThere': 'It\'s not there: I\'ll type the name', 's.useMap': 'Search Google Maps instead', 's.change': 'Change', 's.searching': 'Searching…', 's.results': '{n} results', 's.none': 'No results. Try another name, or type it yourself.', 's.client': 'Bydgoszcz · our client', 's.more': 'Colour and logo (optional)', 's.color': 'Pick a colour', 's.logo': 'Your logo', 's.logoPick': 'Add your logo', 's.logoHint': 'PNG, JPG, WebP or SVG, up to 5 MB. Wide, with a transparent background, works best.', 's.logoRm': 'Remove', 's.logoBig': 'The file is too big (5 MB at most).',
     's.q3': 'What do customers get?', 's.q3p': 'The reward when the card is full. You can change it any time.', 's.reward': 'Reward', 's.stamps': 'Stamps for the reward',
     's.q4': 'What should your card do?', 's.q4p': 'Pick the most important one. You can add more later.',
     's.g1': 'Bring customers back more often', 's.g2': 'Get them to spend more per visit', 's.g3': 'Get paid upfront: prepaid balance and gift cards', 's.g4': 'Reward my best customers', 's.g5': 'Fill my quiet hours',
@@ -289,7 +306,7 @@ I18N.add({
     's.q1': 'Jaki lokal prowadzisz?', 's.q1p': 'Dobierzemy nagrodę i liczbę pieczątek.', 's.other': 'Coś innego',
     's.oTitle': 'Karta stałego klienta', 's.oReward': 'prezent',
     's.q2': 'Jak się nazywa?', 's.q2p': 'Tak będzie widoczny na karcie.', 's.name': 'Nazwa lokalu', 's.namePh': 'Np. Kawiarnia pod Lipą', 's.city': 'Miasto',
-    's.more': 'Kolor i logo (opcjonalnie)', 's.color': 'Wybierz kolor', 's.logo': 'Twoje logo', 's.logoPick': 'Dodaj logo', 's.logoHint': 'PNG, JPG, WebP lub SVG, do 5 MB. Najlepiej poziome, z przezroczystym tłem.', 's.logoRm': 'Usuń', 's.logoBig': 'Plik jest za duży (maksymalnie 5 MB).',
+    's.find': 'Znajdź swój lokal w Mapach Google', 's.findPh': 'Wpisz nazwę lokalu', 's.notThere': 'Nie ma go: wpiszę nazwę sam', 's.useMap': 'Szukaj w Mapach Google', 's.change': 'Zmień', 's.searching': 'Szukam…', 's.results': 'Wyniki: {n}', 's.none': 'Brak wyników. Spróbuj innej nazwy albo wpisz ją sam.', 's.client': 'Bydgoszcz · nasz klient', 's.more': 'Kolor i logo (opcjonalnie)', 's.color': 'Wybierz kolor', 's.logo': 'Twoje logo', 's.logoPick': 'Dodaj logo', 's.logoHint': 'PNG, JPG, WebP lub SVG, do 5 MB. Najlepiej poziome, z przezroczystym tłem.', 's.logoRm': 'Usuń', 's.logoBig': 'Plik jest za duży (maksymalnie 5 MB).',
     's.q3': 'Co dostają klienci?', 's.q3p': 'Nagroda za pełną kartę. Możesz ją zmienić w każdej chwili.', 's.reward': 'Nagroda', 's.stamps': 'Pieczątki do nagrody',
     's.q4': 'Co ma robić Twoja karta?', 's.q4p': 'Wybierz najważniejsze. Resztę dodasz później.',
     's.g1': 'Sprawić, by klienci wracali częściej', 's.g2': 'Zwiększyć wydatki przy każdej wizycie', 's.g3': 'Dostać pieniądze z góry: saldo i karty podarunkowe', 's.g4': 'Nagradzać najlepszych klientów', 's.g5': 'Zapełnić spokojne godziny',
@@ -317,6 +334,7 @@ I18N.add({
   const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   const MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg>';
+  const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   const DOTS = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 
   // Card colours: background, stamp ink.
@@ -326,7 +344,7 @@ I18N.add({
   ];
 
   // ---------- answers ----------
-  const a = { type: '', name: '', city: '', colorIx: -1, logo: '', reward: '', rewardTouched: false, stamps: 0, goal: '', role: '', when: '' };
+  const a = { mode: Remote.enabled ? 'search' : 'manual', q: '', place: null, type: '', name: '', city: '', colorIx: -1, logo: '', reward: '', rewardTouched: false, stamps: 0, goal: '', role: '', when: '' };
   const TYPES = CONFIG.templates.map(tp => tp.id).concat('altro');
   const tpl = id => CONFIG.templates.find(x => x.id === id);
   const L = () => I18N.lang;
@@ -363,12 +381,14 @@ I18N.add({
     { business: 'Gelato Lune', city: 'Bologna', title: 'Carta gelato', reward: 'una coppetta gratis', stampsNeeded: 8, color: '#FBE3E3', ink: '#C8323C', stamp: 'fiore', font: 'sans', on: 6, k: 's.made4' },
     { business: 'Pizzeria Brace', city: 'Napoli', title: 'Carta pizza', reward: 'una margherita gratis', stampsNeeded: 10, color: '#FFF4D6', ink: '#E07A12', stamp: 'sole', font: 'wide', on: 7, k: 's.made5' },
     { business: 'Brzytwa', city: 'Kraków', tagline: 'barber', title: 'Karta barbera', reward: 'darmowe strzyżenie', stampsNeeded: 6, color: '#1C2638', ink: '#F3EDE2', stamp: 'punto', font: 'wide', on: 3, k: 's.made6' },
-    { business: 'Studio Mięta', city: 'Gdańsk', title: 'Karta salonu', reward: 'darmowy zabieg', stampsNeeded: 6, color: '#EEE5D8', ink: '#6B7262', stamp: 'albero', font: 'serif', on: 4, k: 's.made7' },
-    { business: 'Piekarnia Kłos', city: 'Poznań', title: 'Karta piekarni', reward: 'chleb gratis', stampsNeeded: 8, color: '#C9E3A3', ink: '#2F4A2B', stamp: 'ziarno', font: 'sans', on: 5, k: 's.made8' }
+    { business: 'Studio Mięta', city: 'Gdańsk', title: 'Karta salonu', reward: 'darmowy zabieg', stampsNeeded: 6, color: '#EEE5D8', ink: '#6B7262', stamp: 'albero', font: 'serif', on: 4, k: 's.made7' }
   ];
   function gallery() {
     const g = $('gallery');
-    g.innerHTML = EX.map((c, i) => `<figure class="g-item"><div class="fit">${UI.renderPass({ id: 'ex' + i, icon: 'star', strip: '', ...c }, null, { stamps: c.on, platform: 'apple' })}</div>
+    // Parzymy Tutaj, Bydgoszcz: a real client, first.
+    const pz = Store.getCard('parzymy');
+    g.innerHTML = (pz ? `<figure class="g-item"><div class="fit">${UI.renderPass(pz, null, { stamps: 4, platform: 'apple' })}</div>
+        <figcaption><b>${esc(pz.business)}</b><span>${esc(t('s.client'))}</span></figcaption></figure>` : '') + EX.map((c, i) => `<figure class="g-item"><div class="fit">${UI.renderPass({ id: 'ex' + i, icon: 'star', strip: '', ...c }, null, { stamps: c.on, platform: 'apple' })}</div>
         <figcaption><b>${esc(c.business)}</b><span>${esc(t(c.k))}</span></figcaption></figure>`).join('');
     g.querySelectorAll('.fit').forEach(b => { ro.observe(b); fit(b); });
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -404,9 +424,17 @@ I18N.add({
         return `<button type="button" class="tile" data-type="${id}" aria-pressed="${a.type === id}"><span class="ic">${tp ? UI.icon(tp.icon) : DOTS}</span><span>${esc(label)}</span></button>`;
       }).join('')}</div>`,
     name: i => `${nav(i)}<h2>${t('s.q2')}</h2><p class="lede">${t('s.q2p')}</p>
+      ${a.mode === 'search' ? `
+      <div class="grp"><label class="lbl" for="in-q">${t('s.find')}</label>
+        <div class="search">${PIN}<input class="input" id="in-q" type="search" maxlength="80" autocomplete="off" placeholder="${esc(t('s.findPh'))}" value="${esc(a.q)}" aria-controls="results" aria-autocomplete="list"></div></div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="results" id="results" role="listbox" aria-label="${esc(t('s.find'))}"></div>
+      <button type="button" class="link-btn" id="manual">${t('s.notThere')}</button>
+      <p class="err" id="err" role="alert"></p>` : `
       <form id="f-name" novalidate>
+        ${a.place ? `<div class="picked">${PIN}<span><b>${esc(a.name)}</b><small>${esc(a.place.address)}</small></span><button type="button" class="rm" id="change">${t('s.change')}</button></div>` : ''}
         <div class="grp"><label class="lbl" for="in-name">${t('s.name')}</label><input class="input" id="in-name" maxlength="40" autocomplete="organization" placeholder="${esc(t('s.namePh'))}" value="${esc(a.name)}"></div>
-        <div class="grp"><label class="lbl" for="in-city">${t('s.city')}</label><input class="input" id="in-city" maxlength="40" autocomplete="address-level2" value="${esc(a.city)}"></div>
+        ${a.place ? '' : `<div class="grp"><label class="lbl" for="in-city">${t('s.city')}</label><input class="input" id="in-city" maxlength="40" autocomplete="address-level2" value="${esc(a.city)}"></div>`}
         <button type="button" class="more" id="more" aria-expanded="${a.colorIx >= 0 || !!a.logo}" aria-controls="extra">${CHEV}${t('s.more')}</button>
         <div class="extra${a.colorIx >= 0 || a.logo ? ' open' : ''}" id="extra"><div>
           <span class="lbl">${t('s.color')}</span>
@@ -417,7 +445,8 @@ I18N.add({
         </div></div>
         <button class="btn pop block next" type="submit">${t('s.next')}</button>
         <p class="err" id="err" role="alert"></p>
-      </form>`,
+        ${a.place || !mapsOk ? '' : `<button type="button" class="link-btn" id="to-search">${t('s.useMap')}</button>`}
+      </form>`}`,
     reward: i => `${nav(i)}<h2>${t('s.q3')}</h2><p class="lede">${t('s.q3p')}</p>
       <form id="f-reward" novalidate>
         <div class="grp"><label class="lbl" for="in-reward">${t('s.reward')}</label><input class="input" id="in-reward" maxlength="40" value="${esc(a.reward || main().reward)}"></div>
@@ -483,7 +512,7 @@ I18N.add({
   function save() {
     const c = card();
     const d = { v: 1, type: a.type === 'altro' ? '' : a.type, name: a.name, city: a.city, title: c.title, reward: c.reward, stamps: c.stampsNeeded,
-      color: c.color, ink: c.ink, logo: a.logo || '', lang: L(), goal: a.goal, role: a.role, when: a.when, at: Date.now() };
+      color: c.color, ink: c.ink, logo: a.logo || '', lang: L(), goal: a.goal, role: a.role, when: a.when, address: a.place ? a.place.address : '', placeId: a.place ? a.place.id : '', at: Date.now() };
     try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) { try { const { logo, ...rest } = d; localStorage.setItem(DRAFT, JSON.stringify(rest)); } catch (e2) {} }
     return d;
   }
@@ -529,10 +558,13 @@ I18N.add({
     }));
     ['goal', 'role', 'when'].forEach(k => el.querySelectorAll(`[data-${k}]`).forEach(b => b.addEventListener('click', () => choose(b, k, b.dataset[k]))));
 
+    if (step === 'name' && a.mode === 'search') { mapSearch(); return; }
     if (step === 'name') {
       const n = $('in-name'), c = $('in-city');
-      const live = () => { a.name = n.value.trim(); a.city = c.value.trim(); preview(shown); };
-      n.addEventListener('input', live); c.addEventListener('input', live);
+      const live = () => { a.name = n.value.trim(); if (c) a.city = c.value.trim(); preview(shown); };
+      n.addEventListener('input', live); if (c) c.addEventListener('input', live);
+      const ch = $('change'); if (ch) ch.addEventListener('click', () => { a.place = null; a.mode = 'search'; save(); redraw(); });
+      const ts = $('to-search'); if (ts) ts.addEventListener('click', () => { a.mode = 'search'; a.q = a.name; redraw(); });
       $('more').addEventListener('click', e => { const open = $('extra').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open)); });
       el.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click', () => {
         a.colorIx = +b.dataset.color;
@@ -564,6 +596,60 @@ I18N.add({
     }
     if (step === 'account') account();
   }
+  // ---------- Google Maps search (supabase/functions/places) ----------
+  let mapsOk = Remote.enabled, mapSession = '', searchTimer, searchSeq = 0;
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (Math.random() * 16 | 0).toString(16)));
+  async function places(body) {
+    if (!mapSession) mapSession = uuid();
+    const r = await Remote.places({ ...body, lang: L(), session: mapSession });
+    if (r && r.error) throw new Error(r.error);
+    return r;
+  }
+  function toManual(keepName) {
+    a.mode = 'manual'; a.place = null;
+    if (keepName && a.q && !a.name) a.name = a.q.slice(0, 40);
+    redraw(); const n = $('in-name'); if (n) n.focus();
+  }
+  function mapSearch() {
+    const q = $('in-q'), list = $('results'), status = $('status');
+    $('manual').addEventListener('click', () => toManual(true));
+    const draw = items => {
+      list.innerHTML = items.map((p, k) => `<button type="button" class="res" role="option" data-k="${k}" style="animation-delay:${k * 35}ms"><b>${esc(p.name)}</b><small>${esc(p.address)}</small></button>`).join('');
+      list.querySelectorAll('.res').forEach(b => b.addEventListener('click', () => pick(items[+b.dataset.k], b)));
+    };
+    const run = async () => {
+      const text = q.value.trim(); a.q = text;
+      if (text.length < 2) { draw([]); status.textContent = ''; return; }
+      const seq = ++searchSeq;
+      status.textContent = t('s.searching');
+      try {
+        const r = await places({ action: 'search', q: text });
+        if (seq !== searchSeq) return;
+        draw(r.places || []);
+        status.textContent = (r.places || []).length ? t('s.results', { n: r.places.length }) : t('s.none');
+      } catch (e) {
+        if (seq !== searchSeq) return;
+        mapsOk = false; toManual(true);
+      }
+    };
+    q.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(run, 280); });
+    q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = list.querySelector('.res'); if (f) f.click(); } });
+    if (matchMedia('(min-width:861px)').matches) q.focus({ preventScroll: true });
+    if (a.q) run();
+  }
+  async function pick(p, btn) {
+    btn.classList.add('busy');
+    a.name = p.name.slice(0, 40); a.place = { id: p.id, address: p.address };
+    preview(shown);
+    try {
+      const d = await places({ action: 'place', id: p.id });
+      a.place.address = d.address || p.address; a.city = d.city || a.city;
+      if (d.lat != null) { a.place.lat = d.lat; a.place.lng = d.lng; }
+    } catch (e) { /* the name and the short address are enough */ }
+    mapSession = '';   // the session ends with the details call
+    a.mode = 'manual'; save(); redraw();
+  }
+
   // Same step again, without the slide (e.g. after a logo upload).
   function redraw() {
     const st = $('stage').firstElementChild;
@@ -597,7 +683,7 @@ I18N.add({
       try {
         const { logo, at: _, ...cardDraft } = d;
         const r = await Remote.signUp(email, password, {
-          name, business: a.name, type: d.type || 'caffe', city: a.city, address: '', phone, instagram: '', lang: L(),
+          name, business: a.name, type: d.type || 'caffe', city: a.city, address: (a.place && a.place.address || '').slice(0, 100), phone, instagram: '', lang: L(),
           goal: a.goal, role: a.role, when: a.when, source: 'start', card: cardDraft
         });
         if (r.session) { location.href = dash; return; }
