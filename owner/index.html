@@ -38,14 +38,10 @@ button,a{touch-action:manipulation}
 /* bottom bar (left rail on wide screens) */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);height:calc(var(--bar) + var(--safe-b));padding-bottom:var(--safe-b);background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--line)}
 .tabs button{all:unset;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:4px;font:600 11px/1 var(--font);color:var(--muted);position:relative}
-.tabs button svg{width:24px;height:24px;transition:transform 160ms var(--ease-out)}
-.tabs button:active svg{transform:scale(.9)}
 .tabs button[aria-selected="true"]{color:var(--ink)}
-.tabs button[aria-selected="true"] svg{color:var(--pop)}
 .tabs button:focus-visible{outline:2px solid var(--pop);outline-offset:-6px;border-radius:12px}
 .tabs .scan{color:var(--ink)}
 .tabs .scan i{width:46px;height:46px;border-radius:16px;background:var(--ink);color:#fff;display:grid;place-items:center;margin-top:-10px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6);transition:transform 160ms var(--ease-out),background .2s}
-.tabs .scan i svg{color:#fff!important}
 .tabs .scan[aria-selected="true"] i{background:var(--pop)}
 .tabs .scan:active i{transform:scale(.94)}
 @media (min-width:960px){
@@ -178,7 +174,6 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 .plan{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .plan b{font-size:18px}
 .linkrow{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 14px;font-weight:600;font-size:15px}
-.linkrow svg{width:18px;height:18px;color:var(--muted);flex:0 0 18px}
 .linkrow:active{background:var(--wash)}
 .linkrow:focus-visible{outline:2px solid var(--pop);outline-offset:-2px}
 .linkrow .r{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:500;font-size:14px}
@@ -188,6 +183,31 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 @media (hover:hover) and (pointer:fine){.row:hover,.linkrow:hover{background:#FAFAF8}}
 @media (prefers-reduced-motion:reduce){.view{animation:none}.sheet{transition:none}.scrim{transition:none}.skel{animation:none}}
 
+
+/* two-tone icons (icons.js) */
+.ti{display:block}
+.ti .ac{stroke:var(--ac,var(--pop))}
+.ti .ac.fill{fill:var(--ac,var(--pop));stroke:none}
+.tile{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--ink);background:linear-gradient(180deg,#F8F9FC,#EDEFF5);box-shadow:inset 0 1px 0 #fff,0 6px 12px -6px rgba(30,36,110,.28),0 1px 2px rgba(30,36,110,.08)}
+.tile .ti{width:24px;height:24px}
+.tile.big{width:72px;height:72px;border-radius:22px;margin:0 auto 16px}
+.tile.big .ti{width:40px;height:40px}
+.kpi{position:relative}
+.tile.k{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:10px}
+.tile.k .ti{width:20px;height:20px}
+.kpi .lab{padding-right:40px}
+.tile.danger{color:#B42318;--ac:#B42318}
+.lr{display:flex;align-items:center;gap:14px;min-width:0}
+.lr > span:last-child{min-width:0}
+.linkrow .chev{width:18px;height:18px;color:var(--muted);flex:0 0 18px}
+.tabs button{--ac:#B9BAC2}
+.tabs button .ti{width:26px;height:26px;transition:transform 160ms var(--ease-out)}
+.tabs button:active .ti{transform:scale(.9)}
+.tabs button[aria-selected="true"]{--ac:var(--pop)}
+.tabs .scan i{--ac:#8F94FF}
+.tabs .scan[aria-selected="true"] i{--ac:#fff}
+.tabs .scan i .ti{width:24px;height:24px;color:#fff}
+.cam .start .ti{width:44px;height:44px;--ac:#8F94FF}
 /* ---------- welcome and sign-up (onboard.js) ---------- */
 body.ob-on .app,body.ob-on .tabs{display:none}
 .ob{min-height:100svh;background:var(--paper)}
@@ -304,11 +324,11 @@ body.ob-on .app,body.ob-on .tabs{display:none}
 </div>
 
 <nav class="tabs" role="tablist" aria-label="Timbro">
-  <button role="tab" id="t-today" data-v="today" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="o.tToday"></span></button>
-  <button role="tab" id="t-people" data-v="people" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.7c2 .6 3.1 2.4 3.5 5.3"/></svg><span data-i18n="o.tPeople"></span></button>
-  <button role="tab" id="t-till" data-v="till" class="scan" aria-selected="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg></i><span data-i18n="o.tTill"></span></button>
-  <button role="tab" id="t-card" data-v="card" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/></svg><span data-i18n="o.tCard"></span></button>
-  <button role="tab" id="t-more" data-v="more" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span data-i18n="o.tMore"></span></button>
+  <button role="tab" id="t-today" data-v="today" aria-selected="true"><span data-ti="today"></span><span data-i18n="o.tToday"></span></button>
+  <button role="tab" id="t-people" data-v="people" aria-selected="false"><span data-ti="people"></span><span data-i18n="o.tPeople"></span></button>
+  <button role="tab" id="t-till" data-v="till" class="scan" aria-selected="false"><i><span data-ti="till"></span></i><span data-i18n="o.tTill"></span></button>
+  <button role="tab" id="t-card" data-v="card" aria-selected="false"><span data-ti="card"></span><span data-i18n="o.tCard"></span></button>
+  <button role="tab" id="t-more" data-v="more" aria-selected="false"><span data-ti="more"></span><span data-i18n="o.tMore"></span></button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -324,6 +344,7 @@ body.ob-on .app,body.ob-on .tabs{display:none}
 <script src="../assets/js/remote.js"></script>
 <script src="../assets/js/analytics.js"></script>
 <script src="../assets/js/examples.js"></script>
+<script src="icons.js"></script>
 <script src="onboard.js"></script>
 <script>
 I18N.add({
@@ -424,6 +445,7 @@ I18N.add({
 
 (function () {
   const $ = id => document.getElementById(id);
+  document.querySelectorAll('[data-ti]').forEach(el => { el.outerHTML = TICON(el.dataset.ti); });
   const t = (k, v) => I18N.t(k, v);
   const esc = UI.esc;
   const DAY = 864e5;
@@ -431,12 +453,13 @@ I18N.add({
   const store = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const ICON = {
-    chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+    chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
     cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg>'
   };
 
+  const row = (icon, text, cls) => `<span class="lr">${TICON.tile(icon, cls)}<span>${text}</span></span>`;
   // ---------- state ----------
   let current = null, devices = [], billing = null, profile = {}, days = 30, useExample = false, filter = 'all', query = '';
   const connected = () => Store.remote && !Remote.demo;
@@ -512,10 +535,10 @@ I18N.add({
       <div style="margin-bottom:12px">${range}</div>
       <div class="kpis">
         <div class="kpi hero"><span class="lab">${t('o.kMembers')}</span><span class="val" data-k="m"></span><span class="d"><b>+${fmt(r.newMembers)}</b> ${t('o.kNew')}</span></div>
-        <div class="kpi"><span class="lab">${t('o.kVisits')}</span><span class="val" data-k="v"></span>${delta(r.visits, r.prevVisits, hasBefore)}</div>
-        <div class="kpi"><span class="lab">${t('o.kRewards')}</span><span class="val" data-k="r"></span>${delta(r.rewards, r.prevRewards, hasBefore)}</div>
-        <div class="kpi"><span class="lab">${t('o.kReturning')}</span><span class="val" data-k="ret"></span></div>
-        <div class="kpi"><span class="lab">${t('o.kPer')}</span><span class="val" data-k="per"></span></div>
+        <div class="kpi">${TICON.tile('till', 'k')}<span class="lab">${t('o.kVisits')}</span><span class="val" data-k="v"></span>${delta(r.visits, r.prevVisits, hasBefore)}</div>
+        <div class="kpi">${TICON.tile('ready', 'k')}<span class="lab">${t('o.kRewards')}</span><span class="val" data-k="r"></span>${delta(r.rewards, r.prevRewards, hasBefore)}</div>
+        <div class="kpi">${TICON.tile('remind', 'k')}<span class="lab">${t('o.kReturning')}</span><span class="val" data-k="ret"></span></div>
+        <div class="kpi">${TICON.tile('today', 'k')}<span class="lab">${t('o.kPer')}</span><span class="val" data-k="per"></span></div>
       </div>
       <h2>${t('o.cVisits')}</h2><div class="box"><div class="chart" id="ch-visits"></div></div>
       <h2>${t('o.cHours')}</h2><div class="box"><div class="chart" id="ch-hours"></div></div>
@@ -561,7 +584,7 @@ I18N.add({
     if (!current) { v.innerHTML = ''; return; }
     const all = customers();
     if (!all.length) {
-      v.innerHTML = `<div class="empty"><h3>${t('o.noPeopleT')}</h3><p>${t('o.noPeopleP')}</p><button class="btn pop" type="button" data-go="card">${t('o.noPeopleB')}</button></div>`;
+      v.innerHTML = `<div class="empty">${TICON.tile('people', 'big')}<h3>${t('o.noPeopleT')}</h3><p>${t('o.noPeopleP')}</p><button class="btn pop" type="button" data-go="card">${t('o.noPeopleB')}</button></div>`;
       return;
     }
     const q = query.trim().toLowerCase();
@@ -674,7 +697,7 @@ I18N.add({
   function renderTill() {
     const v = $('v-till');
     if (connected() && !Remote.device()) {
-      v.innerHTML = `<div class="box" style="padding:22px"><h2 style="margin:0 0 6px;font-size:20px">${t('o.tillLinkT')}</h2><p class="note" style="margin:0 0 18px">${t('o.tillLinkP')}</p>
+      v.innerHTML = `<div class="box" style="padding:22px">${TICON.tile('phones', 'big')}<h2 style="margin:0 0 6px;font-size:20px;text-align:center">${t('o.tillLinkT')}</h2><p class="note" style="margin:0 0 18px;text-align:center">${t('o.tillLinkP')}</p>
         <form id="link-form"><label class="fld"><span>${t('o.tillName')}</span><input name="name" maxlength="40" value="${esc(profile.name ? profile.name.split(' ')[0] : '')}" placeholder="${esc(t('o.tillNamePh'))}"></label>
         <button class="btn pop block" type="submit">${t('o.tillLink')}</button><p class="err" id="link-err" role="alert"></p></form></div>`;
       $('link-form').addEventListener('submit', async e => {
@@ -690,7 +713,7 @@ I18N.add({
     }
     if (voucher) return drawVoucher();
     if (tillState) return drawStamp();
-    v.innerHTML = `<div class="cam" id="cam"><div class="start" id="cam-start">${ICON.cam}<b>${t('o.scanT')}</b><span class="muted" style="color:#C9C9CD">${t('o.scanP')}</span><button class="btn white" type="button" id="cam-on">${t('o.camOn')}</button></div></div>
+    v.innerHTML = `<div class="cam" id="cam"><div class="start" id="cam-start">${TICON('till')}<b>${t('o.scanT')}</b><span class="muted" style="color:#C9C9CD">${t('o.scanP')}</span><button class="btn white" type="button" id="cam-on">${t('o.camOn')}</button></div></div>
       <form class="codeform" id="code-form" autocomplete="off"><input name="code" maxlength="12" autocapitalize="characters" spellcheck="false" placeholder="${esc(t('o.codePh'))}" aria-label="${esc(t('o.code'))}"><button class="btn pop" type="submit">${t('o.find')}</button></form>
       <p class="err" id="till-err" role="alert"></p>`;
     $('cam-on').addEventListener('click', startCamera);
@@ -805,7 +828,7 @@ I18N.add({
         <p class="note" style="margin:0 0 14px">${t('o.cardP')}</p>
         <button class="btn pop block" type="submit" id="c-save">${t('o.save')}</button>
       </form>
-      <ul class="list" style="margin-top:12px"><li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#design">${t('o.design')}${ICON.chev}</a></li></ul>
+      <ul class="list" style="margin-top:12px"><li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#design">${row('design', t('o.design'))}${ICON.chev}</a></li></ul>
       <h2>${t('o.shareT')}</h2>
       <div class="box"><div class="qrrow"><div class="qr">${UI.qrSvg(url)}</div><div><p class="note" style="margin:0 0 10px">${t('o.shareP')}</p><p style="margin:0;font-size:13px;overflow-wrap:anywhere" class="muted">${esc(url)}</p></div></div>
         <div class="acts" style="margin-top:14px"><div class="two"><button class="btn line block" type="button" id="c-copy">${t('o.copy')}</button><button class="btn line block" type="button" id="c-dl">${t('o.dlQr')}</button></div>
@@ -866,11 +889,11 @@ I18N.add({
         <button class="btn pop block" type="submit">${t('o.send')}</button>
       </form>
       <h2>${t('o.autoT')}</h2>
-      <ul class="list">${AUTO.map(([k, l, p]) => `<li><label class="toggle"><span><b>${t(l)}</b><small>${t(p, { n: msgs.remind.days || 21 })}</small></span><input class="sw" type="checkbox" data-msg="${k}"${msgs[k].on ? ' checked' : ''}></label></li>`).join('')}
-        <li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#notify">${t('o.mEdit')}${ICON.chev}</a></li></ul>
+      <ul class="list">${AUTO.map(([k, l, p]) => `<li><label class="toggle"><span class="lr">${TICON.tile(k)}<span><b>${t(l)}</b><small>${t(p, { n: msgs.remind.days || 21 })}</small></span></span><input class="sw" type="checkbox" data-msg="${k}"${msgs[k].on ? ' checked' : ''}></label></li>`).join('')}
+        <li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#notify">${row('sliders', t('o.mEdit'))}${ICON.chev}</a></li></ul>
 
       <h2>${t('o.planT')}</h2>
-      <div class="box"><div class="plan"><span><b>${esc(planName)}</b><span class="note" style="display:block">${esc(billText())}</span></span></div>
+      <div class="box"><div class="plan"><span class="lr">${TICON.tile('plan')}<span><b>${esc(planName)}</b><span class="note" style="display:block;margin-top:2px">${esc(billText())}</span></span></span></div>
         ${connected() && current.plan !== 'chain' ? (live && b.customer
           ? `<button class="btn line block" type="button" id="b-manage" style="margin-top:14px">${t('o.manage')}</button>`
           : `<div class="acts" style="margin-top:14px">${CONFIG.plans.filter(p => !p.hidden && !p.contact).map(p => `<button class="btn ${p.popular ? 'pop' : 'line'} block" type="button" data-buy="${p.id}">${esc(t('o.choose', { plan: I18N.pick(p).name }))} · ${money(CONFIG.planPrice(p, 1))} ${t('o.perMonth')}</button>`).join('')}<p class="note" style="text-align:center">${t('o.vat')}</p></div>`) : ''}
@@ -878,20 +901,20 @@ I18N.add({
 
       <h2>${t('o.staffT')}</h2>
       <div class="box" style="padding:0;overflow:hidden">
-        <ul class="list" id="m-devs" style="border-radius:0">${!connected() ? `<li><a class="linkrow" href="../app/stamper.html?demo">${t('o.tTill')}${ICON.chev}</a></li>` : devices.length ? devices.map(d => `<li><div class="row static"><span><b>${esc(d.name)}${Remote.device() && Remote.device().name === d.name ? ` <span class="muted">· ${t('o.thisPhone')}</span>` : ''}</b><small>${d.lastUsed ? esc(t('o.lastUsed', { ago: UI.timeAgo(d.lastUsed) })) : t('o.notUsed')}${d.location ? ' · ' + esc(d.location) : ''}</small></span><button class="btn line small" type="button" data-dev="${esc(d.id)}">${t('o.remove')}</button></div></li>`).join('') : `<li><p class="note" style="padding:14px;margin:0">${t('o.noPhones')}</p></li>`}</ul>
+        <ul class="list" id="m-devs" style="border-radius:0">${!connected() ? `<li><a class="linkrow" href="../app/stamper.html?demo">${row('phones', t('o.tTill'))}${ICON.chev}</a></li>` : devices.length ? devices.map(d => `<li><div class="row static"><span><b>${esc(d.name)}${Remote.device() && Remote.device().name === d.name ? ` <span class="muted">· ${t('o.thisPhone')}</span>` : ''}</b><small>${d.lastUsed ? esc(t('o.lastUsed', { ago: UI.timeAgo(d.lastUsed) })) : t('o.notUsed')}${d.location ? ' · ' + esc(d.location) : ''}</small></span><button class="btn line small" type="button" data-dev="${esc(d.id)}">${t('o.remove')}</button></div></li>`).join('') : `<li><p class="note" style="padding:14px;margin:0">${t('o.noPhones')}</p></li>`}</ul>
         ${connected() ? `<div style="padding:14px;border-top:1px solid var(--line)"><p class="note" style="margin:0 0 10px">${t('o.staffP')}</p><div id="m-link"></div><button class="btn line block" type="button" id="m-addphone">${t('o.addPhone')}</button></div>` : ''}
       </div>
 
       <h2>${t('o.giftT')}</h2>
-      <ul class="list"><li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#gift"><span>${t('o.giftSet')}</span><span class="r"><span id="m-gift"></span>${ICON.chev}</span></a></li></ul>
+      <ul class="list"><li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#gift">${row('gift', t('o.giftSet'))}<span class="r"><span id="m-gift"></span>${ICON.chev}</span></a></li></ul>
 
       <h2>${t('o.otherT')}</h2>
       <ul class="list">
-        <li><div class="linkrow" style="cursor:default"><span>${t('o.lang')}</span><div class="lang" id="m-lang"></div></div></li>
-        <li><button class="linkrow" type="button" id="m-install">${t('o.install')}${ICON.chev}</button></li>
-        <li><a class="linkrow" href="../app/dashboard.html${connected() ? '' : '?demo'}">${t('o.dash')}${ICON.chev}</a></li>
-        ${wa ? `<li><a class="linkrow" href="https://wa.me/${wa}" target="_blank" rel="noopener">${t('o.help')}${ICON.chev}</a></li>` : ''}
-        ${connected() ? `<li><button class="linkrow" type="button" id="m-logout" style="color:#B42318">${t('o.logout')}</button></li>` : ''}
+        <li><div class="linkrow" style="cursor:default">${row('lang', t('o.lang'))}<div class="lang" id="m-lang"></div></div></li>
+        <li><button class="linkrow" type="button" id="m-install">${row('install', t('o.install'))}${ICON.chev}</button></li>
+        <li><a class="linkrow" href="../app/dashboard.html${connected() ? '' : '?demo'}">${row('dash', t('o.dash'))}${ICON.chev}</a></li>
+        ${wa ? `<li><a class="linkrow" href="https://wa.me/${wa}" target="_blank" rel="noopener">${row('help', t('o.help'))}${ICON.chev}</a></li>` : ''}
+        ${connected() ? `<li><button class="linkrow" type="button" id="m-logout" style="color:#B42318">${row('logout', t('o.logout'), 'danger')}</button></li>` : ''}
       </ul>
       <p class="note" style="text-align:center;margin-top:22px">Timbro · Witkowski Design</p>`;
 
