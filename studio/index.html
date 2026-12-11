@@ -40,10 +40,11 @@ main{max-width:1320px;margin:0 auto;padding:24px 24px 72px;display:grid;grid-tem
 .note .links a{color:var(--pop)}
 .note .sec{font:500 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:12px}
 .compare{position:sticky;top:84px;display:grid;gap:14px}
-.compare .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.compare figure{margin:0;display:grid;gap:8px;justify-items:center}
+.compare .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.compare figure{margin:0;display:grid;gap:8px;justify-items:center;align-content:start}
 .compare figcaption{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.compare .screen{width:100%;background:#F2F2F7;border-radius:24px;padding:18px 14px;display:grid;justify-items:center}
+.compare .screen{width:100%;background:#F2F2F7;border-radius:24px;padding:18px 14px;display:grid;justify-items:center;align-content:start;gap:10px}
+.compare .look{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:6px}
 .compare .screen:has(.pass.google){background:#f1f3f4}
 .decide{border:1.5px solid var(--ink);border-radius:16px;padding:18px;display:grid;gap:12px}
 .decide .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -216,8 +217,9 @@ I18N.add({
 
   function previews() {
     $('live').innerHTML = UI.renderPass(card, null, { stamps: 4 });
-    $('next').innerHTML = UI.renderPass({ ...card, ...design }, null, { stamps: 4 })
-      + (design.alt ? UI.renderPass(UI.withLook({ ...card, ...design }, 1), null, { stamps: 4 }) : '');
+    const lbl = t => t ? `<span class="look">${UI.esc(t)}</span>` : '';
+    $('next').innerHTML = (design.alt ? lbl(design.label) : '') + UI.renderPass({ ...card, ...design }, null, { stamps: 4 })
+      + (design.alt ? lbl(design.alt.label) + UI.renderPass(UI.withLook({ ...card, ...design }, 1), null, { stamps: 4 }) : '');
   }
 
   // Until payments exist, Witkowski Design sets each café's plan here.
