@@ -71,15 +71,47 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 /* Today */
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kpi{background:#fff;border-radius:18px;padding:14px 14px 12px;display:grid;gap:4px;min-height:96px}
-.kpi.hero{grid-column:1/-1;background:var(--ink);color:#fff}
 .kpi .lab{font-size:13px;color:var(--muted);font-weight:600}
-.kpi.hero .lab{color:#A9A9AE}
 .kpi .val{font-size:30px;font-weight:800;font-stretch:108%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
-.kpi.hero .val{font-size:44px}
 .kpi .d{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .kpi .d.up{color:#1A7F37}.kpi .d.down{color:#B42318}.kpi .d.flat{color:var(--muted)}
-.kpi.hero .d{color:#C9C9CD}
-.kpi.hero .d b{color:#fff}
+/* Today: one light hero card, a row of three, then one card per section */
+.v-today .hd .who{visibility:hidden}
+.card-s{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px -16px rgba(16,24,40,.16)}
+.hero2{position:relative;overflow:hidden;padding:18px 16px 14px;background:#fff radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--pop) 10%,transparent),transparent 60%)}
+.hero2 .hi{font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hero2 .biz{font-size:20px;font-weight:800;font-stretch:108%;letter-spacing:-.02em;margin:2px 0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero2 .mid{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero2 .lab{font-size:13px;font-weight:600;color:var(--muted)}
+.hero2 .val{display:block;font-size:40px;font-weight:800;font-stretch:108%;letter-spacing:-.03em;line-height:1.05;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.pill b{color:#1A7F37;background:#E8F5EC;border-radius:999px;padding:4px 8px;font-variant-numeric:tabular-nums}
+.gauge{flex:0 0 auto;display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.gauge .ring{position:relative;width:88px;height:88px}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.gauge .arc{transition:stroke-dashoffset 900ms var(--ease-out)}
+.hero2 .seg{display:flex;width:100%;margin-top:16px;background:var(--wash);box-shadow:none}
+.hero2 .seg button{flex:1;text-align:center;padding:9px 4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.trio .kpi{min-height:0;padding:12px;gap:2px;align-content:start;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px -16px rgba(16,24,40,.16);border-radius:18px}
+.trio .tile.k{position:static;margin-bottom:8px}
+.trio .kpi .lab{padding-right:0;font-size:12px;line-height:1.25}
+.trio .kpi .val{font-size:24px;margin-top:2px}
+.trio .kpi .d{font-size:12px;line-height:1.3;color:var(--muted);font-weight:500}
+.trio .kpi .d b{display:block;font-weight:700}
+.trio .kpi .d.up b{color:#1A7F37}.trio .kpi .d.down b{color:#B42318}
+@media (max-width:340px){.trio{grid-template-columns:1fr 1fr}.trio .kpi:last-child{grid-column:1/-1}}
+.sec{margin-top:14px}
+.sec h2{margin:0 0 2px}
+.sec .note{margin:0}
+.sec .chart{margin-top:12px}
+.sec .list{margin:8px -16px -4px;background:none;border-radius:0}
+.sec .list .row{padding:11px 16px}
+.sec .list li + li{border-top:0;position:relative}
+.sec .list li + li::before{content:"";position:absolute;left:68px;right:16px;top:0;border-top:1px solid var(--line)}
+.sec .more{margin:6px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);text-align:center}
+.chart.soft g.on .col,.chart.soft g:focus .col{opacity:1;fill-opacity:1}
 .chart{position:relative;outline:none;margin-top:8px}
 .chart svg{display:block;overflow:visible;width:100%}
 .chart g:focus{outline:none}
@@ -600,7 +632,7 @@ I18N.add({
   const RENDER = { today: renderToday, people: renderPeople, till: renderTill, card: renderCard, more: renderMore };
   function show(v, opts = {}) {
     if (v !== 'till') stopCamera();
-    view = v; keep(KEY_VIEW, v);
+    view = v; keep(KEY_VIEW, v); document.body.classList.toggle('v-today', v === 'today');
     document.querySelectorAll('.tabs [role=tab]').forEach(b => { const on = b.dataset.v === v; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
     VIEWS.forEach(x => { const el = $('v-' + x); el.hidden = x !== v; });
     const el = $('v-' + v);
@@ -626,11 +658,13 @@ I18N.add({
   // ---------- Today ----------
   function delta(now, prev, show) {
     if (!show) return '';
-    if (!prev && !now) return `<span class="d flat">0 ${t('o.vsPrev')}</span>`;
+    if (!prev && !now) return `<span class="d flat"><b>0</b> ${t('o.vsPrev')}</span>`;
     const d = prev ? (now - prev) / prev : 1;
     const cls = Math.abs(d) < .02 ? 'flat' : d > 0 ? 'up' : 'down';
-    return `<span class="d ${cls}">${d > 0 ? '+' : ''}${Math.round(d * 100)}% ${t('o.vsPrev')}</span>`;
+    return `<span class="d ${cls}"><b>${d > 0 ? '+' : ''}${Math.round(d * 100)}%</b> ${t('o.vsPrev')}</span>`;
   }
+  const ARC = +(2 * Math.PI * 38).toFixed(1);
+  let lastArc = ARC; // the ring grows from where it was, so the minute refresh doesn't replay it
   function renderToday() {
     const v = $('v-today');
     if (!current) { v.innerHTML = ''; return; }
@@ -641,36 +675,45 @@ I18N.add({
     const r = ANALYTICS.compute(current, list, { days });
     const hasBefore = days > 0 && list.some(c => (c.joinedAt || 0) < r.from);
     const range = `<div class="seg" role="group" aria-label="Period">${[[7, 'o.r7'], [30, 'o.r30'], [90, 'o.r90'], [0, 'o.rAll']].map(([d, k]) => `<button type="button" data-days="${d}" aria-pressed="${d === days}">${t(k)}</button>`).join('')}</div>`;
-    const people = (arr, empty) => arr.length ? `<ul class="list">${arr.slice(0, 4).map(c => personRow(c)).join('')}</ul>${arr.length > 4 ? `<p class="note">${t('o.more', { n: arr.length - 4 })}</p>` : ''}` : `<p class="note">${empty}</p>`;
+    const people = (arr, empty) => arr.length ? `<ul class="list">${arr.slice(0, 4).map(c => personRow(c)).join('')}</ul>${arr.length > 4 ? `<p class="more">${t('o.more', { n: arr.length - 4 })}</p>` : ''}` : `<p class="note" style="margin-top:8px">${empty}</p>`;
     v.innerHTML = `
       ${ex ? `<div class="sample"><span>${t(demo ? 'o.sampleDemo' : 'o.sample')}</span>${!demo && real.length >= 3 ? `<button type="button" id="ex-off">${t('o.showMine')}</button>` : ''}</div>`
         : `${real.length >= 3 ? '' : ''}`}
-      <div style="margin-bottom:12px">${range}</div>
-      <div class="kpis">
-        <div class="kpi hero"><span class="lab">${t('o.kMembers')}</span><span class="val" data-k="m"></span><span class="d"><b>+${fmt(r.newMembers)}</b> ${t('o.kNew')}</span></div>
+      <div class="card-s hero2">
+        <div class="hi">${t(new Date().getHours() < 12 ? 'o.hello' : new Date().getHours() < 18 ? 'o.helloA' : 'o.helloE')}</div>
+        <div class="biz">${esc(current.business)}</div>
+        <div class="mid">
+          <div><span class="lab">${t('o.kMembers')}</span><span class="val" data-k="m"></span><span class="pill"><b>+${fmt(r.newMembers)}</b> ${t('o.kNew')}</span></div>
+          <div class="gauge"><div class="ring"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="38" fill="none" stroke="var(--line)" stroke-width="8"/><circle class="arc" cx="44" cy="44" r="38" fill="none" stroke="var(--pop)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${ARC}" stroke-dashoffset="${lastArc}"/></svg><b data-k="ret"></b></div><span>${t('o.kReturning')}</span></div>
+        </div>
+        ${range}
+      </div>
+      <div class="trio">
         <div class="kpi">${TICON.tile('till', 'k')}<span class="lab">${t('o.kVisits')}</span><span class="val" data-k="v"></span>${delta(r.visits, r.prevVisits, hasBefore)}</div>
         <div class="kpi">${TICON.tile('ready', 'k')}<span class="lab">${t('o.kRewards')}</span><span class="val" data-k="r"></span>${delta(r.rewards, r.prevRewards, hasBefore)}</div>
-        <div class="kpi">${TICON.tile('remind', 'k')}<span class="lab">${t('o.kReturning')}</span><span class="val" data-k="ret"></span></div>
         <div class="kpi">${TICON.tile('today', 'k')}<span class="lab">${t('o.kPer')}</span><span class="val" data-k="per"></span></div>
       </div>
-      <h2>${t('o.cVisits')}</h2><div class="box"><div class="chart" id="ch-visits"></div></div>
-      <h2>${t('o.cHours')}</h2><div class="box"><div class="chart" id="ch-hours"></div></div>
-      <h2>${t('o.cDays')}</h2><div class="box"><div class="chart" id="ch-days"></div></div>
-      <h2>${t('o.close')}</h2><p class="note" style="margin:-4px 0 10px">${t('o.closeN')}</p>${people(r.close, t('o.nobody'))}
-      <h2>${t('o.lapsed')}</h2>${people(r.lapsed, t('o.nobody'))}
+      <section class="card-s sec"><h2>${t('o.cVisits')}</h2><div class="chart soft" id="ch-visits"></div></section>
+      <section class="card-s sec"><h2>${t('o.cHours')}</h2><div class="chart soft" id="ch-hours"></div></section>
+      <section class="card-s sec"><h2>${t('o.cDays')}</h2><div class="chart soft" id="ch-days"></div></section>
+      <section class="card-s sec"><h2>${t('o.close')}</h2><p class="note">${t('o.closeN')}</p>${people(r.close, t('o.nobody'))}</section>
+      <section class="card-s sec"><h2>${t('o.lapsed')}</h2>${people(r.lapsed, t('o.nobody'))}</section>
       ${!demo && !ex && real.length >= 3 ? `<p class="note" style="text-align:center;margin-top:20px"><button type="button" class="link" id="ex-on">${t('o.showEx')}</button></p>` : ''}`;
     const q = s => v.querySelector(s);
     ANALYTICS.countUp(q('[data-k=m]'), r.members, fmt);
     ANALYTICS.countUp(q('[data-k=v]'), r.visits, fmt);
     ANALYTICS.countUp(q('[data-k=r]'), r.rewards, fmt);
     q('[data-k=ret]').textContent = pct(r.returningRate);
+    const arc = q('.arc'), goal = ARC * (1 - Math.min(1, r.returningRate || 0));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) arc.style.transition = 'none';
+    requestAnimationFrame(() => requestAnimationFrame(() => { arc.style.strokeDashoffset = goal; })); lastArc = goal;
     q('[data-k=per]').textContent = r.perVisitor.toLocaleString(I18N.locale(), { maximumFractionDigits: 1 });
     const dlab = p => r.bucket === 'month' ? new Date(p.t).toLocaleDateString(I18N.locale(), { month: 'short' }) : date(p.t);
-    ANALYTICS.columns($('ch-visits'), r.visitSeries.map(p => ({ v: p.v, label: dlab(p), title: dlab(p) })), { label: t('o.cVisits'), fmt, height: 170 });
+    ANALYTICS.columns($('ch-visits'), r.visitSeries.map(p => ({ v: p.v, label: dlab(p), title: dlab(p) })), { label: t('o.cVisits'), fmt, height: 170, soft: true });
     const open = r.hours.map((x, h) => ({ v: x, h })).filter((x, i, a) => a.slice(0, i + 1).some(y => y.v) && a.slice(i).some(y => y.v));
-    ANALYTICS.columns($('ch-hours'), (open.length ? open : [{ v: 0, h: 9 }]).map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: t('o.cHours'), fmt, height: 150 });
+    ANALYTICS.columns($('ch-hours'), (open.length ? open : [{ v: 0, h: 9 }]).map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: t('o.cHours'), fmt, height: 150, soft: true });
     const wd = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2024, 0, i + 1)));
-    ANALYTICS.columns($('ch-days'), r.weekday.map((x, i) => ({ v: x, label: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'narrow', timeZone: 'UTC' }), title: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'long', timeZone: 'UTC' }) })), { label: t('o.cDays'), fmt, height: 150 });
+    ANALYTICS.columns($('ch-days'), r.weekday.map((x, i) => ({ v: x, label: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'narrow', timeZone: 'UTC' }), title: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'long', timeZone: 'UTC' }) })), { label: t('o.cDays'), fmt, height: 150, soft: true });
     v.querySelectorAll('[data-days]').forEach(b => b.addEventListener('click', () => { days = +b.dataset.days; renderToday(); }));
     const on = $('ex-on'), off = $('ex-off');
     if (on) on.addEventListener('click', () => { useExample = true; renderToday(); });

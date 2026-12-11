@@ -199,17 +199,18 @@
   }
 
   // Columns from one baseline, at most 24px wide, rounded at the top; each column is its own hover target.
+  // opts.soft: thinner bars in a light tint, with only the peak in full colour.
   function columns(host, bars, opts = {}) {
     const max = Math.max(1, ...bars.map(b => b.v));
     const f = frame(host, max, opts);
     const { svg, W, H, m, y } = f, accent = css('--pop') || '#2B32FF';
-    const band = (W - m.l - m.r) / bars.length, bw = Math.max(3, Math.min(24, band - 2));
+    const band = (W - m.l - m.r) / bars.length, bw = Math.max(3, Math.min(opts.soft ? 14 : 24, band - 2));
     const peak = bars.reduce((a, b, i) => (b.v > bars[a].v ? i : a), 0);
     const every = Math.ceil(bars.length / Math.max(1, Math.floor((W - m.l - m.r) / 64)));
     bars.forEach((b, i) => {
       const cx = m.l + band * i + band / 2, x0 = cx - bw / 2, y0 = y(0), y1 = y(b.v), r = Math.min(4, bw / 2, y0 - y1);
       const g = el('g', { tabindex: 0, role: 'img', 'aria-label': `${b.title || b.label}: ${(opts.fmt || String)(b.v)}` }, svg);
-      if (b.v > 0) el('path', { d: `M${x0},${y0}V${y1 + r}Q${x0},${y1} ${x0 + r},${y1}H${x0 + bw - r}Q${x0 + bw},${y1} ${x0 + bw},${y1 + r}V${y0}Z`, fill: accent, class: 'col' }, g);
+      if (b.v > 0) el('path', { d: `M${x0},${y0}V${y1 + r}Q${x0},${y1} ${x0 + r},${y1}H${x0 + bw - r}Q${x0 + bw},${y1} ${x0 + bw},${y1 + r}V${y0}Z`, fill: accent, class: 'col', ...(opts.soft && i !== peak ? { 'fill-opacity': .32 } : {}) }, g);
       el('rect', { x: m.l + band * i, y: m.t, width: band, height: y0 - m.t, fill: 'transparent' }, g);
       const on = () => { g.classList.add('on'); f.show(cx, y1, (opts.fmt || String)(b.v), b.title || b.label); };
       const off = () => { g.classList.remove('on'); f.hide(); };
