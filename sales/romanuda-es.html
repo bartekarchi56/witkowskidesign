@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timbro para Roma Nuda</title>
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+/* A short proposal for Roma Nuda Osteria Moderna (Santa Úrsula, Tenerife), in Spanish (sales/romanuda.html is the
+   Italian one): three A4 pages, Pro paid yearly recommended. print/make-pdfs.js saves print/kit-romanuda/propuesta-romanuda.pdf.
+   The card itself stays in Italian and English (the café's own language); the panel pictures are the Italian ones.
+   The cards come from print/romanuda-look.js; the panel pictures in img/ are screenshots of the demo dashboard. */
+@page{size:A4;margin:0}
+:root{--sage:#6B1E2B;--sage-2:#B8863B;--cream:#F4ECDF;--cream-2:#FBF7F0}
+html,body{margin:0;background:#D8D1C4}
+body{font-family:var(--font);color:#3A1A1F}
+.page{width:210mm;height:297mm;box-sizing:border-box;padding:18mm 17mm 15mm;background:var(--cream);margin:0 auto 20px;position:relative;overflow:hidden;page-break-after:always;break-after:page;display:flex;flex-direction:column}
+.page.dark{background:var(--sage);color:var(--cream)}
+@media print{html,body{background:none}.page{margin:0}}
+.kicker{font:500 9pt/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin:0 0 4mm}
+.dark .kicker{color:#D9D2C2}
+h1,h2{font-family:"EB Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
+h1{font-size:40pt;line-height:1.02;margin-bottom:5mm}
+h2{font-size:26pt;line-height:1.08;margin-bottom:4mm}
+h3{font-size:12pt;margin:0 0 1.5mm}
+p{font-size:11pt;line-height:1.5;margin:0 0 3mm}
+.lede{font-size:13pt;max-width:150mm;opacity:.9}
+.cards{display:flex;gap:9mm;justify-content:center;align-items:flex-start;margin:auto 0}
+.cards .pass{width:84mm;max-width:84mm}
+.cards .pass.apple{border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,.1),0 24px 40px -22px rgba(40,45,35,.6)}
+.cap{font:500 8pt/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:center;opacity:.65;margin-top:3mm}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin:5mm 0 2mm}
+.step{background:var(--cream-2);border-radius:5mm;padding:5mm}
+.step b{display:inline-grid;place-items:center;width:8mm;height:8mm;border-radius:50%;background:var(--sage);color:var(--cream);font-size:10.5pt;margin-bottom:3mm}
+.step p{font-size:10pt;margin:0;opacity:.85}
+img.shot{display:block;width:100%;border-radius:3mm;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm;align-items:start}
+.note{font-size:8.5pt;opacity:.7;line-height:1.4}
+.plans{display:grid;gap:4mm;margin:4mm 0}
+.plan{display:grid;grid-template-columns:1fr auto;gap:1mm 6mm;align-items:center;background:var(--cream-2);border-radius:5mm;padding:5mm 6mm;color:#2F332A}
+.plan.hl{background:#fff;box-shadow:0 0 0 2px var(--sage-2)}
+.plan h3{font-size:15pt;display:flex;gap:3mm;align-items:center}
+.plan .tag{font:600 7.5pt/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--sage);color:var(--cream);padding:1.5mm 2.5mm;border-radius:99px}
+.plan p{grid-column:1;margin:0;font-size:10pt;opacity:.8}
+.plan .pr{grid-row:1/3;grid-column:2;text-align:right;font-family:"EB Garamond",Georgia,serif;font-size:26pt;font-weight:600;line-height:1}
+.plan .pr small{display:block;font:500 8pt/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+ul.ticks{list-style:none;padding:0;margin:3mm 0;display:grid;gap:2.5mm}
+ul.ticks li{font-size:11pt;line-height:1.4;padding-left:7mm;position:relative}
+ul.ticks li::before{content:"";position:absolute;left:0;top:1.6mm;width:3.2mm;height:3.2mm;border-radius:50%;background:currentColor;opacity:.75}
+.contact{margin-top:auto;display:flex;gap:7mm;align-items:center;background:var(--cream);color:#2F332A;border-radius:5mm;padding:6mm}
+.contact .qr{width:30mm;height:30mm;flex:0 0 30mm;background:#fff;padding:2.5mm;border-radius:3mm;box-sizing:border-box}
+.contact .qr svg{width:100%;height:100%;display:block}
+.contact b{font-size:14pt;display:block;margin-bottom:1mm}
+.contact span{font:500 9.5pt/1.6 var(--mono);display:block}
+.foot{position:absolute;left:17mm;right:17mm;bottom:8mm;display:flex;justify-content:space-between;font:500 7.5pt/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.55}
+
+/* PDF viewers (iPhone) draw soft shadows as grey boxes: none in print, a thin edge instead */
+@media print{*{box-shadow:none!important;filter:none!important;text-shadow:none!important}.pass{outline:1px solid rgba(0,0,0,.12);outline-offset:-1px}}
+.plan .was{font:500 9pt/1 var(--font);text-decoration:line-through;opacity:.55;display:block;margin-bottom:1.5mm}
+.plan ul.ticks{grid-column:1;margin:2mm 0 0;gap:1.5mm}
+.plan ul.ticks li{font-size:10pt}
+.save{display:inline-block;font:600 8pt/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:#E9F0E2;color:#2F4A2B;padding:1.5mm 2.5mm;border-radius:99px;margin-top:2mm}
+.mark{width:34mm;height:34mm;display:block;margin:-4mm 0 4mm}
+</style>
+</head>
+<body>
+<div id="doc"></div>
+<script src="../assets/vendor/qrcode.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/stamps.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../print/romanuda-look.js"></script>
+<script>
+window.WAIT_READY = true;
+(async () => {
+  I18N.lang = 'it';
+  const esc = UI.esc, c = CONFIG.contact;
+  const pro = CONFIG.plans.find(p => p.id === 'pro');
+  const month = CONFIG.planPrice(pro, 1), year = month * CONFIG.yearlyMonths, full = month * 12;
+  const eur = n => n.toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
+  const site = CONFIG.siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const wa = 'https://wa.me/' + c.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola Bartek, soy Riccardo de Roma Nuda: empezamos con Timbro.');
+  const foot = n => `<div class="foot"><span>Timbro · Witkowski Design</span><span>Roma Nuda · ${n} / 3</span></div>`;
+  const pass = (card, platform, cap) => `<div>${UI.renderPass(card, { id: 'K7M2QX', name: 'Giulia R.', stamps: 4 }, { stamps: 4, platform, compact: true })}<p class="cap">${cap}</p></div>`;
+
+  document.getElementById('doc').innerHTML = `
+  <section class="page">
+    <img class="mark" src="${ROMANUDA_LOOK.seal('#6B1E2B', '#F4ECDF', 400)}" alt="">
+    <p class="kicker">Propuesta para Roma Nuda Osteria Moderna · Santa Úrsula, Tenerife</p>
+    <h1>La tarjeta de fidelidad de Roma Nuda, en el móvil.</h1>
+    <p class="lede">Como nos pediste, el sello es el Coliseo: un sello de goma de verdad, con ROMA arriba y NUDA abajo. Los clientes juntan los sellos en Apple Wallet o Google Wallet: sin apps que descargar, sin tarjetas de cartón que perder.</p>
+    <div class="cards">
+      ${pass(ROMANUDA_LOOK.wine, 'apple', 'Rojo vino')}
+      ${pass(ROMANUDA_LOOK.stone, 'apple', 'Travertino')}
+    </div>
+    <p class="note" style="text-align:center">Dos colores, y cada cliente elige el suyo al recibir la tarjeta. La misma tarjeta en iPhone y Android. Habla italiano e inglés, para los clientes de siempre y para quien está de vacaciones.</p>
+    ${foot(1)}
+  </section>
+
+  <section class="page">
+    <p class="kicker">Cómo funciona</p>
+    <h2>Tres pasos. Diez segundos en caja.</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>El cliente escanea el QR</h3><p>Del póster en caja o de la tarjetita en la mesa. La tarjeta va al Wallet, en iPhone y Android.</p></div>
+      <div class="step"><b>2</b><h3>Vosotros selláis</h3><p>Con el móvil que ya tenéis: escaneáis la tarjeta y añadís el sello con un toque.</p></div>
+      <div class="step"><b>3</b><h3>Tarjeta llena: el premio</h3><p>El cliente recibe un aviso de que su premio está listo y la tarjeta vuelve a empezar.</p></div>
+    </div>
+    <h2 style="margin-top:7mm;font-size:21pt">Qué veis en vuestro panel</h2>
+    <img class="shot" src="img/it-panel-kpi.png" alt="">
+    <div class="pair">
+      <img class="shot" src="img/it-panel-giorni.png" alt="">
+      <img class="shot" src="img/it-panel-quasi.png" alt="">
+    </div>
+    <ul class="ticks" style="margin-top:5mm">
+      <li>Cuántos clientes vuelven, qué días y a qué horas hay más movimiento.</li>
+      <li>Quién está a un sello del premio y quién no viene desde hace 30 días.</li>
+      <li>Mensajes en el móvil de los clientes, con el nombre de Roma Nuda: la noche especial, el plato del día.</li>
+    </ul>
+    <p class="note">En las imágenes, datos de ejemplo. El panel está disponible en italiano, inglés y polaco.</p>
+    ${foot(2)}
+  </section>
+
+  <section class="page dark">
+    <p class="kicker">La propuesta</p>
+    <h2>Pro, un año. Dos meses de regalo.</h2>
+    <div class="plans">
+      <div class="plan hl"><h3>Pro anual <span class="tag">Recomendado para vosotros</span></h3>
+        <ul class="ticks">
+          <li>La tarjeta con el Coliseo, diseñada por mí y terminada con vosotros</li>
+          <li>Dos colores, rojo vino y travertino: cada cliente elige el suyo</li>
+          <li>Kit impreso enviado a Tenerife: póster para la caja, adhesivo para el escaparate, tarjetitas para las mesas</li>
+          <li>Asistencia por WhatsApp las 24 horas, 7 días a la semana</li>
+          <li>Clientes y sellos ilimitados, estadísticas, mensajes a los clientes</li>
+        </ul>
+        <div class="pr"><span class="was">${eur(full)}</span>${eur(year)}<small>al año · ${eur(year / 12)} al mes</small><span class="save">Ahorráis ${eur(full - year)}</span></div></div>
+      <div class="plan"><h3>Pro mensual</h3>
+        <p>La misma tarjeta y la misma asistencia, pagadas mes a mes. El kit impreso solo se incluye en el anual.</p>
+        <div class="pr">${eur(month)}<small>al mes</small></div></div>
+    </div>
+    <ul class="ticks">
+      <li>Los primeros ${CONFIG.trialDays} días son gratis: solo pagáis si os gusta.</li>
+      <li>Precios sin IVA.</li>
+    </ul>
+    <p class="kicker" style="margin-top:6mm">Cómo empezamos</p>
+    <div class="steps" style="margin-top:0">
+      <div class="step" style="color:#3A1A1F"><b>1</b><h3>Terminamos el diseño</h3><p>El Coliseo en los dos colores, con vuestro logo y el premio que queráis.</p></div>
+      <div class="step" style="color:#3A1A1F"><b>2</b><h3>Preparo la tarjeta</h3><p>Lista en un día. El kit impreso llega a vuestro local.</p></div>
+      <div class="step" style="color:#3A1A1F"><b>3</b><h3>Primer sello</h3><p>Colgáis el póster y los clientes empiezan a juntar sellos.</p></div>
+    </div>
+    <div class="contact">
+      <div class="qr">${UI.qrSvg(wa)}</div>
+      <div><b>${esc(c.name)} · Witkowski Design</b><span>${esc(c.phone)} (WhatsApp)</span><span>${esc(site)}</span><p style="margin:2mm 0 0;font-size:9.5pt">Escanead el código para escribirme por WhatsApp.</p></div>
+    </div>
+    ${foot(3)}
+  </section>`;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(ok => { i.onload = i.onerror = ok; })));
+  await document.fonts.ready;
+  window.READY = true;
+})();
+</script>
+</body>
+</html>

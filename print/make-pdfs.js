@@ -29,6 +29,7 @@ const FILES = [
   ['sales/parzymy.html', 'kit-parzymy/propozycja-parzymy.pdf'],
   ['sales/lagacca.html', 'kit-lagacca/propozycja-lagacca.pdf'],
   ['sales/romanuda.html', 'kit-romanuda/proposta-romanuda.pdf'],
+  ['sales/romanuda-es.html', 'kit-romanuda/propuesta-romanuda.pdf'],
   ['print/instrukcja-parzymy.html', 'kit-parzymy/instrukcja-dla-obslugi.pdf'],
   ['sales/bromberg.html', 'kit-bromberg/propozycja-bromberg.pdf'],
   ['sales/coffeedesk.html', 'kit-coffeedesk/propozycja-coffeedesk.pdf'],
