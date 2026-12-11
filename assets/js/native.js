@@ -11,7 +11,7 @@
   const C = window.Capacitor;
   if (!(C && C.isNativePlatform && C.isNativePlatform())) return;
   const home = new URL('../owner/index.html', location.href).href;
-  const label = { it: 'App', en: 'App', pl: 'Aplikacja', es: 'App' }[(window.I18N && I18N.lang) || 'en'] || 'App';
+  const label = { it: 'App', en: 'App', pl: 'Aplikacja', es: 'App', ru: 'Приложение' }[(window.I18N && I18N.lang) || 'en'] || 'App';
 
   // The safe area only has a size when the page covers the whole screen.
   let vp = document.querySelector('meta[name=viewport]');

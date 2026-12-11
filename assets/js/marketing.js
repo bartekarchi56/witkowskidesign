@@ -18,14 +18,15 @@
   }
 
   // ---------- counter poster (A5) ----------
-  // Italian, Polish and Spanish posters carry an English line under each sentence for tourists.
+  // Italian, Polish, Spanish and Russian posters carry an English line under each sentence for tourists.
   const P = {
     it: { head: 'Raccogli {n} timbri:', steps: ['Inquadra il codice', 'Salva la carta sul telefono', 'Mostrala a ogni visita'], foot: 'Niente app. Niente carta da perdere.' },
     en: { head: 'Collect {n} stamps:', steps: ['Scan the code', 'Save the card on your phone', 'Show it every visit'], foot: 'No app. Nothing to lose.' },
     pl: { head: 'Zbierz {n}:', steps: ['Zeskanuj kod', 'Zapisz kartę w telefonie', 'Pokazuj ją przy każdej wizycie'], foot: 'Bez aplikacji. Nic do zgubienia.' },
-    es: { head: 'Junta {n} sellos:', steps: ['Escanea el código', 'Guarda la tarjeta en el móvil', 'Enséñala en cada visita'], foot: 'Sin apps. Nada que perder.' }
+    es: { head: 'Junta {n} sellos:', steps: ['Escanea el código', 'Guarda la tarjeta en el móvil', 'Enséñala en cada visita'], foot: 'Sin apps. Nada que perder.' },
+    ru: { head: 'Соберите {n}:', steps: ['Отсканируйте код', 'Сохраните карту в телефоне', 'Показывайте её при каждом визите'], foot: 'Без приложений. Нечего терять.' }
   };
-  const head = (lang, n) => P[lang].head.replace('{n}', lang === 'pl' ? `${n} ${UI.stampsWord(n, 'pl').replace(/a$/, 'ę')}` : n);
+  const head = (lang, n) => P[lang].head.replace('{n}', lang === 'pl' ? `${n} ${UI.stampsWord(n, 'pl').replace(/a$/, 'ę')}` : lang === 'ru' ? `${n} ${UI.stampsWord(n, 'ru')}` : n);
   // In the card's own colours (UI.paperOf), with its logo in place of the name when it has one.
   function poster(card, opts = {}) {
     const pp = UI.paperOf(card);

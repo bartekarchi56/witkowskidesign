@@ -1,6 +1,6 @@
 /*
- * Tiny translation helper (Italian / English / Polish; Spanish only on the pages that list it
- * in data-langs: the customer's card page, for Spanish cards).
+ * Tiny translation helper (Italian / English / Polish; Spanish and Russian only on the pages that
+ * list them in data-langs: the customer's card page and the owners' app).
  *
  *   <h1 data-i18n="hero.title"></h1>            → textContent
  *   <p data-i18n-html="hero.lede"></p>           → innerHTML (our own strings only)
@@ -15,10 +15,10 @@
  */
 (function () {
   const KEY = 'timbro:lang';
-  const LANGS = ['it', 'en', 'pl', 'es'];
+  const LANGS = ['it', 'en', 'pl', 'es', 'ru'];
   const DEFAULT_LANGS = ['it', 'en', 'pl'];
-  const LOCALES = { it: 'it-IT', en: 'en-GB', pl: 'pl-PL', es: 'es-ES' };
-  const dict = { it: {}, en: {}, pl: {}, es: {} };
+  const LOCALES = { it: 'it-IT', en: 'en-GB', pl: 'pl-PL', es: 'es-ES', ru: 'ru-RU' };
+  const dict = { it: {}, en: {}, pl: {}, es: {}, ru: {} };
   // Languages this page offers (the first .lang switcher's data-langs, else all).
   const pageLangs = () => { const el = document.querySelector('.lang[data-langs]'); return el ? el.dataset.langs.split(',').filter(l => LANGS.includes(l)) : DEFAULT_LANGS; };
 
@@ -49,6 +49,11 @@
     plural(n, [one, few, many]) {
       const d = n % 10, h = n % 100;
       return n === 1 ? one : d >= 2 && d <= 4 && !(h >= 12 && h <= 14) ? few : many;
+    },
+    // Russian noun forms: [1, 21, 31… | 2-4, 22-24… | 5-20, 25…]  e.g. ['штамп', 'штампа', 'штампов'].
+    pluralRu(n, [one, few, many]) {
+      const d = n % 10, h = n % 100;
+      return d === 1 && h !== 11 ? one : d >= 2 && d <= 4 && !(h >= 12 && h <= 14) ? few : many;
     },
     apply(root = document) {
       root.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = this.t(el.dataset.i18n); });
@@ -117,6 +122,15 @@
       'pass.aria': '{title}: {have} de {need} sellos',
       'ago.never': 'Nunca', 'ago.now': 'Ahora', 'ago.min': 'hace {n} min', 'ago.h': 'hace {n} h', 'ago.d': 'hace {n} d',
       'copied': 'Copiado'
+    },
+    ru: {
+      'pass.collect': ({ n }) => `Соберите ${n} ${I18N.pluralRu(+n, ['штамп', 'штампа', 'штампов'])}: {reward}`,
+      'pass.ready': 'Награда готова: покажите карту на кассе',
+      'pass.show': 'Покажите на кассе',
+      'pass.stamps': 'Штампы', 'pass.reward': 'Награда', 'pass.member': 'Клиент', 'pass.card': 'Карта', 'pass.tap': 'Нажмите ···, чтобы увидеть детали',
+      'pass.aria': ({ have, need }) => `{title}: ${have} из ${need} ${I18N.pluralRu(+need, ['штампа', 'штампов', 'штампов'])}`,
+      'ago.never': 'Никогда', 'ago.now': 'Только что', 'ago.min': '{n} мин назад', 'ago.h': '{n} ч назад', 'ago.d': '{n} дн. назад',
+      'copied': 'Скопировано'
     }
   });
 

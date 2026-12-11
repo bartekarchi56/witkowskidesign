@@ -78,7 +78,7 @@ begin
     reward = left(coalesce(p_card->>'reward', reward), 60),
     title_en = left(coalesce(p_card->>'titleEn', title_en), 40),
     reward_en = left(coalesce(p_card->>'rewardEn', reward_en), 60),
-    lang = case when p_card->>'lang' in ('it', 'en', 'pl', 'es') then p_card->>'lang' else lang end,
+    lang = case when p_card->>'lang' in ('it', 'en', 'pl', 'es', 'ru') then p_card->>'lang' else lang end,
     stamps_needed = greatest(3, least(20, coalesce((p_card->>'stampsNeeded')::int, stamps_needed))),
     updated_at = now()
   where id = v_id returning * into c;

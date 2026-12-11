@@ -1,6 +1,18 @@
 -- Timbro database, part 8 of 13. Run the parts in order.
 set search_path = timbro, extensions;
 
+create or replace function owner_news_targets(p_card_id text) returns jsonb
+language plpgsql security definer set search_path = timbro
+as $$
+declare c cards;
+begin
+  select * into c from cards where id = lower(p_card_id) and business_id = _my_business() and news_at > now() - interval '15 minutes';
+  if not found then return null; end if;
+  return jsonb_build_object('card', _card_json(c), 'customers', coalesce((select jsonb_agg(jsonb_build_object('customer', _customer_json(m, 0),
+      'pushTokens', coalesce((select jsonb_agg(w.push_token) from wallet_devices w where w.customer_id = m.id), '[]'::jsonb)))
+    from (select * from customers where card_id = c.id order by last_visit desc nulls last limit 5000) m), '[]'::jsonb));
+end $$;
+
 alter table businesses add column if not exists stripe_customer     text;
 
 alter table businesses add column if not exists stripe_subscription text;
