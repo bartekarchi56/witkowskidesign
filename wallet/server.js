@@ -11,6 +11,7 @@ import http from 'node:http';
 import { buildBizcard, vcard, bizcardGoogleUrl, PEOPLE } from './bizcard.js';
 import { settings, appleReady, googleReady, googleProblem } from './settings.js';
 import { readPassRequest, withLook } from './input.js';
+import { CARD_LANGS } from './messages.js';
 import { buildApplePass } from './apple.js';
 import { buildGoogleSaveUrl, updateGoogleObject, updateGoogleClass } from './google.js';
 import { pushPassUpdate } from './apns.js';
@@ -137,7 +138,7 @@ async function passkit(req, res, url) {
     const live = await rpc('get_my_card', { p_code: code(serial), p_secret: auth });
     if (!live) return send(res, 401, '');
     const kept = art.get(live.card.id + (live.customer.look ? '_b' : '')) || art.get(live.card.id) || {};
-    const lang = ['it', 'en', 'pl'].includes(live.card.lang) ? live.card.lang : 'it';
+    const lang = CARD_LANGS.includes(live.card.lang) ? live.card.lang : 'it';
     const data = readPassRequest({ lang, card: await resolveArt({ ...live.card, ...kept }), customer: { ...live.customer, secret: auth } });
     const pkpass = await buildApplePass(data);
     return send(res, 200, pkpass, { 'content-type': 'application/vnd.apple.pkpass', 'last-modified': new Date().toUTCString() });
@@ -213,7 +214,7 @@ export const server = http.createServer(async (req, res) => {
         const live = await rpc('stamper_lookup', { p_token: String(token || ''), p_code: String(code || '') });
         if (live) {
           looks.delete(live.card.id);
-          const lang = ['it', 'en', 'pl'].includes(live.card.lang) ? live.card.lang : 'it';
+          const lang = CARD_LANGS.includes(live.card.lang) ? live.card.lang : 'it';
           out.google = await updateGoogleObject(readPassRequest({ lang, card: live.card, customer: live.customer })).catch(e => e.message);
         }
       }
@@ -236,7 +237,7 @@ export const server = http.createServer(async (req, res) => {
       const tokens = [...new Set(t.customers.flatMap(c => c.pushTokens))];
       if (tokens.length && appleReady()) out.apple = (await pushPassUpdate(tokens)).filter(r => r.status === 200).length;
       if (googleReady()) {
-        const lang = ['it', 'en', 'pl'].includes(t.card.lang) ? t.card.lang : 'it';
+        const lang = CARD_LANGS.includes(t.card.lang) ? t.card.lang : 'it';
         for (let i = 0; i < t.customers.length; i += 10) {
           const st = await Promise.all(t.customers.slice(i, i + 10).map(c => updateGoogleObject(readPassRequest({ lang, card: t.card, customer: c.customer })).catch(() => 0)));
           out.google += st.filter(x => x === 200).length;
@@ -256,7 +257,7 @@ export const server = http.createServer(async (req, res) => {
       if (googleReady()) {
         for (let i = 0; i < due.length; i += 10) {
           const st = await Promise.all(due.slice(i, i + 10).map(d => {
-            const lang = ['it', 'en', 'pl'].includes(d.card.lang) ? d.card.lang : 'it';
+            const lang = CARD_LANGS.includes(d.card.lang) ? d.card.lang : 'it';
             return updateGoogleObject(readPassRequest({ lang, card: d.card, customer: d.customer })).catch(() => 0);
           }));
           out.google += st.filter(x => x === 200).length;

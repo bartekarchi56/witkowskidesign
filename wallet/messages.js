@@ -23,13 +23,27 @@ const PL = {
   review: 'Smakowało? Zostaw nam opinię w Google: bardzo nam to pomoże.'
 };
 for (const k of Object.keys(PL)) DEFAULTS[k].pl = PL[k];
+const ES = {
+  close: '¡Solo {left} más para {reward}! Te esperamos en {business}.',
+  ready: '{name}, tu premio está listo: {reward}. Enseña la tarjeta en caja.',
+  remind: '¡Hola {name}! Solo {left} más para {reward}. Pásate por {business}.',
+  near: 'Estás cerca de {business}: {left} más para {reward}.',
+  friend: '¡Gracias {name}! Un amigo se ha unido con tu invitación: un sello de regalo para ti.',
+  double: '',
+  birthday: '¡Feliz cumpleaños {name}! Esta semana {reward} corre de nuestra cuenta 🎂',
+  review: '¿Te ha gustado? Déjanos una reseña en Google: nos ayuda muchísimo.'
+};
+for (const k of Object.keys(ES)) DEFAULTS[k].es = ES[k];
+// The card languages (card.lang). Spanish: Roma Nuda (Tenerife), update 38.
+export const CARD_LANGS = ['it', 'en', 'pl', 'es'];
 
 // The language a card speaks to a customer: English to visitors browsing in
 // English, otherwise the café's own (card.lang).
-export const msgLang = (card, lang) => lang === 'en' ? 'en' : ['it', 'en', 'pl'].includes(card.lang) ? card.lang : 'it';
-// "1 timbro / 3 timbri", "1 stamp / 3 stamps", "1 pieczątka / 3 pieczątki / 5 pieczątek".
+export const msgLang = (card, lang) => lang === 'en' ? 'en' : CARD_LANGS.includes(card.lang) ? card.lang : 'it';
+// "1 sello / 3 sellos", "1 timbro / 3 timbri", "1 stamp / 3 stamps", "1 pieczątka / 3 pieczątki / 5 pieczątek".
 function stampsWord(n, lang) {
   if (lang === 'en') return n === 1 ? 'stamp' : 'stamps';
+  if (lang === 'es') return n === 1 ? 'sello' : 'sellos';
   if (lang === 'pl') { const d = n % 10, h = n % 100; return n === 1 ? 'pieczątka' : d >= 2 && d <= 4 && !(h >= 12 && h <= 14) ? 'pieczątki' : 'pieczątek'; }
   return n === 1 ? 'timbro' : 'timbri';
 }
@@ -46,7 +60,8 @@ export function readMessages(raw) {
       on: 'on' in m ? m.on === true || m.on === 'true' : DEFAULTS[k].on,
       it: str(m.it, 140) || DEFAULTS[k].it,
       en: str(m.en, 140) || DEFAULTS[k].en,
-      pl: str(m.pl, 140) || DEFAULTS[k].pl
+      pl: str(m.pl, 140) || DEFAULTS[k].pl,
+      es: str(m.es, 140) || DEFAULTS[k].es
     };
     if (k === 'close') out[k].left = int(m.left, 1, 3, DEFAULTS.close.left);
     if (k === 'remind') out[k].days = int(m.days, 7, 90, DEFAULTS.remind.days);
@@ -112,7 +127,7 @@ export function currentMessage(card, customer, lang, notice) {
 export function doubleWhen(card, lang) {
   const d = card.messages && card.messages.double;
   if (!d || !d.on || !d.week.length) return '';
-  const loc = { it: 'it-IT', en: 'en-GB', pl: 'pl-PL' }[lang] || 'it-IT', h = x => String(x).padStart(2, '0') + ':00';
+  const loc = { it: 'it-IT', en: 'en-GB', pl: 'pl-PL', es: 'es-ES' }[lang] || 'it-IT', h = x => String(x).padStart(2, '0') + ':00';
   return `${d.week.map(n => new Date(Date.UTC(2024, 0, n)).toLocaleDateString(loc, { weekday: 'short', timeZone: 'UTC' })).join(', ')} · ${h(d.from)}-${h(d.to)}`;
 }
 // The Google review link, when the café switched it on.

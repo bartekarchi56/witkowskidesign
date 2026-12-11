@@ -37,7 +37,8 @@ as $$
     and coalesce(c.messages->'double'->'week', '[]'::jsonb) @> to_jsonb(extract(isodow from l)::int)
     and extract(hour from l) >= coalesce((c.messages->'double'->>'from')::int, 15)
     and extract(hour from l) < coalesce((c.messages->'double'->>'to')::int, 17)
-  from (select now() at time zone case c.lang when 'pl' then 'Europe/Warsaw' else 'Europe/Rome' end as l) t
+  -- Spanish: the only Spanish café so far (Roma Nuda) is in Tenerife (UI.cafeZone on the website).
+  from (select now() at time zone case c.lang when 'pl' then 'Europe/Warsaw' when 'es' then 'Atlantic/Canary' else 'Europe/Rome' end as l) t
 $$;
 
 create or replace function _birthday_now(m customers) returns boolean

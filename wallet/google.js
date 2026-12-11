@@ -33,7 +33,7 @@ function passParts({ card, customer, lang }, live) {
     programLogo: img('/img/icon', look),
     hexBackgroundColor: bg,
     reviewStatus: 'UNDER_REVIEW',
-    countryCode: card.lang === 'pl' ? 'PL' : 'IT'
+    countryCode: { pl: 'PL', es: 'ES' }[card.lang] || 'IT'
   };
   const object = {
     ...(card.hideCount ? {} : { loyaltyPoints: { label: L.points, balance: { string: `${customer.stamps}/${card.stampsNeeded}` } } }),
