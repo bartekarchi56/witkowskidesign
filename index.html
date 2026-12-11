@@ -80,6 +80,7 @@ body{overflow-x:clip}
 .roll .col{display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
 .roll .col span{display:block;height:1em;line-height:1em}
 @media (max-width:960px){.types{grid-template-columns:1fr 1fr}.loc{grid-template-columns:1fr}.loc .res{text-align:left}}
+@media (max-width:430px){.nav .brand-word{display:none}}
 @media (max-width:560px){.types{grid-template-columns:1fr}.vid{max-width:none}}
 
 /* ---------- builder (signature) ---------- */
@@ -300,9 +301,9 @@ footer .lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
   .hero{padding-block:40px 64px;gap:40px}
   .pview .phone-screen{min-height:0;padding-bottom:28px}
   .hero .lede{font-size:18px}
-  .nav .right .login{display:none}
   .nav .wrap{height:60px;gap:10px}
   .nav .btn.small{padding:9px 13px}
+  .nav .right{gap:8px}
   .pview{padding:16px;min-height:0}
   .sticker{width:140px;height:140px;font-size:13px;padding:26px;right:8px}
   .help-grid > *,.bgrid > * > *{min-width:0}
@@ -381,7 +382,7 @@ addEventListener('DOMContentLoaded', () => {
 </style>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Timbro"><span class="brand-mark" aria-hidden="true"></span>Timbro</a>
+    <a class="brand" href="#top" aria-label="Timbro"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">Timbro</span></a>
     <ul>
       <li><a href="#come" data-i18n="nav.how"></a></li>
       <li><a href="#numeri" data-i18n="nav.numbers"></a></li>
