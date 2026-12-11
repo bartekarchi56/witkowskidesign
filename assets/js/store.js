@@ -31,6 +31,7 @@
         if (!db.cards.parzymy || db.cards.parzymy.stripImage !== PARZYMY.stripImage) { db.cards.parzymy = { createdAt: Date.now(), ...db.cards.parzymy, ...PARZYMY }; save(db); }
         if (!db.cards.younique || db.cards.younique.stripImage !== YOUNIQUE.stripImage) { db.cards.younique = { createdAt: Date.now(), ...db.cards.younique, ...YOUNIQUE }; save(db); }
         if (!db.cards.velvet || db.cards.velvet.stripImage !== VELVET.stripImage) { db.cards.velvet = { createdAt: Date.now(), ...db.cards.velvet, ...VELVET }; save(db); }
+        if (!db.cards.casadiale || db.cards.casadiale.strip !== CASADIALE.strip) { db.cards.casadiale = { createdAt: Date.now(), ...db.cards.casadiale, ...CASADIALE }; save(db); }
         if (!db.cards.cafezal || db.cards.cafezal.stripImage !== CAFEZAL.stripImage || db.cards.cafezal.stampsNeeded !== CAFEZAL.stampsNeeded) { db.cards.cafezal = { createdAt: Date.now(), ...db.cards.cafezal, ...CAFEZAL }; save(db); }
         return db;
       }
@@ -114,6 +115,17 @@
     stampImage: '/assets/demo/cafezal/stamp-cream.png', stripImage: '/assets/demo/cafezal/strip-palms-navy.png'
   };
 
+  // Casa di Ale, "итальянская кофейня" (proposal): a Russian card, 8 stamps for a free coffee. Their
+  // wordmark at the top, their chef in a circle as the stamp, cream with a brown version the customer can
+  // pick. Same cards as print/casadiale-look.js.
+  const CASADIALE = {
+    id: 'casadiale', business: 'Casa di Ale', type: 'caffe', lang: 'ru',
+    title: 'Карта Casa di Ale', reward: 'бесплатный кофе', titleEn: 'Casa di Ale card', rewardEn: 'a free coffee',
+    stampsNeeded: 8, icon: 'cup', plan: 'pro', style: 'minimal', color: '#F0E5D4', ink: '#42291B', strip: '#F8F1E7', label: 'Кремовая',
+    logo: '/assets/demo/casadiale/word-brown.png', iconLogo: '/assets/demo/casadiale/stamp-badge.png', stampImage: '/assets/demo/casadiale/stamp-badge.png',
+    alt: { label: 'Коричневая', color: '#36211A', ink: '#F3E9DA', strip: '#4A2F24', logo: '/assets/demo/casadiale/word-cream.png' }
+  };
+
   // Velvet, Gdańska 25, Bydgoszcz (proposal): black, their pencil drawing of the café behind the
   // stamps, their V with the steam on violet as the stamp. Same card as print/velvet-look.js (dark).
   const VELVET = {
@@ -147,6 +159,7 @@
     db.cards.parzymy = { ...PARZYMY, createdAt: Date.now() };
     db.cards.younique = { ...YOUNIQUE, createdAt: Date.now() };
     db.cards.cafezal = { ...CAFEZAL, createdAt: Date.now() };
+    db.cards.casadiale = { ...CASADIALE, createdAt: Date.now() };
     db.cards.velvet = { ...VELVET, createdAt: Date.now() };
     save(db);
     return db;
