@@ -1140,6 +1140,21 @@ The same reel in Italian. The caption is in Italian, under the EN marker because
 >
 > #nailsalon #unghie #manicure #onicotecnica #tesserafedelta #applewallet
 
+### reel-expo-ideas
+"If I went to a trade fair tomorrow, I wouldn't print a single business card." 3D trade fair, three reasons, with voice-over (en/reel-expo-ideas.mp4). The cards show a sample number.
+
+**EN**
+> If I went to a trade fair tomorrow, I wouldn't print a single business card. 📇
+>
+> 1. It can't get lost: one scan and my card is in their Wallet in 5 seconds.
+> 2. It never goes out of date: change your number once, it updates on every phone.
+> 3. The whole stand: 10 people, 10 cards, one design.
+>
+> From €12, once. Teams up to 10 people €59.
+> Comment TIMBRO and we'll show you your card.
+>
+> #businesscard #tradefair #applewallet #googlewallet #networking #smallbusiness
+
 ### reel-wallet-business-card
 Business cards in Apple Wallet and Google Wallet (abit.), with voice-over. No Timbro call to action ("cta": false).
 
