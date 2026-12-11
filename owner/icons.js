@@ -38,6 +38,9 @@
     poster: '<rect x="5" y="2.8" width="14" height="18.4" rx="1.6"/>' + P('M8.5 7h7') + A('M9.5 11h5v5h-5z'),
     link: A('M10.2 13.8a4 4 0 0 0 5.7 0l3.3-3.3a4 4 0 0 0-5.7-5.7l-1.3 1.3') + P('M13.8 10.2a4 4 0 0 0-5.7 0l-3.3 3.3a4 4 0 0 0 5.7 5.7l1.3-1.3'),
     trash: P('M4 6.5h16M9.5 6.5V4h5v2.5M6.2 6.5l1 13.5h9.6l1-13.5') + A('M10.2 10.5v6M13.8 10.5v6'),
+    near: P('M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z') + AC(12, 10, 2.3, true),
+    double: '<circle cx="8.5" cy="12" r="5"/>' + A('M15.5 7a5 5 0 1 1 0 10'),
+    review: A('M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'),
     eye: P('M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z') + AC(12, 12, 3)
   };
   const svg = (name, extra = '') => `<svg class="ti${extra ? ' ' + extra : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true">${I[name] || ''}</svg>`;

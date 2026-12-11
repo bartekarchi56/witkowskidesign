@@ -41,7 +41,7 @@ button,a{touch-action:manipulation}
 .tabs button[aria-selected="true"]{color:var(--ink)}
 .tabs button:focus-visible{outline:2px solid var(--pop);outline-offset:-6px;border-radius:12px}
 .tabs .scan{color:var(--ink)}
-.tabs .scan i{width:46px;height:46px;border-radius:16px;background:var(--ink);color:#fff;display:grid;place-items:center;margin-top:-10px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6);transition:transform 160ms var(--ease-out),background .2s}
+.tabs .scan i{width:40px;height:40px;border-radius:13px;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -10px rgba(0,0,0,.6);transition:transform 160ms var(--ease-out),background .2s}
 .tabs .scan[aria-selected="true"] i{background:var(--pop)}
 .tabs .scan:active i{transform:scale(.94)}
 @media (min-width:960px){
@@ -161,6 +161,19 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 .stepper output{min-width:34px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;cursor:pointer}
 .toggle b{display:block;font-weight:600;font-size:15px}
+.toggle .edit{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted)}
+.toggle .edit .lr span{color:var(--ink)}
+.toggle .edit small{color:var(--muted)}
+.toggle .edit:focus-visible{outline:2px solid var(--pop);outline-offset:4px;border-radius:8px}
+.toggle .edit > svg{flex:0 0 auto;width:18px;height:18px}
+.vars{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 14px;font-size:13px;color:var(--muted)}
+.vars button{all:unset;cursor:pointer;font:600 13px/1 var(--font);color:var(--ink);padding:8px 10px;border-radius:999px;background:var(--wash)}
+.vars button:active{transform:scale(.97)}
+.week{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.week .chip{padding:10px 12px}
+.two-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ntf{background:var(--wash);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.4}
+.ntf b{display:block;font-size:13px;margin-bottom:2px}
 .toggle small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .sw{appearance:none;flex:0 0 46px;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background 200ms ease;margin:0}
 .sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform 220ms var(--ease-out)}
@@ -372,6 +385,12 @@ I18N.add({
     'o.shareT': 'Get customers', 'o.shareP': 'Customers scan this QR to save your card.', 'o.copy': 'Copy link', 'o.dlQr': 'Download QR', 'o.poster': 'Print the poster', 'o.tryCard': 'Open the card as a customer',
     'o.newsT': 'Message to all customers', 'o.newsP': 'It shows on their card and phone for 3 days. One a day.', 'o.newsPh': 'e.g. Fresh croissants from 8 today', 'o.send': 'Send', 'o.sent': 'Sent to your customers', 'o.daily': 'One message a day: try again tomorrow.', 'o.live': 'On the cards now: "{text}"',
     'o.autoT': 'Automatic messages', 'o.mClose': 'Almost there', 'o.mCloseP': 'When one stamp is left', 'o.mReady': 'Reward ready', 'o.mReadyP': 'When the card is full', 'o.mRemind': 'We miss you', 'o.mRemindP': 'After {n} days away', 'o.mBirthday': 'Birthday gift', 'o.mBirthdayP': 'Their reward in their birthday week', 'o.mFriend': 'Bring a friend', 'o.mFriendP': 'A stamp for both on the friend\'s first visit', 'o.mEdit': 'Edit texts, double-stamp hours and more',
+    'o.mNear': 'Near the café', 'o.mNearP': 'The card shows on the lock screen nearby. iPhone only.', 'o.mDouble': 'Double stamps', 'o.mDoubleP': 'Quiet hours: every visit counts twice', 'o.mReview': 'Google review', 'o.mReviewP': 'Asks for a review for 3 days after each reward',
+    'o.msgOn': 'Switched on', 'o.msgText': 'Message', 'o.insert': 'Insert:', 'o.vName': 'name', 'o.vLeft': 'stamps left', 'o.vReward': 'reward', 'o.vBusiness': 'café name', 'o.preview': 'Preview', 'o.exName': 'Anna',
+    'o.closeOpt': 'Send when this many are left', 'o.remindOpt': 'Send after', 'o.daysN': '{n} days', 'o.week': 'Days', 'o.from': 'From', 'o.to': 'To', 'o.doubleBad': 'Choose at least one day, and an end time after the start.',
+    'o.reviewUrl': 'Link for reviews', 'o.reviewHint': 'On Google Maps: your business, Ask for reviews, copy the link.', 'o.reviewBad': 'Paste the link to your Google page (it starts with https://).',
+    'o.addr': 'Café address', 'o.addrPh': '12 High Street, London', 'o.useHere': 'Use my location (I am at the café)', 'o.placeSet': 'Location saved: {p}', 'o.noPlace': 'No location yet: press the button while you are at the café.', 'o.geoErr': 'Can\'t read your location. Check the permission in Settings.', 'o.nearBad': 'Set the café\'s location first.',
+    'o.choosePlan': 'Upgrade or choose a plan', 'o.changePlan': 'Upgrade, change plan or payment', 'o.planSafari': 'Payment opens in Safari. Come back to the app when it is done.',
     'o.planT': 'Plan', 'o.billTrial': 'Free trial until {date}', 'o.billActive': 'Active until {date}', 'o.billCanceling': 'Ends on {date}', 'o.billPastDue': 'Payment failed: update your card', 'o.billNone': 'No plan yet: {days} days free to start', 'o.billCanceled': 'Plan ended', 'o.billDemo': 'Demo: no payments', 'o.billChain': 'Chains plan: invoiced',
     'o.manage': 'Manage payment', 'o.choose': 'Choose {plan}', 'o.perMonth': '/ month', 'o.vat': 'excl. VAT',
     'o.staffT': 'Till phones', 'o.staffP': 'Staff scan cards with their own phone. Link one with this code.', 'o.addPhone': 'Link a staff phone', 'o.codeValid': 'Valid for 10 minutes. On their phone: open the QR, or Till and type the code.', 'o.remove': 'Remove', 'o.removeQ': 'Remove {name}? It won\'t add stamps any more.', 'o.noPhones': 'No phones linked yet.', 'o.lastUsed': 'used {ago}', 'o.notUsed': 'not used yet', 'o.thisPhone': 'this phone',
@@ -404,6 +423,12 @@ I18N.add({
     'o.shareT': 'Trova clienti', 'o.shareP': 'I clienti inquadrano questo QR per salvare la carta.', 'o.copy': 'Copia il link', 'o.dlQr': 'Scarica il QR', 'o.poster': 'Stampa il poster', 'o.tryCard': 'Apri la carta come un cliente',
     'o.newsT': 'Messaggio a tutti i clienti', 'o.newsP': 'Appare sulla carta e sul telefono per 3 giorni. Uno al giorno.', 'o.newsPh': 'es. Oggi cornetti caldi dalle 8', 'o.send': 'Invia', 'o.sent': 'Inviato ai tuoi clienti', 'o.daily': 'Un messaggio al giorno: riprova domani.', 'o.live': 'Ora sulle carte: "{text}"',
     'o.autoT': 'Messaggi automatici', 'o.mClose': 'Ci sei quasi', 'o.mCloseP': 'Quando manca un timbro', 'o.mReady': 'Premio pronto', 'o.mReadyP': 'Quando la carta è piena', 'o.mRemind': 'Ci manchi', 'o.mRemindP': 'Dopo {n} giorni di assenza', 'o.mBirthday': 'Regalo di compleanno', 'o.mBirthdayP': 'Il premio nella settimana del compleanno', 'o.mFriend': 'Porta un amico', 'o.mFriendP': 'Un timbro a entrambi alla prima visita dell\'amico', 'o.mEdit': 'Modifica testi, ore dei timbri doppi e altro',
+    'o.mNear': 'Vicino al locale', 'o.mNearP': 'La carta appare sulla schermata di blocco qui vicino. Solo iPhone.', 'o.mDouble': 'Doppio timbro', 'o.mDoubleP': 'Ore tranquille: ogni visita vale due timbri', 'o.mReview': 'Recensione su Google', 'o.mReviewP': 'Chiede una recensione per 3 giorni dopo ogni premio',
+    'o.msgOn': 'Attivo', 'o.msgText': 'Messaggio', 'o.insert': 'Inserisci:', 'o.vName': 'nome', 'o.vLeft': 'timbri mancanti', 'o.vReward': 'premio', 'o.vBusiness': 'nome del locale', 'o.preview': 'Anteprima', 'o.exName': 'Giulia',
+    'o.closeOpt': 'Invia quando ne mancano', 'o.remindOpt': 'Invia dopo', 'o.daysN': '{n} giorni', 'o.week': 'Giorni', 'o.from': 'Dalle', 'o.to': 'Alle', 'o.doubleBad': 'Scegli almeno un giorno, e un orario di fine dopo quello di inizio.',
+    'o.reviewUrl': 'Link per le recensioni', 'o.reviewHint': 'Su Google Maps: la tua attività, Chiedi recensioni, copia il link.', 'o.reviewBad': 'Incolla il link alla tua scheda Google (inizia con https://).',
+    'o.addr': 'Indirizzo del locale', 'o.addrPh': 'Via Roma 12, Milano', 'o.useHere': 'Usa la mia posizione (sono al locale)', 'o.placeSet': 'Posizione salvata: {p}', 'o.noPlace': 'Nessuna posizione: premi il pulsante quando sei al locale.', 'o.geoErr': 'Non riesco a leggere la posizione. Controlla il permesso in Impostazioni.', 'o.nearBad': 'Prima imposta la posizione del locale.',
+    'o.choosePlan': 'Cambia o scegli il piano', 'o.changePlan': 'Passa a Pro, cambia piano o pagamento', 'o.planSafari': 'Il pagamento si apre in Safari. Torna nell\'app quando hai finito.',
     'o.planT': 'Piano', 'o.billTrial': 'Prova gratuita fino al {date}', 'o.billActive': 'Attivo fino al {date}', 'o.billCanceling': 'Termina il {date}', 'o.billPastDue': 'Pagamento non riuscito: aggiorna la carta', 'o.billNone': 'Nessun piano: {days} giorni gratis per iniziare', 'o.billCanceled': 'Piano terminato', 'o.billDemo': 'Demo: nessun pagamento', 'o.billChain': 'Piano Catene: con fattura',
     'o.manage': 'Gestisci il pagamento', 'o.choose': 'Scegli {plan}', 'o.perMonth': '/ mese', 'o.vat': 'IVA esclusa',
     'o.staffT': 'Telefoni della cassa', 'o.staffP': 'Lo staff inquadra le carte con il proprio telefono. Collegalo con questo codice.', 'o.addPhone': 'Collega un telefono dello staff', 'o.codeValid': 'Valido 10 minuti. Sul suo telefono: apri il QR, o Cassa e scrivi il codice.', 'o.remove': 'Togli', 'o.removeQ': 'Togliere {name}? Non potrà più mettere timbri.', 'o.noPhones': 'Nessun telefono collegato.', 'o.lastUsed': 'usato {ago}', 'o.notUsed': 'mai usato', 'o.thisPhone': 'questo telefono',
@@ -436,6 +461,12 @@ I18N.add({
     'o.shareT': 'Zdobywaj klientów', 'o.shareP': 'Klienci skanują ten kod QR, żeby zapisać Twoją kartę.', 'o.copy': 'Kopiuj link', 'o.dlQr': 'Pobierz QR', 'o.poster': 'Drukuj plakat', 'o.tryCard': 'Otwórz kartę jako klient',
     'o.newsT': 'Wiadomość do wszystkich klientów', 'o.newsP': 'Widać ją na karcie i w telefonie przez 3 dni. Jedna dziennie.', 'o.newsPh': 'np. Dziś świeże rogaliki od 8', 'o.send': 'Wyślij', 'o.sent': 'Wysłano do klientów', 'o.daily': 'Jedna wiadomość dziennie: spróbuj jutro.', 'o.live': 'Teraz na kartach: „{text}”',
     'o.autoT': 'Wiadomości automatyczne', 'o.mClose': 'Już blisko', 'o.mCloseP': 'Gdy brakuje jednej pieczątki', 'o.mReady': 'Nagroda czeka', 'o.mReadyP': 'Gdy karta jest pełna', 'o.mRemind': 'Tęsknimy', 'o.mRemindP': 'Po {n} dniach nieobecności', 'o.mBirthday': 'Prezent urodzinowy', 'o.mBirthdayP': 'Nagroda w tygodniu urodzin', 'o.mFriend': 'Przyprowadź znajomego', 'o.mFriendP': 'Pieczątka dla obu przy pierwszej wizycie znajomego', 'o.mEdit': 'Edytuj teksty, godziny podwójnych pieczątek i więcej',
+    'o.mNear': 'W pobliżu lokalu', 'o.mNearP': 'Karta pojawia się na ekranie blokady w pobliżu. Tylko iPhone.', 'o.mDouble': 'Podwójne pieczątki', 'o.mDoubleP': 'Spokojne godziny: każda wizyta liczy się podwójnie', 'o.mReview': 'Opinia w Google', 'o.mReviewP': 'Przez 3 dni po każdej nagrodzie prosi o opinię',
+    'o.msgOn': 'Włączone', 'o.msgText': 'Wiadomość', 'o.insert': 'Wstaw:', 'o.vName': 'imię', 'o.vLeft': 'brakujące pieczątki', 'o.vReward': 'nagroda', 'o.vBusiness': 'nazwa lokalu', 'o.preview': 'Podgląd', 'o.exName': 'Ania',
+    'o.closeOpt': 'Wyślij, gdy brakuje', 'o.remindOpt': 'Wyślij po', 'o.daysN': '{n} dniach', 'o.week': 'Dni', 'o.from': 'Od', 'o.to': 'Do', 'o.doubleBad': 'Wybierz co najmniej jeden dzień i godzinę końca po godzinie początku.',
+    'o.reviewUrl': 'Link do opinii', 'o.reviewHint': 'W Mapach Google: Twoja firma, Poproś o opinie, skopiuj link.', 'o.reviewBad': 'Wklej link do swojej wizytówki Google (zaczyna się od https://).',
+    'o.addr': 'Adres lokalu', 'o.addrPh': 'ul. Długa 12, Warszawa', 'o.useHere': 'Użyj mojej lokalizacji (jestem w lokalu)', 'o.placeSet': 'Lokalizacja zapisana: {p}', 'o.noPlace': 'Brak lokalizacji: naciśnij przycisk, gdy jesteś w lokalu.', 'o.geoErr': 'Nie mogę odczytać lokalizacji. Sprawdź uprawnienie w Ustawieniach.', 'o.nearBad': 'Najpierw ustaw lokalizację lokalu.',
+    'o.choosePlan': 'Zmień lub wybierz plan', 'o.changePlan': 'Przejdź na Pro, zmień plan lub płatność', 'o.planSafari': 'Płatność otworzy się w Safari. Wróć do aplikacji, gdy skończysz.',
     'o.planT': 'Plan', 'o.billTrial': 'Okres próbny do {date}', 'o.billActive': 'Aktywny do {date}', 'o.billCanceling': 'Kończy się {date}', 'o.billPastDue': 'Płatność nie przeszła: zaktualizuj kartę', 'o.billNone': 'Brak planu: {days} dni za darmo na start', 'o.billCanceled': 'Plan zakończony', 'o.billDemo': 'Demo: bez płatności', 'o.billChain': 'Plan Sieci: na fakturę',
     'o.manage': 'Zarządzaj płatnością', 'o.choose': 'Wybierz {plan}', 'o.perMonth': '/ miesiąc', 'o.vat': 'netto',
     'o.staffT': 'Telefony przy kasie', 'o.staffP': 'Obsługa skanuje karty własnym telefonem. Połącz go tym kodem.', 'o.addPhone': 'Połącz telefon obsługi', 'o.codeValid': 'Ważny 10 minut. Na jego telefonie: otwórz kod QR albo Kasę i wpisz kod.', 'o.remove': 'Usuń', 'o.removeQ': 'Usunąć {name}? Nie będzie już dodawać pieczątek.', 'o.noPhones': 'Brak połączonych telefonów.', 'o.lastUsed': 'używany {ago}', 'o.notUsed': 'jeszcze nieużywany', 'o.thisPhone': 'ten telefon',
@@ -868,7 +899,10 @@ I18N.add({
   }
 
   // ---------- More ----------
-  const AUTO = [['close', 'o.mClose', 'o.mCloseP'], ['ready', 'o.mReady', 'o.mReadyP'], ['remind', 'o.mRemind', 'o.mRemindP'], ['birthday', 'o.mBirthday', 'o.mBirthdayP'], ['friend', 'o.mFriend', 'o.mFriendP']];
+  const AUTO = [['close', 'o.mClose', 'o.mCloseP'], ['ready', 'o.mReady', 'o.mReadyP'], ['remind', 'o.mRemind', 'o.mRemindP'], ['near', 'o.mNear', 'o.mNearP'], ['friend', 'o.mFriend', 'o.mFriendP'],
+    ['double', 'o.mDouble', 'o.mDoubleP'], ['birthday', 'o.mBirthday', 'o.mBirthdayP'], ['review', 'o.mReview', 'o.mReviewP']];
+  // A switch that can't work until it is set up (no hours, no link, no place) opens the editor instead.
+  const unset = (k, m) => (k === 'double' && !(m.week || []).length) || (k === 'review' && !/^https:\/\/\S{4,}$/.test(m.url || '')) || (k === 'near' && (m.lat == null || m.lng == null));
   const LIVE = ['trialing', 'active', 'past_due'];
   function billText() {
     const b = billing || {}, v = { date: b.periodEnd ? date(b.periodEnd, true) : '', days: CONFIG.trialDays };
@@ -894,15 +928,13 @@ I18N.add({
         <button class="btn pop block" type="submit">${t('o.send')}</button>
       </form>
       <h2>${t('o.autoT')}</h2>
-      <ul class="list">${AUTO.map(([k, l, p]) => `<li><label class="toggle"><span class="lr">${TICON.tile(k)}<span><b>${t(l)}</b><small>${t(p, { n: msgs.remind.days || 21 })}</small></span></span><input class="sw" type="checkbox" data-msg="${k}"${msgs[k].on ? ' checked' : ''}></label></li>`).join('')}
-        <li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#notify">${row('sliders', t('o.mEdit'))}${ICON.chev}</a></li></ul>
+      <ul class="list">${AUTO.map(([k, l, p]) => `<li><div class="toggle"><button class="edit" type="button" data-edit="${k}"><span class="lr">${TICON.tile(k)}<span><b>${t(l)}</b><small>${t(p, { n: msgs.remind.days || 21 })}</small></span></span>${ICON.chev}</button><input class="sw" type="checkbox" data-msg="${k}" aria-label="${esc(t(l))}"${msgs[k].on ? ' checked' : ''}></div></li>`).join('')}</ul>
 
       <h2>${t('o.planT')}</h2>
       <div class="box"><div class="plan"><span class="lr">${TICON.tile('plan')}<span><b>${esc(planName)}</b><span class="note" style="display:block;margin-top:2px">${esc(billText())}</span></span></span></div>
-        ${NATIVE && connected() && current.plan !== 'chain' ? `<p class="note" style="margin:12px 0 0">${t('o.planWeb')}</p>` : ''}
-        ${!NATIVE && connected() && current.plan !== 'chain' ? (live && b.customer
-          ? `<button class="btn line block" type="button" id="b-manage" style="margin-top:14px">${t('o.manage')}</button>`
-          : `<div class="acts" style="margin-top:14px">${CONFIG.plans.filter(p => !p.hidden && !p.contact).map(p => `<button class="btn ${p.popular ? 'pop' : 'line'} block" type="button" data-buy="${p.id}">${esc(t('o.choose', { plan: I18N.pick(p).name }))} · ${money(CONFIG.planPrice(p, 1))} ${t('o.perMonth')}</button>`).join('')}<p class="note" style="text-align:center">${t('o.vat')}</p></div>`) : ''}
+        ${connected() && current.plan !== 'chain' ? (live && b.customer
+          ? `<button class="btn ${b.plan === 'start' ? 'pop' : 'line'} block" type="button" id="b-manage" style="margin-top:14px">${t(b.plan === 'start' ? 'o.changePlan' : 'o.manage')}</button>${NATIVE ? `<p class="note" style="margin:10px 0 0;text-align:center">${t('o.planSafari')}</p>` : ''}`
+          : `<div class="acts" style="margin-top:14px">${CONFIG.plans.filter(p => !p.hidden && !p.contact).map(p => `<button class="btn ${p.popular ? 'pop' : 'line'} block" type="button" data-buy="${p.id}">${esc(t('o.choose', { plan: I18N.pick(p).name }))} · ${money(CONFIG.planPrice(p, 1))} ${t('o.perMonth')}</button>`).join('')}<p class="note" style="text-align:center">${t('o.vat')}${NATIVE ? ' · ' + t('o.planSafari') : ''}</p></div>`) : ''}
       </div>
 
       <h2>${t('o.staffT')}</h2>
@@ -937,8 +969,11 @@ I18N.add({
       catch (err) { UI.toast(err.message === 'daily' ? t('o.daily') : err.message); btn.disabled = false; }
     });
     // automatic messages
+    v.querySelectorAll('[data-edit]').forEach(x => x.addEventListener('click', () => editMsg(x.dataset.edit)));
     v.querySelectorAll('[data-msg]').forEach(inp => inp.addEventListener('change', () => {
-      const m = UI.messagesOf(current); m[inp.dataset.msg] = { ...m[inp.dataset.msg], on: inp.checked };
+      const m = UI.messagesOf(current), k = inp.dataset.msg;
+      if (inp.checked && unset(k, m[k])) { inp.checked = false; editMsg(k, true); return; }
+      m[k] = { ...m[k], on: inp.checked };
       current = Store.saveMessages(current.id, m) || current; UI.toast(t('o.saved'));
     }));
     // billing
@@ -991,6 +1026,78 @@ I18N.add({
     const lo = $('m-logout');
     if (lo) lo.addEventListener('click', async () => { if (!confirm(t('o.logoutQ'))) return; await Remote.signOut(); location.href = './'; });
   }
+  // One automatic message, edited in the app: the switch, its options and the text in the card's language.
+  function editMsg(k, turnOn) {
+    const all = UI.messagesOf(current), m = JSON.parse(JSON.stringify(all[k])), cl = UI.cardLang(current);
+    const [, label, sub] = AUTO.find(a => a[0] === k), hasText = k !== 'double';
+    if (turnOn) m.on = true;
+    const hours = (n0, sel) => Array.from({ length: 24 }, (_, h) => `<option value="${h + n0}"${h + n0 === sel ? ' selected' : ''}>${String(h + n0).padStart(2, '0')}:00</option>`).join('');
+    const opt = {
+      close: `<label class="fld"><span>${t('o.closeOpt')}</span><select name="left">${[1, 2, 3].map(n => `<option value="${n}"${n === (m.left || 1) ? ' selected' : ''}>${n} ${UI.stampsWord(n, I18N.lang)}</option>`).join('')}</select></label>`,
+      remind: `<label class="fld"><span>${t('o.remindOpt')}</span><select name="days">${[14, 21, 30, 45, 60].map(n => `<option value="${n}"${n === (m.days || 21) ? ' selected' : ''}>${t('o.daysN', { n })}</option>`).join('')}</select></label>`,
+      double: `<div class="fld"><span>${t('o.week')}</span><div class="week">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button class="chip" type="button" data-w="${n}" aria-pressed="${(m.week || []).includes(n)}">${new Date(Date.UTC(2024, 0, n)).toLocaleDateString(I18N.locale(), { weekday: 'short', timeZone: 'UTC' })}</button>`).join('')}</div></div>
+        <div class="two-f"><label class="fld"><span>${t('o.from')}</span><select name="from">${hours(0, m.from)}</select></label><label class="fld"><span>${t('o.to')}</span><select name="to">${hours(1, m.to)}</select></label></div>`,
+      review: `<label class="fld"><span>${t('o.reviewUrl')}</span><input name="url" type="url" inputmode="url" autocapitalize="off" maxlength="300" placeholder="https://g.page/r/…/review" value="${esc(m.url || '')}"><small class="muted">${t('o.reviewHint')}</small></label>`,
+      near: `<label class="fld"><span>${t('o.addr')}</span><input name="address" maxlength="120" placeholder="${esc(t('o.addrPh'))}" value="${esc(m.address || '')}"></label>
+        <button class="btn line block" type="button" id="me-geo">${t('o.useHere')}</button><p class="note" id="me-place" style="margin:8px 0 14px"></p>`
+    };
+    openSheet(`<h3 id="sheet-t">${t(label)}</h3><p class="sub">${t(sub, { n: m.days || 21 })}</p>
+      <form id="me-form" novalidate>
+        <label class="toggle box" style="margin-bottom:14px;padding:12px 14px;background:var(--wash)"><b>${t('o.msgOn')}</b><input class="sw" type="checkbox" name="on"${m.on ? ' checked' : ''}></label>
+        ${opt[k] || ''}
+        ${hasText ? `<label class="fld" style="margin-bottom:6px"><span>${t('o.msgText')}</span><textarea name="text" maxlength="140" rows="3">${esc(m[cl] || '')}</textarea></label>
+        <div class="count" id="me-count"></div>
+        <div class="vars"><span>${t('o.insert')}</span>${['name', 'left', 'reward', 'business'].map(x => `<button type="button" data-var="{${x}}">${t('o.v' + x[0].toUpperCase() + x.slice(1))}</button>`).join('')}</div>
+        <p class="note" style="margin:0 0 6px">${t('o.preview')}</p><div class="ntf" id="me-prev"></div>` : ''}
+        <p class="err" id="me-err" role="alert"></p>
+        <button class="btn pop block" type="submit">${t('o.save')}</button>
+      </form>`);
+    const f = $('me-form');
+    const place = () => { const el = $('me-place'); if (el) el.textContent = m.lat != null && m.lng != null ? t('o.placeSet', { p: `${Number(m.lat).toFixed(4)}, ${Number(m.lng).toFixed(4)}` }) : t('o.noPlace'); };
+    const prev = () => {
+      if (!hasText) return;
+      $('me-count').textContent = `${f.text.value.length}/140`;
+      const left = k === 'close' ? +f.left.value : k === 'ready' || k === 'review' ? 0 : 2;
+      $('me-prev').innerHTML = `<b>${esc(current.business)}</b>${esc(UI.fillMessage(f.text.value || CONFIG.messages[k][cl] || '', current, { name: t('o.exName'), left, lang: cl }))}`;
+    };
+    place(); prev();
+    f.addEventListener('input', prev); f.addEventListener('change', prev);
+    f.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+    let typed = false;   // the insert buttons add at the cursor once the text was tapped, else at the end
+    if (hasText) f.text.addEventListener('focus', () => { typed = true; });
+    f.querySelectorAll('[data-var]').forEach(b => b.addEventListener('click', () => {
+      const ta = f.text, at = typed ? ta.selectionStart ?? ta.value.length : ta.value.length, end = typed ? ta.selectionEnd ?? at : at;
+      ta.value = (ta.value.slice(0, at) + b.dataset.var + ta.value.slice(end)).slice(0, 140);
+      ta.focus(); ta.setSelectionRange(at + b.dataset.var.length, at + b.dataset.var.length); prev();
+    }));
+    const geo = $('me-geo');
+    if (geo) geo.addEventListener('click', () => {
+      if (!navigator.geolocation) { $('me-err').textContent = t('o.geoErr'); return; }
+      geo.disabled = true;
+      navigator.geolocation.getCurrentPosition(p => {
+        m.lat = Math.round(p.coords.latitude * 1e6) / 1e6; m.lng = Math.round(p.coords.longitude * 1e6) / 1e6;
+        f.on.checked = true; geo.disabled = false; $('me-err').textContent = ''; place();
+      }, () => { geo.disabled = false; $('me-err').textContent = t('o.geoErr'); }, { enableHighAccuracy: true, timeout: 15000 });
+    });
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      m.on = f.on.checked;
+      if (hasText) m[cl] = f.text.value.trim() || CONFIG.messages[k][cl];
+      if (k === 'close') m.left = +f.left.value;
+      if (k === 'remind') m.days = +f.days.value;
+      if (k === 'double') { m.week = [...f.querySelectorAll('[data-w]')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => +b.dataset.w); m.from = +f.from.value; m.to = +f.to.value; }
+      if (k === 'review') m.url = f.url.value.trim();
+      if (k === 'near') m.address = f.address.value.trim();
+      const bad = k === 'double' && m.on && (!m.week.length || m.to <= m.from) ? 'o.doubleBad'
+        : k === 'review' && m.on && unset('review', m) ? 'o.reviewBad' : k === 'near' && m.on && unset('near', m) ? 'o.nearBad' : '';
+      if (bad) { $('me-err').textContent = t(bad); return; }
+      all[k] = m;
+      current = Store.saveMessages(current.id, all) || current;
+      closeSheet(); UI.toast(t('o.saved')); renderMore();
+    });
+  }
+  // Back from Safari (payment) or another app: load the plan and the rest again.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && connected()) { const was = JSON.stringify(billing); refresh().then(() => { if (view === 'more' && JSON.stringify(billing) !== was) renderMore(); }); } });
   let installEvt = null;
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 

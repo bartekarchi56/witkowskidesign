@@ -45,6 +45,8 @@
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Timbro uses the camera to scan your customers' loyalty cards at the till.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Timbro saves where your café is, so your customers' cards can remind them when they walk past.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Timbro lets you choose your logo from your photos.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

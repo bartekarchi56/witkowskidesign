@@ -19,6 +19,8 @@
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const db = JSON.parse(raw);
+        // Plus is no longer sold: example cards saved before show Pro.
+        if (Object.values(db.cards).some(c => c.plan === 'plus')) { Object.values(db.cards).forEach(c => { if (c.plan === 'plus') c.plan = 'pro'; }); save(db); }
         // Browsers that saw the older example get The Coffee's new look.
         const tc = db.cards['the-coffee'];
         if (tc && (tc.stampImage !== COFFEE_DOT || !tc.hideCount)) { Object.assign(tc, COFFEE_LOOK); save(db); }
@@ -46,7 +48,7 @@
   // simple: a white card with flat black dots; empty boxes show the same dot, faint grey.
   // (stamp 'punto' is what the Wallet server draws, since demo cards send no artwork.)
   const COFFEE_DOT = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#0B0B0C"/></svg>');
-  const COFFEE_LOOK = { plan: 'plus', style: 'minimal', color: '#FFFFFF', ink: '#0B0B0C', stamp: 'punto',
+  const COFFEE_LOOK = { plan: 'pro', style: 'minimal', color: '#FFFFFF', ink: '#0B0B0C', stamp: 'punto',
     font: 'wide', strip: '', tagline: 'ザ・コーヒー', stampImage: COFFEE_DOT, hideCount: true };
 
   // Orsonero Coffee, Via Broggi 15 (proposal): the black bear of the name
@@ -56,7 +58,7 @@
   const ORSONERO = {
     id: 'orsonero', business: 'Orsonero Coffee', city: 'Milano', type: 'caffe',
     title: 'Carta Orsonero', reward: 'un caffè a scelta', titleEn: 'Orsonero card', rewardEn: 'any coffee, on us',
-    stampsNeeded: 8, icon: 'cup', plan: 'plus', style: 'minimal',
+    stampsNeeded: 8, icon: 'cup', plan: 'pro', style: 'minimal',
     color: '#FFFFFF', ink: '#1A1A1A', shape: 'dot', mark: 'none', empty: 'outline', font: 'sans',
     strip: '#EADFCB', tagline: 'Specialty coffee', stampImage: ORSONERO_BEAR
   };
@@ -77,7 +79,7 @@
   const SISU = {
     id: 'sisu', business: 'SISU.', city: 'Milano', type: 'caffe', lang: 'it',
     title: 'Carta Sisu', reward: 'un caffè gratis', titleEn: 'Sisu card', rewardEn: 'a free coffee',
-    stampsNeeded: 10, icon: 'cup', plan: 'plus', style: 'minimal',
+    stampsNeeded: 10, icon: 'cup', plan: 'pro', style: 'minimal',
     color: '#EEE5D8', ink: '#6B7262', font: 'sans', strip: '#EEE5D8',
     logo: '/assets/demo/sisu/logo.png', iconLogo: '/assets/demo/sisu/mark.png', stampImage: '/assets/demo/sisu/stamp.png', stripImage: '/assets/demo/sisu/strip.png'
   };
@@ -87,7 +89,7 @@
   const PARZYMY = {
     id: 'parzymy', business: 'Parzymy Tutaj', city: 'Bydgoszcz', type: 'caffe', lang: 'pl',
     title: 'Karta kawowa', reward: 'kawa gratis', titleEn: 'Coffee card', rewardEn: 'a free coffee',
-    stampsNeeded: 10, icon: 'cup', plan: 'plus', style: 'minimal',
+    stampsNeeded: 10, icon: 'cup', plan: 'pro', style: 'minimal',
     color: '#C9E3A3', ink: '#2F4A2B', font: 'sans', strip: '#C9E3A3',
     logo: '/assets/demo/parzymy/logo.png', iconLogo: '/assets/demo/parzymy/mark.png', stampImage: '/assets/demo/parzymy/stamp.png', stripImage: '/assets/demo/parzymy/strip.png'
   };
@@ -97,7 +99,7 @@
   const YOUNIQUE = {
     id: 'younique', business: 'Younique Café', city: 'Milano', type: 'caffe', lang: 'it', tagline: 'GOLDEN GOOSE',
     title: 'Carta Younique', reward: 'un caffè gratis', titleEn: 'Younique card', rewardEn: 'a free coffee',
-    stampsNeeded: 10, icon: 'cup', plan: 'plus', style: 'minimal',
+    stampsNeeded: 10, icon: 'cup', plan: 'pro', style: 'minimal',
     color: '#141312', ink: '#C9A24A', font: 'wide', strip: '#141312',
     stampImage: '/assets/demo/younique/stamp.png', stripImage: '/assets/demo/younique/strip.png'
   };
@@ -107,7 +109,7 @@
   const CAFEZAL = {
     id: 'cafezal', business: 'Cafezal', city: 'Milano', type: 'caffe', lang: 'it', tagline: 'Piazza Gae Aulenti · Milano',
     title: 'Carta Cafezal', reward: 'un caffè gratis', titleEn: 'Cafezal card', rewardEn: 'a free coffee',
-    stampsNeeded: 8, icon: 'cup', plan: 'plus', style: 'minimal', color: '#1C2638', ink: '#F3EDE2', font: 'serif', strip: '#16202F',
+    stampsNeeded: 8, icon: 'cup', plan: 'pro', style: 'minimal', color: '#1C2638', ink: '#F3EDE2', font: 'serif', strip: '#16202F',
     logo: '/assets/demo/cafezal/word-cream.png', iconLogo: '/assets/demo/cafezal/stamp-cream.png',
     stampImage: '/assets/demo/cafezal/stamp-cream.png', stripImage: '/assets/demo/cafezal/strip-palms-navy.png'
   };
@@ -117,7 +119,7 @@
   const VELVET = {
     id: 'velvet', business: 'VELVET', city: 'Bydgoszcz', type: 'caffe', lang: 'pl', tagline: 'speciality coffee · art gallery',
     title: 'Karta Velvet', reward: 'kawa gratis', titleEn: 'Velvet card', rewardEn: 'a free coffee',
-    stampsNeeded: 8, icon: 'cup', plan: 'plus', style: 'minimal', color: '#0E0E10', ink: '#9B1FE8', font: 'wide', strip: '#0E0E10',
+    stampsNeeded: 8, icon: 'cup', plan: 'pro', style: 'minimal', color: '#0E0E10', ink: '#9B1FE8', font: 'wide', strip: '#0E0E10',
     iconLogo: '/assets/demo/velvet/stamp-violet.png', stampImage: '/assets/demo/velvet/stamp-violet.png', stripImage: '/assets/demo/velvet/strip-dark.jpg'
   };
 
