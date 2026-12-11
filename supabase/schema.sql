@@ -198,7 +198,7 @@ end $$;
 -- The design keys the website uses (assets/js/store.js DESIGN_KEYS). alt: a second colour version
 -- with the same keys (label: its name, e.g. "Rosso vino"), cleaned the same way.
 create or replace function _clean_design(d jsonb) returns jsonb
-language plpgsql immutable
+language plpgsql immutable set search_path = timbro   -- it calls itself for alt
 as $$
 begin
   return (select coalesce(jsonb_object_agg(key, case when key = 'alt' then _clean_design(value - 'alt') else value end), '{}'::jsonb)
