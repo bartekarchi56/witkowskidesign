@@ -16,7 +16,10 @@ const server = http.createServer((req, res) => {
   const out = path.join(__dirname, 'screens'), cards = path.join(__dirname, 'cards');
   fs.mkdirSync(out, { recursive: true }); fs.mkdirSync(cards, { recursive: true });
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
+  // a sample number on the cards, not the owner's real one
+  const sample = async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replaceAll('+48 530 340 988', '+48 123 456 789') }); };
+  const ctx = async o => { const c = await browser.newContext(o); await c.route('**/wizytowki.html*', sample); return c; };
+  const page = await (await ctx({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 })).newPage();
   page.on('pageerror', e => console.error('page error:', e.message));
   await page.goto(`http://localhost:${server.address().port}/marketing/animation/wizytowki.html?capture`);
   await page.waitForFunction(() => window.READY);
@@ -30,7 +33,7 @@ const server = http.createServer((req, res) => {
     await screen.screenshot({ path: p });
   }
   // the cards, as large pictures
-  const big = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 3 });
+  const big = await (await ctx({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 3 })).newPage();
   await big.goto(page.url()); await big.waitForFunction(() => window.READY);
   await big.evaluate(() => { window.renderAt(1); document.getElementById('phone').style.transform = 'none'; });
   await big.addStyleTag({ content: '#top,#paper,.grain{display:none!important} #phone{transform:none!important;margin:0!important;left:0!important;top:0!important}' });
