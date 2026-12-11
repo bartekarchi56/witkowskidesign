@@ -19,7 +19,7 @@ defaults:
   run: { shell: bash }   # bash with pipefail: a failing xcodebuild fails the step
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-15   # macos-26 machines are often all busy (Dec 2026); macos-15 has Xcode 26.x, which Apple requires
     timeout-minutes: 45
     env:
       HAS_KEY: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_KEY_P8 != '' && secrets.APPLE_TEAM_ID != '' }}
