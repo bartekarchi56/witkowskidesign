@@ -56,7 +56,7 @@ main{max-width:420px;margin:0 auto;padding:16px 16px 48px;display:grid;gap:18px;
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 </head>
 <body>
-<div class="top"><div class="lang" data-langs="it,en,es,pl"></div></div>
+<div class="top"><div class="lang" data-langs="it,en,es,pl,ru"></div></div>
 <main id="app" aria-live="polite"></main>
 
 <script src="../assets/vendor/qrcode.js"></script>
@@ -156,6 +156,28 @@ I18N.add({
     'c.double': 'Sellos dobles: {when}', 'c.doubleNow': '¡Ahora!', 'c.review': 'Deja una reseña', 'c.giftTill': 'Enseña la tarjeta en caja para recibir tu regalo.',
     'c.bonus': ({ n }) => +n === 1 ? '+1 sello de regalo' : `+${n} sellos de regalo`, 'c.friendEv': '+1 sello: se ha unido un amigo', 'c.gift': 'Regalo de cumpleaños',
     'c.tStamp': 'Sello añadido', 'c.tFull': '¡Tarjeta llena! Tu premio está listo.', 'c.tRedeem': '¡Disfruta tu premio!', 'c.by': 'Tarjeta de fidelidad con'
+  },
+  ru: {
+    'c.broken': 'Эта ссылка не работает', 'c.brokenP': 'Попросите на кассе QR-код заведения и отсканируйте его снова.',
+    'c.join': 'Присоединяйтесь к {business}', 'c.joinP': 'Штамп за каждый визит. Соберите {n} и получите: {reward}.',
+    'c.name': 'Имя и фамилия', 'c.namePh': 'напр. Анна Иванова', 'c.get': 'Получить карту',
+    'c.email': 'Email', 'c.phone': 'Мобильный', 'c.phonePh': '+39 312 345 6789', 'c.birth': 'Дата рождения',
+    'c.marketing': 'Хочу получать новости и предложения от {business} по email или SMS (необязательно).',
+    'c.errName': 'Введите имя и фамилию.', 'c.errEmail': 'Проверьте email.', 'c.errPhone': 'Проверьте номер телефона.', 'c.errBirth': 'Проверьте дату рождения.',
+    'c.fine': 'Без приложений. Ваши данные видит только {business}, для карты лояльности.', 'c.privacy': 'Конфиденциальность', 'c.ready': 'Ваша карта готова',
+    'c.left': ({ n }) => `Покажите код при оплате. Ещё <b>${n} ${I18N.pluralRu(+n, ['штамп', 'штампа', 'штампов'])}</b> до награды: {reward}.`, 'c.claim': 'Покажите карту на кассе, чтобы получить награду.',
+    'c.apple': 'Добавить в Apple Wallet', 'c.google': 'Добавить в Google Wallet',
+    'c.look': 'Выберите цвет карты',
+    'c.walletNote': 'Скоро её можно будет сохранить в Wallet. А пока добавьте эту страницу на экран «Домой».',
+    'c.activity': 'Последние визиты', 'c.joined': 'Присоединились', 'c.stamp': ({ n }) => `+${n} ${I18N.pluralRu(+n, ['штамп', 'штампа', 'штампов'])}`, 'c.unstamp': ({ n }) => `−${n} ${I18N.pluralRu(+n, ['штамп', 'штампа', 'штампов'])}`, 'c.redeem': 'Награда получена',
+    'c.invited': 'Вас пригласил друг: с первым штампом вы получите ещё один.',
+    'c.friendT': 'Приведите друга', 'c.friendP': 'Отправьте приглашение: когда друг получит первый штамп, вы оба получите ещё по одному.',
+    'c.share': 'Пригласить друга', 'c.copyLink': 'Скопировать ссылку', 'c.copied': 'Ссылка скопирована',
+    'c.shareText': 'Получи и ты карту лояльности {business}: с первым штампом дарят ещё один.',
+    'c.friends': ({ n }) => `По вашему приглашению присоединились: ${n}.`,
+    'c.double': 'Двойные штампы: {when}', 'c.doubleNow': 'Сейчас!', 'c.review': 'Оставить отзыв', 'c.giftTill': 'Покажите карту на кассе, чтобы получить подарок.',
+    'c.bonus': ({ n }) => `+${n} ${I18N.pluralRu(+n, ['штамп', 'штампа', 'штампов'])} в подарок`, 'c.friendEv': '+1 штамп: друг присоединился', 'c.gift': 'Подарок на день рождения',
+    'c.tStamp': 'Штамп добавлен', 'c.tFull': 'Карта заполнена! Награда готова.', 'c.tRedeem': 'Наслаждайтесь наградой!', 'c.by': 'Карта лояльности от'
   }
 });
 
@@ -202,7 +224,7 @@ I18N.add({
       // Apple's and Google's official badges (assets/wallet/<apple|google>-wallet-<lang>.svg; Spanish uses the English ones for now);
       // if a file is missing, the plain black button.
       const plain = `<button class="wbtn" type="submit">${WALLET_ICON}${label}</button>`;
-      const badge = `<button class="wbadge" type="submit" data-plain="${UI.esc(plain)}"><img src="../assets/wallet/${kind}-wallet-${I18N.lang === 'es' ? 'en' : I18N.lang}.svg" alt="${UI.esc(label)}" onerror="this.parentNode.outerHTML=this.parentNode.dataset.plain"></button>`;
+      const badge = `<button class="wbadge" type="submit" data-plain="${UI.esc(plain)}"><img src="../assets/wallet/${kind}-wallet-${['es', 'ru'].includes(I18N.lang) ? 'en' : I18N.lang}.svg" alt="${UI.esc(label)}" onerror="this.parentNode.outerHTML=this.parentNode.dataset.plain"></button>`;
       return main
         ? `<form method="post" action="${UI.esc(CONFIG.walletApi.replace(/\/$/, ''))}/${kind}"><input type="hidden" name="data" value="${data}">${badge}</form>`
         : `<form method="post" action="${UI.esc(CONFIG.walletApi.replace(/\/$/, ''))}/${kind}"><input type="hidden" name="data" value="${data}"><button class="link other" type="submit">${label}</button></form>`;

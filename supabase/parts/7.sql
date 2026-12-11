@@ -44,6 +44,7 @@ as $$
     'en', left(m->k->>'en', 140),
     'pl', left(m->k->>'pl', 140),
     'es', left(m->k->>'es', 140),
+    'ru', left(m->k->>'ru', 140),
     'left', case when k = 'close' then greatest(1, least(3, coalesce(nullif(regexp_replace(m->k->>'left', '[^0-9]', '', 'g'), '')::int, 1))) end,
     'days', case when k = 'remind' then greatest(7, least(90, coalesce(nullif(regexp_replace(m->k->>'days', '[^0-9]', '', 'g'), '')::int, 21))) end,
     'lat', case when k = 'near' and m->k->>'lat' ~ '^-?[0-9]{1,2}(\.[0-9]{1,7})?$' and abs((m->k->>'lat')::numeric) <= 90 then (m->k->>'lat')::numeric end,
@@ -83,16 +84,4 @@ begin
   if c.news_at > now() - interval '20 hours' then raise exception 'One message a day: you can send the next one tomorrow.' using errcode = 'P0001'; end if;
   update cards set news = v_text, news_at = now(), updated_at = now() where id = c.id returning * into c;
   return _card_json(c, true);
-end $$;
-
-create or replace function owner_news_targets(p_card_id text) returns jsonb
-language plpgsql security definer set search_path = timbro
-as $$
-declare c cards;
-begin
-  select * into c from cards where id = lower(p_card_id) and business_id = _my_business() and news_at > now() - interval '15 minutes';
-  if not found then return null; end if;
-  return jsonb_build_object('card', _card_json(c), 'customers', coalesce((select jsonb_agg(jsonb_build_object('customer', _customer_json(m, 0),
-      'pushTokens', coalesce((select jsonb_agg(w.push_token) from wallet_devices w where w.customer_id = m.id), '[]'::jsonb)))
-    from (select * from customers where card_id = c.id order by last_visit desc nulls last limit 5000) m), '[]'::jsonb));
 end $$;

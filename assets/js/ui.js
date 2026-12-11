@@ -286,21 +286,22 @@
     const mine = (card && card.messages) || {}, out = {};
     for (const k of Object.keys(CONFIG.messages)) {
       out[k] = { ...CONFIG.messages[k], ...(mine[k] || {}) };
-      ['it', 'en', 'pl', 'es'].forEach(l => { if (!out[k][l]) out[k][l] = CONFIG.messages[k][l]; });
+      ['it', 'en', 'pl', 'es', 'ru'].forEach(l => { if (!out[k][l]) out[k][l] = CONFIG.messages[k][l]; });
     }
     return out;
   }
   // The café's message to all customers while it is fresh (CONFIG.newsHours), else ''.
   const newsOf = (card, now = Date.now()) => card && card.news && card.newsAt && now - card.newsAt < (CONFIG.newsHours || 72) * 3600000 ? card.news : '';
   // The language a card speaks to a customer: English to visitors browsing in
-  // English, otherwise the café's own (card.lang: it, pl, en or es).
-  const CARD_LANGS = ['it', 'en', 'pl', 'es'];
+  // English, otherwise the café's own (card.lang: it, pl, en, es or ru).
+  const CARD_LANGS = ['it', 'en', 'pl', 'es', 'ru'];
   const cardLang = card => CARD_LANGS.includes(card && card.lang) ? card.lang : 'it';
   const msgLang = (card, viewer = window.I18N ? I18N.lang : 'it') => viewer === 'en' ? 'en' : cardLang(card);
   // "1 timbro / 3 timbri", "1 stamp / 3 stamps", "1 pieczątka / 3 pieczątki / 5 pieczątek".
   function stampsWord(n, lang) {
     if (lang === 'en') return n === 1 ? 'stamp' : 'stamps';
     if (lang === 'es') return n === 1 ? 'sello' : 'sellos';
+    if (lang === 'ru') return I18N.pluralRu(n, ['штамп', 'штампа', 'штампов']);
     if (lang === 'pl') { const d = n % 10, h = n % 100; return n === 1 ? 'pieczątka' : d >= 2 && d <= 4 && !(h >= 12 && h <= 14) ? 'pieczątki' : 'pieczątek'; }
     return n === 1 ? 'timbro' : 'timbri';
   }

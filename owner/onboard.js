@@ -87,6 +87,58 @@ I18N.add({
     'w.checkT': 'Sprawdź skrzynkę', 'w.checkP': 'Wysłaliśmy link na {email}. Dotknij go, a karta otworzy się tutaj, gotowa.', 'w.checkB': 'Wróć do logowania',
     'w.loginT': 'Witaj ponownie', 'w.loginP': 'Zaloguj się do konta Timbro.', 'w.login': 'Zaloguj się', 'w.forgot': 'Nie pamiętasz hasła?', 'w.noAcc': 'Nie masz konta? <a href="#" data-create>Stwórz kartę</a>',
     'w.wrong': 'Zły e-mail lub hasło.', 'w.confirm': 'Najpierw potwierdź e-mail: otwórz link, który wysłaliśmy.', 'w.making': 'Tworzę Twoją kartę', 'w.made': 'Twoja karta jest gotowa'
+  },
+  es: {
+    'w.title': 'Tu tarjeta de fidelidad, desde el móvil.', 'w.lede': 'Tarjetas de sellos en Apple y Google Wallet. Resultados, caja y mensajes en una app.',
+    'w.create': 'Crear mi tarjeta', 'w.have': 'Ya tengo una cuenta', 'w.free': '{days} días gratis · sin tarjeta de crédito', 'w.demo': 'Ver la demo',
+    'w.step': 'Paso {n} de {of}', 'w.back': 'Atrás', 'w.next': 'Siguiente', 'w.make': 'Crear mi tarjeta', 'w.makeAcc': 'Crear la cuenta',
+    'w.s1t': '¿Dónde estás, y en qué idioma?', 'w.s1p': 'Un idioma para tu cuenta: tu app, la caja de tu personal y lo que tus clientes leen en sus tarjetas.',
+    'w.lang': 'Idioma', 'w.langHint': 'Los clientes lo ven en sus tarjetas del Wallet y en los emails. Puedes cambiarlo después.',
+    'w.country': 'País', 'w.countryHint': 'Cómo se escriben las fechas y los teléfonos.', 'w.currency': 'Moneda', 'w.currencyV': 'Euro (EUR)', 'w.currencyHint': 'Pagas Timbro en euros.',
+    'w.tz': 'Zona horaria', 'w.tzHint': 'Tomada de tu dispositivo.', 'w.other': 'Otro',
+    'w.s2t': '¿Qué tipo de local es?', 'w.s2p': 'Empezamos tu tarjeta con un premio adecuado. Puedes cambiarlo todo después.',
+    'w.reward': 'El premio', 'w.rewardHint': 'Lo que reciben los clientes cuando la tarjeta está completa.', 'w.stamps': 'Sellos para el premio',
+    'w.s3t': 'Ahora, tu negocio', 'w.s3p': 'El nombre y el color que ven tus clientes. Los dos se cambian después.',
+    'w.find': 'Busca tu negocio en Google Maps', 'w.findPh': 'Escribe el nombre de tu negocio', 'w.findHint': 'Rellenamos la dirección por ti.', 'w.notThere': 'No aparece: escribo el nombre',
+    'w.useMap': 'Buscar en Google Maps', 'w.searching': 'Buscando', 'w.none': 'Sin resultados. Prueba otro nombre, o escríbelo.', 'w.change': 'Cambiar',
+    'w.bizName': '¿Cómo se llama tu negocio?', 'w.bizPh': 'p. ej. Café Aurora', 'w.bizHint': 'Es el nombre que verán tus clientes.',
+    'w.you': '¿Y tú?', 'w.youPh': 'Nombre y apellidos', 'w.youHint': 'Cómo te saludamos, y el nombre de tu cuenta.',
+    'w.mobile': 'Tu móvil', 'w.mobileHint': 'Para llamarte o escribirte por WhatsApp sobre tu cuenta. Los clientes nunca lo ven.',
+    'w.colour': 'Tu color', 'w.colourHint': 'El fondo y los sellos de tu tarjeta del Wallet.', 'w.logo': 'Logo', 'w.upload': 'Subir logo', 'w.replace': 'Cambiar', 'w.remove': 'Quitar', 'w.logoHint': 'PNG o JPG, hasta 5 MB. Opcional.', 'w.logoBig': 'Esta imagen pesa más de 5 MB.',
+    'w.preview': 'Tu tarjeta',
+    'w.s4t': 'Último paso: tu cuenta', 'w.s4p': 'Tu tarjeta está lista. Guárdala con tu email: {days} días gratis, sin tarjeta de crédito.',
+    'w.email': 'Email', 'w.pw': 'Contraseña', 'w.pwPh': 'Al menos 8 caracteres', 'w.show': 'Mostrar', 'w.hide': 'Ocultar',
+    'w.terms': 'Al crear la cuenta aceptas los <a href="../legal/" target="_blank" rel="noopener">términos</a> y la <a href="../legal/" target="_blank" rel="noopener">política de privacidad</a>.',
+    'w.exists': 'Ya existe una cuenta con este email. <a href="#" data-login>Inicia sesión</a>', 'w.pwShort': 'La contraseña necesita al menos 8 caracteres.', 'w.emailBad': 'Revisa el email.',
+    'w.checkT': 'Revisa tu email', 'w.checkP': 'Hemos enviado un enlace a {email}. Tócalo y tu tarjeta se abre aquí, lista.', 'w.checkB': 'Volver a iniciar sesión',
+    'w.loginT': 'Hola de nuevo', 'w.loginP': 'Inicia sesión en tu cuenta de Timbro.', 'w.login': 'Iniciar sesión', 'w.forgot': '¿Has olvidado la contraseña?', 'w.noAcc': '¿Aún sin cuenta? <a href="#" data-create>Crea tu tarjeta</a>',
+    'w.wrong': 'Email o contraseña incorrectos.', 'w.confirm': 'Primero confirma tu email: abre el enlace que te hemos enviado.', 'w.making': 'Creando tu tarjeta', 'w.made': 'Tu tarjeta está lista'
+  },
+  ru: {
+    'w.title': 'Ваша карта лояльности в телефоне.', 'w.lede': 'Карты со штампами в Apple и Google Wallet. Результаты, касса и сообщения в одном приложении.',
+    'w.create': 'Создать мою карту', 'w.have': 'У меня уже есть аккаунт', 'w.free': '{days} дней бесплатно · без банковской карты', 'w.demo': 'Посмотреть демо',
+    'w.step': 'Шаг {n} из {of}', 'w.back': 'Назад', 'w.next': 'Далее', 'w.make': 'Создать мою карту', 'w.makeAcc': 'Создать аккаунт',
+    'w.s1t': 'Где вы и на каком языке?', 'w.s1p': 'Один язык для аккаунта: ваше приложение, касса сотрудников и то, что клиенты читают на картах.',
+    'w.lang': 'Язык', 'w.langHint': 'Клиенты видят его на картах в Wallet и в письмах. Его можно изменить позже.',
+    'w.country': 'Страна', 'w.countryHint': 'Как записываются даты и номера телефонов.', 'w.currency': 'Валюта', 'w.currencyV': 'Евро (EUR)', 'w.currencyHint': 'Вы платите за Timbro в евро.',
+    'w.tz': 'Часовой пояс', 'w.tzHint': 'Определён по вашему устройству.', 'w.other': 'Другая',
+    'w.s2t': 'Что у вас за заведение?', 'w.s2p': 'Начнём карту с подходящей награды. Всё можно изменить позже.',
+    'w.reward': 'Награда', 'w.rewardHint': 'Что клиенты получают, когда карта заполнена.', 'w.stamps': 'Штампов до награды',
+    'w.s3t': 'Теперь ваше заведение', 'w.s3p': 'Название и цвет, которые видят клиенты. Оба можно изменить позже.',
+    'w.find': 'Найдите заведение в Google Картах', 'w.findPh': 'Введите название заведения', 'w.findHint': 'Адрес мы заполним сами.', 'w.notThere': 'Его там нет: введу название сам',
+    'w.useMap': 'Искать в Google Картах', 'w.searching': 'Ищем', 'w.none': 'Ничего не найдено. Попробуйте другое название или введите его.', 'w.change': 'Изменить',
+    'w.bizName': 'Как называется ваше заведение?', 'w.bizPh': 'напр. Кафе Аврора', 'w.bizHint': 'Это название увидят ваши клиенты.',
+    'w.you': 'А вы?', 'w.youPh': 'Имя и фамилия', 'w.youHint': 'Как к вам обращаться, и имя в аккаунте.',
+    'w.mobile': 'Ваш мобильный', 'w.mobileHint': 'Чтобы позвонить или написать в WhatsApp по поводу аккаунта. Клиенты его не видят.',
+    'w.colour': 'Ваш цвет', 'w.colourHint': 'Фон и штампы вашей карты в Wallet.', 'w.logo': 'Логотип', 'w.upload': 'Загрузить логотип', 'w.replace': 'Заменить', 'w.remove': 'Убрать', 'w.logoHint': 'PNG или JPG, до 5 МБ. Необязательно.', 'w.logoBig': 'Изображение больше 5 МБ.',
+    'w.preview': 'Ваша карта',
+    'w.s4t': 'Последний шаг: ваш аккаунт', 'w.s4p': 'Карта готова. Сохраните её со своим email: {days} дней бесплатно, без банковской карты.',
+    'w.email': 'Email', 'w.pw': 'Пароль', 'w.pwPh': 'Не меньше 8 символов', 'w.show': 'Показать', 'w.hide': 'Скрыть',
+    'w.terms': 'Создавая аккаунт, вы принимаете <a href="../legal/" target="_blank" rel="noopener">условия</a> и <a href="../legal/" target="_blank" rel="noopener">политику конфиденциальности</a>.',
+    'w.exists': 'Аккаунт с этим email уже есть. <a href="#" data-login>Войти</a>', 'w.pwShort': 'В пароле должно быть не меньше 8 символов.', 'w.emailBad': 'Проверьте адрес email.',
+    'w.checkT': 'Проверьте почту', 'w.checkP': 'Мы отправили ссылку на {email}. Нажмите на неё, и карта откроется здесь, готовая.', 'w.checkB': 'Вернуться ко входу',
+    'w.loginT': 'С возвращением', 'w.loginP': 'Войдите в свой аккаунт Timbro.', 'w.login': 'Войти', 'w.forgot': 'Забыли пароль?', 'w.noAcc': 'Ещё нет аккаунта? <a href="#" data-create>Создайте карту</a>',
+    'w.wrong': 'Неверный email или пароль.', 'w.confirm': 'Сначала подтвердите email: откройте ссылку из письма.', 'w.making': 'Создаём вашу карту', 'w.made': 'Ваша карта готова'
   }
 });
 
@@ -99,12 +151,12 @@ I18N.add({
     ['#1C2638', '#F3EDE2'], ['#FBE3E3', '#C8323C'], ['#C9E3A3', '#2F4A2B'], ['#FFF4D6', '#E07A12'], ['#0B0B0C', '#FFFFFF']
   ];
   const COUNTRIES = [['IT', 'Italia', '+39'], ['PL', 'Polska', '+48'], ['GB', 'United Kingdom', '+44'], ['DE', 'Deutschland', '+49'], ['FR', 'France', '+33'], ['ES', 'España', '+34'], ['CH', 'Schweiz', '+41'], ['AT', 'Österreich', '+43'], ['XX', '', '+']];
-  const LANGS = [['it', 'Italiano'], ['en', 'English'], ['pl', 'Polski']];
+  const LANGS = [['it', 'Italiano'], ['en', 'English'], ['es', 'Español'], ['pl', 'Polski'], ['ru', 'Русский']];
   const BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
   const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
-  const guessCountry = () => ({ it: 'IT', pl: 'PL' })[I18N.lang] || (/Warsaw/.test(tz) ? 'PL' : /London/.test(tz) ? 'GB' : 'IT');
+  const guessCountry = () => ({ it: 'IT', pl: 'PL', es: 'ES' })[I18N.lang] || (/Warsaw/.test(tz) ? 'PL' : /London/.test(tz) ? 'GB' : 'IT');
 
   // ---------- answers ----------
   const o = { lang: I18N.lang, country: guessCountry(), type: 'caffe', reward: '', stamps: 0, mode: Remote.enabled ? 'search' : 'manual', q: '', place: null,
