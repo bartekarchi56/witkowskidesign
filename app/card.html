@@ -245,7 +245,7 @@ I18N.add({
       const vs = UI.canChoose(card) ? UI.versions(card) : [], name = (v, i) => v.label || (i ? 'B' : 'A');
       const picker = vs.length ? `<div class="field"><span>${t('c.look')}</span><div class="looks" role="group">${vs.map((v, i) =>
         `<button type="button" data-look="${i}" aria-pressed="${i === pick}"><i style="background:${UI.esc(v.color || '#fff')}"></i>${UI.esc(name(v, i))}</button>`).join('')}</div></div>` : '';
-      app.innerHTML = `<div id="join-pass">${UI.renderPass(vs.length ? vs[pick] : UI.withLook(card, 0), null, { stamps: 0, compact: true })}</div>
+      app.innerHTML = `<div id="join-pass">${UI.renderPass(vs.length ? vs[pick] : UI.withLook(card, 0), null, { stamps: Math.min(card.demoStamps || 0, (card.stampsNeeded || 10) - 1), compact: true })}</div>
         <div class="box">
           <h1>${UI.esc(t('c.join', { business: card.business }))}</h1>
           <p>${UI.esc(t('c.joinP', { n: card.stampsNeeded, reward: w.reward }))}</p>
@@ -275,7 +275,7 @@ I18N.add({
         if (!b) return;
         pick = +b.dataset.look;
         document.querySelectorAll('[data-look]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.look === pick)));
-        document.getElementById('join-pass').innerHTML = UI.renderPass(vs[pick], null, { stamps: 0, compact: true });
+        document.getElementById('join-pass').innerHTML = UI.renderPass(vs[pick], null, { stamps: Math.min(card.demoStamps || 0, (card.stampsNeeded || 10) - 1), compact: true });
       });
       document.getElementById('join').addEventListener('submit', async e => {
         e.preventDefault();
