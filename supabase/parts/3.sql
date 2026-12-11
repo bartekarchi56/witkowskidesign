@@ -2,7 +2,7 @@
 set search_path = timbro, extensions;
 
 create or replace function _clean_design(d jsonb) returns jsonb
-language plpgsql immutable
+language plpgsql immutable set search_path = timbro   -- it calls itself for alt
 as $$
 begin
   return (select coalesce(jsonb_object_agg(key, case when key = 'alt' then _clean_design(value - 'alt') else value end), '{}'::jsonb)
