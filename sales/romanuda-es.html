@@ -8,7 +8,7 @@
 <style>
 /* A short proposal for Roma Nuda Osteria Moderna (Santa Úrsula, Tenerife), in Spanish (sales/romanuda.html is the
    Italian one): three A4 pages, Pro paid yearly recommended. print/make-pdfs.js saves print/kit-romanuda/propuesta-romanuda.pdf.
-   The card itself stays in Italian and English (the café's own language); the panel pictures are the Italian ones.
+   The cards are in Spanish (card.lang 'es', update 38); the panel pictures are the Italian ones (the panel has no Spanish).
    The cards come from print/romanuda-look.js; the panel pictures in img/ are screenshots of the demo dashboard. */
 @page{size:A4;margin:0}
 :root{--sage:#6B1E2B;--sage-2:#B8863B;--cream:#F4ECDF;--cream-2:#FBF7F0}
@@ -74,7 +74,7 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:1.6mm;width:3.2mm;he
 <script>
 window.WAIT_READY = true;
 (async () => {
-  I18N.lang = 'it';
+  I18N.lang = 'es';
   const esc = UI.esc, c = CONFIG.contact;
   const pro = CONFIG.plans.find(p => p.id === 'pro');
   const month = CONFIG.planPrice(pro, 1), year = month * CONFIG.yearlyMonths, full = month * 12;
@@ -82,7 +82,8 @@ window.WAIT_READY = true;
   const site = CONFIG.siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
   const wa = 'https://wa.me/' + c.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola Bartek, soy Riccardo de Roma Nuda: empezamos con Timbro.');
   const foot = n => `<div class="foot"><span>Timbro · Witkowski Design</span><span>Roma Nuda · ${n} / 3</span></div>`;
-  const pass = (card, platform, cap) => `<div>${UI.renderPass(card, { id: 'K7M2QX', name: 'Giulia R.', stamps: 4 }, { stamps: 4, platform, compact: true })}<p class="cap">${cap}</p></div>`;
+  const es = card => ({ ...card, lang: 'es', title: 'Tarjeta de fidelidad', reward: 'una invitación de la casa' });
+  const pass = (card, platform, cap) => `<div>${UI.renderPass(card, { id: 'K7M2QX', name: 'Lucía R.', stamps: 4 }, { stamps: 4, platform, compact: true })}<p class="cap">${cap}</p></div>`;
 
   document.getElementById('doc').innerHTML = `
   <section class="page">
@@ -91,10 +92,10 @@ window.WAIT_READY = true;
     <h1>La tarjeta de fidelidad de Roma Nuda, en el móvil.</h1>
     <p class="lede">Como nos pediste, el sello es el Coliseo: un sello de goma de verdad, con ROMA arriba y NUDA abajo. Los clientes juntan los sellos en Apple Wallet o Google Wallet: sin apps que descargar, sin tarjetas de cartón que perder.</p>
     <div class="cards">
-      ${pass(ROMANUDA_LOOK.wine, 'apple', 'Rojo vino')}
-      ${pass(ROMANUDA_LOOK.stone, 'apple', 'Travertino')}
+      ${pass(es(ROMANUDA_LOOK.wine), 'apple', 'Rojo vino')}
+      ${pass(es(ROMANUDA_LOOK.stone), 'apple', 'Travertino')}
     </div>
-    <p class="note" style="text-align:center">Dos colores, y cada cliente elige el suyo al recibir la tarjeta. La misma tarjeta en iPhone y Android. Habla italiano e inglés, para los clientes de siempre y para quien está de vacaciones.</p>
+    <p class="note" style="text-align:center">Dos colores, y cada cliente elige el suyo al recibir la tarjeta. La misma tarjeta en iPhone y Android. Habla español e inglés, para los clientes de siempre y para quien está de vacaciones.</p>
     ${foot(1)}
   </section>
 
