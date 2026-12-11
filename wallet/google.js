@@ -21,10 +21,11 @@ function passParts({ card, customer, lang }, live) {
   const reward = (en && card.rewardEn) || card.reward;
   const img = (path, q) => ({ sourceUri: { uri: `${settings.publicUrl}${path}?${new URLSearchParams(q)}` } });
   const look = live
-    ? { card: card.id, v: card.updatedAt || 0 }
+    ? { card: card.id, v: card.updatedAt || 0, ...(card.look ? { look: 1 } : {}) }
     : { color: bg, ink, stamp: card.stamp, style: card.style, type: card.type, strip: card.strip };
 
-  const classId = `${issuerId}.${safe('timbro_' + card.id)}`;
+  // Each colour version is its own class: the background colour and logo live on the class.
+  const classId = `${issuerId}.${safe('timbro_' + card.id + (card.look ? '_b' : ''))}`;
   const loyaltyClass = {
     id: classId,
     issuerName: card.business,
@@ -91,6 +92,20 @@ async function accessToken() {
 
 // After a stamp: new stamp count, picture and message on the customer's saved card.
 // Returns the API's status: 200 updated, 404 the customer never saved it to Google Wallet.
+// The class (colour, logo, name) is shared by everyone who saved the card. Google keeps the class
+// from the first save, so after a design change it must be changed here, or Android shows the old look.
+// Returns the API's status (404: nobody has saved this card yet).
+export async function updateGoogleClass(data, live = true) {
+  const { loyaltyClass } = passParts(data, live);
+  const { id, reviewStatus, ...change } = loyaltyClass;
+  const r = await fetch(`${settings.google.api}/walletobjects/v1/loyaltyClass/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    headers: { authorization: `Bearer ${await accessToken()}`, 'content-type': 'application/json' },
+    body: JSON.stringify(change)
+  });
+  return r.status;
+}
+
 export async function updateGoogleObject(data, live = true) {
   const { loyaltyObject, object } = passParts(data, live);
   const r = await fetch(`${settings.google.api}/walletobjects/v1/loyaltyObject/${encodeURIComponent(loyaltyObject.id)}`, {

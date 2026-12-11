@@ -1,8 +1,8 @@
--- Timbro database, part 4 of 12. Run the parts in order.
+-- Timbro database, part 4 of 13. Run the parts in order.
 set search_path = timbro, extensions;
 
 create or replace function join_card(p_card_id text, p_name text, p_email text default '', p_phone text default '',
-  p_birth date default null, p_marketing boolean default false, p_ref text default null) returns jsonb
+  p_birth date default null, p_marketing boolean default false, p_ref text default null, p_look int default 0) returns jsonb
 language plpgsql security definer set search_path = timbro
 as $$
 declare
@@ -25,10 +25,12 @@ begin
     exit when not exists (select 1 from customers where id = v_code);
   end loop;
   -- Offers by email or SMS need consent, and in Poland that means 16 or older.
-  insert into customers (id, card_id, name, secret_hash, email, phone, birth_date, marketing, referred_by)
+  -- p_look: the colour version they picked (kept only where the card offers one; _look() checks the plan).
+  insert into customers (id, card_id, name, secret_hash, email, phone, birth_date, marketing, referred_by, look)
   values (v_code, lower(p_card_id), v_name, _hash(v_secret), v_email, v_phone, p_birth,
     coalesce(p_marketing, false) and p_birth <= current_date - interval '16 years',
-    (select id from customers where id = upper(trim(coalesce(p_ref, ''))) and card_id = lower(p_card_id)));
+    (select id from customers where id = upper(trim(coalesce(p_ref, ''))) and card_id = lower(p_card_id)),
+    case when p_look = 1 and exists (select 1 from cards where id = lower(p_card_id) and design ? 'alt') then 1 else 0 end);
   insert into events (customer_id, type) values (v_code, 'joined');
   return jsonb_build_object('id', v_code, 'secret', v_secret);
 end $$;

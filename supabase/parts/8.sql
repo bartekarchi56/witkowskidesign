@@ -1,5 +1,23 @@
--- Timbro database, part 8 of 12. Run the parts in order.
+-- Timbro database, part 8 of 13. Run the parts in order.
 set search_path = timbro, extensions;
+
+alter table businesses add column if not exists stripe_customer     text;
+
+alter table businesses add column if not exists stripe_subscription text;
+
+alter table businesses add column if not exists billing_status      text not null default '';  -- trialing, active, past_due, canceled...
+
+alter table businesses add column if not exists billing_plan        text not null default '';  -- start, plus, pro
+
+alter table businesses add column if not exists billing_interval    text not null default '';  -- month, year
+
+alter table businesses add column if not exists billing_period_end  timestamptz;
+
+alter table businesses add column if not exists trial_used          boolean not null default false;
+
+alter table businesses add column if not exists billing_canceling   boolean not null default false;  -- cancelled, ends at billing_period_end
+
+create unique index if not exists businesses_stripe_customer on businesses(stripe_customer);
 
 create or replace function stripe_business(p_user uuid) returns jsonb
 language sql stable security definer set search_path = timbro
@@ -58,35 +76,3 @@ as $$
     'customer', b.stripe_customer is not null, 'canceling', b.billing_canceling, 'live', _biz_live(b.id),
     'free', b.billing_free)
 $$;
-
-create or replace function _need_plan() returns trigger
-language plpgsql security definer set search_path = timbro
-as $$
-declare v_biz uuid;
-begin
-  if tg_table_name = 'customers' then
-    select business_id into v_biz from cards where id = new.card_id;
-  elsif tg_table_name = 'events' then
-    if new.type not in ('stamp', 'redeem', 'gift', 'bonus', 'friend') then return new; end if;
-    select c.business_id into v_biz from customers m join cards c on c.id = m.card_id where m.id = new.customer_id;
-  else
-    v_biz := new.business_id;
-  end if;
-  if v_biz is not null and not _biz_live(v_biz) then
-    raise exception 'PLAN_REQUIRED: the café must choose a plan before using the card';
-  end if;
-  return new;
-end $$;
-
-drop trigger if exists need_plan on customers;
-
-create trigger need_plan before insert on customers for each row execute function _need_plan();
-drop trigger if exists need_plan on events;
-
-create trigger need_plan before insert on events for each row execute function _need_plan();
-drop trigger if exists need_plan on devices;
-
-create trigger need_plan before insert on devices for each row execute function _need_plan();
-drop trigger if exists need_plan on link_codes;
-
-create trigger need_plan before insert on link_codes for each row execute function _need_plan();

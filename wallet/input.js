@@ -5,10 +5,19 @@
 // here instead of trusting what the browser sends.
 import { readMessages } from './messages.js';
 
+// A card can have a second colour version (design.alt). On Pro cards the customer picks one when
+// joining; the database only gives a customer look 1 when that is allowed (see update 36).
+export function withLook(card, look) {
+  if (look !== 1 || !card?.alt || typeof card.alt !== 'object') return card;
+  const { alt, ...rest } = card;
+  return { ...rest, ...alt, look: 1 };
+}
+
 const str = (v, max) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 
 export function readPassRequest(raw) {
-  const { card = {}, customer = {}, lang } = raw || {};
+  const { customer = {}, lang } = raw || {};
+  const card = withLook(raw?.card || {}, customer.look === 1 ? 1 : 0);
   const c = {
     id: str(card.id, 40).toLowerCase(),
     business: str(card.business, 40),
@@ -37,7 +46,8 @@ export function readPassRequest(raw) {
     messages: readMessages(card.messages),
     // A message the café sent to all its customers, and when (ms): shown for NEWS_HOURS.
     news: str(card.news, 140), newsAt: Math.max(0, parseInt(card.newsAt, 10) || 0),
-    updatedAt: Math.max(0, parseInt(card.updatedAt, 10) || 0)
+    updatedAt: Math.max(0, parseInt(card.updatedAt, 10) || 0),
+    look: card.look === 1 ? 1 : 0
   };
   const m = {
     id: str(customer.id, 6).toUpperCase(),

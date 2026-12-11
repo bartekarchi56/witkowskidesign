@@ -17,6 +17,10 @@ main{max-width:420px;margin:0 auto;padding:16px 16px 48px;display:grid;gap:18px;
 .box form{margin-top:20px}
 .fine{font-size:14px;color:var(--muted);text-align:center;margin-top:12px}
 .box .field{margin-bottom:12px}
+.looks{display:flex;gap:10px;margin:2px 0 16px}
+.looks button{flex:1;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line,#ddd);background:#fff;font:600 15px/1.2 inherit;color:inherit;cursor:pointer}
+.looks button[aria-pressed=true]{border-color:var(--pop);box-shadow:0 0 0 2px var(--pop) inset}
+.looks i{width:26px;height:26px;border-radius:50%;flex:0 0 26px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin:4px 0 16px;line-height:1.4}
 .check input{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:var(--pop)}
 .left{text-align:center;color:var(--ink-2)}
@@ -75,6 +79,7 @@ I18N.add({
     'c.fine': 'Niente app. I tuoi dati li vede solo {business}, per la carta fedeltà.', 'c.privacy': 'Privacy', 'c.ready': 'La tua carta è pronta',
     'c.left': 'Mostra il codice quando paghi. <b>Ancora {n}</b> per {reward}.', 'c.claim': 'Mostra la carta alla cassa per avere il premio.',
     'c.apple': 'Aggiungi a Apple Wallet', 'c.google': 'Aggiungi a Google Wallet',
+    'c.look': 'Scegli il colore della tua carta',
     'c.walletNote': 'Il salvataggio nel Wallet arriva presto. Intanto aggiungi questa pagina alla schermata Home.',
     'c.activity': 'Ultime visite', 'c.joined': 'Iscrizione', 'c.stamp': '+{n} timbro', 'c.unstamp': '−{n} timbro', 'c.redeem': 'Premio ricevuto',
     'c.invited': 'Ti ha invitato un amico: al tuo primo timbro ne ricevi uno in più.',
@@ -96,6 +101,7 @@ I18N.add({
     'c.fine': 'No app. Only {business} sees your details, for the loyalty card.', 'c.privacy': 'Privacy', 'c.ready': 'Your card is ready',
     'c.left': 'Show the code when you pay. <b>{n} more</b> for {reward}.', 'c.claim': 'Show this card at the till to get your reward.',
     'c.apple': 'Add to Apple Wallet', 'c.google': 'Add to Google Wallet',
+    'c.look': 'Choose the colour of your card',
     'c.walletNote': 'Wallet saving is coming soon. For now, add this page to your home screen.',
     'c.activity': 'Recent visits', 'c.joined': 'Joined', 'c.stamp': '+{n} stamp', 'c.unstamp': '−{n} stamp', 'c.redeem': 'Reward received',
     'c.invited': 'A friend invited you: your first stamp comes with one more.',
@@ -117,6 +123,7 @@ I18N.add({
     'c.fine': 'Bez aplikacji. Twoje dane widzi tylko {business}, na potrzeby karty lojalnościowej.', 'c.privacy': 'Prywatność', 'c.ready': 'Twoja karta jest gotowa',
     'c.left': ({ n }) => `Pokaż kod przy płatności. Jeszcze <b>${n} ${I18N.plural(+n, ['pieczątka', 'pieczątki', 'pieczątek'])}</b> i odbierasz nagrodę: {reward}.`, 'c.claim': 'Pokaż tę kartę przy kasie i odbierz nagrodę.',
     'c.apple': 'Dodaj do Apple Wallet', 'c.google': 'Dodaj do Google Wallet',
+    'c.look': 'Wybierz kolor swojej karty',
     'c.walletNote': 'Zapisywanie w Portfelu już wkrótce. Na razie dodaj tę stronę do ekranu głównego.',
     'c.activity': 'Ostatnie wizyty', 'c.joined': 'Dołączenie do programu', 'c.stamp': ({ n }) => `+${n} ${I18N.plural(+n, ['pieczątka', 'pieczątki', 'pieczątek'])}`, 'c.unstamp': ({ n }) => `−${n} ${I18N.plural(+n, ['pieczątka', 'pieczątki', 'pieczątek'])}`, 'c.redeem': 'Nagroda odebrana',
     'c.invited': 'Masz zaproszenie od znajomej osoby: przy pierwszej pieczątce dostaniesz jeszcze jedną.',
@@ -155,6 +162,7 @@ I18N.add({
   }
   const t = (k, v) => I18N.t(k, v);
   const words = card => ({ title: (I18N.lang === 'en' && card.titleEn) || card.title, reward: (I18N.lang === 'en' && card.rewardEn) || card.reward });
+  let pick = 0;   // the colour version picked on the sign-up form (0 or 1)
   let last = null; // previous stamp count, to animate new stamps
 
   // "Add to Wallet" buttons. They post the card to the wallet server
@@ -164,7 +172,7 @@ I18N.add({
   function walletButtons(card, me) {
     const mineFirst = UI.getPlatform() === 'google' ? ['google', 'apple'] : ['apple', 'google'];
     const entry = myEntry() || {};
-    const data = UI.esc(JSON.stringify({ card, customer: { id: me.id, name: me.name, stamps: me.stamps, secret: entry.secret } }));
+    const data = UI.esc(JSON.stringify({ card, customer: { id: me.id, name: me.name, stamps: me.stamps, secret: entry.secret, look: card.look || 0 } }));
     const one = (kind, main) => {
       const label = t(kind === 'apple' ? 'c.apple' : 'c.google');
       const on = CONFIG.walletApi && (CONFIG.walletPlatforms || ['apple', 'google']).includes(kind);
@@ -189,12 +197,17 @@ I18N.add({
     document.title = `${w.title} · ${card.business}`;
 
     if (!me) {
-      app.innerHTML = `${UI.renderPass(card, null, { stamps: 0, compact: true })}
+      // Pro cards with two colour versions: the customer picks one (the card in Wallet follows it).
+      const vs = UI.canChoose(card) ? UI.versions(card) : [], name = (v, i) => v.label || (i ? 'B' : 'A');
+      const picker = vs.length ? `<div class="field"><span>${t('c.look')}</span><div class="looks" role="group">${vs.map((v, i) =>
+        `<button type="button" data-look="${i}" aria-pressed="${i === pick}"><i style="background:${UI.esc(v.color || '#fff')}"></i>${UI.esc(name(v, i))}</button>`).join('')}</div></div>` : '';
+      app.innerHTML = `<div id="join-pass">${UI.renderPass(vs.length ? vs[pick] : UI.withLook(card, 0), null, { stamps: 0, compact: true })}</div>
         <div class="box">
           <h1>${UI.esc(t('c.join', { business: card.business }))}</h1>
           <p>${UI.esc(t('c.joinP', { n: card.stampsNeeded, reward: w.reward }))}</p>
           ${ref && UI.messagesOf(card).friend.on ? `<p class="invited" style="margin-top:14px">${t('c.invited')}</p>` : ''}
           <form id="join" novalidate>
+            ${picker}
             <label class="field"><span>${t('c.name')}</span>
               <input type="text" name="name" maxlength="60" autocomplete="name" required placeholder="${t('c.namePh')}">
             </label>
@@ -213,11 +226,18 @@ I18N.add({
           <p class="fine">${UI.esc(t('c.fine', { business: card.business }))} <a href="../legal/#${{ it: 'privacy', en: 'privacy-en', pl: 'privacy-pl' }[I18N.lang]}" target="_blank">${t('c.privacy')}</a></p>
         </div>
         <p class="by">${t('c.by')} <i></i><b>${UI.esc(CONFIG.brand)}</b></p>`;
+      document.getElementById('join').addEventListener('click', e => {
+        const b = e.target.closest('[data-look]');
+        if (!b) return;
+        pick = +b.dataset.look;
+        document.querySelectorAll('[data-look]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.look === pick)));
+        document.getElementById('join-pass').innerHTML = UI.renderPass(vs[pick], null, { stamps: 0, compact: true });
+      });
       document.getElementById('join').addEventListener('submit', async e => {
         e.preventDefault();
-        const btn = e.target.querySelector('button'); btn.disabled = true;
+        const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
         try {
-          const f = e.target, who = { name: f.name.value.trim().replace(/\s+/g, ' '), email: f.email.value.trim(), phone: f.phone.value.trim(), birthDate: f.birth.value, marketing: f.marketing.checked, ref };
+          const f = e.target, who = { name: f.name.value.trim().replace(/\s+/g, ' '), email: f.email.value.trim(), phone: f.phone.value.trim(), birthDate: f.birth.value, marketing: f.marketing.checked, ref, look: vs.length ? pick : 0 };
           // The same checks as the database, in the customer's language.
           const age = (Date.now() - new Date(who.birthDate)) / (365.25 * 864e5);
           const bad = !/\S+\s+\S+/.test(who.name) ? ['name', 'c.errName'] : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(who.email) ? ['email', 'c.errEmail']
@@ -264,10 +284,11 @@ I18N.add({
       return `<li><span>${what}</span><span>${new Date(h.t).toLocaleDateString(I18N.locale(), { day: 'numeric', month: 'short' })}</span></li>`;
     }).join('');
 
-    app.innerHTML = `${UI.renderPass(card, me, { pop })}
+    const mine = UI.withLook(card, me.look === 1 && UI.canChoose(card) ? 1 : 0);   // their colour version
+    app.innerHTML = `${UI.renderPass(mine, me, { pop })}
       ${ownText ? `<p class="left mine">${UI.esc(ownText)}${extraLink}</p>` : `<p class="left">${left > 0 ? t('c.left', { n: left, reward: UI.esc(w.reward) }) : t('c.claim')}</p>`}
       ${double}
-      <div class="wallet">${walletButtons(card, me)}
+      <div class="wallet">${walletButtons(mine, me)}
       </div>
       ${friend}
       ${CONFIG.walletApi && (CONFIG.walletPlatforms || ['apple', 'google']).includes(UI.getPlatform() === 'google' ? 'google' : 'apple') ? '' : `<p class="note">${t('c.walletNote')}</p>`}

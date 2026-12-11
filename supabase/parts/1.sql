@@ -1,4 +1,4 @@
--- Timbro database, part 1 of 12. Run the parts in order.
+-- Timbro database, part 1 of 13. Run the parts in order.
 create extension if not exists pgcrypto with schema extensions;
 
 create schema if not exists timbro;
@@ -83,6 +83,8 @@ alter table customers add column if not exists ref_paid    boolean not null defa
 
 alter table customers add column if not exists gift_at     timestamptz;                     -- last birthday gift
 
+alter table customers add column if not exists look smallint not null default 0 check (look in (0, 1));
+
 create table if not exists devices (                           -- cashiers' phones
   id           uuid primary key default gen_random_uuid(),
   business_id  uuid not null references businesses(id) on delete cascade,
@@ -91,5 +93,3 @@ create table if not exists devices (                           -- cashiers' phon
   created_at   timestamptz not null default now(),
   last_used    timestamptz
 );
-
-alter table devices add column if not exists location text not null default '';

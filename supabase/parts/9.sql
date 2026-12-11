@@ -1,5 +1,37 @@
--- Timbro database, part 9 of 12. Run the parts in order.
+-- Timbro database, part 9 of 13. Run the parts in order.
 set search_path = timbro, extensions;
+
+create or replace function _need_plan() returns trigger
+language plpgsql security definer set search_path = timbro
+as $$
+declare v_biz uuid;
+begin
+  if tg_table_name = 'customers' then
+    select business_id into v_biz from cards where id = new.card_id;
+  elsif tg_table_name = 'events' then
+    if new.type not in ('stamp', 'redeem', 'gift', 'bonus', 'friend') then return new; end if;
+    select c.business_id into v_biz from customers m join cards c on c.id = m.card_id where m.id = new.customer_id;
+  else
+    v_biz := new.business_id;
+  end if;
+  if v_biz is not null and not _biz_live(v_biz) then
+    raise exception 'PLAN_REQUIRED: the café must choose a plan before using the card';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists need_plan on customers;
+
+create trigger need_plan before insert on customers for each row execute function _need_plan();
+drop trigger if exists need_plan on events;
+
+create trigger need_plan before insert on events for each row execute function _need_plan();
+drop trigger if exists need_plan on devices;
+
+create trigger need_plan before insert on devices for each row execute function _need_plan();
+drop trigger if exists need_plan on link_codes;
+
+create trigger need_plan before insert on link_codes for each row execute function _need_plan();
 
 create table if not exists wallet_devices (
   device_id    text not null,
@@ -64,35 +96,3 @@ create table if not exists job_keys (
 );
 
 insert into job_keys (name) values ('reminders') on conflict (name) do nothing;
-
-create or replace function reminders_due(p_key text) returns jsonb
-language plpgsql security definer set search_path = timbro
-as $$
-declare v_ids text[];
-begin
-  if not exists (select 1 from job_keys where name = 'reminders' and key = coalesce(p_key, '')) then
-    raise exception 'Wrong key' using errcode = '28000';
-  end if;
-  select array_agg(id) into v_ids from (
-    select m.id from customers m join cards c on c.id = m.card_id
-    where coalesce((c.messages->'remind'->>'on')::boolean, true)
-      and m.stamps < c.stamps_needed
-      and coalesce(m.last_visit, m.joined_at) < now() - make_interval(days => coalesce((c.messages->'remind'->>'days')::int, 21))
-      and (m.reminded_at is null or m.reminded_at < coalesce(m.last_visit, m.joined_at))
-    order by m.id limit 300
-  ) due;
-  update customers set reminded_at = now() where id = any(v_ids);
-  return coalesce((select jsonb_agg(jsonb_build_object('card', _card_json(c), 'customer', _customer_json(m, 0),
-      'pushTokens', coalesce((select jsonb_agg(w.push_token) from wallet_devices w where w.customer_id = m.id), '[]'::jsonb)))
-    from customers m join cards c on c.id = m.card_id where m.id = any(v_ids)), '[]'::jsonb);
-end $$;
-
-do $$ begin create extension if not exists pg_net; exception when others then raise notice 'pg_net not available: no alerts'; end $$;
-
-create table if not exists settings (name text primary key, value text not null default '');
-
-alter table settings enable row level security;
-
-insert into job_keys (name) values ('alerts') on conflict (name) do nothing;
-
-drop function if exists _alert(text, uuid);

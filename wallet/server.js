@@ -10,9 +10,9 @@
 import http from 'node:http';
 import { buildBizcard, vcard, bizcardGoogleUrl, PEOPLE } from './bizcard.js';
 import { settings, appleReady, googleReady, googleProblem } from './settings.js';
-import { readPassRequest } from './input.js';
+import { readPassRequest, withLook } from './input.js';
 import { buildApplePass } from './apple.js';
-import { buildGoogleSaveUrl, updateGoogleObject } from './google.js';
+import { buildGoogleSaveUrl, updateGoogleObject, updateGoogleClass } from './google.js';
 import { pushPassUpdate } from './apns.js';
 import { strip, icon } from './images.js';
 
@@ -51,6 +51,7 @@ async function rpc(name, args, as) {
 const files = new Map();
 async function resolveArt(card) {
   const site = settings.allowedOrigins[0];
+  if (card.alt && typeof card.alt === 'object') card.alt = await resolveArt({ ...card.alt });   // the second colour version
   for (const k of ['logo', 'stampImage', 'stripImage']) {
     const v = card[k];
     if (!site || typeof v !== 'string' || !/^\/assets\/[\w\/.-]+\.(png|svg|jpe?g|webp)$/.test(v)) continue;
@@ -94,7 +95,8 @@ async function trusted(raw) {
   const live = r.ok ? await r.json() : null;
   if (!live) throw new Error('Card not found');
   const sent = raw.card || {};
-  if (sent.logoAuto || sent.markImage) art.set(live.card.id, { logoAuto: sent.logoAuto, markImage: sent.markImage });
+  // Kept per colour version: the drawn name follows the version's colours.
+  if (sent.logoAuto || sent.markImage) art.set(live.card.id + (live.customer.look ? '_b' : ''), { logoAuto: sent.logoAuto, markImage: sent.markImage });
   return { lang: raw.lang, customer: { ...live.customer, secret: raw.customer.secret }, card: { ...live.card, logoAuto: sent.logoAuto, markImage: sent.markImage } };
 }
 
@@ -134,7 +136,7 @@ async function passkit(req, res, url) {
     const serial = parts[2];
     const live = await rpc('get_my_card', { p_code: code(serial), p_secret: auth });
     if (!live) return send(res, 401, '');
-    const kept = art.get(live.card.id) || {};
+    const kept = art.get(live.card.id + (live.customer.look ? '_b' : '')) || art.get(live.card.id) || {};
     const lang = ['it', 'en', 'pl'].includes(live.card.lang) ? live.card.lang : 'it';
     const data = readPassRequest({ lang, card: await resolveArt({ ...live.card, ...kept }), customer: { ...live.customer, secret: auth } });
     const pkpass = await buildApplePass(data);
@@ -160,7 +162,7 @@ export const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname.startsWith('/img/')) {
       const q = Object.fromEntries(url.searchParams);
       const stored = q.card && /^[a-z0-9-]{1,40}$/.test(q.card) && settings.supabase.url ? await cardById(q.card) : null;
-      const card = stored || { color: q.color, ink: q.ink, stampsNeeded: q.need, stamp: q.stamp, style: q.style, type: q.type, strip: q.strip };
+      const card = stored ? withLook(stored, q.look === '1' ? 1 : 0) : { color: q.color, ink: q.ink, stampsNeeded: q.need, stamp: q.stamp, style: q.style, type: q.type, strip: q.strip };
       const png = url.pathname === '/img/strip'
         ? await strip(card, Math.max(0, parseInt(q.have, 10) || 0), { w: 1032, h: 336 })
         : await icon(card, 660);
@@ -281,6 +283,8 @@ export const server = http.createServer(async (req, res) => {
       const live = Boolean(data.customer.secret);
       // Saved before? Google keeps the old object, so bring it up to date too.
       if (live) await updateGoogleObject(data).catch(() => {});
+      // The card's colour may have changed since the class was made: bring the class up to date too.
+      await updateGoogleClass(data, live).catch(() => {});
       return send(res, 303, '', { location: buildGoogleSaveUrl(data, req.headers.origin, live) });
     }
 

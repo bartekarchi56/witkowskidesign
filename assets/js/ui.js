@@ -89,6 +89,20 @@
    * opts.pop: index of a stamp to animate in
    * opts.compact: no QR code (used on the stamper, where staff already scanned it)
    */
+  // Two colour versions (design.alt, e.g. wine red or travertine). versions(card): [] or the two
+  // looks with their names; withLook(card, 1): the card in its second version.
+  // canChoose(card): customers pick their colour (Pro and above; on Start the owner picks one).
+  const versions = card => card && card.alt && typeof card.alt === 'object' ? [withLook(card, 0), withLook(card, 1)] : [];
+  function withLook(card, look) {
+    if (!card || !card.alt || typeof card.alt !== 'object') return card;
+    const { alt, ...rest } = card;
+    if (look !== 1) return { ...rest, look: 0 };
+    const out = { ...rest, look: 1 };
+    for (const k of Object.keys(alt)) { if (alt[k] === null) delete out[k]; else out[k] = alt[k]; }
+    return out;
+  }
+  const canChoose = card => versions(card).length === 2 && card.plan && card.plan !== 'start';
+
   function renderPass(card, customer, opts = {}) {
     const kind = opts.platform || platform;
     const need = Math.max(1, Math.min(20, +card.stampsNeeded || 10));
@@ -342,5 +356,5 @@
   // The link a customer shares to invite a friend (Bring a friend).
   const inviteUrl = (card, customer) => publicJoinUrl(card.id) + '&ref=' + encodeURIComponent(customer.id);
 
-  window.UI = { messagesOf, newsOf, fillMessage, paperOf, doubleNow, doubleWhen, extraOf, inviteUrl, cardLang, msgLang, stampsWord, walletAssets, lookOf, stampArt, stampEmpty, platformSwitch, getPlatform: () => platform, inkStamp, esc, icon, ICONS: Object.keys(PATHS), textOn, qrSvg, qrCanvas, renderPass, toast, copy, joinUrl, publicUrl, publicJoinUrl, timeAgo };
+  window.UI = { versions, withLook, canChoose, messagesOf, newsOf, fillMessage, paperOf, doubleNow, doubleWhen, extraOf, inviteUrl, cardLang, msgLang, stampsWord, walletAssets, lookOf, stampArt, stampEmpty, platformSwitch, getPlatform: () => platform, inkStamp, esc, icon, ICONS: Object.keys(PATHS), textOn, qrSvg, qrCanvas, renderPass, toast, copy, joinUrl, publicUrl, publicJoinUrl, timeAgo };
 })();

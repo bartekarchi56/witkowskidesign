@@ -1,13 +1,20 @@
--- Timbro database, part 3 of 12. Run the parts in order.
+-- Timbro database, part 3 of 13. Run the parts in order.
 set search_path = timbro, extensions;
 
 create or replace function _clean_design(d jsonb) returns jsonb
-language sql immutable
+language plpgsql immutable
 as $$
-  select coalesce(jsonb_object_agg(key, value), '{}'::jsonb)
+begin
+  return (select coalesce(jsonb_object_agg(key, case when key = 'alt' then _clean_design(value - 'alt') else value end), '{}'::jsonb)
   from jsonb_each(coalesce(d, '{}'::jsonb))
-  where key in ('style','color','ink','stamp','shape','mark','markText','empty','font','strip','tagline','icon','logo','iconLogo','stampImage','emptyImage','stripImage','hideFields','hideCount','hideReward')
-    and octet_length(value::text) < 1200000
+  where key in ('style','color','ink','stamp','shape','mark','markText','empty','font','strip','tagline','icon','logo','iconLogo','stampImage','emptyImage','stripImage','hideFields','hideCount','hideReward','alt','label')
+    and octet_length(value::text) < 1200000 and (key <> 'alt' or jsonb_typeof(value) = 'object'));
+end $$;
+
+create or replace function _look(m customers) returns int
+language sql stable set search_path = timbro
+as $$
+  select case when m.look = 1 and exists (select 1 from cards c where c.id = m.card_id and c.design ? 'alt' and c.plan <> 'start') then 1 else 0 end
 $$;
 
 create or replace function _card_json(c cards, with_review boolean default false) returns jsonb
@@ -44,7 +51,7 @@ create or replace function _customer_json(m customers, history_limit int default
 language sql stable
 as $$
   select jsonb_build_object(
-    'id', m.id, 'cardId', m.card_id, 'name', m.name, 'stamps', m.stamps, 'redeemed', m.redeemed,
+    'id', m.id, 'cardId', m.card_id, 'name', m.name, 'stamps', m.stamps, 'redeemed', m.redeemed, 'look', _look(m),
     'joinedAt', (extract(epoch from m.joined_at) * 1000)::bigint,
     'lastVisit', (extract(epoch from m.last_visit) * 1000)::bigint,
     'remindedAt', (extract(epoch from m.reminded_at) * 1000)::bigint,
@@ -85,3 +92,4 @@ as $$ select _card_json(c) from cards c where c.id = lower(p_card_id) $$;
 
 drop function if exists join_card(text, text);
 drop function if exists join_card(text, text, text, text, date, boolean);
+drop function if exists join_card(text, text, text, text, date, boolean, text);

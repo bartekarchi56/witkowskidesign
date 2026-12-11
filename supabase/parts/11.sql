@@ -1,5 +1,38 @@
--- Timbro database, part 11 of 12. Run the parts in order.
+-- Timbro database, part 11 of 13. Run the parts in order.
 set search_path = timbro, extensions;
+
+create or replace function _alert_billing() returns trigger
+language plpgsql security definer set search_path = timbro
+as $$
+declare v_kind text;
+begin
+  if new.billing_status is distinct from old.billing_status then
+    v_kind := case new.billing_status when 'trialing' then 'trial' when 'active' then 'paying' when 'past_due' then 'failed'
+      when 'unpaid' then 'failed' when 'canceled' then 'ended' end;
+  elsif new.billing_canceling and not old.billing_canceling then v_kind := 'canceling';
+  end if;
+  if v_kind is not null then perform _alert(v_kind, new.id); end if;
+  return new;
+end $$;
+drop trigger if exists alert_billing on businesses;
+
+create trigger alert_billing after update of billing_status, billing_canceling on businesses for each row execute function _alert_billing();
+
+create or replace function alert_key_ok(p_key text) returns boolean
+language sql stable security definer set search_path = timbro
+as $$ select exists (select 1 from job_keys where name = 'alerts' and key = coalesce(p_key, '')) $$;
+
+create table if not exists online_orders (
+  card_id   text not null references cards(id) on delete cascade,
+  platform  text not null check (platform in ('wolt', 'ubereats', 'glovo', 'deliveroo')),
+  order_id  text not null check (length(order_id) between 1 and 80),
+  at        timestamptz not null,
+  total     numeric(10,2) not null check (total >= 0 and total < 100000),
+  currency  text not null default 'EUR' check (currency ~ '^[A-Z]{3}$'),
+  primary key (card_id, platform, order_id)
+);
+
+alter table online_orders enable row level security;
 
 create or replace function _my_card(p_card_id text) returns text
 language plpgsql stable security definer set search_path = timbro
@@ -50,47 +83,3 @@ begin
   get diagnostics n = row_count;
   return n;
 end $$;
-
-create table if not exists leads (
-  place_id    text primary key,
-  name        text not null default '',
-  kind        text not null default '',
-  address     text not null default '',
-  city        text not null default '',
-  rating      numeric(2,1),
-  reviews     int,
-  website     text not null default '',
-  email       text not null default '',
-  phone       text not null default '',
-  maps_url    text not null default '',
-  summary     text not null default '',
-  photos      jsonb not null default '[]'::jsonb,
-  loyalty     text not null default '',
-  status      text not null default 'new' check (status in ('new', 'sent', 'skipped', 'manual', 'replied')),
-  created_at  timestamptz not null default now(),
-  sent_at     timestamptz
-);
-
-alter table leads add column if not exists instagram text not null default '';   -- handle from their website
-
-alter table leads enable row level security;
-
-create or replace function leads_add(p_leads jsonb) returns int
-language plpgsql security definer set search_path = timbro
-as $$
-declare n int;
-begin
-  insert into leads (place_id, name, kind, address, city, rating, reviews, website, email, phone, maps_url, summary, photos, loyalty, instagram)
-  select l->>'place_id', coalesce(l->>'name', ''), coalesce(l->>'kind', ''), coalesce(l->>'address', ''), coalesce(l->>'city', ''),
-         nullif(l->>'rating', '')::numeric, nullif(l->>'reviews', '')::int, coalesce(l->>'website', ''), coalesce(l->>'email', ''),
-         coalesce(l->>'phone', ''), coalesce(l->>'maps_url', ''), coalesce(l->>'summary', ''), coalesce(l->'photos', '[]'::jsonb), coalesce(l->>'loyalty', ''),
-         left(coalesce(l->>'instagram', ''), 30)
-  from jsonb_array_elements(p_leads) l where coalesce(l->>'place_id', '') <> ''
-  on conflict (place_id) do nothing;
-  get diagnostics n = row_count;
-  return n;
-end $$;
-
-create or replace function leads_list(p_status text) returns jsonb
-language sql stable security definer set search_path = timbro
-as $$ select coalesce(jsonb_agg(to_jsonb(l) order by l.created_at), '[]'::jsonb) from leads l where l.status = p_status $$;

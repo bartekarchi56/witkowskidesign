@@ -65,7 +65,7 @@
     // ---- customers ----
     getCard: id => rpc('get_card', { p_card_id: id }),
     // who = { name, email, phone, birthDate: 'YYYY-MM-DD', marketing, ref (the code of the friend who invited them) }
-    joinCard: (id, who) => rpc('join_card', { p_card_id: id, p_name: who.name, p_email: who.email, p_phone: who.phone, p_birth: who.birthDate, p_marketing: !!who.marketing, p_ref: who.ref || null }),
+    joinCard: (id, who) => rpc('join_card', { p_card_id: id, p_name: who.name, p_email: who.email, p_phone: who.phone, p_birth: who.birthDate, p_marketing: !!who.marketing, p_ref: who.ref || null, ...(who.look === 1 ? { p_look: 1 } : {}) }),
     getMyCard: (code, secret) => rpc('get_my_card', { p_code: code, p_secret: secret }),
 
     // ---- the cashier's phone ----
@@ -113,6 +113,8 @@
     checkout: (plan, interval, locations = 1) => edge('stripe-checkout', { plan, interval, locations }),
     billingPortal: () => edge('stripe-portal'),
     saveCard: card => rpc('owner_save_card', { p_card: card }),
+    // A card with two colour versions: make the other one the main design (update 37a).
+    chooseLook: cardId => rpc('owner_choose_look', { p_card_id: cardId }),
     saveMessages: (cardId, messages) => rpc('owner_save_messages', { p_card_id: cardId, p_messages: messages }),
     // A message to all customers: saved in the database, then the wallet server wakes their
     // Wallet cards (as the owner, so only the card's own café can). Returns the card.
