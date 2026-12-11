@@ -63,7 +63,7 @@ alter table cards add column if not exists messages jsonb not null default '{}':
 alter table cards add column if not exists news text not null default '';
 alter table cards add column if not exists news_at timestamptz;
 -- The card's own language (title, reward, messages); titleEn/rewardEn are for English visitors.
-alter table cards add column if not exists lang text not null default 'it' check (lang in ('it', 'en', 'pl'));
+alter table cards add column if not exists lang text not null default 'it' check (lang in ('it', 'en', 'pl', 'es'));
 -- Plans: start, plus, pro (Stripe) and chain (set by Witkowski Design, invoiced).
 alter table cards drop constraint if exists cards_plan_check;
 alter table cards add constraint cards_plan_check check (plan in ('start','plus','pro','chain'));
@@ -237,7 +237,8 @@ as $$
     and coalesce(c.messages->'double'->'week', '[]'::jsonb) @> to_jsonb(extract(isodow from l)::int)
     and extract(hour from l) >= coalesce((c.messages->'double'->>'from')::int, 15)
     and extract(hour from l) < coalesce((c.messages->'double'->>'to')::int, 17)
-  from (select now() at time zone case c.lang when 'pl' then 'Europe/Warsaw' else 'Europe/Rome' end as l) t
+  -- Spanish: the only Spanish café so far (Roma Nuda) is in Tenerife (UI.cafeZone on the website).
+  from (select now() at time zone case c.lang when 'pl' then 'Europe/Warsaw' when 'es' then 'Atlantic/Canary' else 'Europe/Rome' end as l) t
 $$;
 
 -- In the week from their birthday (0-6 days after) and no birthday gift since then.
@@ -482,7 +483,7 @@ begin
     reward = left(coalesce(p_card->>'reward', reward), 60),
     title_en = left(coalesce(p_card->>'titleEn', title_en), 40),
     reward_en = left(coalesce(p_card->>'rewardEn', reward_en), 60),
-    lang = case when p_card->>'lang' in ('it', 'en', 'pl') then p_card->>'lang' else lang end,
+    lang = case when p_card->>'lang' in ('it', 'en', 'pl', 'es') then p_card->>'lang' else lang end,
     stamps_needed = greatest(3, least(20, coalesce((p_card->>'stampsNeeded')::int, stamps_needed))),
     updated_at = now()
   where id = v_id returning * into c;
@@ -637,6 +638,7 @@ as $$
     'it', left(m->k->>'it', 140),
     'en', left(m->k->>'en', 140),
     'pl', left(m->k->>'pl', 140),
+    'es', left(m->k->>'es', 140),
     'left', case when k = 'close' then greatest(1, least(3, coalesce(nullif(regexp_replace(m->k->>'left', '[^0-9]', '', 'g'), '')::int, 1))) end,
     'days', case when k = 'remind' then greatest(7, least(90, coalesce(nullif(regexp_replace(m->k->>'days', '[^0-9]', '', 'g'), '')::int, 21))) end,
     'lat', case when k = 'near' and m->k->>'lat' ~ '^-?[0-9]{1,2}(\.[0-9]{1,7})?$' and abs((m->k->>'lat')::numeric) <= 90 then (m->k->>'lat')::numeric end,

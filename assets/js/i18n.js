@@ -1,5 +1,6 @@
 /*
- * Tiny translation helper (Italian / English / Polish).
+ * Tiny translation helper (Italian / English / Polish; Spanish only on the pages that list it
+ * in data-langs: the customer's card page, for Spanish cards).
  *
  *   <h1 data-i18n="hero.title"></h1>            → textContent
  *   <p data-i18n-html="hero.lede"></p>           → innerHTML (our own strings only)
@@ -14,11 +15,12 @@
  */
 (function () {
   const KEY = 'timbro:lang';
-  const LANGS = ['it', 'en', 'pl'];
-  const LOCALES = { it: 'it-IT', en: 'en-GB', pl: 'pl-PL' };
-  const dict = { it: {}, en: {}, pl: {} };
+  const LANGS = ['it', 'en', 'pl', 'es'];
+  const DEFAULT_LANGS = ['it', 'en', 'pl'];
+  const LOCALES = { it: 'it-IT', en: 'en-GB', pl: 'pl-PL', es: 'es-ES' };
+  const dict = { it: {}, en: {}, pl: {}, es: {} };
   // Languages this page offers (the first .lang switcher's data-langs, else all).
-  const pageLangs = () => { const el = document.querySelector('.lang[data-langs]'); return el ? el.dataset.langs.split(',').filter(l => LANGS.includes(l)) : LANGS; };
+  const pageLangs = () => { const el = document.querySelector('.lang[data-langs]'); return el ? el.dataset.langs.split(',').filter(l => LANGS.includes(l)) : DEFAULT_LANGS; };
 
   function initial() {
     const q = new URLSearchParams(location.search).get('lang');
@@ -106,6 +108,15 @@
       'pass.aria': '{title}: {have} z {need} pieczątek',
       'ago.never': 'Nigdy', 'ago.now': 'Przed chwilą', 'ago.min': '{n} min temu', 'ago.h': '{n} godz. temu', 'ago.d': '{n} dni temu',
       'copied': 'Skopiowano'
+    },
+    es: {
+      'pass.collect': 'Junta {n} sellos: {reward}',
+      'pass.ready': 'Premio listo: enséñalo en caja',
+      'pass.show': 'Enséñala en caja',
+      'pass.stamps': 'Sellos', 'pass.reward': 'Premio', 'pass.member': 'Cliente', 'pass.card': 'Tarjeta', 'pass.tap': 'Toca ··· para ver los detalles',
+      'pass.aria': '{title}: {have} de {need} sellos',
+      'ago.never': 'Nunca', 'ago.now': 'Ahora', 'ago.min': 'hace {n} min', 'ago.h': 'hace {n} h', 'ago.d': 'hace {n} d',
+      'copied': 'Copiado'
     }
   });
 
