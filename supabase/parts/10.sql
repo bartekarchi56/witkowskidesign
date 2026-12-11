@@ -1,5 +1,37 @@
--- Timbro database, part 10 of 12. Run the parts in order.
+-- Timbro database, part 10 of 13. Run the parts in order.
 set search_path = timbro, extensions;
+
+create or replace function reminders_due(p_key text) returns jsonb
+language plpgsql security definer set search_path = timbro
+as $$
+declare v_ids text[];
+begin
+  if not exists (select 1 from job_keys where name = 'reminders' and key = coalesce(p_key, '')) then
+    raise exception 'Wrong key' using errcode = '28000';
+  end if;
+  select array_agg(id) into v_ids from (
+    select m.id from customers m join cards c on c.id = m.card_id
+    where coalesce((c.messages->'remind'->>'on')::boolean, true)
+      and m.stamps < c.stamps_needed
+      and coalesce(m.last_visit, m.joined_at) < now() - make_interval(days => coalesce((c.messages->'remind'->>'days')::int, 21))
+      and (m.reminded_at is null or m.reminded_at < coalesce(m.last_visit, m.joined_at))
+    order by m.id limit 300
+  ) due;
+  update customers set reminded_at = now() where id = any(v_ids);
+  return coalesce((select jsonb_agg(jsonb_build_object('card', _card_json(c), 'customer', _customer_json(m, 0),
+      'pushTokens', coalesce((select jsonb_agg(w.push_token) from wallet_devices w where w.customer_id = m.id), '[]'::jsonb)))
+    from customers m join cards c on c.id = m.card_id where m.id = any(v_ids)), '[]'::jsonb);
+end $$;
+
+do $$ begin create extension if not exists pg_net; exception when others then raise notice 'pg_net not available: no alerts'; end $$;
+
+create table if not exists settings (name text primary key, value text not null default '');
+
+alter table settings enable row level security;
+
+insert into job_keys (name) values ('alerts') on conflict (name) do nothing;
+
+drop function if exists _alert(text, uuid);
 
 create or replace function _alert(p_kind text, p_business uuid, p_extra jsonb default '{}'::jsonb) returns void
 language plpgsql security definer set search_path = timbro, extensions
@@ -55,36 +87,3 @@ end $$;
 drop trigger if exists alert_design on cards;
 
 create trigger alert_design after update of review on cards for each row execute function _alert_design();
-
-create or replace function _alert_billing() returns trigger
-language plpgsql security definer set search_path = timbro
-as $$
-declare v_kind text;
-begin
-  if new.billing_status is distinct from old.billing_status then
-    v_kind := case new.billing_status when 'trialing' then 'trial' when 'active' then 'paying' when 'past_due' then 'failed'
-      when 'unpaid' then 'failed' when 'canceled' then 'ended' end;
-  elsif new.billing_canceling and not old.billing_canceling then v_kind := 'canceling';
-  end if;
-  if v_kind is not null then perform _alert(v_kind, new.id); end if;
-  return new;
-end $$;
-drop trigger if exists alert_billing on businesses;
-
-create trigger alert_billing after update of billing_status, billing_canceling on businesses for each row execute function _alert_billing();
-
-create or replace function alert_key_ok(p_key text) returns boolean
-language sql stable security definer set search_path = timbro
-as $$ select exists (select 1 from job_keys where name = 'alerts' and key = coalesce(p_key, '')) $$;
-
-create table if not exists online_orders (
-  card_id   text not null references cards(id) on delete cascade,
-  platform  text not null check (platform in ('wolt', 'ubereats', 'glovo', 'deliveroo')),
-  order_id  text not null check (length(order_id) between 1 and 80),
-  at        timestamptz not null,
-  total     numeric(10,2) not null check (total >= 0 and total < 100000),
-  currency  text not null default 'EUR' check (currency ~ '^[A-Z]{3}$'),
-  primary key (card_id, platform, order_id)
-);
-
-alter table online_orders enable row level security;

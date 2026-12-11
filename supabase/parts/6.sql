@@ -1,5 +1,24 @@
--- Timbro database, part 6 of 12. Run the parts in order.
+-- Timbro database, part 6 of 13. Run the parts in order.
 set search_path = timbro, extensions;
+
+create or replace function owner_choose_look(p_card_id text) returns jsonb
+language plpgsql security definer set search_path = timbro
+as $$
+declare c cards;
+begin
+  select * into c from cards where id = lower(p_card_id) and business_id = _my_business();
+  if not found then raise exception 'Card not found.' using errcode = 'P0002'; end if;
+  if not c.design ? 'alt' then raise exception 'This card has one colour.' using errcode = '22023'; end if;
+  -- The new main design: the old one with the second version's keys on top. The new second
+  -- version: the old main values of those same keys (null where the main had none).
+  update cards set design = jsonb_strip_nulls((design - 'alt') || (design->'alt')) || jsonb_build_object('alt',
+      (select jsonb_object_agg(key, coalesce(design->key, 'null'::jsonb)) from jsonb_object_keys(design->'alt') key)),
+    updated_at = now()
+  where id = c.id returning * into c;
+  -- Customers' choices follow the colour, not the slot.
+  update customers set look = 1 - look where card_id = c.id and c.plan <> 'start';
+  return _card_json(c, true);
+end $$;
 
 create or replace function owner_send_design(p_card_id text, p_kind text, p_design jsonb, p_note text, p_images jsonb, p_links jsonb) returns jsonb
 language plpgsql security definer set search_path = timbro
@@ -68,28 +87,4 @@ begin
   delete from cards where id = any(p_ids) and not (id = any(v_kept));
   get diagnostics v_done = row_count;
   return jsonb_build_object('deleted', v_done, 'kept', to_jsonb(v_kept));
-end $$;
-
-create or replace function admin_publish(p_card_id text, p_design jsonb) returns jsonb
-language plpgsql security definer set search_path = timbro
-as $$
-declare c cards;
-begin
-  if not _is_admin() then raise exception 'Only Witkowski Design can publish designs.' using errcode = '42501'; end if;
-  update cards set design = design || _clean_design(p_design),
-    review = jsonb_build_object('status', 'approved', 'at', (extract(epoch from now()) * 1000)::bigint, 'reply', ''),
-    updated_at = now()
-  where id = lower(p_card_id) returning * into c;
-  return _card_json(c, true);
-end $$;
-
-create or replace function admin_ask_changes(p_card_id text, p_reply text) returns jsonb
-language plpgsql security definer set search_path = timbro
-as $$
-declare c cards;
-begin
-  if not _is_admin() then raise exception 'Only Witkowski Design can reply.' using errcode = '42501'; end if;
-  update cards set review = coalesce(review, '{}'::jsonb) || jsonb_build_object('status', 'changes', 'reply', left(coalesce(p_reply, ''), 2000), 'at', (extract(epoch from now()) * 1000)::bigint)
-  where id = lower(p_card_id) returning * into c;
-  return _card_json(c, true);
 end $$;

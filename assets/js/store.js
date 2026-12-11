@@ -253,7 +253,7 @@
       const inviter = who.ref && db.customers[String(who.ref).trim().toUpperCase()];
       db.customers[id] = {
         referredBy: inviter && inviter.cardId === cardId ? inviter.id : null, refPaid: false,
-        id, cardId, name: (who.name || '').trim() || 'Guest',
+        id, cardId, name: (who.name || '').trim() || 'Guest', look: who.look === 1 ? 1 : 0,
         email: who.email || '', phone: who.phone || '', birthDate: who.birthDate || null, marketing: !!who.marketing,
         stamps: 0, redeemed: 0, joinedAt: Date.now(), lastVisit: null,
         history: [{ t: Date.now(), type: 'joined' }]
@@ -350,6 +350,7 @@
       const db = load(); const card = db.cards[cardId];
       const d = design || (card.review && card.review.design) || {};
       DESIGN_KEYS.forEach(k => { if (d[k] !== undefined) card[k] = d[k]; });
+      ['alt', 'label'].forEach(k => { if (d[k] !== undefined) card[k] = d[k]; });   // a second colour version
       card.review = { status: 'approved', at: Date.now(), reply: '' };
       card.updatedAt = Date.now();
       save(db);

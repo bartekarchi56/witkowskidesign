@@ -92,3 +92,13 @@ assert.equal(p4.storeCard.backFields[0].value, 'Ci manchi!');
 const g2 = jwt.decode(buildGoogleSaveUrl(near, 'https://timbro.example').split('/').pop());
 assert.equal(g2.payload.loyaltyObjects[0].messages[0].body, 'Dai Marta, ancora 2 timbri!');
 console.log('messages ok: almost-there text, location, reminder notice, Google message');
+
+// A second colour version (design.alt): look 1 takes its colours and gets its own Google class.
+const two = { ...req.card, color: '#6B1E2B', ink: '#F1E6D2', alt: { color: '#F1E6D2', ink: '#6B1E2B' } };
+const red = readPassRequest({ card: two, customer: { id: 'K7M2QX', name: 'Giulia', stamps: 3, look: 0 } });
+const stone = readPassRequest({ card: two, customer: { id: 'K7M2QX', name: 'Giulia', stamps: 3, look: 1 } });
+assert.equal(red.card.color, '#6B1E2B'); assert.equal(stone.card.color, '#F1E6D2'); assert.equal(stone.card.look, 1);
+assert.equal(passJson(await buildApplePass(stone)).backgroundColor, 'rgb(241, 230, 210)');
+const gc = l => jwt.decode(buildGoogleSaveUrl(l, 'https://timbro.example').split('/').pop()).payload.loyaltyClasses[0];
+assert.equal(gc(stone).hexBackgroundColor, '#F1E6D2'); assert.ok(gc(stone).id.endsWith('_b')); assert.ok(!gc(red).id.endsWith('_b'));
+console.log('looks ok: second colour on Apple and Google, own Google class');

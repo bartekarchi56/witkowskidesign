@@ -164,7 +164,10 @@ I18N.add({
   const $ = id => document.getElementById(id);
   let card = null, design = null, picking = false;
   const picked = new Set();
-  const editor = DesignEditor.mount($('editor'), { mode: 'designer', onChange: d => { design = d; previews(); } });
+  // A second colour version (alt, with its label) comes from an imported design file; the editor
+  // works on the main version, so keep these two beside it.
+  const extra = () => Object.fromEntries(['alt', 'label'].filter(k => design && design[k] !== undefined).map(k => [k, design[k]]));
+  const editor = DesignEditor.mount($('editor'), { mode: 'designer', onChange: d => { design = { ...d, ...extra() }; previews(); } });
 
   function lists() {
     const pending = Store.listPending();
@@ -188,6 +191,7 @@ I18N.add({
     card = Store.getCard(id);
     const r = card.review;
     design = r && r.status === 'pending' ? { ...Store.designOf(card), ...r.design } : Store.designOf(card);
+    if (card.alt) design = { ...design, alt: card.alt, ...(card.label !== undefined ? { label: card.label } : {}) };
     editor.set(design);
     $('w-title').textContent = card.business;
     // The owner's contact details (connected mode only).
@@ -212,7 +216,8 @@ I18N.add({
 
   function previews() {
     $('live').innerHTML = UI.renderPass(card, null, { stamps: 4 });
-    $('next').innerHTML = UI.renderPass({ ...card, ...design }, null, { stamps: 4 });
+    $('next').innerHTML = UI.renderPass({ ...card, ...design }, null, { stamps: 4 })
+      + (design.alt ? UI.renderPass(UI.withLook({ ...card, ...design }, 1), null, { stamps: 4 }) : '');
   }
 
   // Until payments exist, Witkowski Design sets each café's plan here.

@@ -18,6 +18,11 @@ main{max-width:1120px;margin:0 auto;padding:24px 24px 72px}
 [role=tabpanel][hidden]{display:none}
 h2.sec{font-size:26px;font-stretch:112%;font-weight:800;margin-bottom:8px}
 .sec-sub{color:var(--ink-2);margin-bottom:22px;max-width:40em}
+.looks{display:flex;gap:10px;margin:6px 0 6px;flex-wrap:wrap}
+.looks button{flex:1 1 140px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line,#ddd);background:#fff;font:600 15px/1.2 inherit;color:inherit;cursor:pointer}
+.looks button[aria-pressed=true]{border-color:var(--pop);box-shadow:0 0 0 2px var(--pop) inset}
+.looks i{width:26px;height:26px;border-radius:50%;flex:0 0 26px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+#looks-box{margin-bottom:22px}
 
 /* design */
 .design{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
@@ -414,6 +419,7 @@ td code{font:500 13px var(--mono);background:var(--wash);padding:3px 7px;border-
         <div class="dhead"><h2 class="sec" data-i18n="d.dTitle"></h2>
           <label class="plan-pick"><span data-i18n="d.plan"></span><select id="sub-plan"></select></label></div>
         <p class="sec-sub" id="d-sub"></p>
+        <div class="field" id="looks-box" hidden><span id="looks-t"></span><div class="looks" id="looks" role="group"></div><small id="looks-h"></small></div>
         <div class="platform design-mode" id="design-mode" role="group" hidden><button type="button" data-m="us" aria-pressed="true" data-i18n="d.mUs"></button><button type="button" data-m="self" aria-pressed="false" data-i18n="d.mSelf"></button></div>
         <div class="review" id="review" hidden></div>
         <div id="editor"></div>
@@ -653,6 +659,7 @@ I18N.add({
     'd.mark': 'Dentro il timbro', 'mkIcon': 'Icona', 'mkText': 'Lettera o simbolo', 'mkNone': 'Niente', 'd.markText': 'Lettera o simbolo', 'd.markTextPh': 'C',
     'd.empty': 'Caselle vuote', 'emSoft': 'Grigie', 'emOutline': 'Contorno', 'emDashed': 'Tratteggio', 'sameAsCard': 'Uguale alla carta',
     'd.logo': 'Logo (facoltativo)', 'd.logoPick': 'Carica il logo', 'd.logoRemove': 'Togli il logo', 'd.logoHint': 'PNG con sfondo trasparente, orizzontale. Prende il posto del nome in cima alla carta.',
+    'd.looksT': 'Il colore della carta', 'd.looksStart': 'Scegli il colore che vedranno tutti i clienti. Con il piano Pro sono i clienti a sceglierlo quando si iscrivono.', 'd.looksPro': 'I clienti scelgono il colore quando si iscrivono. Quello selezionato è il primo che vedono.', 'd.looksDone': 'Colore cambiato',
     'd.dTitle': 'Il design', 'd.dSub': 'La grafica la disegna Witkowski Design su misura. Puoi cambiare logo, colori, sfondo e timbro: ogni modifica la controlliamo noi prima che la vedano i clienti.',
     'd.dSubSelf': 'Puoi cambiare logo, colori, sfondo e timbro. Ogni modifica la controlla Witkowski Design prima che la vedano i clienti.',
     'd.dSubCustom': 'Con il tuo piano la carta la disegniamo noi su misura, oppure la crei tu nel configuratore.',
@@ -776,6 +783,7 @@ I18N.add({
     'd.mark': 'Inside the stamp', 'mkIcon': 'Icon', 'mkText': 'Letter or symbol', 'mkNone': 'Nothing', 'd.markText': 'Letter or symbol', 'd.markTextPh': 'C',
     'd.empty': 'Empty boxes', 'emSoft': 'Grey', 'emOutline': 'Outline', 'emDashed': 'Dashed', 'sameAsCard': 'Same as the card',
     'd.logo': 'Logo (optional)', 'd.logoPick': 'Upload logo', 'd.logoRemove': 'Remove logo', 'd.logoHint': 'A wide PNG with a transparent background. It replaces the name at the top of the card.',
+    'd.looksT': 'Card colour', 'd.looksStart': 'Pick the colour all your customers get. On the Pro plan customers choose it themselves when they join.', 'd.looksPro': 'Customers choose the colour when they join. The selected one is the first they see.', 'd.looksDone': 'Colour changed',
     'd.dTitle': 'The design', 'd.dSub': 'Witkowski Design designs the artwork for you. You can change the logo, colours, background and stamp: we check every change before your customers see it.',
     'd.dSubSelf': 'You can change the logo, colours, background and stamp. Witkowski Design checks every change before your customers see it.',
     'd.dSubCustom': 'On your plan we design the card for you, or you make it yourself in the configurator.',
@@ -899,6 +907,7 @@ I18N.add({
     'd.mark': 'W środku pieczątki', 'mkIcon': 'Ikona', 'mkText': 'Litera lub symbol', 'mkNone': 'Nic', 'd.markText': 'Litera lub symbol', 'd.markTextPh': 'K',
     'd.empty': 'Puste pola', 'emSoft': 'Szare', 'emOutline': 'Kontur', 'emDashed': 'Przerywany kontur', 'sameAsCard': 'Jak karta',
     'd.logo': 'Logo (opcjonalnie)', 'd.logoPick': 'Wgraj logo', 'd.logoRemove': 'Usuń logo', 'd.logoHint': 'Poziomy PNG z przezroczystym tłem. Zastępuje nazwę u góry karty.',
+    'd.looksT': 'Kolor karty', 'd.looksStart': 'Wybierz kolor, który dostaną wszyscy klienci. W planie Pro klienci wybierają go sami przy dołączaniu.', 'd.looksPro': 'Klienci wybierają kolor przy dołączaniu. Zaznaczony widzą jako pierwszy.', 'd.looksDone': 'Kolor zmieniony',
     'd.dTitle': 'Wygląd', 'd.dSub': 'Witkowski Design projektuje grafikę dla Ciebie. Możesz zmienić logo, kolory, tło i pieczątkę: sprawdzamy każdą zmianę, zanim zobaczą ją klienci.',
     'd.dSubSelf': 'Możesz zmienić logo, kolory, tło i pieczątkę. Witkowski Design sprawdza każdą zmianę, zanim zobaczą ją klienci.',
     'd.dSubCustom': 'W Twoim planie kartę projektujemy my albo tworzysz ją sam w konfiguratorze.',
@@ -1197,7 +1206,7 @@ I18N.add({
     draft = current.review && current.review.status === 'pending' ? { ...Store.designOf(current), ...current.review.design } : Store.designOf(current);
     designMode = modeOf(current);
     setupDesign();
-    editor.set(draft); renderReview(); setView('draft');
+    editor.set(draft); renderReview(); setView('draft'); renderLooks();
     dirty = false; $('status').textContent = '';
     renderPrint(); renderPromote(); renderCustomers(); setupExport();
     if (!$('tab-results').hidden) renderResults();
@@ -1205,6 +1214,32 @@ I18N.add({
     history.replaceState(null, '', `?card=${current.id}${location.hash}`);
   }
   $('card-select').addEventListener('change', e => loadCard(e.target.value));
+
+  // A card with two colour versions (design.alt, set up by Witkowski Design): on Start the owner
+  // picks the one everybody gets; on Pro customers pick, and this sets the one they see first.
+  function renderLooks() {
+    const vs = UI.versions(current);
+    $('looks-box').hidden = !vs.length;
+    if (!vs.length) return;
+    $('looks-t').textContent = I18N.t('d.looksT');
+    $('looks-h').textContent = I18N.t(UI.canChoose(current) ? 'd.looksPro' : 'd.looksStart');
+    $('looks').innerHTML = vs.map((v, i) => `<button type="button" data-look="${i}" aria-pressed="${i === 0}"><i style="background:${UI.esc(v.color || '#fff')}"></i>${UI.esc(v.label || (i ? 'B' : 'A'))}</button>`).join('');
+  }
+  $('looks').addEventListener('click', async e => {
+    const b = e.target.closest('[data-look="1"]');
+    if (!b || b.disabled) return;
+    b.disabled = true;
+    try {
+      if (Store.remote && !Remote.demo) { await Remote.chooseLook(current.id); Store.refresh(await Remote.ownerData()); }
+      else {
+        // Demo cards in the browser: the same swap as owner_choose_look.
+        const alt = {}; Object.keys(current.alt).forEach(k => { alt[k] = current[k] === undefined ? null : current[k]; });
+        Store.saveCard({ ...UI.withLook(current, 1), alt });
+      }
+      loadCard(current.id);
+      UI.toast(I18N.t('d.looksDone'));
+    } catch (err) { UI.toast(err.message); b.disabled = false; }
+  });
 
   // Start: one card design. Pro, Plus, chains, free cafés and admins: as many as they like
   // (the database checks the same in owner_save_card, update 35).

@@ -1,5 +1,29 @@
--- Timbro database, part 7 of 12. Run the parts in order.
+-- Timbro database, part 7 of 13. Run the parts in order.
 set search_path = timbro, extensions;
+
+create or replace function admin_publish(p_card_id text, p_design jsonb) returns jsonb
+language plpgsql security definer set search_path = timbro
+as $$
+declare c cards;
+begin
+  if not _is_admin() then raise exception 'Only Witkowski Design can publish designs.' using errcode = '42501'; end if;
+  update cards set design = design || _clean_design(p_design),
+    review = jsonb_build_object('status', 'approved', 'at', (extract(epoch from now()) * 1000)::bigint, 'reply', ''),
+    updated_at = now()
+  where id = lower(p_card_id) returning * into c;
+  return _card_json(c, true);
+end $$;
+
+create or replace function admin_ask_changes(p_card_id text, p_reply text) returns jsonb
+language plpgsql security definer set search_path = timbro
+as $$
+declare c cards;
+begin
+  if not _is_admin() then raise exception 'Only Witkowski Design can reply.' using errcode = '42501'; end if;
+  update cards set review = coalesce(review, '{}'::jsonb) || jsonb_build_object('status', 'changes', 'reply', left(coalesce(p_reply, ''), 2000), 'at', (extract(epoch from now()) * 1000)::bigint)
+  where id = lower(p_card_id) returning * into c;
+  return _card_json(c, true);
+end $$;
 
 create or replace function admin_set_plan(p_card_id text, p_plan text) returns jsonb
 language plpgsql security definer set search_path = timbro
@@ -71,21 +95,3 @@ begin
       'pushTokens', coalesce((select jsonb_agg(w.push_token) from wallet_devices w where w.customer_id = m.id), '[]'::jsonb)))
     from (select * from customers where card_id = c.id order by last_visit desc nulls last limit 5000) m), '[]'::jsonb));
 end $$;
-
-alter table businesses add column if not exists stripe_customer     text;
-
-alter table businesses add column if not exists stripe_subscription text;
-
-alter table businesses add column if not exists billing_status      text not null default '';  -- trialing, active, past_due, canceled...
-
-alter table businesses add column if not exists billing_plan        text not null default '';  -- start, plus, pro
-
-alter table businesses add column if not exists billing_interval    text not null default '';  -- month, year
-
-alter table businesses add column if not exists billing_period_end  timestamptz;
-
-alter table businesses add column if not exists trial_used          boolean not null default false;
-
-alter table businesses add column if not exists billing_canceling   boolean not null default false;  -- cancelled, ends at billing_period_end
-
-create unique index if not exists businesses_stripe_customer on businesses(stripe_customer);
