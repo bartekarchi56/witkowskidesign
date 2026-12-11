@@ -31,7 +31,8 @@
         if (!db.cards.parzymy || db.cards.parzymy.stripImage !== PARZYMY.stripImage) { db.cards.parzymy = { createdAt: Date.now(), ...db.cards.parzymy, ...PARZYMY }; save(db); }
         if (!db.cards.younique || db.cards.younique.stripImage !== YOUNIQUE.stripImage) { db.cards.younique = { createdAt: Date.now(), ...db.cards.younique, ...YOUNIQUE }; save(db); }
         if (!db.cards.velvet || db.cards.velvet.stripImage !== VELVET.stripImage) { db.cards.velvet = { createdAt: Date.now(), ...db.cards.velvet, ...VELVET }; save(db); }
-        if (!db.cards.casadiale || db.cards.casadiale.strip !== CASADIALE.strip) { db.cards.casadiale = { createdAt: Date.now(), ...db.cards.casadiale, ...CASADIALE }; save(db); }
+        if (!db.cards.casadiale || db.cards.casadiale.strip !== CASADIALE.strip || db.cards.casadiale.demoStamps !== CASADIALE.demoStamps) { db.cards.casadiale = { createdAt: Date.now(), ...db.cards.casadiale, ...CASADIALE }; save(db); }
+        Object.values(db.customers).forEach(c => { if (c.cardId === 'casadiale' && !c.stamps && !c.redeemed && !(c.history || []).some(h => h.type === 'stamp')) { c.stamps = CASADIALE.demoStamps; c.lastVisit = Date.now(); (c.history = c.history || []).push({ t: Date.now(), type: 'stamp', n: CASADIALE.demoStamps }); save(db); } });
         if (!db.cards.cafezal || db.cards.cafezal.stripImage !== CAFEZAL.stripImage || db.cards.cafezal.stampsNeeded !== CAFEZAL.stampsNeeded) { db.cards.cafezal = { createdAt: Date.now(), ...db.cards.cafezal, ...CAFEZAL }; save(db); }
         return db;
       }
@@ -123,7 +124,8 @@
     title: 'Карта Casa di Ale', reward: 'бесплатный кофе', titleEn: 'Casa di Ale card', rewardEn: 'a free coffee',
     stampsNeeded: 8, icon: 'cup', plan: 'pro', style: 'minimal', color: '#F0E5D4', ink: '#42291B', strip: '#F8F1E7', label: 'Кремовая',
     logo: '/assets/demo/casadiale/word-brown.png', iconLogo: '/assets/demo/casadiale/stamp-badge.png', stampImage: '/assets/demo/casadiale/stamp-badge.png',
-    alt: { label: 'Коричневая', color: '#36211A', ink: '#F3E9DA', strip: '#4A2F24', logo: '/assets/demo/casadiale/word-cream.png' }
+    alt: { label: 'Коричневая', color: '#36211A', ink: '#F3E9DA', strip: '#4A2F24', logo: '/assets/demo/casadiale/word-cream.png' },
+    demoStamps: 3 // a new demo card starts with 3 stamps, so the owner sees it part filled
   };
 
   // Velvet, Gdańska 25, Bydgoszcz (proposal): black, their pencil drawing of the café behind the
@@ -273,6 +275,9 @@
         stamps: 0, redeemed: 0, joinedAt: Date.now(), lastVisit: null,
         history: [{ t: Date.now(), type: 'joined' }]
       };
+      // Demo cards can start part filled (demoStamps), to show how the card looks with stamps.
+      const start = Math.min(db.cards[cardId].demoStamps || 0, (db.cards[cardId].stampsNeeded || 10) - 1);
+      if (start > 0) { const c = db.customers[id]; c.stamps = start; c.lastVisit = Date.now(); c.history.push({ t: Date.now(), type: 'stamp', n: start }); }
       save(db);
       return db.customers[id];
     },
