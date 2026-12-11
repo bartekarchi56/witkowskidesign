@@ -303,6 +303,8 @@ function render(name, opts = {}) {
     [88, 84, 91].forEach((m, i) => beep(B5 + 1.0 + i * .12, m, .1, .08));
     whoosh(B6 - .4, 1.0, .25); for (let i = 0; i < 5; i++) pop(B6 + .7 + i * .09, 520 + i * 70, .12, (i - 2) * .2);   // the line-up
     chime(B7 + .1, .1); blip(B7 + .7, 84, .1, 0);
+  } else if (name === 'bed') {
+    // the music alone: no effects (music.js, make.js for pages with "bed")
   } else {
     // come-funziona
     const pop = (t, f0, g) => add(t, .25, x => Math.exp(-x * 18) * Math.sin(2 * Math.PI * (f0 + 500 * x) * x), g);

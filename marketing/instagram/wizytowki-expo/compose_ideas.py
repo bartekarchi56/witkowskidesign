@@ -3,6 +3,7 @@
 # Reuses the 3D frames, phone screens and cards of compose.py (same folder), retimed to a new voice
 # (ideas.json, voice-ideas-en.mp3).
 #   python3 compose_ideas.py          → reel-expo-ideas-en.mp4      (python3 compose_ideas.py 3 12 … for stills)
+import numpy as np
 import os, sys, json, subprocess, math, importlib.util
 from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -148,16 +149,74 @@ def make(t):
         if f > 0: im = Image.blend(im, Image.new('RGB', (W, H), (0, 0, 0)), f)
     return im
 
+# ---------------- sound: ElevenLabs music bed, hall ambience and effects (sfx/), the voice on top ----------------
+SR = 44100
+def load(name):
+    p = name if os.path.isabs(name) else os.path.join(HERE, 'sfx', name + '.mp3')
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', p, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+def env(points, n):   # gain curve from (time, gain) points, linear in between
+    ts, gs = zip(*points); return np.interp(np.arange(n) / SR, ts, gs)[:, None]
+def sound(path):
+    n = int((DUR + .2) * SR); mix = np.zeros((n, 2), np.float32)
+    def put(clip, t, g=1.):
+        a = int(t * SR); b = min(n, a + len(clip))
+        if 0 <= a < n: mix[a:b] += clip[:b - a] * g
+    voice = load(VOICE)[:n]
+    # music: quiet, a little lower under the voice, out with the end card
+    m = load('music')[:n]; m = np.pad(m, ((0, n - len(m)), (0, 0)))
+    v = np.abs(voice).mean(1); k = int(.25 * SR); v = np.convolve(np.pad(v, (0, n - len(v))), np.ones(k) / k, 'same')
+    duck = 1 - .45 * np.clip(v / (v.max() * .25 + 1e-9), 0, 1)
+    mix += m * (.2 * duck * env([(0, 0), (.3, 1), (DUR - 1.5, 1), (DUR, 0)], n)[:, 0])[:, None]
+    # the hall: loud in the 3D shots, a hint under the phone screens and the cards
+    c = load('crowd'); x = int(SR * .5); fade = np.linspace(0, 1, x)[:, None]
+    loop = c.copy()
+    while len(loop) < n:   # crossfade the 22 s clip into itself
+        loop = np.concatenate([loop[:-x], loop[-x:] * (1 - fade) + c[:x] * fade, c[x:]])
+    hall = [(s[0] - .4, s[2] - .1), (s[3], s[3] + 3.3), (s[8] - .1, s[9] - .1), (s[9] - .1, s[11]), (s[12] - .1, s[13])]
+    pts = [(0, .4)]
+    for a, b in hall: pts += [(a - .25, .06), (a, .4), (b - .05, .4), (b + .2, .06)]
+    pts = sorted(pts) + [(DUR, 0)]
+    mix += loop[:n] * env(pts, n) * .6
+    # cuts
+    for t in (s[2] - .1, s[3], s[3] + 3.3, s[6] - .1, s[7], s[8] - .1, s[9] - .1, s[11], s[12] - .1, s[13] - .1):
+        put(load('whoosh'), t - .45, .28)
+    # hook: the paper cards slide off the desk
+    put(load('paper'), s[1] + .05, .7)
+    # 1 2 3, the number chips, the end card
+    for i in range(3): put(load('pop'), s[2] + .3 + i * .3, .45)
+    for t in (s[3], s[6] - .05, s[9] - .05): put(load('pop'), t + .05, .35)
+    # 1: the scan, the taps on the phone, the card lands in the Wallet
+    put(load('scan'), s[3] + 2.5, .5)
+    put(load('tap'), s[3] + 4.35, .5); put(load('tap'), s[3] + 6.1, .5)
+    put(load('wallet'), s[3] + 6.35, .55)
+    put(load('tap'), s[5] + 3.5, .5)
+    # 2: the three phones update (one soft ping), the cards in the bin, the counter
+    put(load('notify'), s[7] + 2.8, .35)
+    put(load('paper'), s[8] + .4, .6); put(load('tick'), s[8] + 1.3, .35)
+    # 3: the team pops in, the price
+    for k in range(5): put(load('pop'), s[9] + k * .15, .18)
+    put(load('pop'), s[11] + .2, .4)
+    # punchline and end
+    put(load('paper'), s[12] + .3, .5)
+    put(load('wallet'), s[13] + .2, .4)
+    put(load('hit'), s[14], .5); put(load('pop'), s[14] + .3, .4)
+    for i in range(2): put(load('pop'), s[14] + 1.6 + i * .2, .3)
+    put(voice, 0, 1.5)
+    peak = np.abs(mix).max(); mix = np.tanh(mix / max(1., peak * .9)) if peak > .95 else mix
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-c:a', 'pcm_s16le', path],
+                   input=mix.astype(np.float32).tobytes(), check=True)
+
 def main():
     out = os.path.join(HERE, 'reel-expo-ideas-en.mp4'); tmp = os.path.join(HERE, 'video-only.mp4')
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     for n in range(int(DUR * FPS)): ff.stdin.write(make(n / FPS).tobytes())
     ff.stdin.close(); ff.wait()
-    subprocess.run(['node', '-e', f"require({json.dumps(os.path.join(HERE, '..', 'music.js'))}).addMusic({json.dumps(tmp)})"], check=True)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', VOICE, '-filter_complex',
-                    '[0:a]volume=0.25[m];[1:a]volume=1.5[v];[m][v]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]',
-                    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
+    sound(os.path.join(HERE, 'mix.wav'))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', os.path.join(HERE, 'mix.wav'),
+                    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
+    os.remove(os.path.join(HERE, 'mix.wav'))
     os.remove(tmp); print(out)
 
 if __name__ == '__main__':
