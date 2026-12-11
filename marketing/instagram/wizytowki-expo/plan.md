@@ -33,3 +33,22 @@ xvfb-run -a blender -b --factory-startup -P blender/scene.py -- 0 1950   # 3D fr
 node screens.js                                                         # phone screens and card pictures
 python3 compose.py                                                      # → reel-expo-en.mp4
 ```
+
+# Version 2: "If I went to a trade fair tomorrow" (three reasons, like the Milan reel)
+
+`compose_ideas.py` → `reel-expo-ideas-en.mp4`, 63 s. New voice (`voice-ideas-en.mp3`, timing in `ideas.json`);
+the same 3D frames, phone screens and cards, retimed.
+
+| Time | Voice-over | Picture | On-screen text |
+|---|---|---|---|
+| 0.0-4.4 | If I went to a trade fair tomorrow, I wouldn't print a single business card. | 3D: down the aisle to the abit. / Timbro stand | IF I WENT TO A **TRADE FAIR** TOMORROW → I WOULDN'T PRINT A SINGLE **BUSINESS CARD** |
+| 4.4-6.8 | And people would still keep my number. | 3D: the paper cards swept off, phone up | AND PEOPLE WOULD STILL **KEEP MY NUMBER** |
+| 6.8-9.6 | Three reasons. Here's the first. | 1 2 3 on navy | **3** REASONS |
+| 9.6-19.9 | It can't get lost. Someone scans the QR code on my phone. Five seconds later, my card is in their Wallet, next to their boarding passes. | 1 · 3D: a visitor scans; phone: page, Add to Wallet, the card in Wallet, the passes | IT CAN'T GET **LOST** → THEY **SCAN** MY QR → **5 SECONDS** LATER → NEXT TO THEIR **BOARDING PASSES** |
+| 19.9-25.7 | One tap to call me, email me or save my contact. No app. | Phone: the page, then the saved contact | CALL. EMAIL. **SAVE CONTACT.** → ONE TAP. **NO APP.** |
+| 25.7-34.8 | Second: it never goes out of date. New number, new job title? I change it once, and the card updates on every phone that already has it. | 2 · The Timbro card; three phones, Designer → Founder | IT NEVER GOES **OUT OF DATE** → CHANGE IT **ONCE** / EVERY PHONE **UPDATES** (first year of changes included, then €3 each) |
+| 34.8-40.3 | With paper, you print five hundred cards, your number changes, and three hundred go in the bin. | 3D: cards falling into the bin; panel counting to 300 | WITH **PAPER**? / 300 CARDS IN THE BIN |
+| 40.3-47.6 | Third: the whole stand. Ten people on the stand, ten cards in the same design, each with their own name and number. | 3 · 3D: the team at the stand, phones up | THE WHOLE **STAND** → 10 PEOPLE, **10 CARDS** |
+| 47.6-51.4 | Fifty-nine euros for the whole team. Once. | Panel: Team, up to 10 people, €59 once; Single €12, Company €5 per person (11+), excl. VAT, within 24 h | THE WHOLE TEAM / €59 ONCE |
+| 51.4-55.6 | A paper card gets lost in a drawer. A Wallet card gets kept. | 3D: the bin; phone: the card in Wallet | A PAPER CARD GETS **LOST** → A WALLET CARD GETS **KEPT** |
+| 55.6-63.0 | Comment TIMBRO, and we'll show you your card. From twelve euros, once. | Blue end card: COMMENT TIMBRO, both cards | COMMENT **TIMBRO** / We'll show you your card. / From €12, once. |
