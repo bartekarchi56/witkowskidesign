@@ -1,0 +1,5 @@
+# GitHub Pages: the Instagram and animation renders (about 900 MB) are working files,
+# not part of the website. Without this the site nears the 1 GB Pages limit and deploys hang.
+exclude:
+  - marketing/instagram
+  - marketing/animation
