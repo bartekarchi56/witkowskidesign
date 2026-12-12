@@ -239,6 +239,24 @@ Object.assign(SETS, {
   ]
 ,
 
+  // Reel covers (1080x1920; the 3:4 middle, y 142 to 818 here, is what the profile grid shows).
+  reelCover: [
+    async () => {
+      stage.className = 'dark';
+      el(`<div class="abs" style="left:-120px;top:420px;width:780px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,50,255,.6),rgba(43,50,255,0))"></div>`);
+      el(`<div class="col" style="top:150px"><span class="tag">THE INVISIBLE REGULAR</span>
+        <h1 style="margin-top:20px;font-size:54px;white-space:nowrap">Giulia came<br><em>47 times.</em></h1>
+        <p class="sub" style="margin-top:16px;font-size:23px;color:#fff">You never knew her name.</p></div>`);
+      const card = { business: 'Bar Aurora', title: 'Coffee card', reward: 'a free coffee', stampsNeeded: 10, color: '#2B32FF', ink: '#FFFFFF', stamp: 'sole', font: 'sans', strip: '' };
+      el(`<div class="abs" style="left:96px;top:452px;width:348px;transform:rotate(-4deg);filter:drop-shadow(0 40px 50px rgba(0,0,0,.55))">${pass(card, 9, { compact: true })}</div>`);
+      el(`<div class="abs" style="left:160px;top:410px;width:300px;padding:12px 14px;border-radius:18px;background:#F4F4F8;color:#0B0B0C;box-shadow:0 24px 40px -18px rgba(0,0,0,.7);transform:rotate(2deg);display:flex;gap:10px;align-items:center;font-family:-apple-system,var(--font)">
+        <div style="width:34px;height:34px;border-radius:8px;background:#2B32FF;flex:none;display:grid;place-items:center;color:#fff;font:800 13px/1 var(--font)">BA</div>
+        <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;font:600 11px/1 -apple-system,var(--font);color:#666"><span>BAR AURORA</span><span>now</span></div>
+        <div style="font:700 14px/1.25 -apple-system,var(--font);margin-top:4px">Double stamps today, Giulia ☕</div></div></div>`);
+      el(`<div class="foot">@timbro.loyalty</div>`);
+    }
+  ],
+
   // Client stories: a real Timbro client, their own card over a blurred photo of their bar.
   clientStory: [
     () => {
