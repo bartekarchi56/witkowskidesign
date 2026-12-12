@@ -247,13 +247,12 @@ Object.assign(SETS, {
       el(`<div class="abs" style="left:0;top:0;bottom:0;width:340px;background:linear-gradient(90deg,rgba(4,6,31,.55),rgba(4,6,31,0))"></div>`);
       frame({ tone: 'dark', tag: 'CLIENTS', h: '<span style="color:#9BD27A">Parzymy Tutaj</span><br>uses Timbro.', sub: 'A specialty coffee bar in Poland.', bullets: ['8 stamps, free coffee', 'Own logo and stamp', 'Scanned at the till'], by: 560, bw: 240, glass: true, noCta: true });
       el(`<div class="abs" style="left:45px;top:356px;width:150px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)"><img src="../../../assets/demo/parzymy/real/logo-parzymy-black-wide.png" style="display:block;width:100%"></div>`);
-      el(`<div class="abs" style="left:45px;top:508px;display:flex;gap:8px"><span class="chipx" style="background:rgba(4,6,31,.55);color:#fff;height:30px;font-size:13px;border:1px solid rgba(255,255,255,.35)">Bydgoszcz</span></div>`);
+      el(`<div class="abs" style="left:45px;top:508px;display:flex;gap:8px"><span class="chipx" style="background:rgba(4,6,31,.55);color:#fff;height:30px;font-size:13px;border:1px solid rgba(255,255,255,.35)">Bydgoszcz</span><span class="chipx" style="background:rgba(4,6,31,.55);color:#fff;height:30px;font-size:13px;border:1px solid rgba(255,255,255,.35)">Poland</span></div>`);
       el(phone('left:300px;top:318px;width:290px;height:612px;transform:rotate(4deg) scale(.74);transform-origin:left top;box-shadow:0 60px 90px -30px rgba(0,0,0,.85),inset 0 0 0 1.5px #2A2A30',
         `<div style="display:flex;justify-content:space-between;padding:16px 26px 0;font:700 14px/1 -apple-system,var(--font)"><span>9:41</span><span>●●● ▮</span></div>
          <div style="padding:22px 12px 0"><div class="wl" style="margin:0 2px 12px">Wallet</div>
           <div class="bank" style="background:#1F2937">Bank<span>•••• 4821</span></div>
           <div style="margin-top:-12px">${UI.renderPass(EXAMPLES.client, null, { stamps: 5, platform: 'apple' })}</div></div>`));
-      el(`<div class="pop-tag abs" style="left:318px;top:748px;transform:rotate(-3deg)">✓ Stamp added · 5/8</div>`);
     }
   ]
 });
