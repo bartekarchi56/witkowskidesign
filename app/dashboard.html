@@ -1262,7 +1262,7 @@ I18N.add({
       business: opts.name || (current && current.id !== 'the-coffee' ? current.business : I18N.t('d.business')),
       plan: 'start', type: tp.id, ...(opts.city ? { city: opts.city } : {}), title: main.title, reward, stampsNeeded: +opts.stamps || tp.stamps,
       titleEn: lang !== 'en' ? tp.en.title : '', rewardEn: lang !== 'en' && reward === main.reward ? tp.en.reward : '', lang,
-      icon: tp.icon, ...(() => { const st = CONFIG.styles.find(x => x.id === opts.style) || CONFIG.styles[0]; return { style: st.id, ...st.look }; })(),
+      icon: tp.icon, ...(() => { const st = CONFIG.styles.find(x => x.id === opts.style) || CONFIG.styles[0]; return { style: st.id, ...st.look, ...(opts.style ? {} : tp.look || {}) }; })(),
       // From the questionnaire (start/): its own card name, colours and logo.
       ...(opts.title ? { title: opts.title, titleEn: '' } : {}), ...(opts.color ? { color: opts.color } : {}), ...(opts.ink ? { ink: opts.ink } : {}), ...(opts.logo ? { logo: opts.logo } : {})
     });
