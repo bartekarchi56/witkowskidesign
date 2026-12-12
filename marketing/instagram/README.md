@@ -1228,6 +1228,6 @@ The same reel in Italian (voice: Vittorio, ElevenLabs). The caption is in Italia
 >
 > Comment TIMBRO and we'll design your café's loyalty card for free. Know a café owner? Send them this.
 >
-> From €19 a month, 30 days free. timbro.witkowskidesign.com
+> timbro.witkowskidesign.com
 >
 > #cafeowner #coffeeshop #loyaltycard #applewallet #cafemarketing #smallbusiness
