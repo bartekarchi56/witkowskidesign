@@ -1213,3 +1213,21 @@ The same reel in Italian (voice: Vittorio, ElevenLabs). The caption is in Italia
 > Da €19 al mese, 30 giorni gratis. timbro.witkowskidesign.com
 >
 > #milano #ristorantimilano #ristoratori #marketingristorante #tesserafedelta #applewallet
+
+### reel-invisible-regular
+"The Invisible Regular" (Blender, isometric 3D in Timbro blue, 30.5 s, English narrator Roger from ElevenLabs): Giulia came 47 times and nobody knew her name; 27% come back after a first visit, 54% after the third; full on Saturday, empty on Tuesday; 9 stamps and a double-stamp message bring her in. Sources: `marketing/blender/invisible-regular/`. Ends with "Comment TIMBRO"; the caption carries its own call to action ("cta": false).
+
+**EN**
+> Giulia came to your café 47 times this year. You never knew her name ☕
+>
+> 27% of new customers come back after their first visit. After the third, it's 54%. The hard part is getting them to visit two and three.
+>
+> Timbro puts your stamp card in their Apple or Google Wallet, no app to download. Nine stamps in, a quiet Tuesday, and her phone lights up: double stamps today. She comes in.
+>
+> A café doesn't lose customers. It forgets them.
+>
+> Comment TIMBRO and we'll design your café's loyalty card for free. Know a café owner? Send them this.
+>
+> From €19 a month, 30 days free. timbro.witkowskidesign.com
+>
+> #cafeowner #coffeeshop #loyaltycard #applewallet #cafemarketing #smallbusiness
