@@ -25,10 +25,10 @@
 html,body{background:var(--wash)}
 body{min-height:100svh;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 button,a{touch-action:manipulation}
-.app{max-width:640px;margin:0 auto;padding:calc(var(--safe-t) + 8px) 16px calc(var(--bar) + var(--safe-b) + 28px)}
+.app{max-width:640px;margin:0 auto;padding:0 16px calc(var(--bar) + var(--safe-b) + 28px)}
 
 /* header */
-.hd{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:10px 0 12px;margin:0 -16px;padding-left:16px;padding-right:16px;background:color-mix(in srgb,var(--wash) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hd{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 18px) 0 12px;margin:0 -16px;padding-left:16px;padding-right:16px;background:color-mix(in srgb,var(--wash) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .hd .who{flex:1;min-width:0}
 .hd h1{font-size:clamp(18px,5.4vw,22px);font-weight:800;font-stretch:108%;letter-spacing:-.02em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd small{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
@@ -632,7 +632,7 @@ I18N.add({
   const RENDER = { today: renderToday, people: renderPeople, till: renderTill, card: renderCard, more: renderMore };
   function show(v, opts = {}) {
     if (v !== 'till') stopCamera();
-    view = v; keep(KEY_VIEW, v); document.body.classList.toggle('v-today', v === 'today');
+    view = v; keep(KEY_VIEW, v); document.body.classList.toggle('v-today', v === 'today'); if (!opts.keep) introNext = true;
     document.querySelectorAll('.tabs [role=tab]').forEach(b => { const on = b.dataset.v === v; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
     VIEWS.forEach(x => { const el = $('v-' + x); el.hidden = x !== v; });
     const el = $('v-' + v);
@@ -665,7 +665,9 @@ I18N.add({
   }
   const ARC = +(2 * Math.PI * 38).toFixed(1);
   let lastArc = ARC; // the ring grows from where it was, so the minute refresh doesn't replay it
+  let introNext = true; // the charts animate when the screen opens or the period changes, not on the minute refresh
   function renderToday() {
+    const intro = introNext; introNext = false;
     const v = $('v-today');
     if (!current) { v.innerHTML = ''; return; }
     const real = customers();
@@ -709,12 +711,12 @@ I18N.add({
     requestAnimationFrame(() => requestAnimationFrame(() => { arc.style.strokeDashoffset = goal; })); lastArc = goal;
     q('[data-k=per]').textContent = r.perVisitor.toLocaleString(I18N.locale(), { maximumFractionDigits: 1 });
     const dlab = p => r.bucket === 'month' ? new Date(p.t).toLocaleDateString(I18N.locale(), { month: 'short' }) : date(p.t);
-    ANALYTICS.columns($('ch-visits'), r.visitSeries.map(p => ({ v: p.v, label: dlab(p), title: dlab(p) })), { label: t('o.cVisits'), fmt, height: 170, soft: true });
+    ANALYTICS.columns($('ch-visits'), r.visitSeries.map(p => ({ v: p.v, label: dlab(p), title: dlab(p) })), { label: t('o.cVisits'), fmt, height: 170, soft: true, grow: intro });
     const open = r.hours.map((x, h) => ({ v: x, h })).filter((x, i, a) => a.slice(0, i + 1).some(y => y.v) && a.slice(i).some(y => y.v));
-    ANALYTICS.columns($('ch-hours'), (open.length ? open : [{ v: 0, h: 9 }]).map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: t('o.cHours'), fmt, height: 150, soft: true });
+    ANALYTICS.columns($('ch-hours'), (open.length ? open : [{ v: 0, h: 9 }]).map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: t('o.cHours'), fmt, height: 150, soft: true, grow: intro });
     const wd = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2024, 0, i + 1)));
-    ANALYTICS.columns($('ch-days'), r.weekday.map((x, i) => ({ v: x, label: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'narrow', timeZone: 'UTC' }), title: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'long', timeZone: 'UTC' }) })), { label: t('o.cDays'), fmt, height: 150, soft: true });
-    v.querySelectorAll('[data-days]').forEach(b => b.addEventListener('click', () => { days = +b.dataset.days; renderToday(); }));
+    ANALYTICS.columns($('ch-days'), r.weekday.map((x, i) => ({ v: x, label: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'narrow', timeZone: 'UTC' }), title: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'long', timeZone: 'UTC' }) })), { label: t('o.cDays'), fmt, height: 150, soft: true, grow: intro });
+    v.querySelectorAll('[data-days]').forEach(b => b.addEventListener('click', () => { days = +b.dataset.days; introNext = true; renderToday(); }));
     const on = $('ex-on'), off = $('ex-off');
     if (on) on.addEventListener('click', () => { useExample = true; renderToday(); });
     if (off) off.addEventListener('click', () => { useExample = false; renderToday(); });

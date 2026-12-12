@@ -216,8 +216,25 @@
       const off = () => { g.classList.remove('on'); f.hide(); };
       g.addEventListener('pointerenter', on); g.addEventListener('pointerleave', off); g.addEventListener('focus', on); g.addEventListener('blur', off);
       if (i % every === 0 || i === bars.length - 1 && bars.length <= 12) txt(svg, cx, H - 6, b.label, { 'text-anchor': 'middle' });
-      if (i === peak && b.v > 0) txt(svg, cx, y1 - 6, (opts.fmt || String)(b.v), { 'text-anchor': 'middle', fill: css('--ink') || '#0B0B0C', 'font-weight': 700 });
+      if (i === peak && b.v > 0) txt(svg, cx, y1 - 6, (opts.fmt || String)(b.v), { 'text-anchor': 'middle', fill: css('--ink') || '#0B0B0C', 'font-weight': 700, class: 'peak' });
     });
+    if (opts.grow) grow(host);
+  }
+
+  // opts.grow: the bars rise from the baseline one after another the first time the chart is seen,
+  // then the peak value fades in. Off with reduced motion.
+  function grow(host) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+    const cols = [...host.querySelectorAll('.col')], peak = host.querySelector('.peak');
+    cols.forEach(c => { c.style.transformBox = 'fill-box'; c.style.transformOrigin = '50% 100%'; c.style.transform = 'scaleY(0)'; });
+    if (peak) peak.style.opacity = 0;
+    const step = Math.min(28, 420 / Math.max(1, cols.length));
+    const run = () => {
+      cols.forEach((c, i) => { c.style.transform = ''; c.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 560, delay: i * step, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); });
+      if (peak) { peak.style.opacity = ''; peak.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: cols.length * step + 200, easing: 'ease-out', fill: 'backwards' }); }
+    };
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, { threshold: 0.35 });
+    io.observe(host);
   }
 
   // Numbers that count up once, when they come into view (instant with reduced motion).
