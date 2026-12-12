@@ -446,43 +446,55 @@
     }
   }
 
-  // Week by week: 26 columns (one per week) that you tap or slide across; the chosen week opens
-  // below into its 7 days, with the total and the change against the same days a week before.
-  // days: [{ t, v }] Monday first (null = still to come). opts: fmt, date(t), week(t) label,
-  // thisWeek label, vs label, avg label, days (7 short weekday names), label.
+  // Week by week, as a dark widget: 26 pill bars (one per week) that you tap or slide across, over a
+  // slow glowing wave. The chosen week opens below into its 7 days, with its total against the
+  // average week and three small stats. Bars start as dots and grow when the widget first comes into view.
+  // days: [{ t, v }] Monday first (null = still to come). opts: fmt, date(t), week(t), thisWeek,
+  // vsAvg(n), vs, best(day), perDay, days (7 short weekday names), months(t), label.
   function weeks(host, days, opts = {}) {
     if (!document.getElementById('wk-css')) {
       const st = document.createElement('style'); st.id = 'wk-css';
-      st.textContent = `.wk{position:relative;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.wk-plot{position:relative;height:118px;margin-top:6px;touch-action:pan-y;cursor:pointer}
+      st.textContent = `.wk{--wk-hi:#A9AEFF;--wk-lo:#3D45FF;position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:20px 18px 18px;background:#0D0E14;color:#fff;box-shadow:0 30px 60px -30px rgba(13,14,40,.65),inset 0 1px 0 rgba(255,255,255,.07);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.wk-wave{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:-1;pointer-events:none}
+.wk-wave:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(150,156,255,.38) 0%,rgba(61,69,255,.24) 22%,rgba(13,14,20,0) 70%)}
+.wk-w{position:absolute;left:0;bottom:0;width:200%;height:100%;filter:blur(16px);will-change:transform;animation:wk-drift 16s linear infinite}
+.wk-w.b{animation-duration:23s;animation-direction:reverse;opacity:.75}
+.wk-w svg{display:block;width:100%;height:100%}
+@keyframes wk-drift{to{transform:translateX(-50%)}}
+.wk-reveal{transition:opacity .6s ease,filter .6s ease,transform .6s cubic-bezier(.23,1,.32,1)}
+.wk.pre .wk-reveal{opacity:0;filter:blur(8px);transform:translateY(6px)}
+.wk-when{font-size:13px;color:rgba(255,255,255,.55);display:flex;justify-content:space-between;gap:8px}
+.wk-big{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.wk-n{font-size:40px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.wk-of{font-size:13px;color:rgba(255,255,255,.5)}
+.wk-plot{position:relative;height:96px;margin-top:18px;touch-action:pan-y;cursor:pointer}
 .wk-bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:3px}
-.wk-b{flex:1;height:100%;display:flex;align-items:flex-end;border:0;padding:0;background:none;outline:none;cursor:pointer}
-.wk-b i{display:block;width:100%;height:100%;border-radius:5px 5px 2px 2px;background:#DCDFF5;transform-origin:50% 100%;transform:scaleY(var(--h));transition:transform .5s cubic-bezier(.23,1,.32,1),background-color .18s ease}
-.wk-b.on i{background:var(--wk)}
-.wk-b:focus-visible i{box-shadow:0 0 0 2px var(--ink,#0B0B0C)}
-.wk-avg{position:absolute;left:0;right:0;border-top:1.2px dashed rgba(11,11,12,.4);pointer-events:none}
-.wk-avg span{position:absolute;left:0;top:-10px;background:var(--ink,#0B0B0C);color:#fff;font:700 10.5px/20px var(--font,system-ui);padding:0 8px;border-radius:10px;white-space:nowrap}
-.wk-mo{position:relative;height:16px;margin-top:6px;font-size:11px;color:var(--muted,#6B6B70)}
+.wk-b{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;border:0;padding:0;background:none;outline:none;cursor:pointer;min-width:0}
+.wk-b i{display:block;width:100%;max-width:16px;height:max(var(--w,6px),calc(var(--h) * 100%));border-radius:99px;background:linear-gradient(180deg,rgba(169,174,255,.55),rgba(61,69,255,.4));transition:height .7s cubic-bezier(.23,1,.32,1),background .2s ease,box-shadow .2s ease}
+.wk-b.z i{background:rgba(255,255,255,.12)}
+.wk-b.on i{background:linear-gradient(180deg,#fff,var(--wk-hi) 35%,var(--wk-lo));box-shadow:0 0 14px 2px rgba(120,128,255,.85),0 0 2px rgba(255,255,255,.9)}
+.wk-b:focus-visible i{outline:2px solid #fff;outline-offset:2px}
+.wk.pre .wk-b i,.wk.pre .wk-d i{height:var(--w,6px)!important;background:rgba(255,255,255,.12)!important;box-shadow:none!important}
+.wk-mo{position:relative;height:14px;margin-top:8px;font-size:11px;color:rgba(255,255,255,.45)}
 .wk-mo span{position:absolute;top:0;white-space:nowrap}
-.wk-card{margin-top:14px;padding:14px 14px 12px;border-radius:16px;background:#F4F5FB}
-.wk-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.wk-when{font-size:13px;color:var(--muted,#6B6B70);flex-basis:100%}
-.wk-n{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
-.wk-chg{font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#E3F6EA;color:#14804A;transition:opacity .2s ease}
-.wk-chg.down{background:#FDE8E8;color:#C0322B}.wk-chg:empty{opacity:0}
-.wk-days{display:flex;gap:6px;height:112px;margin-top:10px}
+.wk-days{display:flex;gap:8px;height:112px;margin-top:22px}
 .wk-d{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
-.wk-d em{font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:4px;transform:translateY(calc((1 - var(--h)) * 70px));transition:transform .42s cubic-bezier(.23,1,.32,1),opacity .2s ease}
-.wk-d i{display:block;width:100%;max-width:34px;height:70px;border-radius:7px 7px 3px 3px;background:#C9CDF7;transform-origin:50% 100%;transform:scaleY(var(--h));transition:transform .42s cubic-bezier(.23,1,.32,1),background-color .2s ease}
-.wk-d.wk-top i{background:var(--wk)}
-.wk-d.wk-na i{background:repeating-linear-gradient(45deg,#E4E6F0 0 4px,transparent 4px 8px);transform:none}.wk-d.wk-na em{opacity:0}
-.wk-d span{font-size:11px;color:var(--muted,#6B6B70);margin-top:6px}
-@media (prefers-reduced-motion:reduce){.wk-b i,.wk-d i,.wk-d em{transition:none}}`;
+.wk-d em{font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:6px;color:rgba(255,255,255,.85);transition:opacity .3s ease}
+.wk-d i{display:block;width:16px;height:max(16px,calc(var(--h) * 74px));border-radius:99px;background:linear-gradient(180deg,rgba(169,174,255,.75),rgba(61,69,255,.55));transition:height .55s cubic-bezier(.23,1,.32,1),background .25s ease,box-shadow .25s ease}
+.wk-d.wk-top i{background:linear-gradient(180deg,#fff,var(--wk-hi) 35%,var(--wk-lo));box-shadow:0 0 14px 2px rgba(120,128,255,.8)}
+.wk-d.wk-na i{background:rgba(255,255,255,.12);height:16px}.wk-d.wk-na em,.wk.pre .wk-d em{opacity:0}
+.wk-d span{font-size:11px;color:rgba(255,255,255,.5);margin-top:6px}
+.wk-stats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin-top:20px}
+.wk-stats div{min-width:0}
+.wk-stats b{display:flex;align-items:center;gap:5px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.wk-stats b svg{width:14px;height:14px;flex:none;color:var(--wk-hi)}
+.wk-stats span{display:block;font-size:11px;line-height:1.3;color:rgba(255,255,255,.72);margin-top:3px;padding-left:19px}
+.wk-stats .dn svg{transform:scaleY(-1)}
+@media (prefers-reduced-motion:reduce){.wk-w{animation:none}.wk-b i,.wk-d i,.wk-reveal{transition:none}}`;
       document.head.appendChild(st);
     }
-    host.innerHTML = ''; host.classList.add('chart', 'wk');
-    const fmt = opts.fmt || String, accent = css('--pop') || '#2B32FF';
-    host.style.setProperty('--wk', accent);
+    host.innerHTML = ''; host.className = 'wk pre';
+    const fmt = opts.fmt || String;
     const W = [];
     for (let i = 0; i < days.length; i += 7) {
       const ds = days.slice(i, i + 7);
@@ -491,65 +503,83 @@
     // Weeks before the first visit (a new card) are left out, keeping at least 8 weeks.
     while (W.length > 8 && !W[0].v) W.shift();
     if (!W.length) return;
-    const max = Math.max(1, ...W.map(w => w.v)), dmax = Math.max(1, ...days.map(d => d.v || 0));
-    const plot = document.createElement('div'); plot.className = 'wk-plot';
-    const bars = document.createElement('div'); bars.className = 'wk-bars'; bars.setAttribute('role', 'group'); bars.setAttribute('aria-label', opts.label || '');
+    const max = Math.max(1, ...W.map(w => w.v));
+    const full = W.filter(w => !w.part), base = full.length ? full : W, avg = Math.round(base.reduce((a, w) => a + w.v, 0) / base.length);
+    // The wave: two soft layers that drift sideways (each path repeats, so the loop has no seam).
+    const wave = (amp, y, c1, c2) => {
+      let d = `M0,${y}`; for (let k = 0; k < 4; k++) { const x = k * 100; d += ` C${x + 25},${y - amp} ${x + 25},${y - amp} ${x + 50},${y} S${x + 75},${y + amp * .7} ${x + 100},${y}`; }
+      const id = 'wkg' + (++gid);
+      return `<svg viewBox="0 0 400 100" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><path d="${d} V100 H0Z" fill="url(#${id})"/></svg>`;
+    };
+    host.innerHTML = `<div class="wk-wave" aria-hidden="true"><div class="wk-w">${wave(26, 52, 'rgba(76,84,255,.75)', 'rgba(140,147,255,.9)')}</div><div class="wk-w b">${wave(18, 64, 'rgba(120,90,255,.6)', 'rgba(169,174,255,.8)')}</div></div>
+      <div class="wk-reveal"><div class="wk-when"><span class="wk-lab"></span></div><div class="wk-big"><b class="wk-n">0</b><span class="wk-of"></span></div></div>
+      <div class="wk-plot"><div class="wk-bars" role="group"></div></div><div class="wk-mo wk-reveal"></div>
+      <div class="wk-days"></div><div class="wk-stats wk-reveal"></div>`;
+    const $q = s => host.querySelector(s);
+    const lab = $q('.wk-lab'), num = $q('.wk-n'), of = $q('.wk-of'), bars = $q('.wk-bars'), plot = $q('.wk-plot'), row = $q('.wk-days'), stats = $q('.wk-stats'), mo = $q('.wk-mo');
+    bars.setAttribute('aria-label', opts.label || '');
+    of.textContent = opts.vsAvg ? opts.vsAvg(fmt(avg)) : `/ ${fmt(avg)}`;
     const btns = W.map((w, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'wk-b'; b.tabIndex = -1;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'wk-b' + (w.v ? '' : ' z'); b.tabIndex = -1;
       b.setAttribute('aria-label', `${opts.week ? opts.week(w.t) : ''}: ${fmt(w.v)}`);
-      b.innerHTML = '<i></i>'; b.firstChild.style.setProperty('--h', Math.max(.02, w.v / max)); bars.appendChild(b); return b;
+      b.innerHTML = '<i></i>'; b.firstChild.style.setProperty('--h', w.v / max); b.firstChild.style.transitionDelay = (i * 24) + 'ms';
+      bars.appendChild(b); return b;
     });
-    plot.appendChild(bars);
-    const full = W.filter(w => !w.part), avg = (full.length ? full : W).reduce((a, w) => a + w.v, 0) / Math.max(1, (full.length ? full : W).length);
-    if (opts.avg && avg > 0) {
-      const a = document.createElement('div'); a.className = 'wk-avg'; a.style.bottom = (avg / max * 100) + '%';
-      const s = document.createElement('span'); s.textContent = `${opts.avg} ${fmt(Math.round(avg))}`; a.appendChild(s); plot.appendChild(a);
-    }
-    const mo = document.createElement('div'); mo.className = 'wk-mo';
+    // Pills keep a round end: the smallest bar is a dot as wide as the bar.
+    const sizeDots = () => { const bw = btns[0].getBoundingClientRect().width; if (bw) bars.style.setProperty('--w', Math.min(16, bw) + 'px'); };
     let lastM = -1, lastI = -9;
     W.forEach((w, i) => {
       const m = new Date(w.t + 3 * DAY).getMonth();
       if (m !== lastM && i - lastI >= 3 && i <= W.length - 2 && opts.months) { const s = document.createElement('span'); s.style.left = (i / W.length * 100) + '%'; s.textContent = opts.months(w.t + 3 * DAY); mo.appendChild(s); lastI = i; }
       lastM = m;
     });
-    const card = document.createElement('div'); card.className = 'wk-card';
-    card.innerHTML = '<div class="wk-head"><span class="wk-when"></span><b class="wk-n"></b><span class="wk-chg"></span></div><div class="wk-days"></div>';
-    const when = card.querySelector('.wk-when'), num = card.querySelector('.wk-n'), chg = card.querySelector('.wk-chg'), row = card.querySelector('.wk-days');
     const cols = Array.from({ length: 7 }, (_, k) => {
       const d = document.createElement('div'); d.className = 'wk-d'; d.innerHTML = '<em></em><i></i><span></span>';
-      d.lastChild.textContent = (opts.days || 'MTWTFSS')[k]; d.querySelector('i').style.transitionDelay = (k * 22) + 'ms'; row.appendChild(d); return d;
+      d.lastChild.textContent = (opts.days || 'MTWTFSS')[k]; d.querySelector('i').style.transitionDelay = (k * 30) + 'ms'; row.appendChild(d); return d;
     });
-    host.append(plot, mo, card);
+    const icon = p => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+    const IC = { up: '<path d="M2 12l4-4 3 3 5-6"/><path d="M10 5h4v4"/>', star: '<path d="M8 2l1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.3 4.3 13.3l.8-4.1L2 6.3l4.2-.5z"/>', day: '<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/>' };
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cur = -1, shown = 0, raf = 0;
     const tween = to => {
       cancelAnimationFrame(raf);
       if (still) { num.textContent = fmt(to); shown = to; return; }
       const from = shown, t0 = performance.now();
-      const tick = now => { const k = Math.min(1, (now - t0) / 380), e = 1 - Math.pow(1 - k, 3); shown = from + (to - from) * e; num.textContent = fmt(Math.round(shown)); if (k < 1) raf = requestAnimationFrame(tick); };
+      const tick = now => { const k = Math.min(1, (now - t0) / 520), e = 1 - Math.pow(1 - k, 3); shown = from + (to - from) * e; num.textContent = fmt(Math.round(shown)); if (k < 1) raf = requestAnimationFrame(tick); };
       raf = requestAnimationFrame(tick);
     };
-    const pick = i => {
+    const pick = (i, quiet) => {
       i = Math.max(0, Math.min(W.length - 1, i)); if (i === cur) return;
       if (cur >= 0) { btns[cur].classList.remove('on'); btns[cur].tabIndex = -1; }
       cur = i; btns[i].classList.add('on'); btns[i].tabIndex = 0;
       const w = W[i], prev = W[i - 1];
-      when.textContent = w.part && i === W.length - 1 && opts.thisWeek ? opts.thisWeek : (opts.week ? opts.week(w.t) : '');
-      tween(w.v);
-      // Compare the same days a week before, so a week still in progress is fair.
-      const before = prev ? prev.days.reduce((a, d, k) => a + (w.days[k].v != null ? d.v || 0 : 0), 0) : 0;
-      if (prev && before > 0) { const p = Math.round((w.v - before) / before * 100); chg.textContent = `${p >= 0 ? '+' : '−'}${Math.abs(p)}% ${opts.vs || ''}`.trim(); chg.classList.toggle('down', p < 0); }
-      else chg.textContent = '';
-      const top = Math.max(...w.days.map(d => d.v || 0));
+      lab.textContent = w.part && i === W.length - 1 && opts.thisWeek ? opts.thisWeek : (opts.week ? opts.week(w.t) : '');
+      if (!quiet) tween(w.v);
+      const top = Math.max(...w.days.map(d => d.v || 0)), open = w.days.filter(d => d.v != null);
       cols.forEach((c, k) => {
         const d = w.days[k], na = d.v == null;
         c.classList.toggle('wk-na', na); c.classList.toggle('wk-top', !na && d.v === top && top > 0);
         c.querySelector('em').textContent = na ? '' : fmt(d.v);
-        c.style.setProperty('--h', na ? 1 : Math.max(.03, d.v / dmax));
+        c.style.setProperty('--h', na ? 0 : d.v / Math.max(1, top));
         c.title = opts.date ? opts.date(d.t) : '';
       });
+      // Three stats: the change against the same days a week before (fair for a week in progress),
+      // the best day, and the average per day.
+      const before = prev ? prev.days.reduce((a, d, k) => a + (w.days[k].v != null ? d.v || 0 : 0), 0) : 0;
+      const p = prev && before > 0 ? Math.round((w.v - before) / before * 100) : null;
+      const bk = w.days.findIndex(d => d.v === top);
+      const st = [
+        p == null ? null : [IC.up, `${p >= 0 ? '+' : '−'}${Math.abs(p)}%`, opts.vs || '', p < 0 ? 'dn' : ''],
+        top > 0 ? [IC.star, fmt(top), opts.best ? opts.best((opts.days || 'MTWTFSS')[bk]) : '', ''] : null,
+        [IC.day, fmt(Math.round(w.v / Math.max(1, open.length))), opts.perDay || '', '']
+      ].filter(Boolean);
+      stats.replaceChildren(...st.map(([ic, v, cap, cls]) => {
+        const d = document.createElement('div'); if (cls) d.className = cls;
+        const b = document.createElement('b'); b.innerHTML = icon(ic); b.append(v);
+        const s = document.createElement('span'); s.textContent = cap; d.append(b, s); return d;
+      }));
     };
-    // Slide a finger (or the mouse) across the plot: the nearest week opens. Vertical moves still scroll the page.
+    // Slide a finger (or the mouse) across the bars: the nearest week opens. Vertical moves still scroll the page.
     let down = false;
     const at = e => { const rc = bars.getBoundingClientRect(); pick(Math.floor((e.clientX - rc.left) / rc.width * W.length)); };
     plot.addEventListener('pointerdown', e => { down = true; at(e); });
@@ -559,18 +589,19 @@
       const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k) return;
       e.preventDefault(); pick(cur + k); btns[cur].focus();
     });
-    pick(W.length - 1);
-    // First time in view: the weeks rise one after another.
-    if (!still && 'IntersectionObserver' in window && Element.prototype.animate) {
-      btns.forEach(b => b.firstChild.style.opacity = 0);
-      const io = new IntersectionObserver(es => {
-        if (!es.some(e => e.isIntersecting)) return; io.disconnect();
-        btns.forEach((b, i) => { b.firstChild.style.opacity = ''; b.firstChild.animate([{ transform: 'scaleY(0)' }, { transform: `scaleY(${b.firstChild.style.getPropertyValue('--h')})` }], { duration: 560, delay: i * 18, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); });
-      }, { threshold: .3 });
-      io.observe(host);
-    }
+    pick(W.length - 1, true);
+    // First time in view: the text comes out of a blur, the dots grow into bars one after another
+    // and the total counts up.
+    const go = () => {
+      sizeDots(); host.classList.remove('pre'); tween(W[cur].v);
+      setTimeout(() => btns.forEach(b => { b.firstChild.style.transitionDelay = ''; }), 1400);
+    };
+    sizeDots();
+    if (still || !('IntersectionObserver' in window)) return go();
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(go, 180); } }, { threshold: .35 });
+    io.observe(host);
+    addEventListener('resize', sizeDots, { passive: true });
   }
-
   // From joining to a reward: bands that narrow from step to step, with the number on each step.
   // steps: [{ label, v }]
   function funnel(host, steps, opts = {}) {
