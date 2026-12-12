@@ -237,4 +237,17 @@ Object.assign(SETS, {
        <div class="tile2 abs" style="left:306px;top:52px;width:144px;height:96px;padding:12px;box-sizing:border-box;transform:rotate(5deg)"><b style="font:800 13px/1.1 var(--font)">Marta Rossi</b><div style="font:600 9px/1.3 var(--font);color:#777">Studio Lina</div><div style="position:absolute;right:10px;bottom:10px;width:46px">${UI.qrSvg(CONFIG.siteUrl)}</div></div>
        ${['Loyalty', 'Gift', 'Business'].map((t, i) => `<div class="chipx abs" style="left:${[0, 152, 306][i]}px;top:236px;background:#fff;color:#0B1066">${t}</div>`).join('')}`)
   ]
+,
+
+  // Client stories: a real Timbro client, their own card over a blurred photo of their bar.
+  clientStory: [
+    () => {
+      el(`<div class="abs" style="inset:-40px;background:url(photos/parzymy-bar.jpg) center 30%/cover;filter:blur(9px) saturate(1.1);transform:scale(1.04)"></div>`);
+      el(`<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(4,6,31,.86) 0%,rgba(4,6,31,.55) 30%,rgba(4,6,31,.12) 50%,rgba(4,6,31,.25) 68%,rgba(4,6,31,.9) 100%)"></div>`);
+      frame({ tone: 'dark', tag: 'CLIENTS', h: 'Parzymy Tutaj uses Timbro.', sub: 'A specialty coffee bar in Bydgoszcz. Their card, in their customers’ Wallet.', bullets: ['8 stamps, free coffee', 'Their own logo, stamp', 'Scanned at the till'], by: 516, bw: 250, glass: true });
+      el(`<div class="abs" style="left:45px;top:452px;display:flex;gap:8px"><span class="chipx" style="background:var(--gold);color:#2A1C00;height:32px">Real client</span><span class="chipx" style="background:rgba(255,255,255,.14);color:#fff;height:32px;border:1px solid rgba(255,255,255,.3)">Bydgoszcz</span></div>`);
+      el(phone('left:300px;top:330px;width:290px;height:612px;transform:scale(.72);transform-origin:left top',
+        `<div style="padding:50px 12px 0"><div class="wl" style="margin:0 2px 14px">Wallet</div>${UI.renderPass(EXAMPLES.client, null, { stamps: 5, platform: 'apple' })}</div>`));
+    }
+  ]
 });

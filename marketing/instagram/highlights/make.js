@@ -19,7 +19,8 @@ const NAMES = {
   notif: ['notifications', ['lock-screen', 'walk-past', 'win-back', 'quiet-hours']],
   about: ['about-me', ['hi-im-bartek', 'why-timbro', 'talk-to-me', 'based-in-milan']],
   made: ['made-by-timbro', ['cafe-card', 'salon-and-barber', 'restaurant-card', 'bakery-and-gelato']],
-  types: ['card-types', ['loyalty-card', 'gift-card', 'business-card', 'which-card']]
+  types: ['card-types', ['loyalty-card', 'gift-card', 'business-card', 'which-card']],
+  clientStory: ['client-stories', ['parzymy-tutaj']]
 };
 
 const server = http.createServer((req, res) => {
@@ -51,6 +52,7 @@ const server = http.createServer((req, res) => {
       shots.push(file); console.log('✓', path.relative(OUT, file));
     }
     // Contact sheet: the four stories side by side at half size.
+    if (files.length < 2) continue;   // a single story needs no contact sheet
     const sheet = await browser.newPage({ viewport: { width: 4 * 540 + 5 * 30, height: 960 + 60 } });
     const imgs = shots.map(f => `<img src="data:image/png;base64,${fs.readFileSync(f).toString('base64')}" style="width:540px;height:960px;border-radius:14px">`).join('');
     await sheet.setContent(`<body style="margin:0;background:#1b1b1f;display:flex;gap:30px;padding:30px;box-sizing:border-box">${imgs}</body>`);

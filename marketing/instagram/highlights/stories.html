@@ -20,6 +20,7 @@ h1 em{font-style:normal;color:var(--gold)}
 .sub{margin:0;font:500 18px/1.38 var(--font);color:rgba(255,255,255,.82);max-width:420px}
 .bul{display:grid;grid-template-columns:14px 1fr;column-gap:14px;row-gap:12px;align-items:center;padding:20px 22px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font:600 17px/1.25 var(--font)}
 .bul i{width:9px;height:9px;border-radius:50%;background:var(--gold);display:block}
+.bul.glass{background:rgba(6,10,44,.55);backdrop-filter:blur(6px)}
 .light .bul{background:rgba(6,10,44,.28);border-color:rgba(255,255,255,.2)}
 .cta{position:absolute;left:var(--g);top:774px;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;background:#fff;color:#0B1066;font:800 17px/1 var(--font);letter-spacing:-.01em}
 .cta b{width:7px;height:7px;border-radius:50%;background:var(--pop);display:block}
@@ -101,7 +102,7 @@ function frame(o) {
   stage.className = o.tone;
   el(`<div class="col" style="top:128px"><span class="tag">${esc(o.tag)}</span></div>`);
   el(`<div class="col" style="top:${o.hy || 176}px"><h1>${o.h}</h1>${o.sub ? `<p class="sub" style="margin-top:14px">${esc(o.sub)}</p>` : ''}</div>`);
-  if (o.bullets) el(`<div class="bul abs" style="left:45px;top:${o.by}px;width:${o.bw || 450}px;box-sizing:border-box">${o.bullets.map(b => `<i></i><span>${esc(b)}</span>`).join('')}</div>`);
+  if (o.bullets) el(`<div class="bul abs${o.glass ? ' glass' : ''}" style="left:45px;top:${o.by}px;width:${o.bw || 450}px;box-sizing:border-box">${o.bullets.map(b => `<i></i><span>${esc(b)}</span>`).join('')}</div>`);
   el(`<div class="cta">30 days free <b></b> Start free</div>`);
   el(`<div class="foot">@timbro.loyalty</div>`);
 }
@@ -156,6 +157,7 @@ const SETS = {
   ]
 };
 </script>
+<script src="../../../assets/js/examples.js"></script>
 <script src="more.js"></script>
 <script>
 window.SETS = Object.fromEntries(Object.entries(SETS).map(([k, v]) => [k, v.length]));
