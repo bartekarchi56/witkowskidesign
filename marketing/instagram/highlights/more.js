@@ -254,6 +254,24 @@ Object.assign(SETS, {
         <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;font:600 11px/1 -apple-system,var(--font);color:#666"><span>BAR AURORA</span><span>now</span></div>
         <div style="font:700 14px/1.25 -apple-system,var(--font);margin-top:4px">Double stamps today, Giulia ☕</div></div></div>`);
       el(`<div class="foot">@timbro.loyalty</div>`);
+    },
+    async () => {
+      // Empty Thursday reel (IT): the Caffè Aurora card from the reel and the double-stamps message.
+      stage.className = 'dark';
+      el(`<div class="abs" style="left:-120px;top:420px;width:780px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,50,255,.6),rgba(43,50,255,0))"></div>`);
+      el(`<div class="col" style="top:150px"><span class="tag">GIOVEDÌ POMERIGGIO</span>
+        <h1 style="margin-top:20px;font-size:54px;white-space:nowrap">Il tuo bar<br>è <em>vuoto?</em></h1>
+        <p class="sub" style="margin-top:16px;font-size:23px;color:#fff">Non fare sconti. Fai così.</p></div>`);
+      const card = { business: 'Caffè Aurora', title: 'Carta caffè', reward: 'un caffè gratis', stampsNeeded: 10, color: '#FFFFFF', ink: '#2B32FF', stamp: 'sole', font: 'sans', strip: '' };
+      const was = I18N.lang; I18N.lang = 'it';   // Italian labels on the pass
+      el(`<div class="abs" style="left:96px;top:470px;width:348px;transform:rotate(-4deg);filter:drop-shadow(0 40px 50px rgba(0,0,0,.55))">${pass(card, 8, { compact: true })}</div>`);
+      I18N.lang = was;
+      el(`<div class="abs" style="left:150px;top:418px;width:320px;padding:12px 14px;border-radius:18px;background:#F4F4F8;color:#0B0B0C;box-shadow:0 24px 40px -18px rgba(0,0,0,.7);transform:rotate(2deg);display:flex;gap:10px;align-items:center;font-family:-apple-system,var(--font)">
+        <div style="width:34px;height:34px;border-radius:8px;background:#2B32FF;flex:none;display:grid;place-items:center;color:#fff;font:800 13px/1 var(--font)">CA</div>
+        <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;font:600 11px/1 -apple-system,var(--font);color:#666"><span>CAFFÈ AURORA</span><span>ora</span></div>
+        <div style="font:700 14px/1.25 -apple-system,var(--font);margin-top:4px">Oggi timbri doppi, dalle 15 alle 18 ☕</div></div></div>`);
+      el(`<div class="abs" style="left:404px;top:282px;width:92px;height:92px;border-radius:50%;background:#FFD23F;color:#0B0B0C;display:grid;place-items:center;font:900 38px/1 var(--font);transform:rotate(8deg);box-shadow:0 18px 30px -12px rgba(0,0,0,.6)">×2</div>`);
+      el(`<div class="foot">@timbro.loyalty</div>`);
     }
   ],
 

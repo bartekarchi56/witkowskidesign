@@ -21,7 +21,7 @@ const NAMES = {
   made: ['made-by-timbro', ['cafe-card', 'salon-and-barber', 'restaurant-card', 'bakery-and-gelato']],
   types: ['card-types', ['loyalty-card', 'gift-card', 'business-card', 'which-card']],
   clientStory: ['client-stories', ['parzymy-tutaj', 'la-mare']],
-  reelCover: ['reel-covers', ['reel-invisible-regular']]
+  reelCover: ['reel-covers', ['reel-invisible-regular', 'reel-giovedi-it']]
 };
 
 const server = http.createServer((req, res) => {
