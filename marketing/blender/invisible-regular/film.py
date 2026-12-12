@@ -361,4 +361,5 @@ elif RANGE or not STILLS:
     a, b = RANGE or (0, END)
     scene.frame_start, scene.frame_end = a, b
     scene.render.filepath = os.path.join(OUT, '####')
+    scene.render.use_overwrite = False   # a restarted render skips frames already on disk
     bpy.ops.render.render(animation=True)
