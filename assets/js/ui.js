@@ -197,12 +197,16 @@
   }
 
   async function copy(text) {
-    try { await navigator.clipboard.writeText(text); }
-    catch (e) {
-      const ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      document.execCommand('copy'); ta.remove();
-    }
+    // The fallback runs first, inside the tap: the iPhone app's web view drops the clipboard
+    // permission once the click handler has returned, and it needs a real selection range.
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    if (!ok) { try { await navigator.clipboard.writeText(text); } catch (e) { prompt('', text); return; } }
     toast(t('copied'));
   }
 
