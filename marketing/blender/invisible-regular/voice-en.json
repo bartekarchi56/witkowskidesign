@@ -1,0 +1,15 @@
+{
+  "voice": "ElevenLabs Roger (Laid-Back, Casual, Resonant), eleven_v4",
+  "file": "voice-en.mp3",
+  "length": 28.92,
+  "scenes": [
+    { "scene": 1, "from": 0.00, "to": 3.70, "line": "Giulia came to your café forty-seven times this year.", "headline": "GIULIA CAME 47 TIMES", "label": "THIS YEAR" },
+    { "scene": 2, "from": 3.70, "to": 5.60, "line": "You never knew her name.", "headline": "YOU NEVER KNEW HER NAME" },
+    { "scene": 3, "from": 5.60, "to": 12.20, "line": "Twenty-seven percent of new customers come back after the first visit. After the third, it's fifty-four.", "headline": "1ST VISIT 27% / 3RD VISIT 54%", "beats": { "27": 5.64, "45": 9.72, "54": 10.88 } },
+    { "scene": 4, "from": 12.20, "to": 15.00, "line": "Full on Saturday. Empty on Tuesday.", "headline": "FULL ON SATURDAY. EMPTY ON TUESDAY.", "beats": { "saturday": 12.2, "tuesday": 13.44 } },
+    { "scene": 5, "from": 15.00, "to": 17.40, "line": "Same Giulia. One difference.", "headline": "SAME GIULIA. ONE DIFFERENCE." },
+    { "scene": 6, "from": 17.40, "to": 19.65, "line": "Nine stamps. One to go.", "headline": "9 STAMPS. ONE TO GO." },
+    { "scene": 7, "from": 19.65, "to": 23.80, "line": "Tuesday morning, her phone lights up: double stamps today, Giulia.", "headline": "DOUBLE STAMPS TODAY, GIULIA.", "beats": { "notification": 21.92 } },
+    { "scene": 8, "from": 23.80, "to": 30.50, "line": "A café doesn't lose customers. It forgets them. Comment TIMBRO.", "headline": "A CAFE DOES NOT LOSE CUSTOMERS. IT FORGETS THEM.", "beats": { "forgets": 26.24, "comment": 27.52 } }
+  ]
+}
