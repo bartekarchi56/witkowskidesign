@@ -1214,6 +1214,26 @@ The same reel in Italian (voice: Vittorio, ElevenLabs). The caption is in Italia
 >
 > #milano #ristorantimilano #ristoratori #marketingristorante #tesserafedelta #applewallet
 
+### reel-giovedi-it
+"Empty Thursday" (Blender, same style as the Milan reel; Italian, voice Vittorio from ElevenLabs, 49.6 s). Caffè Aurora is empty at 3:30 on a Thursday; the owner turns on double stamps in the Timbro app (Thursday, 15 to 18), sends one message to every customer, it lands on their Wallet card, a regular two coffees from the reward comes in with a colleague, the café fills up. Example numbers: 30 coffees × €3.50 × 4 Thursdays = €420 a month. Sources: `empty-thursday/` (`blender/cafe.py`, `compose.py`, `voiceover-it.md`). No price in the caption.
+
+**EN**
+> Il giovedì pomeriggio il tuo bar è vuoto? Non fare sconti ☕
+>
+> 1. Nell'app Timbro accendi i timbri doppi: solo il giovedì, dalle 15 alle 18.
+> 2. Manda un messaggio a tutti i clienti. Arriva sulla loro tessera nel Wallet, nessuna app da scaricare.
+> 3. Chi è a due caffè dal premio passa. E spesso si porta un collega.
+>
+> 30 caffè in più ogni giovedì sono €420 al mese, dal giorno più vuoto della settimana.
+>
+> Il giovedì non era vuoto. Mancava un motivo.
+>
+> Commenta TIMBRO e creiamo gratis la tessera fedeltà del tuo bar. Conosci un barista? Mandagli questo video.
+>
+> timbro.witkowskidesign.com
+>
+> #bar #caffetteria #baristi #marketingbar #tesserafedelta #applewallet
+
 ### reel-invisible-regular
 "The Invisible Regular" (Blender, isometric 3D in Timbro blue, 30.5 s, English narrator Roger from ElevenLabs): Giulia came 47 times and nobody knew her name; 27% come back after a first visit, 54% after the third; full on Saturday, empty on Tuesday; 9 stamps and a double-stamp message bring her in. Sources: `marketing/blender/invisible-regular/`. Ends with "Comment TIMBRO"; the caption carries its own call to action ("cta": false).
 
