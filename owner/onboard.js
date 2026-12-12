@@ -142,6 +142,45 @@ I18N.add({
   }
 });
 
+// The staff side: a worker links their own phone to the place's till with the owner's code.
+I18N.add({
+  en: {
+    'w.staffQ': 'Do you work at a place that uses Timbro?', 'w.staff': 'Link this phone to the till',
+    'w.sT': 'Link this phone to the till', 'w.sP': 'Ask the owner for the code. In their Timbro app: More, Till phones, Link a staff phone.',
+    'w.sCode': 'Code from the owner', 'w.sName': 'Your name', 'w.sNamePh': 'e.g. Marco', 'w.sNameHint': 'The owner sees it in the list of till phones.',
+    'w.sBtn': 'Link this phone', 'w.sBad': 'This code doesn\'t work. Codes last 15 minutes: ask the owner for a new one.', 'w.sShort': 'The code has 8 letters and numbers.',
+    'w.sOnly': 'This phone will only scan cards and add stamps. It can\'t see customers or settings.'
+  },
+  it: {
+    'w.staffQ': 'Lavori in un locale che usa Timbro?', 'w.staff': 'Collega questo telefono alla cassa',
+    'w.sT': 'Collega questo telefono alla cassa', 'w.sP': 'Chiedi il codice al titolare. Nella sua app Timbro: Altro, Telefoni della cassa, Collega un telefono dello staff.',
+    'w.sCode': 'Codice del titolare', 'w.sName': 'Il tuo nome', 'w.sNamePh': 'es. Marco', 'w.sNameHint': 'Il titolare lo vede nell\'elenco dei telefoni della cassa.',
+    'w.sBtn': 'Collega questo telefono', 'w.sBad': 'Questo codice non funziona. I codici valgono 15 minuti: chiedine uno nuovo al titolare.', 'w.sShort': 'Il codice ha 8 lettere e numeri.',
+    'w.sOnly': 'Questo telefono potrà solo inquadrare le carte e mettere timbri. Non vede clienti né impostazioni.'
+  },
+  pl: {
+    'w.staffQ': 'Pracujesz w lokalu, który używa Timbro?', 'w.staff': 'Połącz ten telefon z kasą',
+    'w.sT': 'Połącz ten telefon z kasą', 'w.sP': 'Poproś właściciela o kod. W jego aplikacji Timbro: Więcej, Telefony przy kasie, Połącz telefon obsługi.',
+    'w.sCode': 'Kod od właściciela', 'w.sName': 'Twoje imię', 'w.sNamePh': 'np. Marek', 'w.sNameHint': 'Właściciel zobaczy je na liście telefonów przy kasie.',
+    'w.sBtn': 'Połącz ten telefon', 'w.sBad': 'Ten kod nie działa. Kody są ważne 15 minut: poproś właściciela o nowy.', 'w.sShort': 'Kod ma 8 liter i cyfr.',
+    'w.sOnly': 'Ten telefon będzie tylko skanować karty i dodawać pieczątki. Nie widzi klientów ani ustawień.'
+  },
+  es: {
+    'w.staffQ': '¿Trabajas en un local que usa Timbro?', 'w.staff': 'Vincular este móvil a la caja',
+    'w.sT': 'Vincula este móvil a la caja', 'w.sP': 'Pide el código al dueño. En su app Timbro: Más, Móviles de la caja, Vincular un móvil del personal.',
+    'w.sCode': 'Código del dueño', 'w.sName': 'Tu nombre', 'w.sNamePh': 'p. ej. Marco', 'w.sNameHint': 'El dueño lo ve en la lista de móviles de la caja.',
+    'w.sBtn': 'Vincular este móvil', 'w.sBad': 'Este código no funciona. Los códigos duran 15 minutos: pide uno nuevo al dueño.', 'w.sShort': 'El código tiene 8 letras y números.',
+    'w.sOnly': 'Este móvil solo escaneará tarjetas y pondrá sellos. No ve clientes ni ajustes.'
+  },
+  ru: {
+    'w.staffQ': 'Вы работаете в заведении, где есть Timbro?', 'w.staff': 'Привязать этот телефон к кассе',
+    'w.sT': 'Привяжите этот телефон к кассе', 'w.sP': 'Попросите код у владельца. В его приложении Timbro: Ещё, Телефоны кассы, Привязать телефон сотрудника.',
+    'w.sCode': 'Код от владельца', 'w.sName': 'Ваше имя', 'w.sNamePh': 'напр. Марко', 'w.sNameHint': 'Владелец увидит его в списке телефонов кассы.',
+    'w.sBtn': 'Привязать телефон', 'w.sBad': 'Этот код не работает. Коды действуют 15 минут: попросите у владельца новый.', 'w.sShort': 'В коде 8 букв и цифр.',
+    'w.sOnly': 'Этот телефон сможет только сканировать карты и ставить штампы. Клиентов и настроек он не видит.'
+  }
+});
+
 (function () {
   const t = (k, v) => I18N.t(k, v), esc = UI.esc;
   const DRAFT = 'timbro:draft';
@@ -219,9 +258,43 @@ I18N.add({
         <button class="btn pop block big" type="button" id="w-create">${t('w.create')}</button>
         <button class="btn line block" type="button" id="w-have">${t('w.have')}</button>
         <p class="ob-fine">${t('w.free', { days: CONFIG.trialDays })} · <a href="?demo">${t('w.demo')}</a></p>
+        ${Remote.enabled ? `<p class="ob-fine w-staff">${t('w.staffQ')} <button type="button" class="ob-link" id="w-staff">${t('w.staff')}</button></p>` : ''}
       </div>`, 'welcome');
+    const st = s.querySelector('#w-staff'); if (st) st.addEventListener('click', staff);
     s.querySelector('#w-create').addEventListener('click', () => stepsFlow({ loggedIn: false, onDone }));
     s.querySelector('#w-have').addEventListener('click', login);
+  }
+
+  // ---------- staff: link this phone to the till ----------
+  function staff() {
+    const s = screen(`
+      <div class="ob-top"><button class="ob-icon" type="button" id="s-back" aria-label="${esc(t('w.back'))}">${BACK}</button><div class="lang" data-langs="it,en,pl"></div></div>
+      <div class="ob-body"><h1 class="ob-h">${t('w.sT')}</h1><p class="ob-p">${t('w.sP')}</p>
+      <form id="s-form" novalidate autocomplete="off">
+        <label class="ob-f"><span>${t('w.sCode')}</span><input name="code" class="s-code" placeholder="AB7K2M9Q" autocapitalize="characters" autocorrect="off" spellcheck="false" required></label>
+        <label class="ob-f"><span>${t('w.sName')}</span><input name="name" maxlength="40" autocomplete="given-name" placeholder="${esc(t('w.sNamePh'))}"><small class="ob-hint" style="margin:0">${t('w.sNameHint')}</small></label>
+        <p class="ob-err" id="s-err" role="alert"></p>
+        <button class="btn pop block big" type="submit">${t('w.sBtn')}</button>
+      </form>
+      <p class="ob-fine" style="margin-top:18px">${t('w.sOnly')}</p></div>`, 's-staff');
+    s.querySelector('#s-back').addEventListener('click', welcome);
+    const f = s.querySelector('#s-form'), err = s.querySelector('#s-err');
+    // A pasted link from the owner's QR (…stamper.html?link=CODE) works too.
+    f.code.addEventListener('input', () => {
+      const m = f.code.value.match(/[?&]link=([A-Za-z0-9]+)/);
+      const v = (m ? m[1] : f.code.value).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+      if (v !== f.code.value) f.code.value = v;
+      err.textContent = '';
+    });
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const code = f.code.value.trim().toUpperCase(), btn = f.querySelector('[type=submit]');
+      if (code.length !== 8) { err.textContent = t('w.sShort'); f.code.focus(); return; }
+      btn.disabled = true; err.textContent = '';
+      try { await Remote.linkDevice(code, f.name.value.trim() || 'iPhone'); close(); onDone && onDone({ staff: true }); }
+      catch (x) { err.textContent = navigator.onLine === false ? x.message : t('w.sBad'); btn.disabled = false; }
+    });
+    if (matchMedia('(pointer:fine)').matches) f.code.focus();
   }
 
   // ---------- log in ----------
@@ -487,6 +560,6 @@ I18N.add({
     }
   }
 
-  document.addEventListener('langchange', () => { if (!root.hidden && root.querySelector('.welcome')) welcome(); else if (!root.hidden && root.querySelector('.steps')) { o.lang = I18N.lang; draw(); } });
-  window.ONBOARD = { welcome: (opts = {}) => { onDone = opts.onDone || onDone; welcome(); }, steps: stepsFlow, login: (opts = {}) => { onDone = opts.onDone || onDone; login(); }, cardFrom, close };
+  document.addEventListener('langchange', () => { if (!root.hidden && root.querySelector('.welcome')) welcome(); else if (!root.hidden && root.querySelector('.s-staff')) staff(); else if (!root.hidden && root.querySelector('.steps')) { o.lang = I18N.lang; draw(); } });
+  window.ONBOARD = { welcome: (opts = {}) => { onDone = opts.onDone || onDone; welcome(); }, steps: stepsFlow, login: (opts = {}) => { onDone = opts.onDone || onDone; login(); }, staff: (opts = {}) => { onDone = opts.onDone || onDone; staff(); }, cardFrom, close };
 })();

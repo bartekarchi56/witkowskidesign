@@ -370,6 +370,13 @@ body.ob-on .app,body.ob-on .tabs{display:none}
 .w-copy h1{font-size:clamp(32px,9vw,44px);line-height:1.02;font-weight:800;font-stretch:110%;letter-spacing:-.025em;margin:8px 0 12px}
 .w-copy p{color:var(--muted);font-size:16px;line-height:1.45;margin:0}
 .w-acts{display:grid;gap:10px;margin-top:24px}
+/* ---------- staff phone: the till only ---------- */
+body.staff .tabs,body.staff #cardsel,body.staff #demo-tag{display:none!important}
+body.staff .app{padding-bottom:calc(var(--safe-b) + 28px)}
+.staff-foot{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:12px;justify-items:center;text-align:center}
+.staff-foot p{margin:0;font-size:14px;color:var(--muted);line-height:1.45}
+.staff-foot p b{color:var(--ink)}
+.staff-foot .btn{width:100%}
 @media (prefers-reduced-motion:reduce){.ob-body,.ob-r,.w-c{animation:none}.ob-prog i::after{transition:none}}
 </style>
 </head>
@@ -448,7 +455,7 @@ I18N.add({
     'o.choosePlan': 'Upgrade or choose a plan', 'o.changePlan': 'Upgrade, change plan or payment', 'o.planSafari': 'Payment opens in Safari. Come back to the app when it is done.',
     'o.planT': 'Plan', 'o.billTrial': 'Free trial until {date}', 'o.billActive': 'Active until {date}', 'o.billCanceling': 'Ends on {date}', 'o.billPastDue': 'Payment failed: update your card', 'o.billNone': 'No plan yet: {days} days free to start', 'o.billCanceled': 'Plan ended', 'o.billDemo': 'Demo: no payments', 'o.billChain': 'Chains plan: invoiced',
     'o.manage': 'Manage payment', 'o.choose': 'Choose {plan}', 'o.perMonth': '/ month', 'o.vat': 'excl. VAT',
-    'o.staffT': 'Till phones', 'o.staffP': 'Staff scan cards with their own phone. Link one with this code.', 'o.addPhone': 'Link a staff phone', 'o.codeValid': 'Valid for 10 minutes. On their phone: open the QR, or Till and type the code.', 'o.remove': 'Remove', 'o.removeQ': 'Remove {name}? It won\'t add stamps any more.', 'o.noPhones': 'No phones linked yet.', 'o.lastUsed': 'used {ago}', 'o.notUsed': 'not used yet', 'o.thisPhone': 'this phone',
+    'o.staffT': 'Till phones', 'o.staffP': 'Staff scan cards with their own phone. Link one with this code.', 'o.addPhone': 'Link a staff phone', 'o.codeValid': 'Valid for 15 minutes. On their phone: open the Timbro app, tap Link this phone to the till and type the code. Or scan the QR.', 'o.remove': 'Remove', 'o.removeQ': 'Remove {name}? It won\'t add stamps any more.', 'o.noPhones': 'No phones linked yet.', 'o.lastUsed': 'used {ago}', 'o.notUsed': 'not used yet', 'o.thisPhone': 'this phone',
     'o.giftT': 'Gift cards', 'o.giftOn': 'On sale', 'o.giftOff': 'Not on sale', 'o.giftSold': '{n} sold', 'o.giftSet': 'Set up gift cards',
     'o.otherT': 'Other', 'o.dash': 'Full dashboard on the computer', 'o.lang': 'Language', 'o.install': 'Add to home screen', 'o.installP': 'In Safari: Share, then Add to Home Screen. In Chrome: menu, then Install app.', 'o.help': 'Help on WhatsApp', 'o.logout': 'Log out', 'o.logoutQ': 'Log out of Timbro on this phone?',
     'o.planWeb': 'Your plan is managed on the website: timbro.witkowskidesign.com', 'o.accT': 'Account', 'o.delT': 'Delete account', 'o.delP': 'This deletes your business, your cards, your customers and their stamps, your till phones and your login. It cannot be undone, and your customers\' cards stop working.', 'o.delGo': 'Delete everything', 'o.delSub': 'Your plan still renews: cancel it on the website first (Plan, Manage payment), then delete the account.', 'o.deleted': 'Your account has been deleted.',
@@ -487,7 +494,7 @@ I18N.add({
     'o.choosePlan': 'Cambia o scegli il piano', 'o.changePlan': 'Passa a Pro, cambia piano o pagamento', 'o.planSafari': 'Il pagamento si apre in Safari. Torna nell\'app quando hai finito.',
     'o.planT': 'Piano', 'o.billTrial': 'Prova gratuita fino al {date}', 'o.billActive': 'Attivo fino al {date}', 'o.billCanceling': 'Termina il {date}', 'o.billPastDue': 'Pagamento non riuscito: aggiorna la carta', 'o.billNone': 'Nessun piano: {days} giorni gratis per iniziare', 'o.billCanceled': 'Piano terminato', 'o.billDemo': 'Demo: nessun pagamento', 'o.billChain': 'Piano Catene: con fattura',
     'o.manage': 'Gestisci il pagamento', 'o.choose': 'Scegli {plan}', 'o.perMonth': '/ mese', 'o.vat': 'IVA esclusa',
-    'o.staffT': 'Telefoni della cassa', 'o.staffP': 'Lo staff inquadra le carte con il proprio telefono. Collegalo con questo codice.', 'o.addPhone': 'Collega un telefono dello staff', 'o.codeValid': 'Valido 10 minuti. Sul suo telefono: apri il QR, o Cassa e scrivi il codice.', 'o.remove': 'Togli', 'o.removeQ': 'Togliere {name}? Non potrà più mettere timbri.', 'o.noPhones': 'Nessun telefono collegato.', 'o.lastUsed': 'usato {ago}', 'o.notUsed': 'mai usato', 'o.thisPhone': 'questo telefono',
+    'o.staffT': 'Telefoni della cassa', 'o.staffP': 'Lo staff inquadra le carte con il proprio telefono. Collegalo con questo codice.', 'o.addPhone': 'Collega un telefono dello staff', 'o.codeValid': 'Valido 15 minuti. Sul suo telefono: apri l\'app Timbro, tocca Collega questo telefono alla cassa e scrivi il codice. Oppure inquadra il QR.', 'o.remove': 'Togli', 'o.removeQ': 'Togliere {name}? Non potrà più mettere timbri.', 'o.noPhones': 'Nessun telefono collegato.', 'o.lastUsed': 'usato {ago}', 'o.notUsed': 'mai usato', 'o.thisPhone': 'questo telefono',
     'o.giftT': 'Carte regalo', 'o.giftOn': 'In vendita', 'o.giftOff': 'Non in vendita', 'o.giftSold': '{n} vendute', 'o.giftSet': 'Imposta le carte regalo',
     'o.otherT': 'Altro', 'o.dash': 'Pannello completo sul computer', 'o.lang': 'Lingua', 'o.install': 'Aggiungi alla schermata Home', 'o.installP': 'In Safari: Condividi, poi Aggiungi alla schermata Home. In Chrome: menu, poi Installa app.', 'o.help': 'Aiuto su WhatsApp', 'o.logout': 'Esci', 'o.logoutQ': 'Uscire da Timbro su questo telefono?',
     'o.planWeb': 'Il piano si gestisce sul sito: timbro.witkowskidesign.com', 'o.accT': 'Account', 'o.delT': 'Elimina l\'account', 'o.delP': 'Elimina il locale, le carte, i clienti e i loro timbri, i telefoni della cassa e l\'accesso. Non si può annullare, e le carte dei clienti smettono di funzionare.', 'o.delGo': 'Elimina tutto', 'o.delSub': 'Il piano si rinnova ancora: prima annullalo sul sito (Piano, Gestisci il pagamento), poi elimina l\'account.', 'o.deleted': 'Il tuo account è stato eliminato.',
@@ -526,7 +533,7 @@ I18N.add({
     'o.choosePlan': 'Zmień lub wybierz plan', 'o.changePlan': 'Przejdź na Pro, zmień plan lub płatność', 'o.planSafari': 'Płatność otworzy się w Safari. Wróć do aplikacji, gdy skończysz.',
     'o.planT': 'Plan', 'o.billTrial': 'Okres próbny do {date}', 'o.billActive': 'Aktywny do {date}', 'o.billCanceling': 'Kończy się {date}', 'o.billPastDue': 'Płatność nie przeszła: zaktualizuj kartę', 'o.billNone': 'Brak planu: {days} dni za darmo na start', 'o.billCanceled': 'Plan zakończony', 'o.billDemo': 'Demo: bez płatności', 'o.billChain': 'Plan Sieci: na fakturę',
     'o.manage': 'Zarządzaj płatnością', 'o.choose': 'Wybierz {plan}', 'o.perMonth': '/ miesiąc', 'o.vat': 'netto',
-    'o.staffT': 'Telefony przy kasie', 'o.staffP': 'Obsługa skanuje karty własnym telefonem. Połącz go tym kodem.', 'o.addPhone': 'Połącz telefon obsługi', 'o.codeValid': 'Ważny 10 minut. Na jego telefonie: otwórz kod QR albo Kasę i wpisz kod.', 'o.remove': 'Usuń', 'o.removeQ': 'Usunąć {name}? Nie będzie już dodawać pieczątek.', 'o.noPhones': 'Brak połączonych telefonów.', 'o.lastUsed': 'używany {ago}', 'o.notUsed': 'jeszcze nieużywany', 'o.thisPhone': 'ten telefon',
+    'o.staffT': 'Telefony przy kasie', 'o.staffP': 'Obsługa skanuje karty własnym telefonem. Połącz go tym kodem.', 'o.addPhone': 'Połącz telefon obsługi', 'o.codeValid': 'Ważny 15 minut. Na jego telefonie: otwórz aplikację Timbro, dotknij Połącz ten telefon z kasą i wpisz kod. Albo zeskanuj QR.', 'o.remove': 'Usuń', 'o.removeQ': 'Usunąć {name}? Nie będzie już dodawać pieczątek.', 'o.noPhones': 'Brak połączonych telefonów.', 'o.lastUsed': 'używany {ago}', 'o.notUsed': 'jeszcze nieużywany', 'o.thisPhone': 'ten telefon',
     'o.giftT': 'Karty podarunkowe', 'o.giftOn': 'W sprzedaży', 'o.giftOff': 'Nie w sprzedaży', 'o.giftSold': 'Sprzedane: {n}', 'o.giftSet': 'Ustaw karty podarunkowe',
     'o.otherT': 'Inne', 'o.dash': 'Pełny panel na komputerze', 'o.lang': 'Język', 'o.install': 'Dodaj do ekranu głównego', 'o.installP': 'W Safari: Udostępnij, potem Do ekranu początkowego. W Chrome: menu, potem Zainstaluj aplikację.', 'o.help': 'Pomoc na WhatsAppie', 'o.logout': 'Wyloguj się', 'o.logoutQ': 'Wylogować się z Timbro na tym telefonie?',
     'o.planWeb': 'Planem zarządzasz na stronie: timbro.witkowskidesign.com', 'o.accT': 'Konto', 'o.delT': 'Usuń konto', 'o.delP': 'Usuwa lokal, karty, klientów i ich pieczątki, telefony przy kasie i logowanie. Tego nie można cofnąć, a karty klientów przestaną działać.', 'o.delGo': 'Usuń wszystko', 'o.delSub': 'Plan nadal się odnawia: najpierw anuluj go na stronie (Plan, Zarządzaj płatnością), potem usuń konto.', 'o.deleted': 'Twoje konto zostało usunięte.',
@@ -565,7 +572,7 @@ I18N.add({
     'o.choosePlan': 'Mejora o elige un plan', 'o.changePlan': 'Pasar a Pro, cambiar plan o pago', 'o.planSafari': 'El pago se abre en Safari. Vuelve a la app cuando termines.',
     'o.planT': 'Plan', 'o.billTrial': 'Prueba gratis hasta el {date}', 'o.billActive': 'Activo hasta el {date}', 'o.billCanceling': 'Termina el {date}', 'o.billPastDue': 'El pago ha fallado: actualiza tu tarjeta', 'o.billNone': 'Aún sin plan: {days} días gratis para empezar', 'o.billCanceled': 'Plan terminado', 'o.billDemo': 'Demo: sin pagos', 'o.billChain': 'Plan Cadenas: con factura',
     'o.manage': 'Gestionar el pago', 'o.choose': 'Elegir {plan}', 'o.perMonth': '/ mes', 'o.vat': 'IVA no incluido',
-    'o.staffT': 'Móviles de la caja', 'o.staffP': 'El personal escanea las tarjetas con su propio móvil. Vincúlalo con este código.', 'o.addPhone': 'Vincular un móvil del personal', 'o.codeValid': 'Válido 10 minutos. En su móvil: abre el QR, o Caja y escribe el código.', 'o.remove': 'Quitar', 'o.removeQ': '¿Quitar {name}? Ya no podrá poner sellos.', 'o.noPhones': 'Aún no hay móviles vinculados.', 'o.lastUsed': 'usado {ago}', 'o.notUsed': 'aún sin usar', 'o.thisPhone': 'este móvil',
+    'o.staffT': 'Móviles de la caja', 'o.staffP': 'El personal escanea las tarjetas con su propio móvil. Vincúlalo con este código.', 'o.addPhone': 'Vincular un móvil del personal', 'o.codeValid': 'Válido 15 minutos. En su móvil: abre la app Timbro, toca Vincular este móvil a la caja y escribe el código. O escanea el QR.', 'o.remove': 'Quitar', 'o.removeQ': '¿Quitar {name}? Ya no podrá poner sellos.', 'o.noPhones': 'Aún no hay móviles vinculados.', 'o.lastUsed': 'usado {ago}', 'o.notUsed': 'aún sin usar', 'o.thisPhone': 'este móvil',
     'o.giftT': 'Tarjetas regalo', 'o.giftOn': 'A la venta', 'o.giftOff': 'No están a la venta', 'o.giftSold': '{n} vendidas', 'o.giftSet': 'Configurar tarjetas regalo',
     'o.otherT': 'Otros', 'o.dash': 'Panel completo en el ordenador', 'o.lang': 'Idioma', 'o.install': 'Añadir a la pantalla de inicio', 'o.installP': 'En Safari: Compartir y luego Añadir a pantalla de inicio. En Chrome: menú y luego Instalar app.', 'o.help': 'Ayuda por WhatsApp', 'o.logout': 'Cerrar sesión', 'o.logoutQ': '¿Cerrar sesión de Timbro en este móvil?',
     'o.planWeb': 'Tu plan se gestiona en la web: timbro.witkowskidesign.com', 'o.accT': 'Cuenta', 'o.delT': 'Eliminar la cuenta', 'o.delP': 'Esto elimina tu negocio, tus tarjetas, tus clientes y sus sellos, los móviles de la caja y tu acceso. No se puede deshacer, y las tarjetas de tus clientes dejan de funcionar.', 'o.delGo': 'Eliminar todo', 'o.delSub': 'Tu plan aún se renueva: cancélalo primero en la web (Plan, Gestionar el pago) y luego elimina la cuenta.', 'o.deleted': 'Tu cuenta ha sido eliminada.',
@@ -604,7 +611,7 @@ I18N.add({
     'o.choosePlan': 'Сменить или выбрать тариф', 'o.changePlan': 'Перейти на Pro, сменить тариф или оплату', 'o.planSafari': 'Оплата откроется в Safari. Вернитесь в приложение, когда закончите.',
     'o.planT': 'Тариф', 'o.billTrial': 'Бесплатный период до {date}', 'o.billActive': 'Активен до {date}', 'o.billCanceling': 'Заканчивается {date}', 'o.billPastDue': 'Платёж не прошёл: обновите карту', 'o.billNone': 'Тарифа пока нет: {days} дней бесплатно для начала', 'o.billCanceled': 'Тариф закончился', 'o.billDemo': 'Демо: без оплаты', 'o.billChain': 'Тариф для сетей: по счёту',
     'o.manage': 'Управлять оплатой', 'o.choose': 'Выбрать {plan}', 'o.perMonth': '/ мес.', 'o.vat': 'без НДС',
-    'o.staffT': 'Телефоны кассы', 'o.staffP': 'Сотрудники сканируют карты своим телефоном. Привяжите его этим кодом.', 'o.addPhone': 'Привязать телефон сотрудника', 'o.codeValid': 'Действует 10 минут. На его телефоне: откройте QR или Касса и введите код.', 'o.remove': 'Убрать', 'o.removeQ': 'Убрать {name}? Он больше не сможет ставить штампы.', 'o.noPhones': 'Телефоны пока не привязаны.', 'o.lastUsed': 'использован {ago}', 'o.notUsed': 'ещё не использован', 'o.thisPhone': 'этот телефон',
+    'o.staffT': 'Телефоны кассы', 'o.staffP': 'Сотрудники сканируют карты своим телефоном. Привяжите его этим кодом.', 'o.addPhone': 'Привязать телефон сотрудника', 'o.codeValid': 'Действует 15 минут. На его телефоне: откройте приложение Timbro, нажмите «Привязать этот телефон к кассе» и введите код. Или отсканируйте QR.', 'o.remove': 'Убрать', 'o.removeQ': 'Убрать {name}? Он больше не сможет ставить штампы.', 'o.noPhones': 'Телефоны пока не привязаны.', 'o.lastUsed': 'использован {ago}', 'o.notUsed': 'ещё не использован', 'o.thisPhone': 'этот телефон',
     'o.giftT': 'Подарочные карты', 'o.giftOn': 'В продаже', 'o.giftOff': 'Не продаются', 'o.giftSold': 'Продано: {n}', 'o.giftSet': 'Настроить подарочные карты',
     'o.otherT': 'Другое', 'o.dash': 'Полная панель на компьютере', 'o.lang': 'Язык', 'o.install': 'На экран «Домой»', 'o.installP': 'В Safari: Поделиться, затем На экран «Домой». В Chrome: меню, затем Установить приложение.', 'o.help': 'Помощь в WhatsApp', 'o.logout': 'Выйти', 'o.logoutQ': 'Выйти из Timbro на этом телефоне?',
     'o.planWeb': 'Тарифом можно управлять на сайте: timbro.witkowskidesign.com', 'o.accT': 'Аккаунт', 'o.delT': 'Удалить аккаунт', 'o.delP': 'Будут удалены ваше заведение, карты, клиенты и их штампы, телефоны кассы и вход. Это нельзя отменить, и карты ваших клиентов перестанут работать.', 'o.delGo': 'Удалить всё', 'o.delSub': 'Ваш тариф ещё продлевается: сначала отмените его на сайте (Тариф, Управлять оплатой), затем удалите аккаунт.', 'o.deleted': 'Ваш аккаунт удалён.',
@@ -612,6 +619,13 @@ I18N.add({
   }
 });
 
+I18N.add({
+  en: { 'o.sAs': 'This phone: <b>{name}</b> at {biz}', 'o.sLeave': 'Unlink this phone', 'o.sLeaveQ': 'Unlink this phone from {biz}? To stamp cards again you need a new code from the owner.', 'o.sOwner': 'Are you the owner?', 'o.sGone': 'The owner unlinked this phone from the till.', 'o.sOnly': 'Scan cards and add stamps. Customers and settings stay on the owner\'s phone.' },
+  it: { 'o.sAs': 'Questo telefono: <b>{name}</b> da {biz}', 'o.sLeave': 'Scollega questo telefono', 'o.sLeaveQ': 'Scollegare questo telefono da {biz}? Per timbrare di nuovo serve un nuovo codice dal titolare.', 'o.sOwner': 'Sei il titolare?', 'o.sGone': 'Il titolare ha scollegato questo telefono dalla cassa.', 'o.sOnly': 'Inquadra le carte e metti i timbri. Clienti e impostazioni restano sul telefono del titolare.' },
+  pl: { 'o.sAs': 'Ten telefon: <b>{name}</b> w {biz}', 'o.sLeave': 'Odłącz ten telefon', 'o.sLeaveQ': 'Odłączyć ten telefon od {biz}? Żeby znów dodawać pieczątki, potrzebny będzie nowy kod od właściciela.', 'o.sOwner': 'Jesteś właścicielem?', 'o.sGone': 'Właściciel odłączył ten telefon od kasy.', 'o.sOnly': 'Skanuj karty i dodawaj pieczątki. Klienci i ustawienia zostają w telefonie właściciela.' },
+  es: { 'o.sAs': 'Este móvil: <b>{name}</b> en {biz}', 'o.sLeave': 'Desvincular este móvil', 'o.sLeaveQ': '¿Desvincular este móvil de {biz}? Para volver a poner sellos necesitas un código nuevo del dueño.', 'o.sOwner': '¿Eres el dueño?', 'o.sGone': 'El dueño ha desvinculado este móvil de la caja.', 'o.sOnly': 'Escanea tarjetas y pon sellos. Los clientes y los ajustes se quedan en el móvil del dueño.' },
+  ru: { 'o.sAs': 'Этот телефон: <b>{name}</b>, {biz}', 'o.sLeave': 'Отвязать этот телефон', 'o.sLeaveQ': 'Отвязать этот телефон от {biz}? Чтобы снова ставить штампы, нужен новый код от владельца.', 'o.sOwner': 'Вы владелец?', 'o.sGone': 'Владелец отвязал этот телефон от кассы.', 'o.sOnly': 'Сканируйте карты и ставьте штампы. Клиенты и настройки остаются в телефоне владельца.' }
+});
 (function () {
   const $ = id => document.getElementById(id);
   document.querySelectorAll('[data-ti]').forEach(el => { el.outerHTML = TICON(el.dataset.ti); });
@@ -631,7 +645,9 @@ I18N.add({
   const row = (icon, text, cls) => `<span class="lr">${TICON.tile(icon, cls)}<span>${text}</span></span>`;
   // ---------- state ----------
   let current = null, devices = [], billing = null, profile = {}, days = 30, useExample = false, filter = 'all', query = '';
-  const connected = () => Store.remote && !Remote.demo;
+  // STAFF: a worker's phone linked to the till with the owner's code, no owner account on it.
+  let STAFF = false;
+  const connected = () => (Store.remote || STAFF) && !Remote.demo;
   // Inside the iPhone app (Capacitor): no purchases in the app (App Store rule), no 'add to home screen'.
   const NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
   // In the app, links that open a new tab do nothing and downloads are ignored: open pages in Safari
@@ -678,6 +694,7 @@ I18N.add({
   let view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : (store(KEY_VIEW) || 'today');
   const RENDER = { today: renderToday, people: renderPeople, till: renderTill, card: renderCard, more: renderMore };
   function show(v, opts = {}) {
+    if (STAFF) v = 'till';
     if (v !== 'till') stopCamera();
     view = v; keep(KEY_VIEW, v); document.body.classList.toggle('v-today', v === 'today'); if (!opts.keep) introNext = true;
     document.querySelectorAll('.tabs [role=tab]').forEach(b => { const on = b.dataset.v === v; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
@@ -920,9 +937,37 @@ I18N.add({
     if (tillState) return drawStamp();
     v.innerHTML = `<div class="cam" id="cam"><div class="start" id="cam-start">${TICON('till')}<b>${t('o.scanT')}</b><span class="muted" style="color:#C9C9CD">${t('o.scanP')}</span><button class="btn white" type="button" id="cam-on">${t('o.camOn')}</button></div></div>
       <form class="codeform" id="code-form" autocomplete="off"><input name="code" maxlength="12" autocapitalize="characters" spellcheck="false" placeholder="${esc(t('o.codePh'))}" aria-label="${esc(t('o.code'))}"><button class="btn pop" type="submit">${t('o.find')}</button></form>
-      <p class="err" id="till-err" role="alert"></p>`;
+      <p class="err" id="till-err" role="alert"></p>${STAFF ? staffFoot() : ''}`;
     $('cam-on').addEventListener('click', startCamera);
+    if (STAFF) bindStaffFoot();
     $('code-form').addEventListener('submit', e => { e.preventDefault(); openCode(e.target.code.value); });
+  }
+  function staffFoot() {
+    const d = Remote.device() || {};
+    return `<div class="staff-foot"><p>${t('o.sAs', { name: esc(d.name || ''), biz: esc(d.business || '') })}</p><p>${t('o.sOnly')}</p>
+      <div class="lang" role="group" aria-label="Language">${['en', 'it', 'pl', 'es', 'ru'].map(l => `<button type="button" data-sl="${l}" lang="${l}" aria-pressed="${l === I18N.lang}">${l.toUpperCase()}</button>`).join('')}</div>
+      <button class="btn line block" type="button" id="s-leave">${t('o.sLeave')}</button>
+      <p>${t('o.sOwner')} <button type="button" class="ob-link" id="s-owner">${t('w.login')}</button></p></div>`;
+  }
+  function bindStaffFoot() {
+    document.querySelectorAll('[data-sl]').forEach(b => b.addEventListener('click', () => { stopCamera(); I18N.set(b.dataset.sl); }));
+    $('s-leave').addEventListener('click', () => {
+      const d = Remote.device() || {};
+      if (!confirm(t('o.sLeaveQ', { biz: d.business || 'Timbro' }))) return;
+      stopCamera(); Remote.unlinkDevice(); location.reload();
+    });
+    $('s-owner').addEventListener('click', () => { stopCamera(); ONBOARD.login({ onDone: () => location.reload() }); });
+  }
+  function staffHeader() {
+    const d = Remote.device() || {};
+    $('hd-sub').textContent = t('o.tTill') + (d.name ? ' · ' + d.name : '');
+    $('hd-name').textContent = d.business || 'Timbro';
+  }
+  function enterStaff() {
+    STAFF = true; current = null;
+    document.body.classList.add('staff');
+    staffHeader();
+    show('till');
   }
   const fail = err => { const m = navigator.onLine === false ? t('o.offline') : err.message; const el = $('till-err'); if (el) el.textContent = m; UI.toast(m); };
   async function openCode(raw) {
@@ -933,7 +978,7 @@ I18N.add({
       catch (err) { fail(err); return false; }
     }
     let r;
-    try { r = await api.lookup(code); } catch (err) { if (/not linked/i.test(err.message)) { Remote.unlinkDevice(); renderTill(); return false; } fail(err); return false; }
+    try { r = await api.lookup(code); } catch (err) { if (/not linked/i.test(err.message)) { Remote.unlinkDevice(); if (STAFF) { stopCamera(); alert(t('o.sGone')); location.reload(); } else renderTill(); return false; } fail(err); return false; }
     if (!r) { const el = $('till-err'); if (el) el.textContent = t('o.notFound', { code }); return false; }
     stopCamera(); tillState = r; drawStamp(); return true;
   }
@@ -1276,7 +1321,7 @@ I18N.add({
 
   // ---------- data ----------
   async function refresh() {
-    if (!connected()) return;
+    if (!connected() || STAFF) return;
     try { const d = await Remote.ownerData(); devices = d.devices || []; billing = d.billing; Store.refresh(d); current = Store.getCard(current && current.id) || Store.listCards()[0] || null; } catch (e) {}
   }
   let refreshTimer;
@@ -1292,6 +1337,7 @@ I18N.add({
     if (!Remote.enabled && qs.has('welcome')) { ONBOARD.welcome({ onDone: r => enter(r && r.card) }); return; }
     if (Remote.enabled) {
       const s = await Remote.session();
+      if (!s && Remote.device()) { enterStaff(); return; }
       if (!s) { ONBOARD.welcome({ onDone: () => { skeleton(); start(); } }); return; }
       try {
         const data = await Remote.ownerData();
@@ -1324,7 +1370,7 @@ I18N.add({
     header();
     show(made ? 'card' : view);
   }
-  document.addEventListener('langchange', () => { if (!current) return; header(); show(view, { keep: true }); });
+  document.addEventListener('langchange', () => { if (STAFF) { staffHeader(); show('till', { keep: true }); return; } if (!current) return; header(); show(view, { keep: true }); });
   document.addEventListener('storeerror', e => UI.toast((e.detail && e.detail.message) || 'Error'));
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   start();
