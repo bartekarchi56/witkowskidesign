@@ -22,11 +22,11 @@ if bed:
     cmd += ['-i', bed]
     a = (f'[2:a]{CLEAN},volume={vg:.2f}dB,aformat=channel_layouts=stereo,asplit[vo1][vo2];'
          f'[3:a]volume={bg:.2f}dB,afade=t=out:st=29.3:d=1.2[bed0];[bed0][vo1]sidechaincompress=threshold=0.06:ratio=3:attack=25:release=450[bed];'
-         f'[bed][vo2]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89:level=false[a]')
+         f'[bed][vo2]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89:level=false,apad[a]')
 else:
     a = f'[2:a]{CLEAN},volume={vg:.2f}dB,aformat=channel_layouts=stereo,apad[a]'
 cmd += ['-filter_complex', v + ';' + a, '-map', '[v]', '-map', '[a]', '-t', '30.5',
-        '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
-        '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', out]
+        '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', '4.0',
+        '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', out]
 subprocess.run(cmd, check=True)
 print('✓', out)
