@@ -21,7 +21,14 @@
 html,body{background:var(--paper)}
 body{min-height:100svh;overflow-x:hidden}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
-.top .brand{font-size:19px}
+.top .home{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-weight:800;font-stretch:108%;font-size:19px;letter-spacing:-.02em;margin-left:-6px;padding:6px 8px 6px 2px;border-radius:12px;transition:background .15s}
+.top .home:active{background:var(--wash)}
+.top .home svg{width:20px;height:20px;flex:0 0 20px}
+.top .home .brand-mark{margin-right:2px}
+.top .right{display:flex;align-items:center;gap:8px}
+.top .right .btn{padding:8px 12px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:359px){.top .home .word{display:none}}
 .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--pop);border-radius:0 3px 3px 0;transition:width .6s var(--ease)}
 .lang button{padding:6px 9px;font-size:12px}
@@ -199,8 +206,8 @@ body{min-height:100svh;overflow-x:hidden}
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Timbro</a>
-  <div class="lang"></div>
+  <a class="home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="brand-mark" aria-hidden="true"></span><span class="sr" data-i18n="s.home"></span><span class="word">Timbro</span></a>
+  <div class="right"><div class="lang"></div><a class="btn line small" href="../app/login.html" data-i18n="s.login"></a></div>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
 </header>
 
@@ -252,7 +259,7 @@ I18N.add({
     's.f1': '6 domande', 's.f2': '1 minuto', 's.f3': '{n} giorni gratis',
     's.go': 'Crea la carta per il tuo locale', 's.fine': 'Nessuna carta di credito per iniziare.',
     's.madeT': 'Esempi di carte', 's.madeP': 'Locali di fantasia, per mostrarti cosa puoi fare: colori, timbro, premio. La tua la fai con le domande qui sopra.',
-    's.back': 'Indietro', 's.of': '{a} di {b}', 's.next': 'Avanti',
+    's.back': 'Indietro', 's.home': 'Torna alla pagina principale', 's.login': 'Accedi', 's.of': '{a} di {b}', 's.next': 'Avanti',
     's.q1': 'Che tipo di locale hai?', 's.q1p': 'Scegliamo il premio e il numero di timbri giusti.', 's.other': 'Altro',
     's.oTitle': 'Carta fedeltà', 's.oReward': 'un omaggio',
     's.q2': 'Come si chiama?', 's.q2p': 'Così apparirà sulla carta.', 's.name': 'Nome del locale', 's.namePh': 'Es. Bar Centrale', 's.city': 'Città',
@@ -280,7 +287,7 @@ I18N.add({
     's.f1': '6 questions', 's.f2': '1 minute', 's.f3': '{n} days free',
     's.go': 'Make the card for your business', 's.fine': 'No credit card to start.',
     's.madeT': 'Example cards', 's.madeP': 'Made-up places, to show what you can make: colours, stamp, reward. Yours comes from the questions above.',
-    's.back': 'Back', 's.of': '{a} of {b}', 's.next': 'Next',
+    's.back': 'Back', 's.home': 'Back to the home page', 's.login': 'Log in', 's.of': '{a} of {b}', 's.next': 'Next',
     's.q1': 'What kind of place do you run?', 's.q1p': 'We pick the right reward and number of stamps.', 's.other': 'Something else',
     's.oTitle': 'Loyalty card', 's.oReward': 'a free gift',
     's.q2': 'What\'s it called?', 's.q2p': 'This is how it will appear on the card.', 's.name': 'Business name', 's.namePh': 'E.g. Corner Café', 's.city': 'City',
@@ -308,7 +315,7 @@ I18N.add({
     's.f1': '6 pytań', 's.f2': '1 minuta', 's.f3': '{n} dni za darmo',
     's.go': 'Stwórz kartę dla swojego lokalu', 's.fine': 'Bez karty płatniczej na start.',
     's.madeT': 'Przykładowe karty', 's.madeP': 'Wymyślone lokale, żeby pokazać, co możesz zrobić: kolory, pieczątka, nagroda. Twoją stworzysz, odpowiadając na pytania wyżej.',
-    's.back': 'Wstecz', 's.of': '{a} z {b}', 's.next': 'Dalej',
+    's.back': 'Wstecz', 's.home': 'Wróć na stronę główną', 's.login': 'Zaloguj się', 's.of': '{a} z {b}', 's.next': 'Dalej',
     's.q1': 'Jaki lokal prowadzisz?', 's.q1p': 'Dobierzemy nagrodę i liczbę pieczątek.', 's.other': 'Coś innego',
     's.oTitle': 'Karta stałego klienta', 's.oReward': 'prezent',
     's.q2': 'Jak się nazywa?', 's.q2p': 'Tak będzie widoczny na karcie.', 's.name': 'Nazwa lokalu', 's.namePh': 'Np. Kawiarnia pod Lipą', 's.city': 'Miasto',
