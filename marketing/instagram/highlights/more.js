@@ -242,12 +242,18 @@ Object.assign(SETS, {
   // Client stories: a real Timbro client, their own card over a blurred photo of their bar.
   clientStory: [
     () => {
-      el(`<div class="abs" style="inset:-40px;background:url(photos/parzymy-bar.jpg) center 30%/cover;filter:blur(9px) saturate(1.1);transform:scale(1.04)"></div>`);
-      el(`<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(4,6,31,.86) 0%,rgba(4,6,31,.55) 30%,rgba(4,6,31,.12) 50%,rgba(4,6,31,.25) 68%,rgba(4,6,31,.9) 100%)"></div>`);
-      frame({ tone: 'dark', tag: 'CLIENTS', h: 'Parzymy Tutaj uses Timbro.', sub: 'A specialty coffee bar in Bydgoszcz. Their card, in their customers’ Wallet.', bullets: ['8 stamps, free coffee', 'Their own logo, stamp', 'Scanned at the till'], by: 516, bw: 250, glass: true });
-      el(`<div class="abs" style="left:45px;top:452px;display:flex;gap:8px"><span class="chipx" style="background:var(--gold);color:#2A1C00;height:32px">Real client</span><span class="chipx" style="background:rgba(255,255,255,.14);color:#fff;height:32px;border:1px solid rgba(255,255,255,.3)">Bydgoszcz</span></div>`);
-      el(phone('left:300px;top:330px;width:290px;height:612px;transform:scale(.72);transform-origin:left top',
-        `<div style="padding:50px 12px 0"><div class="wl" style="margin:0 2px 14px">Wallet</div>${UI.renderPass(EXAMPLES.client, null, { stamps: 5, platform: 'apple' })}</div>`));
+      el(`<div class="abs" style="inset:-30px;background:url(photos/parzymy-bar.jpg) center 35%/cover;filter:blur(5px) saturate(1.15);transform:scale(1.03)"></div>`);
+      el(`<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(4,6,31,.88) 0%,rgba(4,6,31,.6) 26%,rgba(4,6,31,.08) 46%,rgba(4,6,31,.1) 64%,rgba(4,6,31,.75) 84%,rgba(4,6,31,.95) 100%)"></div>`);
+      el(`<div class="abs" style="left:0;top:0;bottom:0;width:340px;background:linear-gradient(90deg,rgba(4,6,31,.55),rgba(4,6,31,0))"></div>`);
+      frame({ tone: 'dark', tag: 'CLIENTS', h: '<span style="color:#9BD27A">Parzymy Tutaj</span><br>uses Timbro.', sub: 'A specialty coffee bar in Poland.', bullets: ['8 stamps, free coffee', 'Own logo and stamp', 'Scanned at the till'], by: 560, bw: 240, glass: true });
+      el(`<div class="abs" style="left:45px;top:356px;width:150px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)"><img src="../../../assets/demo/parzymy/real/logo-parzymy-black-wide.png" style="display:block;width:100%"></div>`);
+      el(`<div class="abs" style="left:45px;top:508px;display:flex;gap:8px"><span class="chipx" style="background:var(--gold);color:#2A1C00;height:30px;font-size:13px">Real client</span><span class="chipx" style="background:rgba(4,6,31,.55);color:#fff;height:30px;font-size:13px;border:1px solid rgba(255,255,255,.35)">Bydgoszcz</span></div>`);
+      el(phone('left:300px;top:318px;width:290px;height:612px;transform:rotate(4deg) scale(.74);transform-origin:left top;box-shadow:0 60px 90px -30px rgba(0,0,0,.85),inset 0 0 0 1.5px #2A2A30',
+        `<div style="display:flex;justify-content:space-between;padding:16px 26px 0;font:700 14px/1 -apple-system,var(--font)"><span>9:41</span><span>●●● ▮</span></div>
+         <div style="padding:22px 12px 0"><div class="wl" style="margin:0 2px 12px">Wallet</div>
+          <div class="bank" style="background:#1F2937">Bank<span>•••• 4821</span></div>
+          <div style="margin-top:-12px">${UI.renderPass(EXAMPLES.client, null, { stamps: 5, platform: 'apple' })}</div></div>`));
+      el(`<div class="pop-tag abs" style="left:318px;top:748px;transform:rotate(-3deg)">✓ Stamp added · 5/8</div>`);
     }
   ]
 });
