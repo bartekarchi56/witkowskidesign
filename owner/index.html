@@ -35,7 +35,7 @@ button,a{touch-action:manipulation}
 .hd .who{flex:1;min-width:0}
 .hd h1{font-size:clamp(18px,5.4vw,22px);font-weight:800;font-stretch:108%;letter-spacing:-.02em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd small{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-.cardsel{font:600 14px/1 var(--font);border:1.5px solid var(--line);border-radius:999px;padding:9px 30px 9px 12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0C' stroke-width='2.4'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center/16px;appearance:none;max-width:44%}
+.cardsel{font:600 14px/1 var(--font);border:1.5px solid var(--line);border-radius:999px;padding:9px 30px 9px 12px;background:var(--an-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0C' stroke-width='2.4'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center/16px;appearance:none;max-width:44%}
 .demo-tag{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--pop-wash);color:var(--pop);border-radius:999px;padding:6px 9px}
 
 /* bottom bar (left rail on wide screens) */
@@ -58,7 +58,7 @@ button,a{touch-action:manipulation}
 @keyframes viewIn{from{opacity:0;transform:translateY(6px)}}
 h2{font-size:15px;font-weight:700;margin:26px 0 10px}
 h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
-.box{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.box{background:var(--an-card);border-radius:20px;padding:16px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
 .box + .box{margin-top:12px}
 .muted{color:var(--muted)}
 .note{font-size:14px;color:var(--muted);margin:6px 0 0}
@@ -66,21 +66,21 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 .press:active{transform:scale(.97)}
 .btn{transition:transform 140ms var(--ease-out),background .15s,border-color .15s}
 .btn:active{transform:scale(.97)}
-.seg{display:inline-flex;background:#fff;border-radius:999px;padding:3px;gap:2px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.seg{display:inline-flex;background:var(--an-card);border-radius:999px;padding:3px;gap:2px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .seg button{all:unset;cursor:pointer;font:600 13px/1 var(--font);padding:8px 12px;border-radius:999px;color:var(--ink-2)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .seg button:focus-visible{outline:2px solid var(--pop)}
 
 /* Today */
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpi{background:#fff;border-radius:18px;padding:14px 14px 12px;display:grid;gap:4px;min-height:96px}
+.kpi{background:var(--an-card);border-radius:18px;padding:14px 14px 12px;display:grid;gap:4px;min-height:96px}
 .kpi .lab{font-size:13px;color:var(--muted);font-weight:600}
 .kpi .val{font-size:30px;font-weight:800;font-stretch:108%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
 .kpi .d{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .kpi .d.up{color:#1A7F37}.kpi .d.down{color:#B42318}.kpi .d.flat{color:var(--muted)}
 /* Today: one light hero card, a row of three, then one card per section */
 .v-today .hd .who{visibility:hidden}
-.card-s{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px -16px rgba(16,24,40,.16)}
+.card-s{background:var(--an-card);border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px -16px rgba(16,24,40,.16)}
 .hero2{position:relative;overflow:hidden;padding:18px 16px 14px;background:#fff radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--pop) 10%,transparent),transparent 60%)}
 .hero2 .hi{font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .hero2 .biz{font-size:20px;font-weight:800;font-stretch:108%;letter-spacing:-.02em;margin:2px 0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -144,7 +144,7 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 .sample button{all:unset;cursor:pointer;font-weight:700;color:var(--pop);white-space:nowrap}
 
 /* lists */
-.list{list-style:none;margin:0;padding:0;background:#fff;border-radius:20px;overflow:hidden}
+.list{list-style:none;margin:0;padding:0;background:var(--an-card);border-radius:20px;overflow:hidden}
 .list li + li{border-top:1px solid var(--line)}
 .row{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;transition:background .15s}
 .row:active{background:var(--wash)}
@@ -157,16 +157,16 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 .prog i{display:block;width:56px;height:5px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
 .prog i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--pop);border-radius:3px}
 .ready{font:700 12px/1 var(--font);color:#fff;background:var(--pop);border-radius:999px;padding:6px 9px}
-.empty{text-align:center;padding:34px 18px;background:#fff;border-radius:20px}
+.empty{text-align:center;padding:34px 18px;background:var(--an-card);border-radius:20px}
 .empty h3{font-size:18px;margin:0 0 6px}
 .empty p{color:var(--muted);margin:0 0 16px}
 .search{position:relative;margin-bottom:12px}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
-.search input{width:100%;font:500 16px/1 var(--font);padding:14px 14px 14px 42px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.search input{width:100%;font:500 16px/1 var(--font);padding:14px 14px 14px 42px;border:0;border-radius:14px;background:var(--an-card);box-shadow:inset 0 0 0 1.5px var(--line)}
 .search input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--pop)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}
 .chips::-webkit-scrollbar{display:none}
-.chip{all:unset;cursor:pointer;white-space:nowrap;font:600 14px/1 var(--font);padding:10px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.chip{all:unset;cursor:pointer;white-space:nowrap;font:600 14px/1 var(--font);padding:10px 14px;border-radius:999px;background:var(--an-card);box-shadow:inset 0 0 0 1.5px var(--line)}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
 
 /* Till */
@@ -176,14 +176,14 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 .cam .start{display:grid;justify-items:center;gap:12px;text-align:center;padding:20px;position:relative}
 .cam .start svg{width:40px;height:40px}
 .codeform{display:flex;gap:8px;margin-top:12px}
-.codeform input{flex:1;min-width:0;font:600 20px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:14px 16px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.codeform input{flex:1;min-width:0;font:600 20px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:14px 16px;border:0;border-radius:14px;background:var(--an-card);box-shadow:inset 0 0 0 1.5px var(--line)}
 .codeform input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--pop)}
 .err{font-size:14px;font-weight:600;color:#B42318;min-height:1.3em;margin:8px 2px 0}
 
 /* sheet */
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(10,10,12,.38);opacity:0;transition:opacity 300ms ease;pointer-events:none}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{visibility:hidden;position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;margin:0 auto;max-height:92svh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px calc(20px + var(--safe-b));transform:translateY(105%);transition:transform 420ms var(--ease-drawer),visibility 0s 420ms;overscroll-behavior:contain;touch-action:pan-y}
+.sheet{visibility:hidden;position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;margin:0 auto;max-height:92svh;overflow:auto;background:var(--an-card);border-radius:24px 24px 0 0;padding:10px 16px calc(20px + var(--safe-b));transform:translateY(105%);transition:transform 420ms var(--ease-drawer),visibility 0s 420ms;overscroll-behavior:contain;touch-action:pan-y}
 .sheet.on{transform:none;visibility:visible;transition:transform 420ms var(--ease-drawer),visibility 0s}
 .sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
 .sheet h3{font-size:22px;font-weight:800;font-stretch:108%;margin:0}
@@ -207,7 +207,7 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 .fld{display:grid;gap:6px;margin-bottom:14px}
 .fld span{font-size:14px;font-weight:600}
 .fld input,.fld textarea,.fld select{font:500 16px/1.3 var(--font);padding:13px 14px;border:0;border-radius:12px;background:var(--wash);color:var(--ink)}
-.fld input:focus,.fld textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--pop);background:#fff}
+.fld input:focus,.fld textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--pop);background:var(--an-card)}
 .fld textarea{resize:vertical;min-height:90px}
 .stepper{display:inline-flex;align-items:center;background:var(--wash);border-radius:12px}
 .stepper button{all:unset;cursor:pointer;width:46px;height:46px;display:grid;place-items:center;font-size:22px;font-weight:600}
@@ -378,8 +378,8 @@ body.staff .app{padding-bottom:calc(var(--safe-b) + 28px)}
 .staff-foot p b{color:var(--ink)}
 .staff-foot .btn{width:100%}
 @media (prefers-reduced-motion:reduce){.ob-body,.ob-r,.w-c{animation:none}.ob-prog i::after{transition:none}}
-/* Today, the results page: soft widgets with a glowing wave (analytics.js). Light, or dark when the
-   iPhone is in dark mode (body.an-dark, only while Today is open; the other screens stay light). */
+/* Today, the results page: soft widgets with a glowing wave (analytics.js). Light, or dark (body.an-dark:
+   the Appearance setting in More, or the iPhone's own setting on Auto). The other screens share the look below. */
 #v-today .card-s,#v-today .trio .kpi{background:var(--an-card);color:var(--an-fg);border-radius:26px;box-shadow:var(--an-shadow);position:relative;overflow:hidden;isolation:isolate}
 #v-today .trio .kpi{border-radius:22px}
 #v-today .hero2{padding:20px 18px 16px;background:var(--an-card)}
@@ -410,6 +410,29 @@ body.an-dark .chart-tip.card .tt-r b{color:var(--ink)}
 body.an-dark .chart-tip.card .tt-r{color:var(--muted)}
 body.an-dark .sample{background:rgba(76,84,255,.16)}
 body.an-dark .sample button{color:#A9AEFF}
+/* Every screen in the results style: soft widget cards, light or dark */
+.box,.list,.empty,.card-s{border-radius:24px;box-shadow:var(--an-shadow)}
+.sec .list{box-shadow:none}
+.box .list,.list .list{box-shadow:none;border-radius:0}
+.thm-row{flex-wrap:wrap}
+.thm-row .seg button{padding:8px 11px}
+body.an-dark .box,body.an-dark .list,body.an-dark .empty,body.an-dark .card-s,body.an-dark .sheet{color:var(--ink)}
+body.an-dark .list li + li{border-color:var(--line)}
+body.an-dark .btn:not(.pop):not(.line):not(.white){color:#07080C}
+body.an-dark .btn:not(.pop):not(.line):not(.white):hover{background:#fff;border-color:#fff}
+body.an-dark .btn.line:hover{background:rgba(255,255,255,.06)}
+body.an-dark .lang button[aria-pressed="true"],body.an-dark .platform button[aria-pressed="true"]{color:#07080C}
+body.an-dark .btn.white,.cam .btn.white{color:#07080C}
+body.an-dark input[type=text],body.an-dark input[type=date],body.an-dark input[type=email],body.an-dark input[type=tel],body.an-dark input[type=number],body.an-dark input[type=password],body.an-dark input[type=url],body.an-dark input[type=search],body.an-dark select,body.an-dark textarea{background-color:rgba(255,255,255,.06);color:var(--ink);border-color:var(--line)}
+body.an-dark input::placeholder,body.an-dark textarea::placeholder{color:rgba(255,255,255,.35)}
+body.an-dark .fld input:focus,body.an-dark .fld textarea:focus{background:rgba(255,255,255,.09)}
+body.an-dark .search input{background:var(--an-card)}
+body.an-dark .chip[aria-pressed="true"],body.an-dark .chip.on{background:#F4F4F8;color:#07080C}
+body.an-dark .sheet{box-shadow:0 -20px 60px -20px rgba(0,0,0,.8)}
+body.an-dark .sw:not(:checked){background:rgba(255,255,255,.16)}
+body.an-dark .ob-tick{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+body.an-dark .muted{color:var(--muted)}
+body.an-dark ::selection{background:rgba(76,84,255,.5)}
 </style>
 </head>
 <body>
@@ -489,7 +512,7 @@ I18N.add({
     'o.manage': 'Manage payment', 'o.choose': 'Choose {plan}', 'o.perMonth': '/ month', 'o.vat': 'excl. VAT',
     'o.staffT': 'Till phones', 'o.staffP': 'Staff scan cards with their own phone. Link one with this code.', 'o.addPhone': 'Link a staff phone', 'o.codeValid': 'Valid for 15 minutes. On their phone: open the Timbro app, tap Link this phone to the till and type the code. Or scan the QR.', 'o.remove': 'Remove', 'o.removeQ': 'Remove {name}? It won\'t add stamps any more.', 'o.noPhones': 'No phones linked yet.', 'o.lastUsed': 'used {ago}', 'o.notUsed': 'not used yet', 'o.thisPhone': 'this phone',
     'o.giftT': 'Gift cards', 'o.giftOn': 'On sale', 'o.giftOff': 'Not on sale', 'o.giftSold': '{n} sold', 'o.giftSet': 'Set up gift cards',
-    'o.otherT': 'Other', 'o.dash': 'Full dashboard on the computer', 'o.lang': 'Language', 'o.install': 'Add to home screen', 'o.installP': 'In Safari: Share, then Add to Home Screen. In Chrome: menu, then Install app.', 'o.help': 'Help on WhatsApp', 'o.logout': 'Log out', 'o.logoutQ': 'Log out of Timbro on this phone?',
+    'o.theme': 'Appearance', 'o.th_auto': 'Auto', 'o.th_light': 'Light', 'o.th_dark': 'Dark', 'o.otherT': 'Other', 'o.dash': 'Full dashboard on the computer', 'o.lang': 'Language', 'o.install': 'Add to home screen', 'o.installP': 'In Safari: Share, then Add to Home Screen. In Chrome: menu, then Install app.', 'o.help': 'Help on WhatsApp', 'o.logout': 'Log out', 'o.logoutQ': 'Log out of Timbro on this phone?',
     'o.planWeb': 'Your plan is managed on the website: timbro.witkowskidesign.com', 'o.accT': 'Account', 'o.delT': 'Delete account', 'o.delP': 'This deletes your business, your cards, your customers and their stamps, your till phones and your login. It cannot be undone, and your customers\' cards stop working.', 'o.delGo': 'Delete everything', 'o.delSub': 'Your plan still renews: cancel it on the website first (Plan, Manage payment), then delete the account.', 'o.deleted': 'Your account has been deleted.',
     'o.newCard': 'New card', 'o.close2': 'Close'
   },
@@ -528,7 +551,7 @@ I18N.add({
     'o.manage': 'Gestisci il pagamento', 'o.choose': 'Scegli {plan}', 'o.perMonth': '/ mese', 'o.vat': 'IVA esclusa',
     'o.staffT': 'Telefoni della cassa', 'o.staffP': 'Lo staff inquadra le carte con il proprio telefono. Collegalo con questo codice.', 'o.addPhone': 'Collega un telefono dello staff', 'o.codeValid': 'Valido 15 minuti. Sul suo telefono: apri l\'app Timbro, tocca Collega questo telefono alla cassa e scrivi il codice. Oppure inquadra il QR.', 'o.remove': 'Togli', 'o.removeQ': 'Togliere {name}? Non potrà più mettere timbri.', 'o.noPhones': 'Nessun telefono collegato.', 'o.lastUsed': 'usato {ago}', 'o.notUsed': 'mai usato', 'o.thisPhone': 'questo telefono',
     'o.giftT': 'Carte regalo', 'o.giftOn': 'In vendita', 'o.giftOff': 'Non in vendita', 'o.giftSold': '{n} vendute', 'o.giftSet': 'Imposta le carte regalo',
-    'o.otherT': 'Altro', 'o.dash': 'Pannello completo sul computer', 'o.lang': 'Lingua', 'o.install': 'Aggiungi alla schermata Home', 'o.installP': 'In Safari: Condividi, poi Aggiungi alla schermata Home. In Chrome: menu, poi Installa app.', 'o.help': 'Aiuto su WhatsApp', 'o.logout': 'Esci', 'o.logoutQ': 'Uscire da Timbro su questo telefono?',
+    'o.theme': 'Aspetto', 'o.th_auto': 'Auto', 'o.th_light': 'Chiaro', 'o.th_dark': 'Scuro', 'o.otherT': 'Altro', 'o.dash': 'Pannello completo sul computer', 'o.lang': 'Lingua', 'o.install': 'Aggiungi alla schermata Home', 'o.installP': 'In Safari: Condividi, poi Aggiungi alla schermata Home. In Chrome: menu, poi Installa app.', 'o.help': 'Aiuto su WhatsApp', 'o.logout': 'Esci', 'o.logoutQ': 'Uscire da Timbro su questo telefono?',
     'o.planWeb': 'Il piano si gestisce sul sito: timbro.witkowskidesign.com', 'o.accT': 'Account', 'o.delT': 'Elimina l\'account', 'o.delP': 'Elimina il locale, le carte, i clienti e i loro timbri, i telefoni della cassa e l\'accesso. Non si può annullare, e le carte dei clienti smettono di funzionare.', 'o.delGo': 'Elimina tutto', 'o.delSub': 'Il piano si rinnova ancora: prima annullalo sul sito (Piano, Gestisci il pagamento), poi elimina l\'account.', 'o.deleted': 'Il tuo account è stato eliminato.',
     'o.newCard': 'Nuova carta', 'o.close2': 'Chiudi'
   },
@@ -567,7 +590,7 @@ I18N.add({
     'o.manage': 'Zarządzaj płatnością', 'o.choose': 'Wybierz {plan}', 'o.perMonth': '/ miesiąc', 'o.vat': 'netto',
     'o.staffT': 'Telefony przy kasie', 'o.staffP': 'Obsługa skanuje karty własnym telefonem. Połącz go tym kodem.', 'o.addPhone': 'Połącz telefon obsługi', 'o.codeValid': 'Ważny 15 minut. Na jego telefonie: otwórz aplikację Timbro, dotknij Połącz ten telefon z kasą i wpisz kod. Albo zeskanuj QR.', 'o.remove': 'Usuń', 'o.removeQ': 'Usunąć {name}? Nie będzie już dodawać pieczątek.', 'o.noPhones': 'Brak połączonych telefonów.', 'o.lastUsed': 'używany {ago}', 'o.notUsed': 'jeszcze nieużywany', 'o.thisPhone': 'ten telefon',
     'o.giftT': 'Karty podarunkowe', 'o.giftOn': 'W sprzedaży', 'o.giftOff': 'Nie w sprzedaży', 'o.giftSold': 'Sprzedane: {n}', 'o.giftSet': 'Ustaw karty podarunkowe',
-    'o.otherT': 'Inne', 'o.dash': 'Pełny panel na komputerze', 'o.lang': 'Język', 'o.install': 'Dodaj do ekranu głównego', 'o.installP': 'W Safari: Udostępnij, potem Do ekranu początkowego. W Chrome: menu, potem Zainstaluj aplikację.', 'o.help': 'Pomoc na WhatsAppie', 'o.logout': 'Wyloguj się', 'o.logoutQ': 'Wylogować się z Timbro na tym telefonie?',
+    'o.theme': 'Wygląd', 'o.th_auto': 'Auto', 'o.th_light': 'Jasny', 'o.th_dark': 'Ciemny', 'o.otherT': 'Inne', 'o.dash': 'Pełny panel na komputerze', 'o.lang': 'Język', 'o.install': 'Dodaj do ekranu głównego', 'o.installP': 'W Safari: Udostępnij, potem Do ekranu początkowego. W Chrome: menu, potem Zainstaluj aplikację.', 'o.help': 'Pomoc na WhatsAppie', 'o.logout': 'Wyloguj się', 'o.logoutQ': 'Wylogować się z Timbro na tym telefonie?',
     'o.planWeb': 'Planem zarządzasz na stronie: timbro.witkowskidesign.com', 'o.accT': 'Konto', 'o.delT': 'Usuń konto', 'o.delP': 'Usuwa lokal, karty, klientów i ich pieczątki, telefony przy kasie i logowanie. Tego nie można cofnąć, a karty klientów przestaną działać.', 'o.delGo': 'Usuń wszystko', 'o.delSub': 'Plan nadal się odnawia: najpierw anuluj go na stronie (Plan, Zarządzaj płatnością), potem usuń konto.', 'o.deleted': 'Twoje konto zostało usunięte.',
     'o.newCard': 'Nowa karta', 'o.close2': 'Zamknij'
   },
@@ -606,7 +629,7 @@ I18N.add({
     'o.manage': 'Gestionar el pago', 'o.choose': 'Elegir {plan}', 'o.perMonth': '/ mes', 'o.vat': 'IVA no incluido',
     'o.staffT': 'Móviles de la caja', 'o.staffP': 'El personal escanea las tarjetas con su propio móvil. Vincúlalo con este código.', 'o.addPhone': 'Vincular un móvil del personal', 'o.codeValid': 'Válido 15 minutos. En su móvil: abre la app Timbro, toca Vincular este móvil a la caja y escribe el código. O escanea el QR.', 'o.remove': 'Quitar', 'o.removeQ': '¿Quitar {name}? Ya no podrá poner sellos.', 'o.noPhones': 'Aún no hay móviles vinculados.', 'o.lastUsed': 'usado {ago}', 'o.notUsed': 'aún sin usar', 'o.thisPhone': 'este móvil',
     'o.giftT': 'Tarjetas regalo', 'o.giftOn': 'A la venta', 'o.giftOff': 'No están a la venta', 'o.giftSold': '{n} vendidas', 'o.giftSet': 'Configurar tarjetas regalo',
-    'o.otherT': 'Otros', 'o.dash': 'Panel completo en el ordenador', 'o.lang': 'Idioma', 'o.install': 'Añadir a la pantalla de inicio', 'o.installP': 'En Safari: Compartir y luego Añadir a pantalla de inicio. En Chrome: menú y luego Instalar app.', 'o.help': 'Ayuda por WhatsApp', 'o.logout': 'Cerrar sesión', 'o.logoutQ': '¿Cerrar sesión de Timbro en este móvil?',
+    'o.theme': 'Apariencia', 'o.th_auto': 'Auto', 'o.th_light': 'Claro', 'o.th_dark': 'Oscuro', 'o.otherT': 'Otros', 'o.dash': 'Panel completo en el ordenador', 'o.lang': 'Idioma', 'o.install': 'Añadir a la pantalla de inicio', 'o.installP': 'En Safari: Compartir y luego Añadir a pantalla de inicio. En Chrome: menú y luego Instalar app.', 'o.help': 'Ayuda por WhatsApp', 'o.logout': 'Cerrar sesión', 'o.logoutQ': '¿Cerrar sesión de Timbro en este móvil?',
     'o.planWeb': 'Tu plan se gestiona en la web: timbro.witkowskidesign.com', 'o.accT': 'Cuenta', 'o.delT': 'Eliminar la cuenta', 'o.delP': 'Esto elimina tu negocio, tus tarjetas, tus clientes y sus sellos, los móviles de la caja y tu acceso. No se puede deshacer, y las tarjetas de tus clientes dejan de funcionar.', 'o.delGo': 'Eliminar todo', 'o.delSub': 'Tu plan aún se renueva: cancélalo primero en la web (Plan, Gestionar el pago) y luego elimina la cuenta.', 'o.deleted': 'Tu cuenta ha sido eliminada.',
     'o.newCard': 'Nueva tarjeta', 'o.close2': 'Cerrar'
   },
@@ -645,7 +668,7 @@ I18N.add({
     'o.manage': 'Управлять оплатой', 'o.choose': 'Выбрать {plan}', 'o.perMonth': '/ мес.', 'o.vat': 'без НДС',
     'o.staffT': 'Телефоны кассы', 'o.staffP': 'Сотрудники сканируют карты своим телефоном. Привяжите его этим кодом.', 'o.addPhone': 'Привязать телефон сотрудника', 'o.codeValid': 'Действует 15 минут. На его телефоне: откройте приложение Timbro, нажмите «Привязать этот телефон к кассе» и введите код. Или отсканируйте QR.', 'o.remove': 'Убрать', 'o.removeQ': 'Убрать {name}? Он больше не сможет ставить штампы.', 'o.noPhones': 'Телефоны пока не привязаны.', 'o.lastUsed': 'использован {ago}', 'o.notUsed': 'ещё не использован', 'o.thisPhone': 'этот телефон',
     'o.giftT': 'Подарочные карты', 'o.giftOn': 'В продаже', 'o.giftOff': 'Не продаются', 'o.giftSold': 'Продано: {n}', 'o.giftSet': 'Настроить подарочные карты',
-    'o.otherT': 'Другое', 'o.dash': 'Полная панель на компьютере', 'o.lang': 'Язык', 'o.install': 'На экран «Домой»', 'o.installP': 'В Safari: Поделиться, затем На экран «Домой». В Chrome: меню, затем Установить приложение.', 'o.help': 'Помощь в WhatsApp', 'o.logout': 'Выйти', 'o.logoutQ': 'Выйти из Timbro на этом телефоне?',
+    'o.theme': 'Оформление', 'o.th_auto': 'Авто', 'o.th_light': 'Светлое', 'o.th_dark': 'Тёмное', 'o.otherT': 'Другое', 'o.dash': 'Полная панель на компьютере', 'o.lang': 'Язык', 'o.install': 'На экран «Домой»', 'o.installP': 'В Safari: Поделиться, затем На экран «Домой». В Chrome: меню, затем Установить приложение.', 'o.help': 'Помощь в WhatsApp', 'o.logout': 'Выйти', 'o.logoutQ': 'Выйти из Timbro на этом телефоне?',
     'o.planWeb': 'Тарифом можно управлять на сайте: timbro.witkowskidesign.com', 'o.accT': 'Аккаунт', 'o.delT': 'Удалить аккаунт', 'o.delP': 'Будут удалены ваше заведение, карты, клиенты и их штампы, телефоны кассы и вход. Это нельзя отменить, и карты ваших клиентов перестанут работать.', 'o.delGo': 'Удалить всё', 'o.delSub': 'Ваш тариф ещё продлевается: сначала отмените его на сайте (Тариф, Управлять оплатой), затем удалите аккаунт.', 'o.deleted': 'Ваш аккаунт удалён.',
     'o.newCard': 'Новая карта', 'o.close2': 'Закрыть'
   }
@@ -725,13 +748,18 @@ I18N.add({
   const VIEWS = ['today', 'people', 'till', 'card', 'more'];
   let view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : (store(KEY_VIEW) || 'today');
   const RENDER = { today: renderToday, people: renderPeople, till: renderTill, card: renderCard, more: renderMore };
-  // Today follows the iPhone: dark mode on the phone, dark results page (the other screens stay light).
-  const DARK = matchMedia('(prefers-color-scheme: dark)');
+  // Light or dark, for the whole app: the owner's choice in More (Auto follows the iPhone).
+  // The iPhone's clock and battery switch with it (Status Bar plugin in the app).
+  const KEY_THEME = 'timbro:theme', DARK = matchMedia('(prefers-color-scheme: dark)');
+  const themeOf = () => ['light', 'dark'].includes(store(KEY_THEME)) ? store(KEY_THEME) : 'auto';
   function look() {
-    const on = DARK.matches && view === 'today' && !STAFF;
+    const t = themeOf(), on = t === 'dark' || (t === 'auto' && DARK.matches);
     document.body.classList.toggle('an-dark', on);
-    const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = on ? '#07080C' : '#FFFFFF';
+    const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = on ? '#07080C' : '#F4F4F2';
+    const sb = NATIVE && window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.StatusBar;
+    if (sb) sb.setStyle({ style: on ? 'DARK' : 'LIGHT' }).catch(() => {});
   }
+  look();
   DARK.addEventListener('change', () => { look(); if (view === 'today') renderToday(); });
   function show(v, opts = {}) {
     if (STAFF) v = 'till';
@@ -979,9 +1007,10 @@ I18N.add({
     }
     if (voucher) return drawVoucher();
     if (tillState) return drawStamp();
-    v.innerHTML = `<div class="cam" id="cam"><div class="start" id="cam-start">${TICON('till')}<b>${t('o.scanT')}</b><span class="muted" style="color:#C9C9CD">${t('o.scanP')}</span><button class="btn white" type="button" id="cam-on">${t('o.camOn')}</button></div></div>
+    v.innerHTML = `<div class="cam an-dark" id="cam"><div class="start" id="cam-start">${TICON('till')}<b>${t('o.scanT')}</b><span class="muted" style="color:#C9C9CD">${t('o.scanP')}</span><button class="btn white" type="button" id="cam-on">${t('o.camOn')}</button></div></div>
       <form class="codeform" id="code-form" autocomplete="off"><input name="code" maxlength="12" autocapitalize="characters" spellcheck="false" placeholder="${esc(t('o.codePh'))}" aria-label="${esc(t('o.code'))}"><button class="btn pop" type="submit">${t('o.find')}</button></form>
       <p class="err" id="till-err" role="alert"></p>${STAFF ? staffFoot() : ''}`;
+    ANALYTICS.wave($('cam'), { height: '55%' });
     $('cam-on').addEventListener('click', startCamera);
     if (STAFF) bindStaffFoot();
     $('code-form').addEventListener('submit', e => { e.preventDefault(); openCode(e.target.code.value); });
@@ -1205,6 +1234,7 @@ I18N.add({
       <h2>${t('o.otherT')}</h2>
       <ul class="list">
         <li><div class="linkrow" style="cursor:default">${row('lang', t('o.lang'))}<div class="lang" id="m-lang"></div></div></li>
+        <li><div class="linkrow thm-row" style="cursor:default">${row('theme', t('o.theme'))}<div class="seg" id="m-theme" role="group" aria-label="${esc(t('o.theme'))}">${['auto', 'light', 'dark'].map(k => `<button type="button" data-th="${k}" aria-pressed="${themeOf() === k}">${t('o.th_' + k)}</button>`).join('')}</div></div></li>
         ${NATIVE ? '' : `<li><button class="linkrow" type="button" id="m-install">${row('install', t('o.install'))}${ICON.chev}</button></li>`}
         <li><a class="linkrow" href="../app/dashboard.html${connected() ? '' : '?demo'}">${row('dash', t('o.dash'))}${ICON.chev}</a></li>
         ${wa ? `<li><a class="linkrow" href="https://wa.me/${wa}" target="_blank" rel="noopener">${row('help', t('o.help'))}${ICON.chev}</a></li>` : ''}
@@ -1214,6 +1244,11 @@ I18N.add({
         <li><button class="linkrow" type="button" id="m-delete" style="color:#B42318">${row('trash', t('o.delT'), 'danger')}</button></li></ul>` : ''}
       <p class="note" style="text-align:center;margin-top:22px">Timbro · Witkowski Design</p>`;
 
+    // appearance: auto (the iPhone's setting), light or dark, for the whole app
+    v.querySelectorAll('[data-th]').forEach(btn => btn.addEventListener('click', () => {
+      keep(KEY_THEME, btn.dataset.th); look();
+      v.querySelectorAll('[data-th]').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+    }));
     // news
     const nf = $('m-news');
     nf.text.addEventListener('input', () => { $('m-count').textContent = `${nf.text.value.length}/140`; });
