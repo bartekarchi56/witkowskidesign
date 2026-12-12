@@ -1106,7 +1106,7 @@ I18N.add({
 
       <h2>${t('o.staffT')}</h2>
       <div class="box" style="padding:0;overflow:hidden">
-        <ul class="list" id="m-devs" style="border-radius:0">${!connected() ? `<li><a class="linkrow" href="../app/stamper.html?demo">${row('phones', t('o.tTill'))}${ICON.chev}</a></li>` : devices.length ? devices.map(d => `<li><div class="row static"><span><b>${esc(d.name)}${Remote.device() && Remote.device().name === d.name ? ` <span class="muted">· ${t('o.thisPhone')}</span>` : ''}</b><small>${d.lastUsed ? esc(t('o.lastUsed', { ago: UI.timeAgo(d.lastUsed) })) : t('o.notUsed')}${d.location ? ' · ' + esc(d.location) : ''}</small></span><button class="btn line small" type="button" data-dev="${esc(d.id)}">${t('o.remove')}</button></div></li>`).join('') : `<li><p class="note" style="padding:14px;margin:0">${t('o.noPhones')}</p></li>`}</ul>
+        <ul class="list" id="m-devs" style="border-radius:0">${!connected() ? `<li><button class="linkrow" type="button" id="m-till">${row('phones', t('o.tTill'))}${ICON.chev}</button></li>` : devices.length ? devices.map(d => `<li><div class="row static"><span><b>${esc(d.name)}${Remote.device() && Remote.device().name === d.name ? ` <span class="muted">· ${t('o.thisPhone')}</span>` : ''}</b><small>${d.lastUsed ? esc(t('o.lastUsed', { ago: UI.timeAgo(d.lastUsed) })) : t('o.notUsed')}${d.location ? ' · ' + esc(d.location) : ''}</small></span><button class="btn line small" type="button" data-dev="${esc(d.id)}">${t('o.remove')}</button></div></li>`).join('') : `<li><p class="note" style="padding:14px;margin:0">${t('o.noPhones')}</p></li>`}</ul>
         ${connected() ? `<div style="padding:14px;border-top:1px solid var(--line)"><p class="note" style="margin:0 0 10px">${t('o.staffP')}</p><div id="m-link"></div><button class="btn line block" type="button" id="m-addphone">${t('o.addPhone')}</button></div>` : ''}
       </div>
 
@@ -1158,6 +1158,7 @@ I18N.add({
         setTimeout(() => { const l = $('m-link'); if (l) l.innerHTML = ''; add.disabled = false; }, Math.max(1000, r.expiresAt - Date.now()));
       } catch (err) { UI.toast(err.message); add.disabled = false; }
     });
+    const mt = $('m-till'); if (mt) mt.addEventListener('click', () => show('till'));
     $('m-devs').addEventListener('click', async e => {
       const b = e.target.closest('[data-dev]'); if (!b) return;
       const d = devices.find(x => x.id === b.dataset.dev);
