@@ -12,6 +12,7 @@
  */
 (function () {
   const DAY = 864e5;
+  let gid = 0;
   const startOfDay = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
   const dayIndex = (t, from) => Math.round((startOfDay(t) - from) / DAY);
 
@@ -162,7 +163,57 @@
     return Math.max(1, (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p);
   }
   const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-  const txt = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, 'font-size': 12, fill: css('--muted') || '#6B6B70', ...attrs }, parent); t.textContent = s; return t; };
+  const txt = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, 'font-size': 12, ...(attrs.fill || attrs.style ? {} : { style: 'fill:var(--an-mu)' }), ...attrs }, parent); t.textContent = s; return t; };
+
+  // ---------- the look: light by default, dark under .an-dark (the owner app in iPhone dark mode) ----------
+  // Every colour the charts use is a CSS variable, so one class switches the whole page.
+  if (!document.getElementById('an-css')) {
+    const st = document.createElement('style'); st.id = 'an-css';
+    st.textContent = `:root{--an-card:#fff;--an-fg:#0B0B0C;--an-mu:rgba(11,11,12,.55);--an-grid:rgba(11,11,12,.06);--an-axis:rgba(11,11,12,.14);--an-dot:rgba(11,11,12,.07);--an-hi:#A3A8FF;--an-lo:#2B32FF;--an-dim-hi:rgba(150,156,255,.5);--an-dim-lo:rgba(43,50,255,.26);--an-glow:rgba(43,50,255,.42);--an-w1a:rgba(43,50,255,.16);--an-w1b:rgba(140,147,255,.34);--an-w2a:rgba(120,90,255,.12);--an-w2b:rgba(169,174,255,.3);--an-base:rgba(120,128,255,.22);--an-shadow:0 1px 2px rgba(16,24,40,.04),0 18px 40px -22px rgba(30,36,120,.3);--an-tip:#fff;--an-up:#14804A;--an-down:#C0322B}
+.an-dark{--an-card:#11121A;--an-fg:#F4F4F8;--an-mu:rgba(255,255,255,.55);--an-grid:rgba(255,255,255,.07);--an-axis:rgba(255,255,255,.16);--an-dot:rgba(255,255,255,.12);--an-hi:#C3C7FF;--an-lo:#4A52FF;--an-dim-hi:rgba(169,174,255,.55);--an-dim-lo:rgba(61,69,255,.4);--an-glow:rgba(120,128,255,.85);--an-w1a:rgba(76,84,255,.75);--an-w1b:rgba(140,147,255,.9);--an-w2a:rgba(120,90,255,.6);--an-w2b:rgba(169,174,255,.8);--an-base:rgba(150,156,255,.36);--an-shadow:0 30px 60px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.06);--an-tip:#1C1D27;--an-up:#4ADE80;--an-down:#FF8A80}
+.an-wave{position:absolute;left:0;right:0;bottom:0;height:var(--an-wh,60%);z-index:-1;pointer-events:none;opacity:var(--an-wo,1)}
+.an-wave:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--an-base) 0%,transparent 70%)}
+.an-w{position:absolute;left:0;bottom:0;width:200%;height:100%;filter:blur(16px);will-change:transform;animation:an-drift 16s linear infinite;animation-play-state:paused}
+.an-w.b{animation-duration:23s;animation-direction:reverse;opacity:.75}
+.an-live .an-w{animation-play-state:running}
+.an-w svg{display:block;width:100%;height:100%}
+@keyframes an-drift{to{transform:translateX(-50%)}}
+.an-reveal{transition:opacity .6s ease,filter .6s ease,transform .6s cubic-bezier(.23,1,.32,1)}
+.an-reveal:not(.in){opacity:0;filter:blur(8px);transform:translateY(8px)}
+@media (prefers-reduced-motion:reduce){.an-w{animation:none}.an-reveal{transition:none}.an-reveal:not(.in){opacity:1;filter:none;transform:none}}`;
+    document.head.appendChild(st);
+  }
+  // The glowing wave at the bottom of a card: two soft layers drifting sideways (each path repeats,
+  // so the loop has no seam). It only moves while the card is on screen. opts: height ('60%'), opacity.
+  function wave(host, opts = {}) {
+    const mk = (amp, y, a, b) => {
+      let d = `M0,${y}`; for (let k = 0; k < 4; k++) { const x = k * 100; d += ` C${x + 25},${y - amp} ${x + 25},${y - amp} ${x + 50},${y} S${x + 75},${y + amp * .7} ${x + 100},${y}`; }
+      const id = 'anw' + (++gid);
+      return `<svg viewBox="0 0 400 100" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(${a})"/><stop offset="1" style="stop-color:var(${b})"/></linearGradient></defs><path d="${d} V100 H0Z" fill="url(#${id})"/></svg>`;
+    };
+    host.querySelectorAll(':scope > .an-wave').forEach(n => n.remove());
+    const w = document.createElement('div'); w.className = 'an-wave'; w.setAttribute('aria-hidden', 'true');
+    if (opts.height) w.style.setProperty('--an-wh', opts.height);
+    if (opts.opacity != null) w.style.setProperty('--an-wo', opts.opacity);
+    w.innerHTML = `<div class="an-w">${mk(26, 52, '--an-w1a', '--an-w1b')}</div><div class="an-w b">${mk(18, 64, '--an-w2a', '--an-w2b')}</div>`;
+    host.style.position = host.style.position || 'relative'; host.style.isolation = 'isolate'; host.style.overflow = 'hidden';
+    host.prepend(w);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => w.classList.toggle('an-live', e.isIntersecting))).observe(host);
+    else w.classList.add('an-live');
+    return w;
+  }
+  // Text that comes out of a blur when it scrolls into view, a little after the one before it.
+  // now: show at once (a refresh, not a first look).
+  function reveal(nodes, now) {
+    nodes = [...nodes]; nodes.forEach(n => n.classList.add('an-reveal'));
+    if (now || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { nodes.forEach(n => n.classList.add('in')); return; }
+    let q = 0, timer = 0;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      const n = e.target; setTimeout(() => n.classList.add('in'), 70 * q++); clearTimeout(timer); timer = setTimeout(() => { q = 0; }, 120);
+    }), { threshold: .2 });
+    nodes.forEach(n => io.observe(n));
+  }
 
   // Shared frame: SVG, y grid with clean ticks, and one tooltip element.
   function frame(host, max, opts) {
@@ -172,7 +223,7 @@
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', height: H, role: 'img', 'aria-label': opts.label || '' }, host);
     const y = v => m.t + (H - m.t - m.b) * (1 - v / top);
     for (let v = 0; v <= top; v += step) {
-      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? '#ECECEA' : '#D6D6D3', 'stroke-width': 1 }, svg);
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), style: `stroke:var(${v ? '--an-grid' : '--an-axis'})`, 'stroke-width': 1 }, svg);
       txt(svg, m.l - 8, y(v) + 4, (opts.fmt || String)(v), { 'text-anchor': 'end' });
     }
     const tip = document.createElement('div'); tip.className = 'chart-tip'; tip.hidden = true; host.appendChild(tip);
@@ -197,7 +248,7 @@
     el('path', { d, fill: 'none', stroke: accent, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
     const last = points.length - 1;
     el('circle', { cx: x(last), cy: y(points[last].v), r: 4, fill: accent, stroke: '#fff', 'stroke-width': 2 }, svg);
-    txt(svg, x(last) + 8, y(points[last].v) + 4, (opts.fmt || String)(points[last].v), { fill: css('--ink') || '#0B0B0C', 'font-weight': 700 });
+    txt(svg, x(last) + 8, y(points[last].v) + 4, (opts.fmt || String)(points[last].v), { style: 'fill:var(--an-fg)', 'font-weight': 700 });
     [0, Math.floor(last / 2), last].filter((v, i, a) => a.indexOf(v) === i).forEach((i, k, arr) =>
       txt(svg, x(i), H - 6, opts.date(points[i].t), { 'text-anchor': k === 0 ? 'start' : k === arr.length - 1 ? 'end' : 'middle' }));
     const cross = el('line', { y1: m.t, y2: y(0), stroke: '#B5B5B8', 'stroke-width': 1, visibility: 'hidden' }, svg);
@@ -225,28 +276,42 @@
   function columns(host, bars, opts = {}) {
     const max = Math.max(1, ...bars.map(b => b.v));
     const f = frame(host, max, opts);
-    const { svg, W, H, m, y } = f, accent = css('--pop') || '#2B32FF';
-    const band = (W - m.l - m.r) / bars.length, bw = Math.max(3, Math.min(opts.soft ? 14 : opts.hi ? 30 : 24, band - (opts.hi ? 6 : 2)));
+    const { svg, W, H, m, y } = f;
+    host.classList.add('cols');
+    const band = (W - m.l - m.r) / bars.length, bw = Math.max(4, Math.min(opts.soft ? 14 : opts.hi ? 18 : 16, band - (opts.hi ? 8 : 4)));
     const peak = bars.reduce((a, b, i) => (b.v > bars[a].v ? i : a), 0);
     const every = Math.ceil(bars.length / Math.max(1, Math.floor((W - m.l - m.r) / (opts.hi ? 30 : 64))));
+    // Pill bars: a soft gradient, and the busiest one bright with a glow (also the one under the finger).
+    const id = 'cg' + (++gid), defs = el('defs', {}, svg);
+    const grad = (n, a, b) => { const g = el('linearGradient', { id: n, x1: 0, y1: 0, x2: 0, y2: 1 }, defs); el('stop', { offset: 0, style: `stop-color:var(${a})` }, g); el('stop', { offset: 1, style: `stop-color:var(${b})` }, g); };
+    grad(id + 'd', '--an-dim-hi', '--an-dim-lo'); grad(id + 'p', '--an-hi', '--an-lo');
+    const fl = el('filter', { id: id + 'g', x: '-80%', y: '-30%', width: '260%', height: '160%' }, defs);
+    el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: 5, result: 'b' }, fl);
+    el('feFlood', { style: 'flood-color:var(--an-glow)' }, fl); el('feComposite', { in2: 'b', operator: 'in', result: 'c' }, fl);
+    const mg = el('feMerge', {}, fl); el('feMergeNode', { in: 'c' }, mg); el('feMergeNode', { in: 'SourceGraphic' }, mg);
+    const lit = (g, on) => { const c = g.querySelector('.col'); if (!c) return; c.setAttribute('fill', `url(#${id}${on ? 'p' : 'd'})`); if (on) c.setAttribute('filter', `url(#${id}g)`); else c.removeAttribute('filter'); };
+    const gs = [];
     bars.forEach((b, i) => {
-      const cx = m.l + band * i + band / 2, x0 = cx - bw / 2, y0 = y(0), y1 = y(b.v), r = Math.min(opts.hi ? 6 : 4, bw / 2, y0 - y1);
-      const g = el('g', { tabindex: 0, role: 'img', 'aria-label': `${b.title || b.label}: ${(opts.fmt || String)(b.v)}` }, svg);
-      if (b.v > 0) el('path', { d: `M${x0},${y0}V${y1 + r}Q${x0},${y1} ${x0 + r},${y1}H${x0 + bw - r}Q${x0 + bw},${y1} ${x0 + bw},${y1 + r}V${y0}Z`, fill: opts.hi && i !== peak ? '#E1E4F0' : accent, class: 'col', ...(opts.soft && i !== peak ? { 'fill-opacity': .32 } : {}) }, g);
+      const cx = m.l + band * i + band / 2, x0 = cx - bw / 2, y0 = y(0), y1 = Math.min(y(b.v), y0 - bw);
+      const g = el('g', { tabindex: 0, role: 'img', 'aria-label': `${b.title || b.label}: ${(opts.fmt || String)(b.v)}` }, svg); gs.push(g);
+      el('rect', { x: x0, y: y1, width: bw, height: y0 - y1, rx: bw / 2, class: 'col' + (b.v ? '' : ' zero'), ...(b.v ? {} : { style: 'fill:var(--an-dot)' }) }, g);
+      if (b.v) lit(g, i === peak);
       el('rect', { x: m.l + band * i, y: 0, width: band, height: H, fill: 'transparent' }, g);
-      const on = () => { g.classList.add('on'); f.show(cx, y1, (opts.fmt || String)(b.v), b.title || b.label); };
-      const off = () => { g.classList.remove('on'); f.hide(); };
-      g.addEventListener('pointerenter', on); g.addEventListener('pointerleave', off); g.addEventListener('focus', on); g.addEventListener('blur', off);
+      const on = () => { gs.forEach((x, k) => bars[k].v && lit(x, k === i)); g.classList.add('on'); f.show(cx, y1, (opts.fmt || String)(b.v), b.title || b.label); };
+      const off = () => { gs.forEach((x, k) => bars[k].v && lit(x, k === peak)); g.classList.remove('on'); f.hide(); };
+      g.addEventListener('pointerenter', on); g.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(); }); g.addEventListener('pointerdown', on); g.addEventListener('focus', on); g.addEventListener('blur', off);
       if (i % every === 0 || i === bars.length - 1 && bars.length <= 12) txt(svg, cx, H - 6, b.label, { 'text-anchor': 'middle' });
-      if (i === peak && b.v > 0) txt(svg, cx, y1 - 6, (opts.fmt || String)(b.v), { 'text-anchor': 'middle', fill: css('--ink') || '#0B0B0C', 'font-weight': 700, class: 'peak' });
+      if (i === peak && b.v > 0) txt(svg, cx, y1 - 8, (opts.fmt || String)(b.v), { 'text-anchor': 'middle', style: 'fill:var(--an-fg)', 'font-weight': 700, class: 'peak' });
     });
+    svg.style.touchAction = 'pan-y';
+    document.addEventListener('pointerdown', e => { if (!host.contains(e.target)) { gs.forEach((x, k) => bars[k].v && lit(x, k === peak)); f.hide(); } }, { passive: true });
     // opts.avg: a dashed line at the average, with its value in a small dark tag.
     if (opts.avg) {
       const vals = bars.map(b => b.v), avg = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length), ya = y(avg);
-      el('line', { x1: m.l, x2: W - m.r, y1: ya, y2: ya, stroke: css('--ink') || '#0B0B0C', 'stroke-width': 1.2, 'stroke-dasharray': '3 4', 'stroke-opacity': .55, 'pointer-events': 'none' }, svg);
+      el('line', { x1: m.l, x2: W - m.r, y1: ya, y2: ya, style: 'stroke:var(--an-fg)', 'stroke-width': 1.2, 'stroke-dasharray': '3 4', 'stroke-opacity': .45, 'pointer-events': 'none' }, svg);
       const lab = `${opts.avg} ${(opts.fmt || String)(Math.round(avg))}`, w = lab.length * 6.6 + 14;
-      el('rect', { x: m.l + 2, y: ya - 10, width: w, height: 20, rx: 10, fill: css('--ink') || '#0B0B0C', 'pointer-events': 'none' }, svg);
-      txt(svg, m.l + 2 + w / 2, ya + 4, lab, { 'text-anchor': 'middle', fill: '#fff', 'font-size': 11, 'font-weight': 700, 'pointer-events': 'none' });
+      el('rect', { x: m.l + 2, y: ya - 10, width: w, height: 20, rx: 10, style: 'fill:var(--an-fg)', 'pointer-events': 'none' }, svg);
+      txt(svg, m.l + 2 + w / 2, ya + 4, lab, { 'text-anchor': 'middle', style: 'fill:var(--an-card)', 'font-size': 11, 'font-weight': 700, 'pointer-events': 'none' });
     }
     if (opts.grow) grow(host);
   }
@@ -256,11 +321,12 @@
   function grow(host) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
     const cols = [...host.querySelectorAll('.col')], peak = host.querySelector('.peak');
-    cols.forEach(c => { c.style.transformBox = 'fill-box'; c.style.transformOrigin = '50% 100%'; c.style.transform = 'scaleY(0)'; });
+    cols.forEach(c => { c.style.transformBox = 'fill-box'; c.style.transformOrigin = '50% 100%'; c.style.transform = `scaleY(${Math.min(1, (+c.getAttribute('width') || 1) / (+c.getAttribute('height') || 1))})`; });
     if (peak) peak.style.opacity = 0;
     const step = Math.min(28, 420 / Math.max(1, cols.length));
     const run = () => {
-      cols.forEach((c, i) => { c.style.transform = ''; c.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 560, delay: i * step, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); });
+      // Each bar starts as a dot (its own width tall) and grows, like the weekly widget.
+      cols.forEach((c, i) => { c.style.transform = ''; const h = +c.getAttribute('height') || 1, w = +c.getAttribute('width') || 1, k = Math.min(1, w / h); c.animate([{ transform: `scaleY(${k})` }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * step, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); });
       if (peak) { peak.style.opacity = ''; peak.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: cols.length * step + 200, easing: 'ease-out', fill: 'backwards' }); }
     };
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, { threshold: 0.35 });
@@ -319,7 +385,6 @@
     }
     return d;
   }
-  let gid = 0;
 
   // A small trend line for a number tile: returns SVG markup (decorative, hidden from screen readers).
   function spark(values, opts = {}) {
@@ -343,16 +408,21 @@
     const x = i => m.l + (W - m.l - m.r) * (last ? i / last : 0.5);
     const id = 'ar' + (++gid);
     const defs = el('defs', {}, svg), g = el('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    el('stop', { offset: 0, 'stop-color': accent, 'stop-opacity': .24 }, g); el('stop', { offset: 1, 'stop-color': accent, 'stop-opacity': 0 }, g);
-    if (prev && prev.length) el('path', { d: smooth(prev.slice(0, cur.length).map((p, i) => [x(i), y(p.v)]), y(0)), fill: 'none', stroke: '#B4B8CC', 'stroke-width': 1.6, 'stroke-dasharray': '4 4', 'stroke-linecap': 'round' }, svg);
+    el('stop', { offset: 0, style: 'stop-color:var(--an-lo);stop-opacity:.3' }, g); el('stop', { offset: 1, style: 'stop-color:var(--an-lo);stop-opacity:0' }, g);
+    // The line glows: a blurred copy under it.
+    const gl = el('filter', { id: id + 'b', x: '-10%', y: '-40%', width: '120%', height: '180%' }, defs); el('feGaussianBlur', { stdDeviation: 4 }, gl);
+    const lg = el('linearGradient', { id: id + 'l', x1: 0, y1: 0, x2: 1, y2: 0 }, defs); el('stop', { offset: 0, style: 'stop-color:var(--an-hi)' }, lg); el('stop', { offset: 1, style: 'stop-color:var(--an-lo)' }, lg);
+    if (prev && prev.length) el('path', { d: smooth(prev.slice(0, cur.length).map((p, i) => [x(i), y(p.v)]), y(0)), fill: 'none', style: 'stroke:var(--an-axis)', 'stroke-width': 1.6, 'stroke-dasharray': '4 4', 'stroke-linecap': 'round' }, svg);
     const P = cur.map((p, i) => [x(i), y(p.v)]), line = smooth(P, y(0));
     el('path', { d: `${line}L${x(last)},${y(0)}L${x(0)},${y(0)}Z`, fill: `url(#${id})` }, svg);
-    el('path', { d: line, fill: 'none', stroke: accent, 'stroke-width': 2.2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+    el('path', { d: line, fill: 'none', style: 'stroke:var(--an-glow)', 'stroke-width': 6, filter: `url(#${id}b)`, 'stroke-linecap': 'round' }, svg);
+    el('path', { d: line, fill: 'none', stroke: `url(#${id}l)`, 'stroke-width': 2.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
     const every = Math.ceil(cur.length / Math.max(1, Math.floor((W - m.l - m.r) / 78)));
     cur.forEach((p, i) => { if (i % every === 0) txt(svg, x(i), f.H - 6, opts.date(p.t), { 'text-anchor': i === 0 ? 'start' : 'middle' }); });
-    const cross = el('line', { y1: m.t, y2: y(0), stroke: '#C9CCDA', 'stroke-width': 1, 'stroke-dasharray': '3 3', visibility: 'hidden' }, svg);
-    const ghost = el('circle', { r: 4, fill: '#fff', stroke: '#8E93AB', 'stroke-width': 1.6, visibility: 'hidden' }, svg);
-    const dot = el('circle', { r: 5, fill: '#fff', stroke: accent, 'stroke-width': 2.4, visibility: 'hidden' }, svg);
+    const cross = el('line', { y1: m.t, y2: y(0), style: 'stroke:var(--an-axis)', 'stroke-width': 1, 'stroke-dasharray': '3 3', visibility: 'hidden' }, svg);
+    const ghost = el('circle', { r: 4, style: 'fill:var(--an-card);stroke:var(--an-mu)', 'stroke-width': 1.6, visibility: 'hidden' }, svg);
+    const dot = el('circle', { r: 5.5, style: 'fill:var(--an-card);stroke:var(--an-lo)', 'stroke-width': 2.6, filter: `url(#${id}g)`, visibility: 'hidden' }, svg);
+    { const fl = el('filter', { id: id + 'g', x: '-100%', y: '-100%', width: '300%', height: '300%' }, defs); el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: 3, result: 'b' }, fl); el('feFlood', { style: 'flood-color:var(--an-glow)' }, fl); el('feComposite', { in2: 'b', operator: 'in', result: 'c' }, fl); const mg = el('feMerge', {}, fl); el('feMergeNode', { in: 'c' }, mg); el('feMergeNode', { in: 'SourceGraphic' }, mg); }
     let at = last;
     const pointAt = i => {
       at = Math.max(0, Math.min(last, i));
@@ -446,7 +516,7 @@
     }
   }
 
-  // Week by week, as a dark widget: 26 pill bars (one per week) that you tap or slide across, over a
+  // Week by week, as a widget (light, or dark under .an-dark): 26 pill bars (one per week) that you tap or slide across, over a
   // slow glowing wave. The chosen week opens below into its 7 days, with its total against the
   // average week and three small stats. Bars start as dots and grow when the widget first comes into view.
   // days: [{ t, v }] Monday first (null = still to come). opts: fmt, date(t), week(t), thisWeek,
@@ -454,43 +524,37 @@
   function weeks(host, days, opts = {}) {
     if (!document.getElementById('wk-css')) {
       const st = document.createElement('style'); st.id = 'wk-css';
-      st.textContent = `.wk{--wk-hi:#A9AEFF;--wk-lo:#3D45FF;position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:20px 18px 18px;background:#0D0E14;color:#fff;box-shadow:0 30px 60px -30px rgba(13,14,40,.65),inset 0 1px 0 rgba(255,255,255,.07);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.wk-wave{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:-1;pointer-events:none}
-.wk-wave:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(150,156,255,.38) 0%,rgba(61,69,255,.24) 22%,rgba(13,14,20,0) 70%)}
-.wk-w{position:absolute;left:0;bottom:0;width:200%;height:100%;filter:blur(16px);will-change:transform;animation:wk-drift 16s linear infinite}
-.wk-w.b{animation-duration:23s;animation-direction:reverse;opacity:.75}
-.wk-w svg{display:block;width:100%;height:100%}
-@keyframes wk-drift{to{transform:translateX(-50%)}}
+      st.textContent = `.wk{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:20px 18px 18px;background:var(--an-card);color:var(--an-fg);box-shadow:var(--an-shadow);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .wk-reveal{transition:opacity .6s ease,filter .6s ease,transform .6s cubic-bezier(.23,1,.32,1)}
 .wk.pre .wk-reveal{opacity:0;filter:blur(8px);transform:translateY(6px)}
-.wk-when{font-size:13px;color:rgba(255,255,255,.55);display:flex;justify-content:space-between;gap:8px}
+.wk-when{font-size:13px;color:var(--an-mu);display:flex;justify-content:space-between;gap:8px}
 .wk-big{display:flex;align-items:baseline;gap:8px;margin-top:6px}
 .wk-n{font-size:40px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
-.wk-of{font-size:13px;color:rgba(255,255,255,.5)}
+.wk-of{font-size:13px;color:var(--an-mu)}
 .wk-plot{position:relative;height:96px;margin-top:18px;touch-action:pan-y;cursor:pointer}
 .wk-bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:3px}
 .wk-b{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;border:0;padding:0;background:none;outline:none;cursor:pointer;min-width:0}
-.wk-b i{display:block;width:100%;max-width:16px;height:max(var(--w,6px),calc(var(--h) * 100%));border-radius:99px;background:linear-gradient(180deg,rgba(169,174,255,.55),rgba(61,69,255,.4));transition:height .7s cubic-bezier(.23,1,.32,1),background .2s ease,box-shadow .2s ease}
-.wk-b.z i{background:rgba(255,255,255,.12)}
-.wk-b.on i{background:linear-gradient(180deg,#fff,var(--wk-hi) 35%,var(--wk-lo));box-shadow:0 0 14px 2px rgba(120,128,255,.85),0 0 2px rgba(255,255,255,.9)}
-.wk-b:focus-visible i{outline:2px solid #fff;outline-offset:2px}
-.wk.pre .wk-b i,.wk.pre .wk-d i{height:var(--w,6px)!important;background:rgba(255,255,255,.12)!important;box-shadow:none!important}
-.wk-mo{position:relative;height:14px;margin-top:8px;font-size:11px;color:rgba(255,255,255,.45)}
+.wk-b i{display:block;width:100%;max-width:16px;height:max(var(--w,6px),calc(var(--h) * 100%));border-radius:99px;background:linear-gradient(180deg,var(--an-dim-hi),var(--an-dim-lo));transition:height .7s cubic-bezier(.23,1,.32,1),background .2s ease,box-shadow .2s ease}
+.wk-b.z i{background:var(--an-dot)}
+.wk-b.on i,.wk-d.wk-top i{background:linear-gradient(180deg,var(--an-hi),var(--an-lo));box-shadow:0 0 14px 2px var(--an-glow)}
+.wk-b:focus-visible i{outline:2px solid var(--an-fg);outline-offset:2px}
+.wk.pre .wk-b i,.wk.pre .wk-d i{height:var(--w,6px)!important;background:var(--an-dot)!important;box-shadow:none!important}
+.wk-mo{position:relative;height:14px;margin-top:8px;font-size:11px;color:var(--an-mu)}
 .wk-mo span{position:absolute;top:0;white-space:nowrap}
 .wk-days{display:flex;gap:8px;height:112px;margin-top:22px}
 .wk-d{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
-.wk-d em{font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:6px;color:rgba(255,255,255,.85);transition:opacity .3s ease}
-.wk-d i{display:block;width:16px;height:max(16px,calc(var(--h) * 74px));border-radius:99px;background:linear-gradient(180deg,rgba(169,174,255,.75),rgba(61,69,255,.55));transition:height .55s cubic-bezier(.23,1,.32,1),background .25s ease,box-shadow .25s ease}
-.wk-d.wk-top i{background:linear-gradient(180deg,#fff,var(--wk-hi) 35%,var(--wk-lo));box-shadow:0 0 14px 2px rgba(120,128,255,.8)}
-.wk-d.wk-na i{background:rgba(255,255,255,.12);height:16px}.wk-d.wk-na em,.wk.pre .wk-d em{opacity:0}
-.wk-d span{font-size:11px;color:rgba(255,255,255,.5);margin-top:6px}
+.wk-d em{font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:6px;transition:opacity .3s ease}
+.wk-d i{display:block;width:16px;height:max(16px,calc(var(--h) * 74px));border-radius:99px;background:linear-gradient(180deg,var(--an-dim-hi),var(--an-dim-lo));transition:height .55s cubic-bezier(.23,1,.32,1),background .25s ease,box-shadow .25s ease}
+.wk-d.wk-na i{background:var(--an-dot);height:16px}.wk-d.wk-na em,.wk.pre .wk-d em{opacity:0}
+.wk-d span{font-size:11px;color:var(--an-mu);margin-top:6px}
 .wk-stats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin-top:20px}
 .wk-stats div{min-width:0}
 .wk-stats b{display:flex;align-items:center;gap:5px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
-.wk-stats b svg{width:14px;height:14px;flex:none;color:var(--wk-hi)}
-.wk-stats span{display:block;font-size:11px;line-height:1.3;color:rgba(255,255,255,.72);margin-top:3px;padding-left:19px}
+.wk-stats b svg{width:14px;height:14px;flex:none;color:var(--an-lo)}
+.an-dark .wk-stats b svg{color:var(--an-hi)}
+.wk-stats span{display:block;font-size:11px;line-height:1.3;color:var(--an-mu);margin-top:3px;padding-left:19px}
 .wk-stats .dn svg{transform:scaleY(-1)}
-@media (prefers-reduced-motion:reduce){.wk-w{animation:none}.wk-b i,.wk-d i,.wk-reveal{transition:none}}`;
+@media (prefers-reduced-motion:reduce){.wk-b i,.wk-d i,.wk-reveal{transition:none}}`;
       document.head.appendChild(st);
     }
     host.innerHTML = ''; host.className = 'wk pre';
@@ -505,16 +569,10 @@
     if (!W.length) return;
     const max = Math.max(1, ...W.map(w => w.v));
     const full = W.filter(w => !w.part), base = full.length ? full : W, avg = Math.round(base.reduce((a, w) => a + w.v, 0) / base.length);
-    // The wave: two soft layers that drift sideways (each path repeats, so the loop has no seam).
-    const wave = (amp, y, c1, c2) => {
-      let d = `M0,${y}`; for (let k = 0; k < 4; k++) { const x = k * 100; d += ` C${x + 25},${y - amp} ${x + 25},${y - amp} ${x + 50},${y} S${x + 75},${y + amp * .7} ${x + 100},${y}`; }
-      const id = 'wkg' + (++gid);
-      return `<svg viewBox="0 0 400 100" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><path d="${d} V100 H0Z" fill="url(#${id})"/></svg>`;
-    };
-    host.innerHTML = `<div class="wk-wave" aria-hidden="true"><div class="wk-w">${wave(26, 52, 'rgba(76,84,255,.75)', 'rgba(140,147,255,.9)')}</div><div class="wk-w b">${wave(18, 64, 'rgba(120,90,255,.6)', 'rgba(169,174,255,.8)')}</div></div>
-      <div class="wk-reveal"><div class="wk-when"><span class="wk-lab"></span></div><div class="wk-big"><b class="wk-n">0</b><span class="wk-of"></span></div></div>
+    host.innerHTML = `<div class="wk-reveal"><div class="wk-when"><span class="wk-lab"></span></div><div class="wk-big"><b class="wk-n">0</b><span class="wk-of"></span></div></div>
       <div class="wk-plot"><div class="wk-bars" role="group"></div></div><div class="wk-mo wk-reveal"></div>
       <div class="wk-days"></div><div class="wk-stats wk-reveal"></div>`;
+    wave(host, { height: '62%' });
     const $q = s => host.querySelector(s);
     const lab = $q('.wk-lab'), num = $q('.wk-n'), of = $q('.wk-of'), bars = $q('.wk-bars'), plot = $q('.wk-plot'), row = $q('.wk-days'), stats = $q('.wk-stats'), mo = $q('.wk-mo');
     bars.setAttribute('aria-label', opts.label || '');
@@ -630,11 +688,11 @@
     steps.forEach((s, i) => {
       const lab = (opts.fmt || String)(s.v), w = Math.max(40, lab.length * 8 + 18);
       el('rect', { x: xs[i] - w / 2, y: mid - 12, width: w, height: 24, rx: 12, fill: '#fff' }, svg);
-      txt(svg, xs[i], mid + 4.5, lab, { 'text-anchor': 'middle', fill: css('--ink') || '#0B0B0C', 'font-weight': 700 });
-      txt(svg, xs[i], H - bot + 24, s.label, { 'text-anchor': 'middle', fill: css('--ink') || '#0B0B0C', 'font-weight': 600 });
+      txt(svg, xs[i], mid + 4.5, lab, { 'text-anchor': 'middle', style: 'fill:var(--an-fg)', 'font-weight': 700 });
+      txt(svg, xs[i], H - bot + 24, s.label, { 'text-anchor': 'middle', style: 'fill:var(--an-fg)', 'font-weight': 600 });
       txt(svg, xs[i], H - bot + 40, Math.round(s.v / max * 100) + '%', { 'text-anchor': 'middle' });
     });
   }
 
-  window.ANALYTICS = { compute, locations, byLocation, sample, line, columns, area, heat, weeks, funnel, spark, countUp, roll, DAY };
+  window.ANALYTICS = { compute, locations, byLocation, sample, line, columns, area, heat, weeks, wave, reveal, funnel, spark, countUp, roll, DAY };
 })();

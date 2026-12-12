@@ -378,6 +378,38 @@ body.staff .app{padding-bottom:calc(var(--safe-b) + 28px)}
 .staff-foot p b{color:var(--ink)}
 .staff-foot .btn{width:100%}
 @media (prefers-reduced-motion:reduce){.ob-body,.ob-r,.w-c{animation:none}.ob-prog i::after{transition:none}}
+/* Today, the results page: soft widgets with a glowing wave (analytics.js). Light, or dark when the
+   iPhone is in dark mode (body.an-dark, only while Today is open; the other screens stay light). */
+#v-today .card-s,#v-today .trio .kpi{background:var(--an-card);color:var(--an-fg);border-radius:26px;box-shadow:var(--an-shadow);position:relative;overflow:hidden;isolation:isolate}
+#v-today .trio .kpi{border-radius:22px}
+#v-today .hero2{padding:20px 18px 16px;background:var(--an-card)}
+#v-today .sec{padding:18px}
+#v-today .sec.bare{background:none;box-shadow:none;padding:0;overflow:visible}
+#v-today .sec.bare > h2,#v-today .sec.bare > .note,#v-today .sec.bare > .hstats{padding:0 4px}
+#v-today .sec.bare .wk{margin-top:12px}
+#v-today .gauge .arc{filter:drop-shadow(0 0 6px var(--an-glow))}
+#v-today .legend i:not(.was){border-top-color:var(--an-lo)}
+#v-today .legend i.was{border-top-color:var(--an-mu)}
+body.an-dark{--paper:#11121A;--ink:#F4F4F8;--ink-2:#D6D7E0;--muted:rgba(255,255,255,.55);--line:rgba(255,255,255,.1);--wash:#07080C;--pop-wash:rgba(76,84,255,.2);color:var(--ink);background:var(--wash)}
+html:has(body.an-dark){background:#07080C;color-scheme:dark}
+body.an-dark .tabs{background:rgba(14,15,22,.88);border-color:rgba(255,255,255,.08)}
+body.an-dark .tabs .scan i{background:#F4F4F8;color:#07080C}
+body.an-dark .tabs .scan[aria-selected="true"] i{background:var(--pop);color:#fff}
+body.an-dark .cardsel{background-color:#1A1B25;color:var(--ink);border-color:rgba(255,255,255,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4F4F8' stroke-width='2.4'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E")}
+body.an-dark .seg{background:rgba(255,255,255,.06)}
+body.an-dark .seg button[aria-pressed="true"]{background:#F4F4F8;color:#07080C}
+body.an-dark .pill b{background:rgba(74,222,128,.14);color:#4ADE80}
+body.an-dark .kpi .d.up b,body.an-dark .trio .kpi .d.up b{color:#4ADE80}
+body.an-dark .kpi .d.down b,body.an-dark .trio .kpi .d.down b{color:#FF8A80}
+body.an-dark .tile{background:linear-gradient(180deg,#252634,#1A1B25);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 12px -6px rgba(0,0,0,.6);color:#F4F4F8}
+body.an-dark .list{background:none}
+body.an-dark .chart-tip{background:#F4F4F8;color:#07080C}
+body.an-dark .chart-tip span{color:#55565F}
+body.an-dark .chart-tip.card{background:var(--an-tip);color:var(--ink);box-shadow:0 14px 30px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+body.an-dark .chart-tip.card .tt-r b{color:var(--ink)}
+body.an-dark .chart-tip.card .tt-r{color:var(--muted)}
+body.an-dark .sample{background:rgba(76,84,255,.16)}
+body.an-dark .sample button{color:#A9AEFF}
 </style>
 </head>
 <body>
@@ -693,10 +725,18 @@ I18N.add({
   const VIEWS = ['today', 'people', 'till', 'card', 'more'];
   let view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : (store(KEY_VIEW) || 'today');
   const RENDER = { today: renderToday, people: renderPeople, till: renderTill, card: renderCard, more: renderMore };
+  // Today follows the iPhone: dark mode on the phone, dark results page (the other screens stay light).
+  const DARK = matchMedia('(prefers-color-scheme: dark)');
+  function look() {
+    const on = DARK.matches && view === 'today' && !STAFF;
+    document.body.classList.toggle('an-dark', on);
+    const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = on ? '#07080C' : '#FFFFFF';
+  }
+  DARK.addEventListener('change', () => { look(); if (view === 'today') renderToday(); });
   function show(v, opts = {}) {
     if (STAFF) v = 'till';
     if (v !== 'till') stopCamera();
-    view = v; keep(KEY_VIEW, v); document.body.classList.toggle('v-today', v === 'today'); if (!opts.keep) introNext = true;
+    view = v; keep(KEY_VIEW, v); document.body.classList.toggle('v-today', v === 'today'); look(); if (!opts.keep) introNext = true;
     document.querySelectorAll('.tabs [role=tab]').forEach(b => { const on = b.dataset.v === v; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
     VIEWS.forEach(x => { const el = $('v-' + x); el.hidden = x !== v; });
     const el = $('v-' + v);
@@ -760,7 +800,7 @@ I18N.add({
         <div class="kpi">${TICON.tile('today', 'k')}<span class="lab">${t('o.kPer')}</span><span class="val" data-k="per"></span></div>
       </div>
       <section class="card-s sec"><div class="sec-h"><h2>${t('o.cVisits')}</h2><span class="legend"><span><i></i>${t('o.thisP')}</span>${hasBefore ? `<span><i class="was"></i>${t('o.lastP')}</span>` : ''}</span></div><div class="chart" id="ch-visits"></div></section>
-      <section class="card-s sec"><h2>${t('o.hT')}</h2><p class="note">${t('o.hN')}</p><div class="hstats"><div><span>${t('o.hTotal')}</span><b>${fmt(r.heatTotal)}</b></div><div><span>${t('o.hBusiest')}</span><b>${fmt(r.busiest.v)}<small>${r.busiest.t ? date(r.busiest.t) : ''}</small></b></div></div><div class="chart" id="ch-heat"></div></section>
+      <section class="card-s sec bare"><h2>${t('o.hT')}</h2><p class="note">${t('o.hN')}</p><div class="hstats"><div><span>${t('o.hTotal')}</span><b>${fmt(r.heatTotal)}</b></div><div><span>${t('o.hBusiest')}</span><b>${fmt(r.busiest.v)}<small>${r.busiest.t ? date(r.busiest.t) : ''}</small></b></div></div><div class="chart" id="ch-heat"></div></section>
       <section class="card-s sec"><h2>${t('o.cHours')}</h2><div class="chart" id="ch-hours"></div></section>
       <section class="card-s sec"><h2>${t('o.cDays')}</h2><div class="chart" id="ch-days"></div></section>
       <section class="card-s sec"><h2>${t('o.close')}</h2><p class="note">${t('o.closeN')}</p>${people(r.close, t('o.nobody'))}</section>
@@ -783,6 +823,10 @@ I18N.add({
     ANALYTICS.columns($('ch-hours'), (open.length ? open : [{ v: 0, h: 9 }]).map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: t('o.cHours'), fmt, height: 150, hi: true, grow: intro });
     const wd = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2024, 0, i + 1)));
     ANALYTICS.columns($('ch-days'), r.weekday.map((x, i) => ({ v: x, label: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'narrow', timeZone: 'UTC' }), title: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'long', timeZone: 'UTC' }) })), { label: t('o.cDays'), fmt, height: 150, hi: true, avg: t('o.avg'), grow: intro });
+    // The look: a drifting wave under the hero and the chart cards, and text that comes out of a blur.
+    ANALYTICS.wave(q('.hero2'), { height: '70%' });
+    ['#ch-visits', '#ch-hours', '#ch-days'].forEach(id => ANALYTICS.wave(q(id).closest('.sec'), { height: '45%', opacity: .7 }));
+    ANALYTICS.reveal(v.querySelectorAll('.hero2 .hi, .hero2 .biz, .hero2 .mid, .trio .kpi, .sec > h2, .sec > .note, .sec-h, .hstats'), !intro);
     v.querySelectorAll('[data-days]').forEach(b => b.addEventListener('click', () => { days = +b.dataset.days; introNext = true; renderToday(); }));
     const on = $('ex-on'), off = $('ex-off');
     if (on) on.addEventListener('click', () => { useExample = true; renderToday(); });
