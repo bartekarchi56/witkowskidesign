@@ -634,6 +634,27 @@ I18N.add({
   const connected = () => Store.remote && !Remote.demo;
   // Inside the iPhone app (Capacitor): no purchases in the app (App Store rule), no 'add to home screen'.
   const NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+  // In the app, links that open a new tab do nothing and downloads are ignored: open pages in Safari
+  // (on the live site, so they print and work there) and hand files to the iPhone share sheet.
+  if (NATIVE) document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[target="_blank"]');
+    if (!a) return;
+    e.preventDefault();
+    const u = new URL(a.href, location.href);
+    location.href = u.origin === location.origin ? UI.publicUrl(u.pathname.slice(1) + u.search) : u.href;
+  });
+  async function saveFile(blob, name) {
+    if (NATIVE && navigator.share) {
+      const file = new File([blob], name, { type: blob.type });
+      if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+      }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
   const fmt = n => Math.round(n).toLocaleString(I18N.locale());
   const pct = n => Math.round(n * 100) + '%';
   const date = (ts, long) => new Date(ts).toLocaleDateString(I18N.locale(), long ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short' });
@@ -794,10 +815,7 @@ I18N.add({
     const cell = v => { const x = String(v ?? ''); return /[";\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };
     const day = ts => ts ? new Date(ts).toISOString().slice(0, 10) : '';
     const rows = [t('o.csvHead')].concat(customers().map(c => [c.name, c.email, c.phone, c.birthDate || '', c.marketing ? t('o.yes') : t('o.no'), c.id, c.stamps, c.redeemed, day(c.joinedAt), day(c.lastVisit)].map(cell).join(';')));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
-    a.download = `${current.business.replace(/\W+/g, '-').toLowerCase()}-${day(Date.now())}.csv`;
-    a.click();
+    saveFile(new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv' }), `${current.business.replace(/\W+/g, '-').toLowerCase()}-${day(Date.now())}.csv`);
   }
   function personSheet(c, example) {
     if (!c) return;
@@ -1043,9 +1061,7 @@ I18N.add({
     });
     $('c-copy').addEventListener('click', () => UI.copy(url));
     $('c-dl').addEventListener('click', () => {
-      const a = document.createElement('a');
-      a.href = UI.qrCanvas(url, 1200).toDataURL('image/png');
-      a.download = `${current.business.replace(/\W+/g, '-').toLowerCase()}-qr.png`; a.click();
+      UI.qrCanvas(url, 1200).toBlob(b => saveFile(b, `${current.business.replace(/\W+/g, '-').toLowerCase()}-qr.png`), 'image/png');
     });
   }
 
@@ -1137,7 +1153,7 @@ I18N.add({
       add.disabled = true;
       try {
         const r = await Remote.linkCode();
-        const url = new URL('../app/stamper.html?link=' + r.code, location.href).href;
+        const url = NATIVE ? UI.publicUrl('app/stamper.html?link=' + r.code) : new URL('../app/stamper.html?link=' + r.code, location.href).href;
         $('m-link').innerHTML = `<div class="qrrow" style="margin-bottom:12px"><div class="qr">${UI.qrSvg(url)}</div><div><div class="code">${esc(r.code)}</div><p class="note">${t('o.codeValid')}</p></div></div>`;
         setTimeout(() => { const l = $('m-link'); if (l) l.innerHTML = ''; add.disabled = false; }, Math.max(1000, r.expiresAt - Date.now()));
       } catch (err) { UI.toast(err.message); add.disabled = false; }
