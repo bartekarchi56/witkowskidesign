@@ -57,33 +57,30 @@ M = {
 }
 
 def floor_mat():
+    """Plain dark navy ground that fades into the world: no checker."""
     m = bpy.data.materials.new('floor')
     m.use_nodes = True
     nt = m.node_tree
     b = nt.nodes['Principled BSDF']
     tc = nt.nodes.new('ShaderNodeTexCoord')
-    ck = nt.nodes.new('ShaderNodeTexChecker')
-    ck.inputs['Scale'].default_value = 1.0          # 1 m tiles
-    ck.inputs['Color1'].default_value = lin(NAVY_A)
-    ck.inputs['Color2'].default_value = lin(NAVY_B)
-    # fade the floor into the dark world away from the cafe
-    sep = nt.nodes.new('ShaderNodeVectorMath'); sep.operation = 'LENGTH'
+    ln = nt.nodes.new('ShaderNodeVectorMath'); ln.operation = 'LENGTH'
     rmp = nt.nodes.new('ShaderNodeMapRange')
-    rmp.inputs['From Min'].default_value = 5.0
-    rmp.inputs['From Max'].default_value = 10.0
-    rmp.inputs['To Min'].default_value = 1.0
-    rmp.inputs['To Max'].default_value = 0.25
+    rmp.inputs['From Min'].default_value = 3.0
+    rmp.inputs['From Max'].default_value = 11.0
     mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'
-    mix.inputs['A'].default_value = lin('#040A1C')
-    nt.links.new(tc.outputs['Object'], ck.inputs['Vector'])
-    nt.links.new(tc.outputs['Object'], sep.inputs[0])
-    nt.links.new(sep.outputs['Value'], rmp.inputs['Value'])
+    mix.inputs['A'].default_value = lin(NAVY_B)
+    mix.inputs['B'].default_value = lin('#040A1C')
+    nt.links.new(tc.outputs['Object'], ln.inputs[0])
+    nt.links.new(ln.outputs['Value'], rmp.inputs['Value'])
     nt.links.new(rmp.outputs['Result'], mix.inputs['Factor'])
-    nt.links.new(ck.outputs['Color'], mix.inputs['B'])
     nt.links.new(mix.outputs['Result'], b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value = 0.4
-    b.inputs['Specular IOR Level'].default_value = 0.22
+    b.inputs['Roughness'].default_value = 0.45
+    b.inputs['Specular IOR Level'].default_value = 0.2
     return m
+
+def slab_mat():
+    """Cafe floor: smooth satin navy, slightly lighter than the ground."""
+    return clay('slab', '#0E2158', 0.3, 0.3)
 
 def glow_mat(hexc, strength):
     m = bpy.data.materials.new('glow')
@@ -168,11 +165,14 @@ def glow(x, y, r, mat=GLOW):
     return o
 
 # ---------- set ----------
-bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
+bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, -0.3))
 finish(bpy.context.object, floor_mat(), smooth=False)
 
 ROOM = 3.1  # half size of the cafe
 
+# the cafe stands on a raised rounded slab with a thin neon edge
+box('slab', (ROOM * 2 + 0.6, ROOM * 2 + 0.6, 0.3), (0, 0, -0.15), slab_mat(), 0.07)
+box('slab_edge', (ROOM * 2 + 0.7, ROOM * 2 + 0.7, 0.04), (0, 0, -0.27), M['neon'], 0.015)
 # dollhouse cut-away: two low back walls, open at the front
 box('wall_back', (ROOM * 2 + 0.3, 0.3, 0.9), (0, ROOM + 0.15, 0.45), M['wall'], 0.1)
 box('wall_left', (0.3, ROOM * 2, 0.9), (-ROOM - 0.15, 0, 0.45), M['wall'], 0.1)
