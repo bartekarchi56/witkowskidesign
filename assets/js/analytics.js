@@ -474,8 +474,8 @@
 .wk-d{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
 .wk-d em{font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:4px;transform:translateY(calc((1 - var(--h)) * 70px));transition:transform .42s cubic-bezier(.23,1,.32,1),opacity .2s ease}
 .wk-d i{display:block;width:100%;max-width:34px;height:70px;border-radius:7px 7px 3px 3px;background:#C9CDF7;transform-origin:50% 100%;transform:scaleY(var(--h));transition:transform .42s cubic-bezier(.23,1,.32,1),background-color .2s ease}
-.wk-d.top i{background:var(--wk)}
-.wk-d.na i{background:repeating-linear-gradient(45deg,#E4E6F0 0 4px,transparent 4px 8px);transform:none}.wk-d.na em{opacity:0}
+.wk-d.wk-top i{background:var(--wk)}
+.wk-d.wk-na i{background:repeating-linear-gradient(45deg,#E4E6F0 0 4px,transparent 4px 8px);transform:none}.wk-d.wk-na em{opacity:0}
 .wk-d span{font-size:11px;color:var(--muted,#6B6B70);margin-top:6px}
 @media (prefers-reduced-motion:reduce){.wk-b i,.wk-d i,.wk-d em{transition:none}}`;
       document.head.appendChild(st);
@@ -543,7 +543,7 @@
       const top = Math.max(...w.days.map(d => d.v || 0));
       cols.forEach((c, k) => {
         const d = w.days[k], na = d.v == null;
-        c.classList.toggle('na', na); c.classList.toggle('top', !na && d.v === top && top > 0);
+        c.classList.toggle('wk-na', na); c.classList.toggle('wk-top', !na && d.v === top && top > 0);
         c.querySelector('em').textContent = na ? '' : fmt(d.v);
         c.style.setProperty('--h', na ? 1 : Math.max(.03, d.v / dmax));
         c.title = opts.date ? opts.date(d.t) : '';
