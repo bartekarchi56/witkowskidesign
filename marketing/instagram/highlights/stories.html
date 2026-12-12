@@ -155,11 +155,13 @@ const SETS = {
     }
   ]
 };
+</script>
+<script src="more.js"></script>
+<script>
 window.SETS = Object.fromEntries(Object.entries(SETS).map(([k, v]) => [k, v.length]));
 
 const set = Q.get('set'), s = +Q.get('s') || 1;
-if (set && SETS[set]) SETS[set][s - 1]();
-document.fonts.ready.then(() => { window.READY = true; });
+document.fonts.ready.then(async () => { if (set && SETS[set]) await SETS[set][s - 1](); await document.fonts.ready; window.READY = true; });
 </script>
 </body>
 </html>

@@ -12,7 +12,14 @@ const only = process.argv[2] || '';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
 // Folder and file names for each highlight's stories.
 const NAMES = {
-  how: ['how-it-works', ['scan-qr', 'card-in-wallet', 'staff-stamp', 'they-come-back']]
+  how: ['how-it-works', ['scan-qr', 'card-in-wallet', 'staff-stamp', 'they-come-back']],
+  clients: ['clients', ['who-its-for', 'real-examples', 'join-in-minutes', 'start-today']],
+  gift: ['gift-cards', ['gift-card-in-wallet', 'every-occasion', 'you-see-everything', 'christmas-ready']],
+  business: ['for-businesses', ['why-timbro', 'dashboard', 'pricing', 'milan-pilot']],
+  notif: ['notifications', ['lock-screen', 'walk-past', 'win-back', 'quiet-hours']],
+  about: ['about-me', ['hi-im-bartek', 'why-timbro', 'talk-to-me', 'based-in-milan']],
+  made: ['made-by-timbro', ['cafe-card', 'salon-and-barber', 'restaurant-card', 'bakery-and-gelato']],
+  types: ['card-types', ['loyalty-card', 'gift-card', 'business-card', 'which-card']]
 };
 
 const server = http.createServer((req, res) => {
