@@ -273,9 +273,7 @@ Object.assign(SETS, {
           <div style="position:relative;z-index:3;background:#021422;border-radius:12px;overflow:hidden;color:#FAFAF8;font-family:-apple-system,var(--font);box-shadow:0 -8px 16px -8px rgba(0,0,0,.6)">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:11px 13px 0"><img src="${B}logo@3x.png" style="height:22px">${lab('Sales')}</div>
             <div style="height:70px;margin-top:10px;background:url(${B}strip-witold-witkowski@2x.png) center/cover"></div>
-            <div style="padding:10px 13px 0">${lab('La Mare Sp. z o.o.')}<div style="font-size:16px;margin-top:2px">Anna Nowak</div></div>
-            <div style="display:flex;justify-content:space-between;padding:10px 13px 0"><div>${lab('Phone')}<div style="font-size:11.5px;margin-top:2px">+48 500 123 456</div></div><div style="text-align:right">${lab('E-mail')}<div style="font-size:11.5px;margin-top:2px">anna@lamare.pl</div></div></div>
-            <div style="width:104px;height:104px;margin:16px auto 16px;background:#fff;border-radius:4px;padding:7px;box-sizing:border-box">${q.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div>
+            <div style="width:124px;height:124px;margin:22px auto 22px;background:#fff;border-radius:4px;padding:7px;box-sizing:border-box">${q.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div>
           </div></div>`));
     }
   ]
