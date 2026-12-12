@@ -210,9 +210,11 @@
       f.show(x(at), y(points[at].v), (opts.fmt || String)(points[at].v), opts.date(points[at].t, true));
     };
     const off = () => { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); f.hide(); };
-    const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: y(0) - m.t, fill: 'transparent' }, svg);
-    hit.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * W; pointAt(Math.round((px - m.l) / (W - m.l - m.r) * last)); });
-    hit.addEventListener('pointerleave', off);
+    const hit = el('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' }, svg); svg.style.touchAction = 'pan-y';
+    const scrub = e => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * W; pointAt(Math.round((px - m.l) / (W - m.l - m.r) * last)); };
+    hit.addEventListener('pointerdown', scrub); hit.addEventListener('pointermove', scrub);
+    hit.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(); });
+    document.addEventListener('pointerdown', e => { if (!host.contains(e.target)) off(); }, { passive: true });
     host.tabIndex = 0;
     host.onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); pointAt(at + (e.key === 'ArrowRight' ? 1 : -1)); } };
     host.onfocus = () => pointAt(at); host.onblur = off;
@@ -231,7 +233,7 @@
       const cx = m.l + band * i + band / 2, x0 = cx - bw / 2, y0 = y(0), y1 = y(b.v), r = Math.min(opts.hi ? 6 : 4, bw / 2, y0 - y1);
       const g = el('g', { tabindex: 0, role: 'img', 'aria-label': `${b.title || b.label}: ${(opts.fmt || String)(b.v)}` }, svg);
       if (b.v > 0) el('path', { d: `M${x0},${y0}V${y1 + r}Q${x0},${y1} ${x0 + r},${y1}H${x0 + bw - r}Q${x0 + bw},${y1} ${x0 + bw},${y1 + r}V${y0}Z`, fill: opts.hi && i !== peak ? '#E1E4F0' : accent, class: 'col', ...(opts.soft && i !== peak ? { 'fill-opacity': .32 } : {}) }, g);
-      el('rect', { x: m.l + band * i, y: m.t, width: band, height: y0 - m.t, fill: 'transparent' }, g);
+      el('rect', { x: m.l + band * i, y: 0, width: band, height: H, fill: 'transparent' }, g);
       const on = () => { g.classList.add('on'); f.show(cx, y1, (opts.fmt || String)(b.v), b.title || b.label); };
       const off = () => { g.classList.remove('on'); f.hide(); };
       g.addEventListener('pointerenter', on); g.addEventListener('pointerleave', off); g.addEventListener('focus', on); g.addEventListener('blur', off);
@@ -336,7 +338,7 @@
     if (!cur.length) return;
     const max = Math.max(1, ...cur.map(p => p.v), ...(prev || []).map(p => p.v));
     const f = frame(host, max, { ...opts, right: 12, height: opts.height || 240 });
-    const { svg, W, m, y } = f, accent = css('--pop') || '#2B32FF', fmt = opts.fmt || String, last = cur.length - 1;
+    const { svg, W, H, m, y } = f, accent = css('--pop') || '#2B32FF', fmt = opts.fmt || String, last = cur.length - 1;
     host.classList.add('area');
     const x = i => m.l + (W - m.l - m.r) * (last ? i / last : 0.5);
     const id = 'ar' + (++gid);
@@ -371,9 +373,11 @@
       tip.style.left = left + 'px'; tip.style.top = Math.max(0, y(Math.max(now, was || 0)) - 96) + 'px';
     };
     const off = () => { [cross, dot, ghost].forEach(n => n.setAttribute('visibility', 'hidden')); f.hide(); };
-    const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: y(0) - m.t, fill: 'transparent' }, svg);
-    hit.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * W; pointAt(Math.round((px - m.l) / (W - m.l - m.r) * last)); });
-    hit.addEventListener('pointerleave', off);
+    const hit = el('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' }, svg); svg.style.touchAction = 'pan-y';
+    const scrub = e => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * W; pointAt(Math.round((px - m.l) / (W - m.l - m.r) * last)); };
+    hit.addEventListener('pointerdown', scrub); hit.addEventListener('pointermove', scrub);
+    hit.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(); });
+    document.addEventListener('pointerdown', e => { if (!host.contains(e.target)) off(); }, { passive: true });
     host.tabIndex = 0;
     host.onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); pointAt(at + (e.key === 'ArrowRight' ? 1 : -1)); } };
     host.onfocus = () => pointAt(at); host.onblur = off;
@@ -381,33 +385,60 @@
 
   // Every day of the last 26 weeks as a dot, darker blue on busier days (days: [{ t, v | null }], Monday first).
   // opts: date(t, long), fmt, days (weekday letters Mon..Sun), months(t), less, more
+  // Touching a chart must not select its text or open the iPhone's Copy / Look Up menu.
+  if (!document.getElementById('chart-touch-css')) {
+    const st = document.createElement('style'); st.id = 'chart-touch-css';
+    st.textContent = '.chart,.chart *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}';
+    document.head.appendChild(st);
+  }
+
   function heat(host, days, opts = {}) {
     host.innerHTML = ''; host.classList.add('chart', 'heat');
     const weeks = Math.ceil(days.length / 7), left = 22, top = 16;
-    const W = Math.max(260, host.clientWidth || 560), colW = (W - left) / weeks, cell = Math.min(colW, opts.row || 20), r = Math.max(2.5, Math.min(colW, cell) * 0.38), H = top + cell * 7 + 4;
+    const W = Math.max(260, host.clientWidth || 560);
+    // On a phone, 26 weeks in one row make dots too small to touch: split them into rows of 13 weeks.
+    const fit = Math.max(1, Math.floor((W - left) / (opts.minCol || 21)));
+    const bands = Math.ceil(weeks / Math.min(weeks, fit)), per = Math.ceil(weeks / bands);
+    const colW = (W - left) / per, cell = Math.min(colW, Math.max(opts.row || 20, bands > 1 ? colW : 0)), r = Math.max(2.5, Math.min(colW, cell) * 0.38);
+    const bandH = top + cell * 7 + 4, gap = 14, H = bandH * bands + gap * (bands - 1);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', height: H, role: 'img', 'aria-label': opts.label || '' }, host);
+    svg.style.touchAction = 'pan-y';
     const vals = days.filter(d => d.v).map(d => d.v).sort((a, b) => a - b);
     const q = k => vals.length ? vals[Math.min(vals.length - 1, Math.floor(vals.length * k))] : 1;
     const cuts = [q(.25), q(.5), q(.75)], accent = css('--pop') || '#2B32FF';
     const level = v => !v ? 0 : v <= cuts[0] ? 1 : v <= cuts[1] ? 2 : v <= cuts[2] ? 3 : 4;
     const op = [0, .22, .45, .72, 1];
-    [0, 2, 4].forEach(i => txt(svg, 0, top + cell * i + cell / 2 + 4, (opts.days || 'MTWTFSS')[i], { 'font-size': 10 }));
-    let lastMonth = -1;
     const tip = document.createElement('div'); tip.className = 'chart-tip'; tip.hidden = true; host.appendChild(tip);
-    days.forEach((d, i) => {
-      const w = Math.floor(i / 7), wd = i % 7, cx = left + colW * w + colW / 2, cy = top + cell * wd + cell / 2;
-      const mo = new Date(d.t).getMonth();
-      if (wd === 0 && mo !== lastMonth) { if (lastMonth !== -1 || w < weeks - 3) txt(svg, Math.min(cx - r, W - 24), 10, opts.months ? opts.months(d.t) : '', { 'font-size': 10 }); lastMonth = mo; }
-      if (d.v == null) return;
+    const pos = i => { const w = Math.floor(i / 7), b = Math.floor(w / per), wd = i % 7; return { b, cx: left + colW * (w - b * per) + colW / 2, cy: bandH * b + gap * b + top + cell * wd + cell / 2 }; };
+    for (let b = 0; b < bands; b++) [0, 2, 4].forEach(i => txt(svg, 0, (bandH + gap) * b + top + cell * i + cell / 2 + 4, (opts.days || 'MTWTFSS')[i], { 'font-size': 10 }));
+    let lastMonth = -1, lastBand = -1;
+    const dots = days.map((d, i) => {
+      const { b, cx, cy } = pos(i), wd = i % 7, mo = new Date(d.t).getMonth(), w = Math.floor(i / 7) - b * per;
+      if (wd === 0 && (mo !== lastMonth || b !== lastBand)) {
+        if (lastMonth !== -1 && b === lastBand || w < per - 2) txt(svg, Math.min(cx - r, W - 24), (bandH + gap) * b + 10, opts.months ? opts.months(d.t) : '', { 'font-size': 10 });
+        lastMonth = mo; lastBand = b;
+      }
+      if (d.v == null) return null;
       const lv = level(d.v);
-      const c = el('circle', { cx, cy, r, fill: lv ? accent : '#E6E8F1', 'fill-opacity': lv ? op[lv] : 1, tabindex: -1 }, svg);
-      c.addEventListener('pointerenter', () => {
-        tip.replaceChildren(); const b = document.createElement('b'); b.textContent = (opts.fmt || String)(d.v); const s = document.createElement('span'); s.textContent = opts.date ? opts.date(d.t, true) : ''; tip.append(b, s); tip.hidden = false;
-        tip.style.left = Math.min(Math.max(cx / W * host.clientWidth, 60), host.clientWidth - 60) + 'px'; tip.style.top = (cy / H * svg.getBoundingClientRect().height - 50) + 'px';
-        c.setAttribute('stroke', 'var(--ink, #0B0B0C)'); c.setAttribute('stroke-width', 1.5);
-      });
-      c.addEventListener('pointerleave', () => { tip.hidden = true; c.removeAttribute('stroke'); });
+      return el('circle', { cx, cy, r, fill: lv ? accent : '#E6E8F1', 'fill-opacity': lv ? op[lv] : 1 }, svg);
     });
+    // One touch area for the whole map: the nearest day under the finger, so the dot doesn't have to be hit exactly.
+    let on = -1;
+    const off = () => { tip.hidden = true; if (on >= 0 && dots[on]) dots[on].removeAttribute('stroke'); on = -1; };
+    const at = e => {
+      const rc = svg.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * W, y = (e.clientY - rc.top) / rc.height * H;
+      const b = Math.max(0, Math.min(bands - 1, Math.floor(y / (bandH + gap)))), w = Math.max(0, Math.min(per - 1, Math.floor((x - left) / colW)));
+      const wd = Math.max(0, Math.min(6, Math.floor((y - (bandH + gap) * b - top) / cell))), i = (b * per + w) * 7 + wd;
+      if (i >= days.length || days[i].v == null) return;
+      if (i === on) return;
+      off(); on = i; const d = days[i], { cx, cy } = pos(i);
+      tip.replaceChildren(); const bb = document.createElement('b'); bb.textContent = (opts.fmt || String)(d.v); const sp = document.createElement('span'); sp.textContent = opts.date ? opts.date(d.t, true) : ''; tip.append(bb, sp); tip.hidden = false;
+      tip.style.left = Math.min(Math.max(cx / W * host.clientWidth, 60), host.clientWidth - 60) + 'px'; tip.style.top = (cy / H * rc.height - 58) + 'px';
+      dots[i].setAttribute('stroke', 'var(--ink, #0B0B0C)'); dots[i].setAttribute('stroke-width', 1.5);
+    };
+    svg.addEventListener('pointerdown', at); svg.addEventListener('pointermove', at);
+    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(); });
+    document.addEventListener('pointerdown', e => { if (!host.contains(e.target)) off(); }, { passive: true });
     if (opts.less) {
       const k = document.createElement('div'); k.className = 'heat-key';
       k.innerHTML = `<span></span>${op.map((o, i) => `<i style="background:${i ? accent : '#E6E8F1'};opacity:${i ? o : 1}"></i>`).join('')}<span></span>`;
