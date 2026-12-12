@@ -259,7 +259,7 @@ Object.assign(SETS, {
       const B = '../../../wallet/bizcard/lamare/', O = '#FFAE3A';
       const lab = t => `<div style="font:600 8.5px/1.2 -apple-system,var(--font);letter-spacing:.05em;color:${O};text-transform:uppercase">${t}</div>`;
       const head = (role, z) => `<div style="position:relative;z-index:${z};background:#021422;border-radius:12px 12px 0 0;height:56px;margin-bottom:-14px;box-shadow:0 -1px 0 rgba(255,255,255,.08),0 -8px 16px -8px rgba(0,0,0,.6);display:flex;justify-content:space-between;align-items:flex-start;padding:11px 13px 0;box-sizing:border-box"><img src="${B}logo@3x.png" style="height:22px">${lab(role)}</div>`;
-      const q = qrcode(0, 'M'); q.addData('https://timbro.witkowskidesign.com/wizytowka/lamare/witold/'); q.make();
+      const q = qrcode(0, 'M'); q.addData('https://lamare.pl/'); q.make();
       el(`<div class="abs" style="inset:-30px;background:url(photos/lamare-boats.jpg) 80% 50%/cover;filter:blur(5px) saturate(1.15) brightness(1.2);transform:scale(1.03)"></div>`);
       el(`<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(2,10,24,.9) 0%,rgba(2,10,24,.62) 26%,rgba(2,10,24,.1) 46%,rgba(2,10,24,.12) 64%,rgba(2,10,24,.78) 84%,rgba(2,10,24,.96) 100%)"></div>`);
       el(`<div class="abs" style="left:0;top:0;bottom:0;width:340px;background:linear-gradient(90deg,rgba(2,10,24,.6),rgba(2,10,24,0))"></div>`);
@@ -269,12 +269,12 @@ Object.assign(SETS, {
       el(phone('left:300px;top:318px;width:290px;height:612px;transform:rotate(4deg) scale(.74);transform-origin:left top;box-shadow:0 60px 90px -30px rgba(0,0,0,.85),inset 0 0 0 1.5px #2A2A30',
         `<div style="display:flex;justify-content:space-between;padding:16px 26px 0;font:700 14px/1 -apple-system,var(--font)"><span>9:41</span><span>●●● ▮</span></div>
          <div style="padding:22px 12px 0"><div class="wl" style="margin:0 2px 12px">Wallet</div>
-          ${head('Sales', 1)}${head('Designer', 2)}
+          ${head('CEO', 1)}${head('Designer', 2)}
           <div style="position:relative;z-index:3;background:#021422;border-radius:12px;overflow:hidden;color:#FAFAF8;font-family:-apple-system,var(--font);box-shadow:0 -8px 16px -8px rgba(0,0,0,.6)">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:11px 13px 0"><img src="${B}logo@3x.png" style="height:22px">${lab('CEO')}</div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:11px 13px 0"><img src="${B}logo@3x.png" style="height:22px">${lab('Sales')}</div>
             <div style="height:70px;margin-top:10px;background:url(${B}strip-witold-witkowski@2x.png) center/cover"></div>
-            <div style="padding:10px 13px 0">${lab('La Mare Sp. z o.o.')}<div style="font-size:16px;margin-top:2px">Witold Witkowski</div></div>
-            <div style="display:flex;justify-content:space-between;padding:10px 13px 0"><div>${lab('Phone')}<div style="font-size:11.5px;margin-top:2px">+48 516 005 998</div></div><div style="text-align:right">${lab('E-mail')}<div style="font-size:11.5px;margin-top:2px">biuro@lamare.pl</div></div></div>
+            <div style="padding:10px 13px 0">${lab('La Mare Sp. z o.o.')}<div style="font-size:16px;margin-top:2px">Anna Nowak</div></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 13px 0"><div>${lab('Phone')}<div style="font-size:11.5px;margin-top:2px">+48 500 123 456</div></div><div style="text-align:right">${lab('E-mail')}<div style="font-size:11.5px;margin-top:2px">anna@lamare.pl</div></div></div>
             <div style="width:104px;height:104px;margin:16px auto 16px;background:#fff;border-radius:4px;padding:7px;box-sizing:border-box">${q.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div>
           </div></div>`));
     }
