@@ -92,7 +92,55 @@
     ziarno: ({ mask }) => `
       <mask id="${mask}"><rect width="100" height="100" fill="#fff"/>
         <path d="M56 3C42 20 38 36 47 50S58 78 44 97" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round"/></mask>
-      <ellipse cx="50" cy="50" rx="34" ry="45" fill="currentColor" mask="url(#${mask})"/>`
+      <ellipse cx="50" cy="50" rx="34" ry="45" fill="currentColor" mask="url(#${mask})"/>`,
+    // Gelato: three scoops on a waffle cone.
+    cono: ({ mask }) => `
+      <mask id="${mask}"><rect width="100" height="100" fill="#fff"/>
+        <g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><path d="M38 60L56 84M47 58L61 74M28 58L51 90M62 58L46 82M72 58L45 94M53 58L41 72"/></g>
+        <path d="M24 56Q32 61 38 56Q44 61 50 56Q56 61 62 56Q68 61 76 56" fill="none" stroke="#000" stroke-width="3.4"/></mask>
+      <g fill="currentColor" mask="url(#${mask})">
+        <circle cx="36" cy="44" r="14"/><circle cx="64" cy="44" r="14"/><circle cx="50" cy="27" r="15"/>
+        <path d="M27 55H73L50 96Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g>`,
+    // Bakery: a croissant.
+    cornetto: ({ mask }) => `
+      <mask id="${mask}"><rect width="100" height="100" fill="#fff"/>
+        <g fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round"><path d="M36 38Q40 52 35 66M50 33Q53 50 50 68M64 38Q60 52 65 66"/></g></mask>
+      <g fill="currentColor" mask="url(#${mask})">
+        <path d="M50 30C62 30 70 40 70 52C70 62 62 70 50 70C38 70 30 62 30 52C30 40 38 30 50 30Z"/>
+        <path d="M33 40C24 42 16 50 13 60C12 66 17 69 22 66C27 63 30 60 33 62Z"/>
+        <path d="M67 40C76 42 84 50 87 60C88 66 83 69 78 66C73 63 70 60 67 62Z"/>
+        <path d="M14 63C10 70 12 76 18 76C21 76 23 73 23 70Z"/><path d="M86 63C90 70 88 76 82 76C79 76 77 73 77 70Z"/></g>`,
+    // Cocktail bar: a cocktail glass with an olive on a pick.
+    calice: ({ mask }) => `
+      <mask id="${mask}"><rect width="100" height="100" fill="#fff"/><circle cx="60" cy="17" r="10.5" fill="#000"/></mask>
+      <path d="M16 24H84L50 60Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" mask="url(#${mask})"/>
+      <path d="M50 58V86M32 89H68" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <path d="M71 4L46 40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="60" cy="17" r="7.5" fill="currentColor"/>`,
+    // Pizzeria: a slice with its toppings cut out.
+    pizza: ({ mask }) => `
+      <mask id="${mask}"><rect width="100" height="100" fill="#fff"/>
+        <g fill="#000"><circle cx="40" cy="36" r="6"/><circle cx="60" cy="38" r="5.4"/><circle cx="50" cy="56" r="5.8"/><circle cx="47" cy="76" r="3.6"/></g></mask>
+      <g fill="currentColor" mask="url(#${mask})">
+        <path d="M18 24Q50 12 82 24L50 94Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g>
+      <path d="M14 17Q50 3 86 17" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>`,
+    // Hair salon: open scissors.
+    forbici: () => `
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle cx="28" cy="74" r="11" stroke-width="6"/><circle cx="72" cy="74" r="11" stroke-width="6"/></g>
+      <g fill="currentColor"><path d="M34 65L73 10Q78 7 77 14L41 69Z"/><path d="M66 65L27 10Q22 7 23 14L59 69Z"/></g>
+      <circle cx="50" cy="44" r="3.4" fill="currentColor"/>`,
+    // Beauty salon: a lotus flower over water, wide rounded petals.
+    loto: ({ mask }) => `
+      <mask id="${mask}"><rect width="100" height="100" fill="#fff"/>
+        <g fill="none" stroke="#000" stroke-width="3.4">
+          <ellipse cx="50" cy="44" rx="11" ry="24"/>
+          <ellipse cx="50" cy="44" rx="11" ry="24" transform="rotate(-38 50 68)"/><ellipse cx="50" cy="44" rx="11" ry="24" transform="rotate(38 50 68)"/></g></mask>
+      <g fill="currentColor" mask="url(#${mask})">
+        <ellipse cx="50" cy="48" rx="10" ry="21" transform="rotate(-72 50 70)"/><ellipse cx="50" cy="48" rx="10" ry="21" transform="rotate(72 50 70)"/>
+        <ellipse cx="50" cy="44" rx="11" ry="24" transform="rotate(-38 50 68)"/><ellipse cx="50" cy="44" rx="11" ry="24" transform="rotate(38 50 68)"/>
+        <ellipse cx="50" cy="44" rx="11" ry="24"/></g>
+      <path d="M16 84Q25 78 34 84T50 84T66 84T84 84" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>`
   };
 
   // Stamps printed clean, without the ink texture: the dot is a plain, flat dot.
@@ -107,7 +155,9 @@
     punto: ['Punto', 'Dot', 'Kropka'],
     sole: ['Sole', 'Sun', 'Słońce'], ramo: ['Ramo d\'ulivo', 'Olive branch', 'Gałązka oliwna'], fiore: ['Fiore', 'Flower', 'Kwiat'],
     stella: ['Stella', 'Star', 'Gwiazda'], onda: ['Onda', 'Wave', 'Fala'], albero: ['Albero e luna', 'Tree and moon', 'Drzewo i księżyc'],
-    ziarno: ['Chicco di caffè', 'Coffee bean', 'Ziarno kawy']
+    ziarno: ['Chicco di caffè', 'Coffee bean', 'Ziarno kawy'],
+    cono: ['Cono gelato', 'Ice cream cone', 'Rożek lodowy'], cornetto: ['Cornetto', 'Croissant', 'Rogalik'], calice: ['Cocktail', 'Cocktail glass', 'Kieliszek koktajlowy'],
+    pizza: ['Pizza', 'Pizza slice', 'Kawałek pizzy'], forbici: ['Forbici', 'Scissors', 'Nożyczki'], loto: ['Fiore di loto', 'Lotus', 'Lotos']
   };
 
   // Defaults for cards that never picked a stamp: their style's, else their kind of business's.
