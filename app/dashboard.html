@@ -142,18 +142,61 @@ details.en[open]{padding-bottom:4px}
 .devices .loc-in{width:100%;max-width:280px;margin-top:6px;padding:8px 10px;font-size:14px;min-height:0}
 .dev-hint{color:var(--muted);font-size:14px;margin:10px 0 0}
 .res-sample{background:var(--pop-wash);border-radius:12px;padding:12px 16px;margin:0 0 18px;font-size:15px}
-.res-top{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:12px;margin-bottom:12px}
-.kpi{border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.kpi .lab{font-size:14px;color:var(--ink-2)}
-.kpi .val{font-size:34px;font-weight:800;font-stretch:112%;letter-spacing:-.03em;line-height:1.05}
-.kpi.hero .val{font-size:56px}
-.kpi .delta{font-size:13px;color:var(--muted)}
+.res-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.res-top:has(> .kpi:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
+/* Results cards: white on a soft blue-grey panel, like an analytics app. */
+#tab-results{--panel:#F3F4F9;--card-line:#E7E8F0}
+#tab-results .res-panel,#on-body{background:var(--panel);border-radius:24px;padding:14px;margin-bottom:12px}
+#on-body:has(> .on-empty){background:none;padding:0}
+.kpi{background:#fff;border:1px solid var(--card-line,#E7E8F0);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.kpi .k-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.kpi .lab{font-size:13px;color:var(--ink-2)}
+.kpi .k-b{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:auto}
+.kpi .val{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .val small{font-size:14px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
+.kpi.hero .val{font-size:30px}
+.kpi .spark{flex:0 1 auto;display:block;min-width:0}
+.kpi .ring{flex:none;width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--pop) calc(var(--p)*1%),#E6E8F1 0);-webkit-mask:radial-gradient(circle,transparent 11px,#000 12px);mask:radial-gradient(circle,transparent 11px,#000 12px)}
+.kpi .delta{font-size:12.5px;color:var(--muted)}
 .kpi .delta b{color:var(--ink);font-weight:700}
-.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.card-box{border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 10px;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 8px;border-radius:999px;font:700 12px/1 var(--mono,ui-monospace,monospace);white-space:nowrap;background:var(--pop-wash);color:var(--pop)}
+.chip.down{background:#FDECEC;color:#B42318}
+.chip.soft{background:#F0F1F6;color:var(--ink-2);font-family:var(--font);font-weight:600}
+.res-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.res-grid:last-child{margin-bottom:0}
+.card-box{background:#fff;border:1px solid var(--card-line,#E7E8F0);border-radius:18px;padding:18px 18px 12px;min-width:0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
 .card-box.wide{grid-column:1/-1}
-.card-box h3{font-size:17px;font-weight:700}
-.card-box .note{font-size:14px;color:var(--muted);margin:2px 0 6px}
+.card-box.span2{grid-column:span 2}
+.card-box h3{font-size:15px;font-weight:700}
+.card-box .note{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.cb-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.big{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.big b{font-size:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.big > span:not(.chip){font-size:13px;color:var(--muted)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink-2);align-items:center}
+.legend i{display:inline-block;width:14px;height:0;border-top:2.4px solid var(--pop);vertical-align:middle;margin-right:6px}
+.legend i.was{border-top:2px dashed #B4B8CC}
+.hstats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:4px 28px;margin:10px 0 12px}
+.hstats span{display:block;font-size:12px;color:var(--muted)}
+.hstats b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.hstats b small{font-size:12px;font-weight:500;color:var(--muted);margin-left:3px}
+.heat-key{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:11px;color:var(--muted);margin-top:6px}
+.heat-key i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.heat-key span:first-child{margin-right:4px}.heat-key span:last-child{margin-left:4px}
+.chart-tip.card{background:#fff;color:var(--ink);border:1px solid var(--card-line,#E7E8F0);box-shadow:0 12px 30px -12px rgba(16,24,40,.3);padding:10px 12px;border-radius:12px;min-width:150px}
+.chart-tip.card .tt-h{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:12.5px;color:var(--ink);margin-bottom:6px}
+.chart-tip.card .tt-r{display:flex;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--ink-2);padding:2px 0 2px 9px;border-left:2.5px solid var(--pop)}
+.chart-tip.card .tt-r.was{border-left:2.5px dashed #B4B8CC}
+.chart-tip.card .tt-r i{font-style:normal}
+.tt-c{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-weight:700;font-size:11px;background:var(--pop-wash,#ECEDFF);color:var(--pop)}
+.tt-c.down{background:#FDECEC;color:#B42318}
+.chart-tip.card .tt-r b{display:inline;font-size:12.5px;color:var(--ink)}
+.people .who{display:flex;align-items:center;gap:10px;min-width:0}
+.people .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--font);color:var(--pop);background:var(--pop-wash);flex:none}
+.people .pb{width:64px;height:6px;border-radius:3px;background:#E6E8F1;display:inline-block;vertical-align:middle;margin-right:8px;overflow:hidden}
+.people .pb i{display:block;height:100%;background:var(--pop);border-radius:3px}
+@media (max-width:1000px){.res-grid{grid-template-columns:1fr 1fr}.card-box.span2{grid-column:1/-1}.res-top,.res-top:has(> .kpi:nth-child(5)){grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.kpi{padding:14px}.kpi .k-h{flex-wrap:wrap}.kpi .val{font-size:26px}.kpi .spark{width:56px;height:26px}.kpi .ring{width:28px;height:28px;-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px)}.res-grid{grid-template-columns:1fr}#tab-results .res-panel{padding:8px;border-radius:18px}.hstats{grid-template-columns:repeat(2,auto)}}
 .chart{position:relative;outline:none}
 .chart:focus-visible{box-shadow:0 0 0 3px var(--pop-wash);border-radius:8px}
 .chart svg{display:block;overflow:visible}
@@ -163,7 +206,7 @@ details.en[open]{padding-bottom:4px}
 .chart-tip b{display:block;font-size:15px}
 .chart-tip span{color:#C9C9CD}
 .people{list-style:none;margin:6px 0 10px;padding:0}
-.people li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1.5px solid var(--line);font-size:15px}
+.people li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--card-line,var(--line));font-size:14px}
 .people li span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
 .money{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;margin-top:8px}
 .money label{display:grid;gap:6px;font-size:14px;color:var(--ink-2)}
@@ -718,6 +761,9 @@ I18N.add({
     'd.onSave': 'Aggiungi gli ordini', 'd.onCancel': 'Annulla', 'd.onAdded': 'Aggiunti {n} ordini nuovi.', 'd.onUnread': 'Non riusciamo a leggere questo file. Prova a scaricarlo come CSV.',
     'd.kMembers': 'Clienti con la carta', 'd.kNew': '{n} nuovi', 'd.kVisits': 'Visite timbrate', 'd.kReturning': 'Clienti che tornano', 'd.kReturningN': '2 o più visite', 'd.kPer': 'Visite per cliente', 'd.kPerN': 'in media, nel periodo', 'd.kRewards': 'Premi dati',
     'd.vsPrev': 'rispetto al periodo prima', 'd.vsNone': 'nessun dato prima',
+    'd.vsN': 'contro {n} nel periodo prima', 'd.kPerShort': '{n} visite a testa', 'd.thisP': 'Questo periodo', 'd.lastP': 'Periodo prima', 'd.avg': 'Media',
+    'd.fT': 'Dalla prima visita al premio', 'd.fN': 'Quanti clienti arrivano a ogni passo.', 'd.f1': 'Con la carta', 'd.f2': 'Tornati', 'd.f3': 'A metà', 'd.f4': 'Premio',
+    'd.hT': 'Ogni giorno, ultime 26 settimane', 'd.hN': 'Più scuro il punto, più visite quel giorno.', 'd.hTotal': 'Visite in 26 settimane', 'd.hBusiest': 'Giorno più pieno', 'd.hStreak': 'Serie più lunga', 'd.hNow': 'Serie attuale', 'd.hDays': ['giorno', 'giorni', 'giorni'], 'd.hLess': 'Meno', 'd.hMore': 'Più',
     'd.cGrowth': 'Clienti iscritti', 'd.cGrowthN': 'Totale delle carte attive nel tempo.', 'd.cVisits': 'Visite', 'd.cVisitsN': { day: 'Visite timbrate al giorno.', week: 'Visite timbrate a settimana.', month: 'Visite timbrate al mese.' },
     'd.cDays': 'Giorni più pieni', 'd.cDaysN': 'Visite per giorno della settimana.', 'd.cHours': 'Orari', 'd.cHoursN': 'Visite per ora del giorno.',
     'd.days': ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'], 'd.daysLong': ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'], 'd.weekOf': 'settimana dal {d}',
@@ -842,6 +888,9 @@ I18N.add({
     'd.onSave': 'Add the orders', 'd.onCancel': 'Cancel', 'd.onAdded': 'Added {n} new orders.', 'd.onUnread': 'This file can\'t be read. Try downloading it as CSV.',
     'd.kMembers': 'Customers with the card', 'd.kNew': '{n} new', 'd.kVisits': 'Stamped visits', 'd.kReturning': 'Customers who come back', 'd.kReturningN': '2 or more visits', 'd.kPer': 'Visits per customer', 'd.kPerN': 'on average, in the period', 'd.kRewards': 'Rewards given',
     'd.vsPrev': 'vs the period before', 'd.vsNone': 'no earlier data',
+    'd.vsN': 'vs {n} the period before', 'd.kPerShort': '{n} visits each', 'd.thisP': 'This period', 'd.lastP': 'Period before', 'd.avg': 'Avg',
+    'd.fT': 'From first visit to reward', 'd.fN': 'How many customers reach each step.', 'd.f1': 'With the card', 'd.f2': 'Came back', 'd.f3': 'Halfway', 'd.f4': 'Reward',
+    'd.hT': 'Every day, last 26 weeks', 'd.hN': 'The darker the dot, the more visits that day.', 'd.hTotal': 'Visits in 26 weeks', 'd.hBusiest': 'Busiest day', 'd.hStreak': 'Longest streak', 'd.hNow': 'Current streak', 'd.hDays': ['day', 'days', 'days'], 'd.hLess': 'Less', 'd.hMore': 'More',
     'd.cGrowth': 'Customers with the card', 'd.cGrowthN': 'Total cards over time.', 'd.cVisits': 'Visits', 'd.cVisitsN': { day: 'Stamped visits per day.', week: 'Stamped visits per week.', month: 'Stamped visits per month.' },
     'd.cDays': 'Busiest days', 'd.cDaysN': 'Visits by day of the week.', 'd.cHours': 'Hours', 'd.cHoursN': 'Visits by hour of the day.',
     'd.days': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], 'd.daysLong': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'd.weekOf': 'week from {d}',
@@ -967,6 +1016,9 @@ I18N.add({
     'd.onSave': 'Dodaj zamówienia', 'd.onCancel': 'Anuluj', 'd.onAdded': 'Nowe zamówienia dodane: {n}.', 'd.onUnread': 'Nie udało się odczytać pliku. Spróbuj pobrać go jako CSV.',
     'd.kMembers': 'Klienci z kartą', 'd.kNew': ({ n }) => `${n} ${I18N.plural(+n, ['nowy', 'nowi', 'nowych'])}`, 'd.kVisits': 'Wizyty z pieczątką', 'd.kReturning': 'Klienci, którzy wracają', 'd.kReturningN': '2 wizyty lub więcej', 'd.kPer': 'Wizyty na klienta', 'd.kPerN': 'średnio, w tym okresie', 'd.kRewards': 'Wydane nagrody',
     'd.vsPrev': 'w porównaniu z poprzednim okresem', 'd.vsNone': 'brak wcześniejszych danych',
+    'd.vsN': 'wobec {n} w poprzednim okresie', 'd.kPerShort': '{n} wizyty na osobę', 'd.thisP': 'Ten okres', 'd.lastP': 'Poprzedni okres', 'd.avg': 'Śr.',
+    'd.fT': 'Od pierwszej wizyty do nagrody', 'd.fN': 'Ilu klientów dochodzi do każdego kroku.', 'd.f1': 'Z kartą', 'd.f2': 'Wrócili', 'd.f3': 'W połowie', 'd.f4': 'Nagroda',
+    'd.hT': 'Każdy dzień, ostatnie 26 tygodni', 'd.hN': 'Im ciemniejsza kropka, tym więcej wizyt tego dnia.', 'd.hTotal': 'Wizyty w 26 tygodni', 'd.hBusiest': 'Najruchliwszy dzień', 'd.hStreak': 'Najdłuższa seria', 'd.hNow': 'Obecna seria', 'd.hDays': ['dzień', 'dni', 'dni'], 'd.hLess': 'Mniej', 'd.hMore': 'Więcej',
     'd.cGrowth': 'Klienci z kartą', 'd.cGrowthN': 'Łączna liczba kart w czasie.', 'd.cVisits': 'Wizyty', 'd.cVisitsN': { day: 'Wizyty z pieczątką dziennie.', week: 'Wizyty z pieczątką tygodniowo.', month: 'Wizyty z pieczątką miesięcznie.' },
     'd.cDays': 'Dni z największym ruchem', 'd.cDaysN': 'Wizyty według dnia tygodnia.', 'd.cHours': 'Godziny', 'd.cHoursN': 'Wizyty według godziny.',
     'd.days': ['pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.', 'niedz.'], 'd.daysLong': ['poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota', 'niedziela'], 'd.weekOf': 'tydzień od {d}',
@@ -1605,20 +1657,27 @@ I18N.add({
       `<li><button type="button" data-loc="${UI.esc(x.place)}"><span class="name">${UI.esc(x.place)}</span><span class="num">${num(x.visits)} ${I18N.plural(x.visits, I18N.t('d.locWVisits'))}</span><span class="lbar"><i style="width:${Math.round(x.visits / topLoc * 100)}%"></i></span><small>${num(x.visitors)} ${I18N.plural(x.visitors, I18N.t('d.locVisitors'))} · ${num(x.rewards)} ${I18N.plural(x.rewards, I18N.t('d.locRewards'))}</small></button></li>`).join('')}</ul></div>` : '';
     const hasBefore = resDays > 0 && customers.some(c => (c.joinedAt || 0) < r.from);
     const prefs = resPrefs(), ticket = prefs.ticket ?? (pln() ? 15 : 3.5), rewardCost = prefs.rewardCost ?? (pln() ? 5 : 1.2), cur = pln() ? 'zł' : '€';
-    const people = list => list.length ? `<ul class="people">${list.slice(0, 5).map(c => `<li><span>${UI.esc(c.name)}</span><span>${c.stamps}/${current.stampsNeeded} · ${UI.timeAgo(c.lastVisit || c.joinedAt)}</span></li>`).join('')}</ul>${list.length > 5 ? `<p class="note">${I18N.t('d.andMore', { n: list.length - 5 })}</p>` : ''}` : `<p class="note">${I18N.t('d.nobody')}</p>`;
+    const people = list => list.length ? `<ul class="people">${list.slice(0, 5).map(c => `<li><span class="who"><span class="av" aria-hidden="true">${UI.esc((c.name || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase())}</span><span>${UI.esc(c.name)}</span></span><span><span class="pb" aria-hidden="true"><i style="width:${Math.round(Math.min(1, c.stamps / current.stampsNeeded) * 100)}%"></i></span>${c.stamps}/${current.stampsNeeded} · ${UI.timeAgo(c.lastVisit || c.joinedAt)}</span></li>`).join('')}</ul>${list.length > 5 ? `<p class="note">${I18N.t('d.andMore', { n: list.length - 5 })}</p>` : ''}` : `<p class="note">${I18N.t('d.nobody')}</p>`;
     const rows = r.visitSeries.map(p => `<tr><td>${r.bucket === 'week' ? I18N.t('d.weekOf', { d: dateFmt(p.t) }) : r.bucket === 'month' ? new Date(p.t).toLocaleDateString(I18N.locale(), { month: 'long', year: 'numeric' }) : dateFmt(p.t, true)}</td><td>${p.v}</td></tr>`).join('');
+    const chip = (now, before) => { if (!hasBefore) return ''; const d = before ? Math.round((now - before) / before * 100) : 100; return `<span class="chip ${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '↗' : '↘'} ${Math.abs(d)}%</span>`; };
+    const period = I18N.t(resDays ? (resDays === 30 ? 'd.r30' : 'd.r90') : 'd.rAll').toLowerCase();
     $('res').innerHTML = `
+      <div class="res-panel">
       <div class="res-top">
-        <div class="kpi hero"><span class="lab">${I18N.t('d.kMembers')}</span><span class="val" data-k="members"></span><span class="delta"><b>+${num(r.newMembers)}</b> ${I18N.t('d.kNew', { n: '' }).trim()} · ${I18N.t(resDays ? (resDays === 30 ? 'd.r30' : 'd.r90') : 'd.rAll').toLowerCase()}</span></div>
-        <div class="kpi"><span class="lab">${I18N.t('d.kVisits')}</span><span class="val" data-k="visits"></span>${delta(r.visits, r.prevVisits, hasBefore)}</div>
-        <div class="kpi"><span class="lab">${I18N.t('d.kReturning')}</span><span class="val" data-k="returning"></span><span class="delta">${I18N.t('d.kReturningN')}</span></div>
-        <div class="kpi"><span class="lab">${I18N.t('d.kPer')}</span><span class="val" data-k="per"></span><span class="delta">${I18N.t('d.kPerN')}</span></div>
-        <div class="kpi"><span class="lab">${I18N.t('d.kRewards')}</span><span class="val" data-k="rewards"></span>${delta(r.rewards, r.prevRewards, hasBefore)}</div>
+        <div class="kpi"><div class="k-h"><span class="lab">${I18N.t('d.kMembers')}</span>${r.members > r.newMembers ? `<span class="chip">↗ ${Math.round(r.newMembers / (r.members - r.newMembers) * 100)}%</span>` : ''}</div><div class="k-b"><span class="val" data-k="members"></span>${ANALYTICS.spark(r.spark.members)}</div><span class="delta">${I18N.t('d.kNew', { n: num(r.newMembers) })} · ${period}</span></div>
+        <div class="kpi"><div class="k-h"><span class="lab">${I18N.t('d.kVisits')}</span>${chip(r.visits, r.prevVisits)}</div><div class="k-b"><span class="val" data-k="visits"></span>${ANALYTICS.spark(r.spark.visits)}</div><span class="delta">${hasBefore ? I18N.t('d.vsN', { n: num(r.prevVisits) }) : I18N.t('d.vsNone')}</span></div>
+        <div class="kpi"><div class="k-h"><span class="lab">${I18N.t('d.kReturning')}</span><span class="chip soft">${I18N.t('d.kPerShort', { n: r.perVisitor.toLocaleString(I18N.locale(), { maximumFractionDigits: 1 }) })}</span></div><div class="k-b"><span class="val" data-k="returning"></span><span class="ring" aria-hidden="true" style="--p:${Math.round(r.returningRate * 100)}"></span></div><span class="delta">${I18N.t('d.kReturningN')}</span></div>
+        <div class="kpi"><div class="k-h"><span class="lab">${I18N.t('d.kRewards')}</span>${chip(r.rewards, r.prevRewards)}</div><div class="k-b"><span class="val" data-k="rewards"></span>${ANALYTICS.spark(r.spark.rewards)}</div><span class="delta">${hasBefore ? I18N.t('d.vsN', { n: num(r.prevRewards) }) : I18N.t('d.vsNone')}</span></div>
       </div>
       <div class="res-grid">
         ${locBox}
-        <div class="card-box"><h3>${I18N.t('d.cGrowth')}</h3><p class="note">${I18N.t('d.cGrowthN')}</p><div id="ch-growth"></div></div>
-        <div class="card-box"><h3>${I18N.t('d.cVisits')}</h3><p class="note">${I18N.t('d.cVisitsN')[r.bucket]}</p><div id="ch-visits"></div></div>
+        <div class="card-box span2"><div class="cb-head"><h3>${I18N.t('d.cVisits')}</h3><span class="legend"><span><i></i>${I18N.t('d.thisP')}</span>${hasBefore ? `<span><i class="was"></i>${I18N.t('d.lastP')}</span>` : ''}</span></div>
+          <div class="big"><b data-k="visits2"></b>${chip(r.visits, r.prevVisits)}<span>${hasBefore ? I18N.t('d.vsN', { n: num(r.prevVisits) }) : I18N.t('d.cVisitsN')[r.bucket]}</span></div>
+          <div id="ch-visits"></div></div>
+        <div class="card-box"><h3>${I18N.t('d.fT')}</h3><p class="note">${I18N.t('d.fN')}</p><div id="ch-funnel"></div></div>
+        <div class="card-box span2"><div class="cb-head"><div><h3>${I18N.t('d.hT')}</h3><p class="note">${I18N.t('d.hN')}</p></div></div>
+          <div class="hstats"><div><span>${I18N.t('d.hTotal')}</span><b>${num(r.heatTotal)}</b></div><div><span>${I18N.t('d.hBusiest')}</span><b>${num(r.busiest.v)}<small>${r.busiest.t ? dateFmt(r.busiest.t) : ''}</small></b></div><div><span>${I18N.t('d.hStreak')}</span><b>${num(r.streak)}<small>${I18N.plural(r.streak, I18N.t('d.hDays'))}</small></b></div><div><span>${I18N.t('d.hNow')}</span><b>${num(r.streakNow)}<small>${I18N.plural(r.streakNow, I18N.t('d.hDays'))}</small></b></div></div>
+          <div id="ch-heat"></div></div>
         <div class="card-box"><h3>${I18N.t('d.cDays')}</h3><p class="note">${I18N.t('d.cDaysN')}</p><div id="ch-days"></div></div>
         <div class="card-box"><h3>${I18N.t('d.cHours')}</h3><p class="note">${I18N.t('d.cHoursN')}</p><div id="ch-hours"></div></div>
         <div class="card-box"><h3>${I18N.t('d.close')} · ${r.close.length}</h3><p class="note">${I18N.t('d.closeN')}</p>${people(r.close)}</div>
@@ -1632,12 +1691,12 @@ I18N.add({
           </div>
           <details class="res-table"><summary>${I18N.t('d.table')}</summary><div class="table-wrap"><table><thead><tr><th>${I18N.t('d.tDate')}</th><th>${I18N.t('d.tVisits')}</th></tr></thead><tbody>${rows}</tbody></table></div></details>
         </div>
+      </div>
       </div>`;
     const k = n => $('res').querySelector(`[data-k="${n}"]`);
     ANALYTICS.countUp(k('members'), r.members, num);
     ANALYTICS.countUp(k('visits'), r.visits, num);
     ANALYTICS.countUp(k('returning'), r.returningRate * 100, n => Math.round(n) + '%');
-    ANALYTICS.countUp(k('per'), r.perVisitor, n => n.toLocaleString(I18N.locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
     ANALYTICS.countUp(k('rewards'), r.rewards, num);
     const money = () => {
       const t = Math.max(0, Number($('res-ticket').value) || 0), c = Math.max(0, Number($('res-reward').value) || 0);
@@ -1645,13 +1704,15 @@ I18N.add({
       if (!useExample) saveResPrefs({ ticket: t, rewardCost: c });
     };
     $('res-ticket').addEventListener('input', money); $('res-reward').addEventListener('input', money); money();
-    ANALYTICS.line($('ch-growth'), r.growth, { label: I18N.t('d.cGrowth'), fmt: num, date: dateFmt });
+    ANALYTICS.countUp(k('visits2'), r.visits, num);
+    ANALYTICS.area($('ch-visits'), r.visitSeries, hasBefore ? r.prevSeries : null, { label: I18N.t('d.cVisits'), fmt: num, height: 230, labels: { now: I18N.t('d.thisP'), before: I18N.t('d.lastP') },
+      date: (t, long) => r.bucket === 'week' ? (long ? I18N.t('d.weekOf', { d: dateFmt(t) }) : dateFmt(t)) : r.bucket === 'month' ? new Date(t).toLocaleDateString(I18N.locale(), long ? { month: 'long', year: 'numeric' } : { month: 'short' }) : dateFmt(t, long) });
+    ANALYTICS.funnel($('ch-funnel'), [['d.f1', r.funnel[0]], ['d.f2', r.funnel[1]], ['d.f3', r.funnel[2]], ['d.f4', r.funnel[3]]].map(([l, v]) => ({ label: I18N.t(l), v })), { label: I18N.t('d.fT'), fmt: num, height: 226 });
     const days = I18N.t('d.days'), long = I18N.t('d.daysLong');
-    ANALYTICS.columns($('ch-visits'), r.visitSeries.map(p => ({ v: p.v, label: r.bucket === 'month' ? new Date(p.t).toLocaleDateString(I18N.locale(), { month: 'short' }) : dateFmt(p.t),
-      title: r.bucket === 'week' ? I18N.t('d.weekOf', { d: dateFmt(p.t) }) : r.bucket === 'month' ? new Date(p.t).toLocaleDateString(I18N.locale(), { month: 'long', year: 'numeric' }) : dateFmt(p.t, true) })), { label: I18N.t('d.cVisits'), fmt: num });
-    ANALYTICS.columns($('ch-days'), r.weekday.map((v, i) => ({ v, label: days[i], title: long[i] })), { label: I18N.t('d.cDays'), fmt: num, height: 180 });
+    ANALYTICS.heat($('ch-heat'), r.heat, { label: I18N.t('d.hT'), fmt: num, date: (t, l) => dateFmt(t, l), days: days.map(d => d[0]), months: t => new Date(t).toLocaleDateString(I18N.locale(), { month: 'short' }), less: I18N.t('d.hLess'), more: I18N.t('d.hMore') });
+    ANALYTICS.columns($('ch-days'), r.weekday.map((v, i) => ({ v, label: days[i], title: long[i] })), { label: I18N.t('d.cDays'), fmt: num, height: 190, hi: true, avg: I18N.t('d.avg') });
     const open = r.hours.map((v, h) => ({ v, h })).filter(x => x.h >= 6 && x.h <= 22);
-    ANALYTICS.columns($('ch-hours'), open.map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: I18N.t('d.cHours'), fmt: num, height: 180 });
+    ANALYTICS.columns($('ch-hours'), open.map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: I18N.t('d.cHours'), fmt: num, height: 190, hi: true });
     renderOnline(r, useExample);
   }
   $('res-range').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { resDays = Number(b.dataset.d); renderResults(); } });
@@ -1707,11 +1768,11 @@ I18N.add({
     ANALYTICS.countUp(k('revenue'), r.revenue, n => onMoney(n, cur));
     ANALYTICS.countUp(k('basket'), r.basket, n => onMoney(n, cur, 2));
     ANALYTICS.countUp(k('share'), share * 100, n => Math.round(n) + '%');
-    ANALYTICS.columns($('on-ch-series'), r.series.map(p => ({ v: p.v, label: r.bucket === 'month' ? new Date(p.t).toLocaleDateString(I18N.locale(), { month: 'short' }) : dateFmt(p.t), title: label(p) })), { label: I18N.t('d.onSeries'), fmt: num });
+    ANALYTICS.columns($('on-ch-series'), r.series.map(p => ({ v: p.v, label: r.bucket === 'month' ? new Date(p.t).toLocaleDateString(I18N.locale(), { month: 'short' }) : dateFmt(p.t), title: label(p) })), { label: I18N.t('d.onSeries'), fmt: num , hi: true });
     const days = I18N.t('d.days'), long = I18N.t('d.daysLong');
-    ANALYTICS.columns($('on-ch-days'), r.weekday.map((v, i) => ({ v, label: days[i], title: long[i] })), { label: I18N.t('d.onDays'), fmt: num, height: 180 });
+    ANALYTICS.columns($('on-ch-days'), r.weekday.map((v, i) => ({ v, label: days[i], title: long[i] })), { label: I18N.t('d.onDays'), fmt: num, height: 180 , hi: true });
     const open = r.hours.map((v, h) => ({ v, h })).filter(x => x.h >= 6 && x.h <= 23);
-    ANALYTICS.columns($('on-ch-hours'), open.map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: I18N.t('d.onHours'), fmt: num, height: 180 });
+    ANALYTICS.columns($('on-ch-hours'), open.map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: I18N.t('d.onHours'), fmt: num, height: 180 , hi: true });
   }
   const rerenderOnline = () => { if (onLast) renderOnline(onLast.res, onLast.useExample); };
 
