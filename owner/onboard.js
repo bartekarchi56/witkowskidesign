@@ -165,8 +165,8 @@ I18N.add({
   const tpl = () => CONFIG.templates.find(x => x.id === o.type) || CONFIG.templates[0];
   const main = (tp = tpl()) => tp[o.lang] || tp.en;
   function cardOf(tp = tpl(), opts = {}) {
-    const st = CONFIG.styles[0].look, m = main(tp);
-    const [color, ink] = opts.type ? (tp.color === '#0B0B0C' ? ['#0B0B0C', '#FFFFFF'] : ['#FFFFFF', '#2B32FF']) : COLORS[o.colorIx];
+    const st = { ...CONFIG.styles[0].look, ...(tp.look || {}) }, m = main(tp);
+    const [color, ink] = opts.type ? [st.color, st.ink] : COLORS[o.colorIx];
     return { id: 'preview', ...st, business: opts.type ? m.type : (o.name || t('w.bizPh').replace(/^\S+\s/, '')), title: m.title,
       reward: opts.type ? m.reward : (o.reward || m.reward), stampsNeeded: opts.type ? tp.stamps : (o.stamps || tp.stamps), icon: tp.icon, color, ink, ...(o.logo && !opts.type ? { logo: o.logo } : {}) };
   }
@@ -189,7 +189,7 @@ I18N.add({
     const card = Store.saveCard({
       business: d.name, plan: 'start', type: tp.id, ...(d.city ? { city: d.city } : {}), title: d.title || m.title, reward, stampsNeeded: +d.stamps || tp.stamps,
       titleEn: lang !== 'en' && !d.title ? tp.en.title : '', rewardEn: lang !== 'en' && reward === m.reward ? tp.en.reward : '', lang,
-      icon: tp.icon, style: st.id, ...st.look, ...(d.color ? { color: d.color } : {}), ...(d.ink ? { ink: d.ink } : {}), ...(d.logo ? { logo: d.logo } : {})
+      icon: tp.icon, style: st.id, ...st.look, ...(tp.look || {}), ...(d.color ? { color: d.color } : {}), ...(d.ink ? { ink: d.ink } : {}), ...(d.logo ? { logo: d.logo } : {})
     });
     try { localStorage.removeItem(DRAFT); } catch (e) {}
     return card;
@@ -378,6 +378,8 @@ I18N.add({
       const rw = s.querySelector('[name=reward]'), out = s.querySelector('#ob-st');
       s.querySelectorAll('[data-type]').forEach(b => b.addEventListener('click', () => {
         o.type = b.dataset.type; o.stamps = 0; if (!o.rewardTouched) o.reward = '';
+        // The colour step starts on this kind of place's own colours.
+        const lk = tpl().look, ix = lk ? COLORS.findIndex(([bg, ink]) => bg === lk.color && ink === lk.ink) : -1; if (ix >= 0) o.colorIx = ix;
         s.querySelectorAll('[data-type]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
         if (!o.rewardTouched) rw.value = main().reward;
         out.textContent = tpl().stamps;

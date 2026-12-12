@@ -364,9 +364,8 @@ I18N.add({
     const tp = tpl(a.type) || CONFIG.templates[0];
     const st = CONFIG.styles[0].look;
     const c = { id: 'preview', business: a.name || t('s.yourBiz'), title: main().title, reward: a.reward || main().reward,
-      stampsNeeded: a.stamps || defaultStamps(), icon: a.type === 'altro' ? 'star' : tp.icon, ...st };
+      stampsNeeded: a.stamps || defaultStamps(), icon: a.type === 'altro' ? 'star' : tp.icon, ...st, ...(a.type && a.type !== 'altro' && tp.look ? tp.look : {}) };
     if (a.colorIx >= 0) { c.color = COLORS[a.colorIx][0]; c.ink = COLORS[a.colorIx][1]; }
-    else if (tp && a.type && a.type !== 'altro' && tp.color === '#0B0B0C') { c.color = '#0B0B0C'; c.ink = '#FFFFFF'; }
     if (a.logo) c.logo = a.logo;
     if (c.color === '#0B0B0C' && c.ink === '#2B32FF') c.ink = '#FFFFFF';
     return c;
