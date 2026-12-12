@@ -446,6 +446,131 @@
     }
   }
 
+  // Week by week: 26 columns (one per week) that you tap or slide across; the chosen week opens
+  // below into its 7 days, with the total and the change against the same days a week before.
+  // days: [{ t, v }] Monday first (null = still to come). opts: fmt, date(t), week(t) label,
+  // thisWeek label, vs label, avg label, days (7 short weekday names), label.
+  function weeks(host, days, opts = {}) {
+    if (!document.getElementById('wk-css')) {
+      const st = document.createElement('style'); st.id = 'wk-css';
+      st.textContent = `.wk{position:relative;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.wk-plot{position:relative;height:118px;margin-top:6px;touch-action:pan-y;cursor:pointer}
+.wk-bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:3px}
+.wk-b{flex:1;height:100%;display:flex;align-items:flex-end;border:0;padding:0;background:none;outline:none;cursor:pointer}
+.wk-b i{display:block;width:100%;height:100%;border-radius:5px 5px 2px 2px;background:#DCDFF5;transform-origin:50% 100%;transform:scaleY(var(--h));transition:transform .5s cubic-bezier(.23,1,.32,1),background-color .18s ease}
+.wk-b.on i{background:var(--wk)}
+.wk-b:focus-visible i{box-shadow:0 0 0 2px var(--ink,#0B0B0C)}
+.wk-avg{position:absolute;left:0;right:0;border-top:1.2px dashed rgba(11,11,12,.4);pointer-events:none}
+.wk-avg span{position:absolute;left:0;top:-10px;background:var(--ink,#0B0B0C);color:#fff;font:700 10.5px/20px var(--font,system-ui);padding:0 8px;border-radius:10px;white-space:nowrap}
+.wk-mo{position:relative;height:16px;margin-top:6px;font-size:11px;color:var(--muted,#6B6B70)}
+.wk-mo span{position:absolute;top:0;white-space:nowrap}
+.wk-card{margin-top:14px;padding:14px 14px 12px;border-radius:16px;background:#F4F5FB}
+.wk-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wk-when{font-size:13px;color:var(--muted,#6B6B70);flex-basis:100%}
+.wk-n{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.wk-chg{font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#E3F6EA;color:#14804A;transition:opacity .2s ease}
+.wk-chg.down{background:#FDE8E8;color:#C0322B}.wk-chg:empty{opacity:0}
+.wk-days{display:flex;gap:6px;height:112px;margin-top:10px}
+.wk-d{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.wk-d em{font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:4px;transform:translateY(calc((1 - var(--h)) * 70px));transition:transform .42s cubic-bezier(.23,1,.32,1),opacity .2s ease}
+.wk-d i{display:block;width:100%;max-width:34px;height:70px;border-radius:7px 7px 3px 3px;background:#C9CDF7;transform-origin:50% 100%;transform:scaleY(var(--h));transition:transform .42s cubic-bezier(.23,1,.32,1),background-color .2s ease}
+.wk-d.top i{background:var(--wk)}
+.wk-d.na i{background:repeating-linear-gradient(45deg,#E4E6F0 0 4px,transparent 4px 8px);transform:none}.wk-d.na em{opacity:0}
+.wk-d span{font-size:11px;color:var(--muted,#6B6B70);margin-top:6px}
+@media (prefers-reduced-motion:reduce){.wk-b i,.wk-d i,.wk-d em{transition:none}}`;
+      document.head.appendChild(st);
+    }
+    host.innerHTML = ''; host.classList.add('chart', 'wk');
+    const fmt = opts.fmt || String, accent = css('--pop') || '#2B32FF';
+    host.style.setProperty('--wk', accent);
+    const W = [];
+    for (let i = 0; i < days.length; i += 7) {
+      const ds = days.slice(i, i + 7);
+      if (ds.some(d => d.v != null)) W.push({ t: ds[0].t, days: ds, v: ds.reduce((a, d) => a + (d.v || 0), 0), part: ds.some(d => d.v == null) });
+    }
+    // Weeks before the first visit (a new card) are left out, keeping at least 8 weeks.
+    while (W.length > 8 && !W[0].v) W.shift();
+    if (!W.length) return;
+    const max = Math.max(1, ...W.map(w => w.v)), dmax = Math.max(1, ...days.map(d => d.v || 0));
+    const plot = document.createElement('div'); plot.className = 'wk-plot';
+    const bars = document.createElement('div'); bars.className = 'wk-bars'; bars.setAttribute('role', 'group'); bars.setAttribute('aria-label', opts.label || '');
+    const btns = W.map((w, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'wk-b'; b.tabIndex = -1;
+      b.setAttribute('aria-label', `${opts.week ? opts.week(w.t) : ''}: ${fmt(w.v)}`);
+      b.innerHTML = '<i></i>'; b.firstChild.style.setProperty('--h', Math.max(.02, w.v / max)); bars.appendChild(b); return b;
+    });
+    plot.appendChild(bars);
+    const full = W.filter(w => !w.part), avg = (full.length ? full : W).reduce((a, w) => a + w.v, 0) / Math.max(1, (full.length ? full : W).length);
+    if (opts.avg && avg > 0) {
+      const a = document.createElement('div'); a.className = 'wk-avg'; a.style.bottom = (avg / max * 100) + '%';
+      const s = document.createElement('span'); s.textContent = `${opts.avg} ${fmt(Math.round(avg))}`; a.appendChild(s); plot.appendChild(a);
+    }
+    const mo = document.createElement('div'); mo.className = 'wk-mo';
+    let lastM = -1, lastI = -9;
+    W.forEach((w, i) => {
+      const m = new Date(w.t + 3 * DAY).getMonth();
+      if (m !== lastM && i - lastI >= 3 && i <= W.length - 2 && opts.months) { const s = document.createElement('span'); s.style.left = (i / W.length * 100) + '%'; s.textContent = opts.months(w.t + 3 * DAY); mo.appendChild(s); lastI = i; }
+      lastM = m;
+    });
+    const card = document.createElement('div'); card.className = 'wk-card';
+    card.innerHTML = '<div class="wk-head"><span class="wk-when"></span><b class="wk-n"></b><span class="wk-chg"></span></div><div class="wk-days"></div>';
+    const when = card.querySelector('.wk-when'), num = card.querySelector('.wk-n'), chg = card.querySelector('.wk-chg'), row = card.querySelector('.wk-days');
+    const cols = Array.from({ length: 7 }, (_, k) => {
+      const d = document.createElement('div'); d.className = 'wk-d'; d.innerHTML = '<em></em><i></i><span></span>';
+      d.lastChild.textContent = (opts.days || 'MTWTFSS')[k]; d.querySelector('i').style.transitionDelay = (k * 22) + 'ms'; row.appendChild(d); return d;
+    });
+    host.append(plot, mo, card);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = -1, shown = 0, raf = 0;
+    const tween = to => {
+      cancelAnimationFrame(raf);
+      if (still) { num.textContent = fmt(to); shown = to; return; }
+      const from = shown, t0 = performance.now();
+      const tick = now => { const k = Math.min(1, (now - t0) / 380), e = 1 - Math.pow(1 - k, 3); shown = from + (to - from) * e; num.textContent = fmt(Math.round(shown)); if (k < 1) raf = requestAnimationFrame(tick); };
+      raf = requestAnimationFrame(tick);
+    };
+    const pick = i => {
+      i = Math.max(0, Math.min(W.length - 1, i)); if (i === cur) return;
+      if (cur >= 0) { btns[cur].classList.remove('on'); btns[cur].tabIndex = -1; }
+      cur = i; btns[i].classList.add('on'); btns[i].tabIndex = 0;
+      const w = W[i], prev = W[i - 1];
+      when.textContent = w.part && i === W.length - 1 && opts.thisWeek ? opts.thisWeek : (opts.week ? opts.week(w.t) : '');
+      tween(w.v);
+      // Compare the same days a week before, so a week still in progress is fair.
+      const before = prev ? prev.days.reduce((a, d, k) => a + (w.days[k].v != null ? d.v || 0 : 0), 0) : 0;
+      if (prev && before > 0) { const p = Math.round((w.v - before) / before * 100); chg.textContent = `${p >= 0 ? '+' : '−'}${Math.abs(p)}% ${opts.vs || ''}`.trim(); chg.classList.toggle('down', p < 0); }
+      else chg.textContent = '';
+      const top = Math.max(...w.days.map(d => d.v || 0));
+      cols.forEach((c, k) => {
+        const d = w.days[k], na = d.v == null;
+        c.classList.toggle('na', na); c.classList.toggle('top', !na && d.v === top && top > 0);
+        c.querySelector('em').textContent = na ? '' : fmt(d.v);
+        c.style.setProperty('--h', na ? 1 : Math.max(.03, d.v / dmax));
+        c.title = opts.date ? opts.date(d.t) : '';
+      });
+    };
+    // Slide a finger (or the mouse) across the plot: the nearest week opens. Vertical moves still scroll the page.
+    let down = false;
+    const at = e => { const rc = bars.getBoundingClientRect(); pick(Math.floor((e.clientX - rc.left) / rc.width * W.length)); };
+    plot.addEventListener('pointerdown', e => { down = true; at(e); });
+    plot.addEventListener('pointermove', e => { if (down || e.pointerType === 'mouse') at(e); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => plot.addEventListener(ev, () => { down = false; }));
+    bars.addEventListener('keydown', e => {
+      const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k) return;
+      e.preventDefault(); pick(cur + k); btns[cur].focus();
+    });
+    pick(W.length - 1);
+    // First time in view: the weeks rise one after another.
+    if (!still && 'IntersectionObserver' in window && Element.prototype.animate) {
+      btns.forEach(b => b.firstChild.style.opacity = 0);
+      const io = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+        btns.forEach((b, i) => { b.firstChild.style.opacity = ''; b.firstChild.animate([{ transform: 'scaleY(0)' }, { transform: `scaleY(${b.firstChild.style.getPropertyValue('--h')})` }], { duration: 560, delay: i * 18, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); });
+      }, { threshold: .3 });
+      io.observe(host);
+    }
+  }
+
   // From joining to a reward: bands that narrow from step to step, with the number on each step.
   // steps: [{ label, v }]
   function funnel(host, steps, opts = {}) {
@@ -480,5 +605,5 @@
     });
   }
 
-  window.ANALYTICS = { compute, locations, byLocation, sample, line, columns, area, heat, funnel, spark, countUp, roll, DAY };
+  window.ANALYTICS = { compute, locations, byLocation, sample, line, columns, area, heat, weeks, funnel, spark, countUp, roll, DAY };
 })();
