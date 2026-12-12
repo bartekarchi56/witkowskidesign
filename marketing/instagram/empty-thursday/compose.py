@@ -249,7 +249,7 @@ def main():
     ff.stdin.close(); ff.wait()
     subprocess.run(['node', '-e', f"require({json.dumps(os.path.join(HERE, '..', 'music.js'))}).addMusic({json.dumps(tmp)})"], check=True)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', VOICE, '-filter_complex',
-                    '[0:a]volume=0.25[m];[1:a]volume=1.5,apad[v];[m][v]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]',
+                    '[0:a]volume=0.25[m];[1:a]volume=1.5,apad[v];[m][v]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]',
                     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', out], check=True)
     os.remove(tmp); print(out)
 
