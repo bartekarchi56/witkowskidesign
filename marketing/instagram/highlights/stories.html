@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timbro highlight stories</title>
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<style>
+/* Drawn at 540x960 and captured at 2x (1080x1920). One left grid: x = 45 (90 px). */
+:root{--navy:#060A2C;--pop:#2B32FF;--gold:#E8B04A;--g:45px}
+html,body{margin:0;background:#111}
+#stage{position:relative;width:540px;height:960px;overflow:hidden;color:#fff;font-family:var(--font)}
+#stage.dark{background:radial-gradient(120% 70% at 100% 100%,rgba(43,50,255,.55) 0%,rgba(43,50,255,0) 60%),linear-gradient(172deg,#04061F 0%,#0A0F55 55%,#1A22B8 100%)}
+#stage.light{background:radial-gradient(110% 60% at 0% 0%,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 55%),linear-gradient(172deg,#2B32FF 0%,#1E26D6 55%,#0C1270 100%)}
+.abs{position:absolute}
+.col{position:absolute;left:var(--g);right:var(--g)}
+.tag{display:inline-block;padding:8px 14px 7px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);font:700 12px/1 var(--font);letter-spacing:.14em}
+h1{margin:0;font:800 50px/.98 var(--font);font-stretch:125%;letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{margin:0;font:500 18px/1.38 var(--font);color:rgba(255,255,255,.82);max-width:420px}
+.bul{display:grid;grid-template-columns:14px 1fr;column-gap:14px;row-gap:12px;align-items:center;padding:20px 22px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font:600 17px/1.25 var(--font)}
+.bul i{width:9px;height:9px;border-radius:50%;background:var(--gold);display:block}
+.light .bul{background:rgba(6,10,44,.28);border-color:rgba(255,255,255,.2)}
+.cta{position:absolute;left:var(--g);top:774px;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;background:#fff;color:#0B1066;font:800 17px/1 var(--font);letter-spacing:-.01em}
+.cta b{width:7px;height:7px;border-radius:50%;background:var(--pop);display:block}
+.foot{position:absolute;left:var(--g);top:834px;font:600 14px/1 var(--font);letter-spacing:.02em;color:rgba(255,255,255,.72)}
+
+/* phones */
+.ph{position:absolute;border-radius:40px;background:#0B0B0C;padding:10px;box-shadow:0 40px 70px -30px rgba(0,0,0,.7),inset 0 0 0 1.5px #2A2A30}
+.ph .scr{border-radius:31px;overflow:hidden;position:relative;height:100%;background:#F2F2F7;color:#0B0B0C}
+.ph .scr::before{content:"";position:absolute;top:10px;left:50%;width:76px;height:20px;border-radius:11px;background:#0B0B0C;transform:translateX(-50%);z-index:3}
+.ph .pass{max-width:none}
+.wl{font:800 22px/1 -apple-system,var(--font);letter-spacing:-.02em}
+
+/* bank cards in the Wallet stack */
+.bank{height:46px;border-radius:12px 12px 0 0;padding:10px 14px;font:700 12px/1 var(--font);color:#fff;display:flex;justify-content:space-between}
+
+/* QR counter poster */
+.poster{background:#fff;color:#0B0B0C;border-radius:14px;padding:18px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.poster h4{margin:0 0 4px;font:800 22px/1 var(--font);font-stretch:125%;letter-spacing:-.03em}
+.poster p{margin:0 0 12px;font:500 12px/1.3 var(--font);color:#555}
+.poster .q svg{display:block;width:100%;height:auto}
+.poster small{display:block;margin-top:10px;font:700 11px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--pop)}
+
+/* viewfinder corners */
+.vf{position:absolute;border:0}
+.vf::before,.vf::after{content:"";position:absolute;inset:0;border:3px solid #fff;border-radius:14px;clip-path:polygon(0 0,28% 0,28% 3px,3px 3px,3px 28%,0 28%,0 72%,3px 72%,3px calc(100% - 3px),28% calc(100% - 3px),28% 100%,72% 100%,72% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 72%,100% 72%,100% 28%,calc(100% - 3px) 28%,calc(100% - 3px) 3px,72% 3px,72% 0,100% 0,100% 100%,0 100%)}
+.vf::after{display:none}
+
+/* calendar */
+.cal{background:#fff;color:#0B0B0C;border-radius:22px;padding:20px 20px 18px;box-shadow:0 40px 70px -30px rgba(0,0,0,.6)}
+.cal .ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.cal .ch b{font:800 22px/1 var(--font);font-stretch:118%;letter-spacing:-.02em}
+.cal .ch span{font:600 12px/1 var(--font);color:#777}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .g s{text-decoration:none;font:700 10px/1 var(--font);color:#999;text-align:center;padding-bottom:4px;letter-spacing:.06em}
+.cal .g u{text-decoration:none;aspect-ratio:1;border-radius:10px;background:#F1F2F6;display:grid;place-items:center;font:700 12px/1 var(--font);color:#9A9AA2;position:relative}
+.cal .g u.on{background:var(--pop);color:#fff}
+.cal .g u.on::after{content:"";position:absolute;width:12px;height:7px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translateY(-1px) rotate(-45deg)}
+.cal .g u.on{font-size:0}
+.cal .g u.gift{background:var(--gold);color:#3A2600;font-size:0}
+.cal .g u.gift::after{content:"☕";font-size:15px}
+.cal .g u.x{background:transparent}
+
+.notif{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:18px;background:rgba(245,245,250,.94);color:#0B0B0C;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.notif .ic{width:34px;height:34px;border-radius:9px;background:#4A2E21;flex:none;display:grid;place-items:center;color:#F3E6D3;font:800 15px/1 var(--font)}
+.notif b{display:block;font:700 13px/1.2 var(--font)}
+.notif span{display:block;font:500 13px/1.25 var(--font);color:#333}
+.notif small{margin-left:auto;align-self:flex-start;font:500 11px/1 var(--font);color:#888}
+.toast{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:var(--gold);color:#2A1C00;font:800 14px/1 var(--font);box-shadow:0 18px 30px -14px rgba(0,0,0,.6)}
+.arrow{position:absolute;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.8) 0 8px,transparent 8px 14px)}
+.arrow::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:9px solid rgba(255,255,255,.85);border-right:0}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="../../../assets/vendor/qrcode.js"></script>
+<script src="../../../assets/js/config.js"></script>
+<script src="../../../assets/js/i18n.js"></script>
+<script src="../../../assets/js/store.js"></script>
+<script src="../../../assets/js/ui.js"></script>
+<script src="../../../assets/js/stamps.js"></script>
+<script>
+/*
+ * Timbro highlight stories (EN), drawn with the real card renderer.
+ *   stories.html?set=how&s=2     story 2 of the "How it works" highlight
+ * make.js captures every story in window.SETS at 1080x1920.
+ */
+I18N.lang = 'en';
+const Q = new URLSearchParams(location.search);
+const stage = document.getElementById('stage');
+const esc = UI.esc;
+function el(html, parent = stage) { const d = document.createElement('div'); d.innerHTML = html.trim(); const n = d.firstElementChild; parent.appendChild(n); return n; }
+
+// Business cards used in the scenes (their own colours, not Timbro's).
+const CAFE = { business: 'Caffè Aurora', title: 'Coffee card', reward: 'a free coffee', stampsNeeded: 10, color: '#4A2E21', ink: '#F3E6D3', stamp: 'sole', font: 'sans', strip: '' };
+const pass = (card, n, opts = {}) => UI.renderPass(card, null, { stamps: n, platform: opts.platform || 'apple', compact: !!opts.compact });
+
+// ---- the frame every story shares: tag, headline, sub, bullets, CTA, footer ----
+function frame(o) {
+  stage.className = o.tone;
+  el(`<div class="col" style="top:128px"><span class="tag">${esc(o.tag)}</span></div>`);
+  el(`<div class="col" style="top:${o.hy || 176}px"><h1>${o.h}</h1>${o.sub ? `<p class="sub" style="margin-top:14px">${esc(o.sub)}</p>` : ''}</div>`);
+  if (o.bullets) el(`<div class="bul abs" style="left:45px;top:${o.by}px;width:${o.bw || 450}px;box-sizing:border-box">${o.bullets.map(b => `<i></i><span>${esc(b)}</span>`).join('')}</div>`);
+  el(`<div class="cta">30 days free <b></b> Start free</div>`);
+  el(`<div class="foot">@timbro.loyalty</div>`);
+}
+function phoneAt(css, inner) { return el(`<div class="ph" style="${css}"><div class="scr">${inner}</div></div>`); }
+
+const SETS = {
+  how: [
+    // 1. Scan the QR: a counter poster and a phone's camera framing its code
+    () => {
+      frame({ tone: 'dark', tag: 'HOW IT WORKS', h: 'Scan the QR.', sub: 'Customers scan the code on your counter or poster.', bullets: ['No app to download', 'No form to fill in', 'Works on iPhone and Android'], by: 624 });
+      el(`<div class="poster abs" style="left:45px;top:306px;width:170px;transform:rotate(-4deg);transform-origin:left top"><h4>Collect 10 stamps.</h4><p>Caffè Aurora</p><div class="q">${UI.qrSvg(CONFIG.siteUrl)}</div><small>Scan with your camera</small></div>`);
+      const ph = phoneAt('left:296px;top:290px;width:178px;height:304px;transform:rotate(5deg)', `
+        <div class="abs" style="inset:0;background:linear-gradient(180deg,#2B2B33,#15151B)"></div>
+        <div class="abs" style="left:30px;right:30px;top:56px;aspect-ratio:1;background:#fff;border-radius:10px;padding:12px;box-sizing:border-box;transform:rotate(-7deg)">${UI.qrSvg(CONFIG.siteUrl)}</div>
+        <div class="vf" style="left:18px;right:18px;top:44px;aspect-ratio:1"></div>
+        <div class="abs" style="left:12px;right:12px;top:196px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.95);font:700 11px/1.3 var(--font);color:#0B0B0C">Add Caffè Aurora card<br><span style="font-weight:500;color:#2B32FF">to Apple Wallet</span></div>`);
+      ph.style.zIndex = 2;
+    },
+    // 2. Card in Wallet: the card on top of the Wallet stack, bank cards behind
+    () => {
+      frame({ tone: 'light', tag: 'HOW IT WORKS', h: 'Card in<br>their Wallet.', sub: 'Saved in Apple or Google Wallet, next to their bank cards.', bullets: ['Never lost like paper', 'Always on their phone', 'Your logo, colours, stamps'], by: 480, bw: 236, hy: 176 });
+      el(`<div class="abs" style="left:45px;top:704px;font:800 15px/1 var(--font);color:var(--gold);letter-spacing:.02em">7 of 10. Three to a free coffee.</div>`);
+      phoneAt('left:300px;top:346px;width:252px;height:640px', `
+        <div style="padding:46px 10px 0"><div class="wl" style="margin:0 2px 12px;font-size:19px">Wallet</div>
+          <div class="bank" style="background:#1F2937">Bank<span>•••• 4821</span></div>
+          <div class="bank" style="background:#0F766E;margin-top:-12px">Visa<span>•••• 0913</span></div>
+          <div style="margin-top:-12px">${pass(CAFE, 7, { compact: true })}</div></div>`);
+    },
+    // 3. Staff stamp it: the staff scanner reads the customer's card, the card gets its stamp
+    () => {
+      frame({ tone: 'dark', tag: 'HOW IT WORKS', h: 'Staff stamp it.', sub: 'Only your staff add stamps, with the scanner on the Timbro website.', bullets: ['Phone or tablet at the till', 'Takes two seconds', 'Customers can’t stamp themselves'], by: 612 });
+      phoneAt('left:45px;top:340px;width:160px;height:262px;border-radius:30px;padding:8px', `
+        <div class="abs" style="inset:0;background:#0E0F14"></div>
+        <div class="abs" style="left:14px;top:30px;font:700 10px/1 var(--font);letter-spacing:.12em;color:#8C8FA3">STAFF · SCANNER</div>
+        <div class="abs" style="left:34px;right:34px;top:54px;aspect-ratio:1;background:#fff;border-radius:8px;padding:9px;box-sizing:border-box">${UI.qrSvg('K7M2QX')}</div>
+        <div class="vf" style="left:24px;right:24px;top:44px;aspect-ratio:1"></div>
+        <div class="abs" style="left:14px;right:14px;bottom:14px;height:36px;border-radius:12px;background:#2B32FF;color:#fff;display:grid;place-items:center;font:800 13px/1 var(--font)">+ Add stamp</div>`);
+      el(`<div class="arrow" style="left:214px;top:470px;width:30px"></div>`);
+      el(`<div class="abs" style="left:256px;top:352px;width:239px">${pass(CAFE, 8, { compact: true })}</div>`);
+      el(`<div class="toast abs" style="left:256px;top:560px">✓ Stamp added · 8/10</div>`);
+    },
+    // 4. They come back: a month of visits, the tenth one is the free coffee, the card nudges them
+    () => {
+      frame({ tone: 'light', tag: 'HOW IT WORKS', h: 'They come back.', sub: '10 stamps, 1 free coffee. The card reminds them.', bullets: ['Quiet day message on their lock screen', 'Double stamps in slow hours', 'Win back after 3 weeks away'], by: 626 });
+      const on = [2, 5, 8, 10, 13, 16, 18, 22, 25], gift = 27;   // February 2027 starts on a Monday
+      let cells = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<s>${d}</s>`).join('');
+      for (let d = 1; d <= 28; d++) cells += `<u class="${d === gift ? 'gift' : on.includes(d) ? 'on' : ''}">${d}</u>`;
+      el(`<div class="cal abs" style="left:45px;top:356px;width:262px;box-sizing:border-box;padding:16px 14px 14px"><div class="ch"><b>February</b></div><div class="g" style="gap:4px">${cells}</div></div>`);
+      el(`<div class="notif abs" style="left:322px;top:362px;width:180px;box-sizing:border-box;align-items:flex-start;padding:12px"><div class="ic" style="width:28px;height:28px;font-size:13px">A</div><div><b>Caffè Aurora</b><span>Double stamps today, Giulia</span></div></div>`);
+      el(`<div class="abs" style="left:322px;top:480px;width:180px;font:600 14px/1.35 var(--font);color:rgba(255,255,255,.85)"><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:var(--gold);vertical-align:-4px;margin-right:8px"></span>Visit 10:<br>free coffee</div>`);
+    }
+  ]
+};
+window.SETS = Object.fromEntries(Object.entries(SETS).map(([k, v]) => [k, v.length]));
+
+const set = Q.get('set'), s = +Q.get('s') || 1;
+if (set && SETS[set]) SETS[set][s - 1]();
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body>
+</html>
