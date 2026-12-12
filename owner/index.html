@@ -119,6 +119,24 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 .chart svg{display:block;overflow:visible;width:100%}
 .chart g:focus{outline:none}
 .chart g.on .col,.chart g:focus .col{opacity:.75}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:12px;height:0;border-top:2.4px solid var(--pop);vertical-align:middle;margin-right:5px}
+.legend i.was{border-top:2px dashed #B4B8CC}
+.hstats{display:flex;gap:26px;margin:8px 0 10px}
+.hstats span{display:block;font-size:12px;color:var(--muted)}
+.hstats b{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.hstats b small{font-size:12px;font-weight:500;color:var(--muted);margin-left:4px}
+.heat-key{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:11px;color:var(--muted);margin-top:6px}
+.heat-key i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.chart-tip.card{background:#fff;color:var(--ink);box-shadow:0 12px 30px -12px rgba(16,24,40,.35),0 0 0 1px rgba(16,24,40,.06);padding:9px 11px;border-radius:12px;min-width:140px}
+.chart-tip.card .tt-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:12px;margin-bottom:5px}
+.chart-tip.card .tt-r{display:flex;justify-content:space-between;gap:14px;font-size:12px;color:var(--muted);padding:2px 0 2px 8px;border-left:2.5px solid var(--pop)}
+.chart-tip.card .tt-r.was{border-left-style:dashed;border-left-color:#B4B8CC}
+.chart-tip.card .tt-r i{font-style:normal}
+.tt-c{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-weight:700;font-size:11px;background:var(--pop-wash,#ECEDFF);color:var(--pop)}
+.tt-c.down{background:#FDECEC;color:#B42318}
+.chart-tip.card .tt-r b{display:inline;font-size:12px;color:var(--ink)}
 .chart-tip{position:absolute;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;pointer-events:none;white-space:nowrap;font-size:13px;line-height:1.3;z-index:2}
 .chart-tip b{display:block;font-size:15px}
 .chart-tip span{color:#C9C9CD}
@@ -402,6 +420,7 @@ I18N.add({
     'o.hello': 'Good morning', 'o.helloA': 'Good afternoon', 'o.helloE': 'Good evening',
     'o.r7': '7 days', 'o.r30': '30 days', 'o.r90': '90 days', 'o.rAll': 'All',
     'o.kMembers': 'Customers with your card', 'o.kNew': 'new', 'o.kVisits': 'Visits', 'o.kRewards': 'Rewards given', 'o.kReturning': 'Come back', 'o.kPer': 'Visits each',
+    'o.thisP': 'This period', 'o.lastP': 'Period before', 'o.avg': 'Avg', 'o.hT': 'Every day, last 26 weeks', 'o.hN': 'The darker the dot, the more visits that day.', 'o.hTotal': 'Visits in 26 weeks', 'o.hBusiest': 'Busiest day', 'o.hLess': 'Less', 'o.hMore': 'More',
     'o.vsPrev': 'vs previous', 'o.cVisits': 'Visits', 'o.cDays': 'Busiest days', 'o.cHours': 'Busiest hours', 'o.cGrowth': 'Customers with the card',
     'o.close': 'Close to a reward', 'o.closeN': 'One or two stamps to go: a good moment for a message.', 'o.lapsed': 'Haven\'t been back in 30 days', 'o.nobody': 'Nobody right now.', 'o.more': '{n} more',
     'o.sample': 'Example data: your results appear after the first visits.', 'o.sampleDemo': 'Demo: example data.', 'o.showMine': 'Show mine', 'o.showEx': 'Show example',
@@ -440,6 +459,7 @@ I18N.add({
     'o.hello': 'Buongiorno', 'o.helloA': 'Buon pomeriggio', 'o.helloE': 'Buonasera',
     'o.r7': '7 giorni', 'o.r30': '30 giorni', 'o.r90': '90 giorni', 'o.rAll': 'Tutto',
     'o.kMembers': 'Clienti con la tua carta', 'o.kNew': 'nuovi', 'o.kVisits': 'Visite', 'o.kRewards': 'Premi dati', 'o.kReturning': 'Tornano', 'o.kPer': 'Visite a testa',
+    'o.thisP': 'Questo periodo', 'o.lastP': 'Periodo prima', 'o.avg': 'Media', 'o.hT': 'Ogni giorno, ultime 26 settimane', 'o.hN': 'Più scuro il punto, più visite quel giorno.', 'o.hTotal': 'Visite in 26 settimane', 'o.hBusiest': 'Giorno più pieno', 'o.hLess': 'Meno', 'o.hMore': 'Più',
     'o.vsPrev': 'rispetto a prima', 'o.cVisits': 'Visite', 'o.cDays': 'Giorni più pieni', 'o.cHours': 'Ore più piene', 'o.cGrowth': 'Clienti con la carta',
     'o.close': 'Vicini al premio', 'o.closeN': 'Mancano uno o due timbri: il momento giusto per un messaggio.', 'o.lapsed': 'Non tornano da 30 giorni', 'o.nobody': 'Nessuno al momento.', 'o.more': 'altri {n}',
     'o.sample': 'Dati di esempio: i tuoi risultati arrivano dopo le prime visite.', 'o.sampleDemo': 'Demo: dati di esempio.', 'o.showMine': 'Mostra i miei', 'o.showEx': 'Mostra esempio',
@@ -478,6 +498,7 @@ I18N.add({
     'o.hello': 'Dzień dobry', 'o.helloA': 'Dzień dobry', 'o.helloE': 'Dobry wieczór',
     'o.r7': '7 dni', 'o.r30': '30 dni', 'o.r90': '90 dni', 'o.rAll': 'Wszystko',
     'o.kMembers': 'Klienci z Twoją kartą', 'o.kNew': 'nowych', 'o.kVisits': 'Wizyty', 'o.kRewards': 'Wydane nagrody', 'o.kReturning': 'Wracają', 'o.kPer': 'Wizyt na osobę',
+    'o.thisP': 'Ten okres', 'o.lastP': 'Poprzedni okres', 'o.avg': 'Śr.', 'o.hT': 'Każdy dzień, ostatnie 26 tygodni', 'o.hN': 'Im ciemniejsza kropka, tym więcej wizyt tego dnia.', 'o.hTotal': 'Wizyty w 26 tygodni', 'o.hBusiest': 'Najruchliwszy dzień', 'o.hLess': 'Mniej', 'o.hMore': 'Więcej',
     'o.vsPrev': 'wobec poprzednich', 'o.cVisits': 'Wizyty', 'o.cDays': 'Najruchliwsze dni', 'o.cHours': 'Najruchliwsze godziny', 'o.cGrowth': 'Klienci z kartą',
     'o.close': 'Blisko nagrody', 'o.closeN': 'Brakuje jednej lub dwóch pieczątek: dobry moment na wiadomość.', 'o.lapsed': 'Nie wrócili od 30 dni', 'o.nobody': 'Na razie nikt.', 'o.more': 'i {n} więcej',
     'o.sample': 'Przykładowe dane: Twoje wyniki pojawią się po pierwszych wizytach.', 'o.sampleDemo': 'Demo: przykładowe dane.', 'o.showMine': 'Pokaż moje', 'o.showEx': 'Pokaż przykład',
@@ -516,6 +537,7 @@ I18N.add({
     'o.hello': 'Buenos días', 'o.helloA': 'Buenas tardes', 'o.helloE': 'Buenas noches',
     'o.r7': '7 días', 'o.r30': '30 días', 'o.r90': '90 días', 'o.rAll': 'Todo',
     'o.kMembers': 'Clientes con tu tarjeta', 'o.kNew': 'nuevos', 'o.kVisits': 'Visitas', 'o.kRewards': 'Premios dados', 'o.kReturning': 'Vuelven', 'o.kPer': 'Visitas por cliente',
+    'o.thisP': 'Este periodo', 'o.lastP': 'Periodo anterior', 'o.avg': 'Media', 'o.hT': 'Cada día, últimas 26 semanas', 'o.hN': 'Cuanto más oscuro el punto, más visitas ese día.', 'o.hTotal': 'Visitas en 26 semanas', 'o.hBusiest': 'Día con más visitas', 'o.hLess': 'Menos', 'o.hMore': 'Más',
     'o.vsPrev': 'vs anterior', 'o.cVisits': 'Visitas', 'o.cDays': 'Días con más gente', 'o.cHours': 'Horas con más gente', 'o.cGrowth': 'Clientes con la tarjeta',
     'o.close': 'Cerca del premio', 'o.closeN': 'Les faltan uno o dos sellos: buen momento para un mensaje.', 'o.lapsed': 'No vuelven desde hace 30 días', 'o.nobody': 'Nadie por ahora.', 'o.more': '{n} más',
     'o.sample': 'Datos de ejemplo: tus resultados aparecen tras las primeras visitas.', 'o.sampleDemo': 'Demo: datos de ejemplo.', 'o.showMine': 'Ver los míos', 'o.showEx': 'Ver ejemplo',
@@ -554,6 +576,7 @@ I18N.add({
     'o.hello': 'Доброе утро', 'o.helloA': 'Добрый день', 'o.helloE': 'Добрый вечер',
     'o.r7': '7 дней', 'o.r30': '30 дней', 'o.r90': '90 дней', 'o.rAll': 'Всё время',
     'o.kMembers': 'Клиенты с вашей картой', 'o.kNew': 'новых', 'o.kVisits': 'Визиты', 'o.kRewards': 'Выдано наград', 'o.kReturning': 'Возвращаются', 'o.kPer': 'Визитов на клиента',
+    'o.thisP': 'Этот период', 'o.lastP': 'Прошлый период', 'o.avg': 'Ср.', 'o.hT': 'Каждый день, последние 26 недель', 'o.hN': 'Чем темнее точка, тем больше визитов в этот день.', 'o.hTotal': 'Визиты за 26 недель', 'o.hBusiest': 'Самый загруженный день', 'o.hLess': 'Меньше', 'o.hMore': 'Больше',
     'o.vsPrev': 'к прошлому периоду', 'o.cVisits': 'Визиты', 'o.cDays': 'Самые загруженные дни', 'o.cHours': 'Самые загруженные часы', 'o.cGrowth': 'Клиенты с картой',
     'o.close': 'Почти у награды', 'o.closeN': 'Осталось один-два штампа: хороший момент для сообщения.', 'o.lapsed': 'Не приходили 30 дней', 'o.nobody': 'Пока никого.', 'o.more': 'ещё {n}',
     'o.sample': 'Пример данных: ваши результаты появятся после первых визитов.', 'o.sampleDemo': 'Демо: пример данных.', 'o.showMine': 'Показать мои', 'o.showEx': 'Показать пример',
@@ -698,9 +721,10 @@ I18N.add({
         <div class="kpi">${TICON.tile('ready', 'k')}<span class="lab">${t('o.kRewards')}</span><span class="val" data-k="r"></span>${delta(r.rewards, r.prevRewards, hasBefore)}</div>
         <div class="kpi">${TICON.tile('today', 'k')}<span class="lab">${t('o.kPer')}</span><span class="val" data-k="per"></span></div>
       </div>
-      <section class="card-s sec"><h2>${t('o.cVisits')}</h2><div class="chart soft" id="ch-visits"></div></section>
-      <section class="card-s sec"><h2>${t('o.cHours')}</h2><div class="chart soft" id="ch-hours"></div></section>
-      <section class="card-s sec"><h2>${t('o.cDays')}</h2><div class="chart soft" id="ch-days"></div></section>
+      <section class="card-s sec"><div class="sec-h"><h2>${t('o.cVisits')}</h2><span class="legend"><span><i></i>${t('o.thisP')}</span>${hasBefore ? `<span><i class="was"></i>${t('o.lastP')}</span>` : ''}</span></div><div class="chart" id="ch-visits"></div></section>
+      <section class="card-s sec"><h2>${t('o.hT')}</h2><p class="note">${t('o.hN')}</p><div class="hstats"><div><span>${t('o.hTotal')}</span><b>${fmt(r.heatTotal)}</b></div><div><span>${t('o.hBusiest')}</span><b>${fmt(r.busiest.v)}<small>${r.busiest.t ? date(r.busiest.t) : ''}</small></b></div></div><div class="chart" id="ch-heat"></div></section>
+      <section class="card-s sec"><h2>${t('o.cHours')}</h2><div class="chart" id="ch-hours"></div></section>
+      <section class="card-s sec"><h2>${t('o.cDays')}</h2><div class="chart" id="ch-days"></div></section>
       <section class="card-s sec"><h2>${t('o.close')}</h2><p class="note">${t('o.closeN')}</p>${people(r.close, t('o.nobody'))}</section>
       <section class="card-s sec"><h2>${t('o.lapsed')}</h2>${people(r.lapsed, t('o.nobody'))}</section>
       ${!demo && !ex && real.length >= 3 ? `<p class="note" style="text-align:center;margin-top:20px"><button type="button" class="link" id="ex-on">${t('o.showEx')}</button></p>` : ''}`;
@@ -714,11 +738,13 @@ I18N.add({
     requestAnimationFrame(() => requestAnimationFrame(() => { arc.style.strokeDashoffset = goal; })); lastArc = goal;
     q('[data-k=per]').textContent = r.perVisitor.toLocaleString(I18N.locale(), { maximumFractionDigits: 1 });
     const dlab = p => r.bucket === 'month' ? new Date(p.t).toLocaleDateString(I18N.locale(), { month: 'short' }) : date(p.t);
-    ANALYTICS.columns($('ch-visits'), r.visitSeries.map(p => ({ v: p.v, label: dlab(p), title: dlab(p) })), { label: t('o.cVisits'), fmt, height: 170, soft: true, grow: intro });
+    ANALYTICS.area($('ch-visits'), r.visitSeries, hasBefore ? r.prevSeries : null, { label: t('o.cVisits'), fmt, height: 190, labels: { now: t('o.thisP'), before: t('o.lastP') }, date: (tt, long) => dlab({ t: tt }) });
+    const wdl = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2024, 0, i + 1)).toLocaleDateString(I18N.locale(), { weekday: 'narrow', timeZone: 'UTC' }));
+    ANALYTICS.heat($('ch-heat'), r.heat, { label: t('o.hT'), fmt, date: tt => date(tt), days: wdl, row: 15, months: tt => new Date(tt).toLocaleDateString(I18N.locale(), { month: 'short' }), less: t('o.hLess'), more: t('o.hMore') });
     const open = r.hours.map((x, h) => ({ v: x, h })).filter((x, i, a) => a.slice(0, i + 1).some(y => y.v) && a.slice(i).some(y => y.v));
-    ANALYTICS.columns($('ch-hours'), (open.length ? open : [{ v: 0, h: 9 }]).map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: t('o.cHours'), fmt, height: 150, soft: true, grow: intro });
+    ANALYTICS.columns($('ch-hours'), (open.length ? open : [{ v: 0, h: 9 }]).map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: t('o.cHours'), fmt, height: 150, hi: true, grow: intro });
     const wd = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2024, 0, i + 1)));
-    ANALYTICS.columns($('ch-days'), r.weekday.map((x, i) => ({ v: x, label: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'narrow', timeZone: 'UTC' }), title: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'long', timeZone: 'UTC' }) })), { label: t('o.cDays'), fmt, height: 150, soft: true, grow: intro });
+    ANALYTICS.columns($('ch-days'), r.weekday.map((x, i) => ({ v: x, label: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'narrow', timeZone: 'UTC' }), title: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'long', timeZone: 'UTC' }) })), { label: t('o.cDays'), fmt, height: 150, hi: true, avg: t('o.avg'), grow: intro });
     v.querySelectorAll('[data-days]').forEach(b => b.addEventListener('click', () => { days = +b.dataset.days; introNext = true; renderToday(); }));
     const on = $('ex-on'), off = $('ex-off');
     if (on) on.addEventListener('click', () => { useExample = true; renderToday(); });
