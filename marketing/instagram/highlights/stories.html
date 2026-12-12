@@ -103,7 +103,7 @@ function frame(o) {
   el(`<div class="col" style="top:128px"><span class="tag">${esc(o.tag)}</span></div>`);
   el(`<div class="col" style="top:${o.hy || 176}px"><h1>${o.h}</h1>${o.sub ? `<p class="sub" style="margin-top:14px">${esc(o.sub)}</p>` : ''}</div>`);
   if (o.bullets) el(`<div class="bul abs${o.glass ? ' glass' : ''}" style="left:45px;top:${o.by}px;width:${o.bw || 450}px;box-sizing:border-box">${o.bullets.map(b => `<i></i><span>${esc(b)}</span>`).join('')}</div>`);
-  el(`<div class="cta">30 days free <b></b> Start free</div>`);
+  if (!o.noCta) el(`<div class="cta">30 days free <b></b> Start free</div>`);
   el(`<div class="foot">@timbro.loyalty</div>`);
 }
 function phoneAt(css, inner) { return el(`<div class="ph" style="${css}"><div class="scr">${inner}</div></div>`); }
