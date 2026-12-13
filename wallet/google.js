@@ -9,7 +9,6 @@ import { LABELS } from './input.js';
 import { currentMessage, doubleWhen, reviewUrl, placeLink } from './messages.js';
 
 const safe = s => s.replace(/[^\w.-]/g, '_');
-const DEMO_CLASS = '_d3';
 
 // `live`: the card is in the database, so Google can fetch its images (with the café's own
 // stamp and background art) by card id. Demo cards send their look in the image address.
@@ -26,8 +25,10 @@ function passParts({ card, customer, lang }, live) {
     : { color: bg, ink, stamp: card.stamp, style: card.style, type: card.type, strip: card.strip, ...(card.artPaths || {}) };
 
   // Each colour version is its own class: the background colour and logo live on the class.
-  // Demo cards get a new class when their design changes (DEMO_CLASS), so Google never keeps an old look.
-  const classId = `${issuerId}.${safe('timbro_' + card.id + (card.look ? '_b' : '') + (live ? '' : DEMO_CLASS))}`;
+  // Demo cards: the class id carries a fingerprint of the design, so a new look is a new class.
+  // Google keeps a class as it was first saved, so this never depends on updating it.
+  const design = live ? '' : '_' + createHash('sha1').update(JSON.stringify([look, card.business, title, card.hideFields])).digest('hex').slice(0, 8);
+  const classId = `${issuerId}.${safe('timbro_' + card.id + (card.look ? '_b' : '') + design)}`;
   const loyaltyClass = {
     id: classId,
     issuerName: card.business,
@@ -54,7 +55,7 @@ function passParts({ card, customer, lang }, live) {
   const news = currentMessage(card, customer, lang);
   if (news) object.messages = [{ id: 'news_' + createHash('sha1').update(news).digest('hex').slice(0, 10), header: card.business, body: news, messageType: 'TEXT_AND_NOTIFY' }];
   const loyaltyObject = {
-    id: `${issuerId}.${safe(`timbro_${card.id}_${customer.id}`)}`,
+    id: `${issuerId}.${safe(`timbro_${card.id}_${customer.id}${design}`)}`,
     classId,
     state: 'ACTIVE',
     accountId: customer.id,
