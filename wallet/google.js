@@ -9,7 +9,7 @@ import { LABELS } from './input.js';
 import { currentMessage, doubleWhen, reviewUrl, placeLink } from './messages.js';
 
 const safe = s => s.replace(/[^\w.-]/g, '_');
-const DEMO_CLASS = '_d2';
+const DEMO_CLASS = '_d3';
 
 // `live`: the card is in the database, so Google can fetch its images (with the café's own
 // stamp and background art) by card id. Demo cards send their look in the image address.
