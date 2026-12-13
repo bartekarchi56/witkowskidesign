@@ -362,6 +362,9 @@ I18N.add({
     Object.assign(data.card, await UI.walletAssets(data.card));
     // Artwork kept as files (e.g. the Sowa example) goes as data, which the server can read.
     const toData = src => fetch(src).then(r => r.blob()).then(b => new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b); }));
+    // Their paths go too: Google fetches the pictures later by address, and a path fits in one.
+    data.card.artPaths = {};
+    for (const k of ['stampImage', 'stripImage']) if (/^\/assets\//.test(data.card[k] || '')) data.card.artPaths[k] = data.card[k];
     for (const k of ['logo', 'stampImage', 'stripImage']) if (data.card[k] && !/^data:/.test(data.card[k])) try { data.card[k] = await toData(data.card[k]); } catch (err) {}
     data.lang = I18N.lang;
     field.value = JSON.stringify(data);

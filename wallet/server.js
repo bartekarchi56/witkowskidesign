@@ -271,7 +271,9 @@ export const server = http.createServer(async (req, res) => {
       if (!originAllowed(req)) return send(res, 403, 'This site is not allowed to create passes.');
       const got = await trusted(parse(req, await readBody(req)));
       // Demo cards are not in the database, so Google's image requests carry the paths of their artwork.
-      const artPaths = Object.fromEntries(['stampImage', 'stripImage'].filter(k => ASSET.test(got.card?.[k] || '')).map(k => [k, got.card[k]]));
+      // The card page turns them into data before sending, so it also sends the paths (artPaths).
+      const sentPaths = got.card?.artPaths && typeof got.card.artPaths === 'object' ? got.card.artPaths : {};
+      const artPaths = Object.fromEntries(['stampImage', 'stripImage'].map(k => [k, ASSET.test(got.card?.[k] || '') ? got.card[k] : sentPaths[k]]).filter(([, v]) => ASSET.test(v || '')));
       await resolveArt(got.card);
       const data = readPassRequest(got);
       data.card.artPaths = artPaths;
