@@ -31,6 +31,7 @@ const FILES = [
   ['sales/romanuda.html', 'kit-romanuda/proposta-romanuda.pdf'],
   ['sales/romanuda-es.html', 'kit-romanuda/propuesta-romanuda.pdf'],
   ['print/instrukcja-parzymy.html', 'kit-parzymy/instrukcja-dla-obslugi.pdf'],
+  ['print/guida-avvio-it.html', 'guida-avvio-timbro-it.pdf'],
   ['sales/bromberg.html', 'kit-bromberg/propozycja-bromberg.pdf'],
   ['sales/coffeedesk.html', 'kit-coffeedesk/propozycja-coffeedesk.pdf'],
   ['sales/younique.html', 'kit-younique/proposta-younique.pdf'],
