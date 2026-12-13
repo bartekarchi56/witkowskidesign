@@ -9,6 +9,7 @@ import { LABELS } from './input.js';
 import { currentMessage, doubleWhen, reviewUrl, placeLink } from './messages.js';
 
 const safe = s => s.replace(/[^\w.-]/g, '_');
+const DEMO_CLASS = '_d2';
 
 // `live`: the card is in the database, so Google can fetch its images (with the café's own
 // stamp and background art) by card id. Demo cards send their look in the image address.
@@ -22,10 +23,11 @@ function passParts({ card, customer, lang }, live) {
   const img = (path, q) => ({ sourceUri: { uri: `${settings.publicUrl}${path}?${new URLSearchParams(q)}` } });
   const look = live
     ? { card: card.id, v: card.updatedAt || 0, ...(card.look ? { look: 1 } : {}) }
-    : { color: bg, ink, stamp: card.stamp, style: card.style, type: card.type, strip: card.strip };
+    : { color: bg, ink, stamp: card.stamp, style: card.style, type: card.type, strip: card.strip, ...(card.artPaths || {}) };
 
   // Each colour version is its own class: the background colour and logo live on the class.
-  const classId = `${issuerId}.${safe('timbro_' + card.id + (card.look ? '_b' : ''))}`;
+  // Demo cards get a new class when their design changes (DEMO_CLASS), so Google never keeps an old look.
+  const classId = `${issuerId}.${safe('timbro_' + card.id + (card.look ? '_b' : '') + (live ? '' : DEMO_CLASS))}`;
   const loyaltyClass = {
     id: classId,
     issuerName: card.business,

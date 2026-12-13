@@ -100,5 +100,5 @@ const stone = readPassRequest({ card: two, customer: { id: 'K7M2QX', name: 'Giul
 assert.equal(red.card.color, '#6B1E2B'); assert.equal(stone.card.color, '#F1E6D2'); assert.equal(stone.card.look, 1);
 assert.equal(passJson(await buildApplePass(stone)).backgroundColor, 'rgb(241, 230, 210)');
 const gc = l => jwt.decode(buildGoogleSaveUrl(l, 'https://timbro.example').split('/').pop()).payload.loyaltyClasses[0];
-assert.equal(gc(stone).hexBackgroundColor, '#F1E6D2'); assert.ok(gc(stone).id.endsWith('_b')); assert.ok(!gc(red).id.endsWith('_b'));
+assert.equal(gc(stone).hexBackgroundColor, '#F1E6D2'); assert.ok(gc(stone).id.includes('_b')); assert.ok(!gc(red).id.endsWith('_b'));
 console.log('looks ok: second colour on Apple and Google, own Google class');
