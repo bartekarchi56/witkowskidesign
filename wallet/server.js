@@ -50,12 +50,13 @@ async function rpc(name, args, as) {
 // Artwork kept as files on the website (e.g. /assets/demo/sowa/owl-stamp.png) becomes
 // data the image code can read. Only the website's own /assets/ folder, cached.
 const files = new Map();
+const ASSET = /^\/assets\/[\w\/.-]+\.(png|svg|jpe?g|webp)$/;
 async function resolveArt(card) {
   const site = settings.allowedOrigins[0];
   if (card.alt && typeof card.alt === 'object') card.alt = await resolveArt({ ...card.alt });   // the second colour version
   for (const k of ['logo', 'stampImage', 'stripImage']) {
     const v = card[k];
-    if (!site || typeof v !== 'string' || !/^\/assets\/[\w\/.-]+\.(png|svg|jpe?g|webp)$/.test(v)) continue;
+    if (!site || typeof v !== 'string' || !ASSET.test(v)) continue;
     if (!files.has(v)) {
       const r = await fetch(site + v);
       if (!r.ok) continue;
@@ -163,7 +164,7 @@ export const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname.startsWith('/img/')) {
       const q = Object.fromEntries(url.searchParams);
       const stored = q.card && /^[a-z0-9-]{1,40}$/.test(q.card) && settings.supabase.url ? await cardById(q.card) : null;
-      const card = stored ? withLook(stored, q.look === '1' ? 1 : 0) : { color: q.color, ink: q.ink, stampsNeeded: q.need, stamp: q.stamp, style: q.style, type: q.type, strip: q.strip };
+      const card = stored ? withLook(stored, q.look === '1' ? 1 : 0) : await resolveArt({ color: q.color, ink: q.ink, stampsNeeded: q.need, stamp: q.stamp, style: q.style, type: q.type, strip: q.strip, stampImage: q.stampImage, stripImage: q.stripImage });
       const png = url.pathname === '/img/strip'
         ? await strip(card, Math.max(0, parseInt(q.have, 10) || 0), { w: 1032, h: 336 })
         : await icon(card, 660);
@@ -269,8 +270,11 @@ export const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && (url.pathname === '/apple' || url.pathname === '/google')) {
       if (!originAllowed(req)) return send(res, 403, 'This site is not allowed to create passes.');
       const got = await trusted(parse(req, await readBody(req)));
+      // Demo cards are not in the database, so Google's image requests carry the paths of their artwork.
+      const artPaths = Object.fromEntries(['stampImage', 'stripImage'].filter(k => ASSET.test(got.card?.[k] || '')).map(k => [k, got.card[k]]));
       await resolveArt(got.card);
       const data = readPassRequest(got);
+      data.card.artPaths = artPaths;
 
       if (url.pathname === '/apple') {
         if (!appleReady()) return send(res, 503, 'Apple Wallet is not set up yet. See wallet/README.md.');
@@ -285,7 +289,8 @@ export const server = http.createServer(async (req, res) => {
       // Saved before? Google keeps the old object, so bring it up to date too.
       if (live) await updateGoogleObject(data).catch(() => {});
       // The card's colour may have changed since the class was made: bring the class up to date too.
-      await updateGoogleClass(data, live).catch(() => {});
+      const st = await updateGoogleClass(data, live).catch(e => e.message);
+      if (st !== 200 && st !== 404) console.log(`Google class ${data.card.id}: ${st}`);
       return send(res, 303, '', { location: buildGoogleSaveUrl(data, req.headers.origin, live) });
     }
 
