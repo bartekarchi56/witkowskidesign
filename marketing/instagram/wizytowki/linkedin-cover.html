@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LinkedIn copied my idea · cover</title>
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<style>
+/* Cover for the LinkedIn reel, 1080 x 1920. Everything that matters sits in the middle 1080 x 1350,
+   the part the profile grid shows. The "in" tile only names LinkedIn (comparison); it is drawn, not their file.
+   Render: node make-cover.js  (→ linkedin-cover-en.png, -it, -pl) */
+html,body{margin:0;background:#0B0B0C}
+#post{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,#1E2147 0%,#0B0B0C 70%);color:#fff;font-family:var(--font)}
+.t{position:absolute;left:60px;right:60px;top:330px;text-align:center;font:800 100px/1.02 var(--font);letter-spacing:-.04em}
+.t em{font-style:normal;color:#FFD23F}
+.li{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:18px;background:#0A66C2;color:#fff;font:800 70px/1 Arial,Helvetica,sans-serif;letter-spacing:-.04em;vertical-align:-10px;margin-right:6px;padding-bottom:6px;box-sizing:border-box}
+.cards{position:absolute;left:0;right:0;top:640px;height:720px}
+.card{position:absolute;width:430px;height:604px;border-radius:30px;overflow:hidden;box-shadow:0 50px 100px -30px rgba(0,0,0,.85)}
+.plain{left:110px;top:70px;transform:rotate(-8deg);background:#F7F7F5;padding:40px;box-sizing:border-box;filter:saturate(.6) brightness(.82)}
+.plain .av{width:100px;height:100px;border-radius:50%;background:#D6D6D2}
+.plain .nm{margin-top:100px;width:280px;height:40px;border-radius:10px;background:#CFCFCA}
+.plain .ln{margin-top:16px;width:210px;height:22px;border-radius:8px;background:#E2E2DE}
+.plain .ln.s{width:160px}
+.plain .qr{position:absolute;left:50%;bottom:46px;width:170px;height:170px;margin-left:-85px;background:#fff;border-radius:16px;padding:12px;box-sizing:border-box;box-shadow:0 0 0 2px #E2E2DE}
+.plain .tag{position:absolute;right:30px;top:40px}
+.plain .tag .li{width:70px;height:70px;font-size:50px;border-radius:13px;vertical-align:0;margin:0;padding-bottom:4px}
+.qr svg{width:100%;height:100%;display:block}
+.plain,.brand{display:block}
+.brand .hero{display:block;width:100%}
+.brand{right:100px;top:0;width:470px;height:660px;transform:rotate(5deg);background:#0A2233;color:#FAFAF8;box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 0 0 4px #FFD23F}
+.brand .hero{height:240px;position:relative}.brand .hero img{width:100%;height:100%;object-fit:cover;display:block}.brand .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,34,51,0) 40%,#0A2233)}
+.brand .in{padding:0 38px}
+.brand .lg{height:54px;display:block;margin:-6px 0 22px}
+.brand small{display:block;font:600 18px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#8FA4B4;margin-bottom:10px}
+.brand b{display:block;font:800 42px/1.05 var(--font);letter-spacing:-.02em}
+.brand .tg{margin-top:10px;font:600 23px/1.2 var(--font);color:#FFAE3A}
+.brand .qr{position:absolute;right:38px;bottom:38px;width:140px;height:140px;background:#fff;border-radius:14px;padding:10px;box-sizing:border-box}
+.brand .ws{position:absolute;left:38px;bottom:44px;display:flex;flex-direction:column;gap:10px}
+.brand .ws img{height:44px;display:block}
+.vs{position:absolute;left:50%;top:-40px;margin-left:-62px;width:124px;height:124px;border-radius:50%;background:#FFD23F;color:#0B0B0C;display:grid;place-items:center;font:900 46px/1 var(--font);letter-spacing:-.03em;box-shadow:0 20px 40px -10px rgba(0,0,0,.7);z-index:3}
+.b{position:absolute;left:60px;right:60px;top:1420px;text-align:center;font:800 84px/1.05 var(--font);letter-spacing:-.035em}
+.b em{font-style:normal;color:#FFD23F}
+.foot{position:absolute;left:0;right:0;bottom:120px;display:flex;justify-content:center;align-items:center;gap:14px;font:800 46px/1 var(--font);letter-spacing:-.02em;opacity:.9}
+.foot i{width:36px;height:36px;border-radius:50%;background:#2B32FF;box-shadow:inset 0 0 0 7px #0B0B0C,0 0 0 3px #2B32FF}
+</style>
+</head>
+<body>
+<div id="post">
+  <div class="t" id="t"></div>
+  <div class="cards">
+    <div class="card plain"><div class="tag"><span class="li">in</span></div><div class="av"></div><div class="nm"></div><div class="ln"></div><div class="ln s"></div><div class="qr" id="qr1"></div></div>
+    <div class="vs">VS</div>
+    <div class="card brand"><div class="hero"><img src="../../../wizytowka/lamare/lamare-photo.jpg" alt=""></div><div class="in"><img class="lg" src="../../../wizytowka/lamare/lamare-white.png" alt=""><small>Designer</small><b>Bartosz Witkowski</b><div class="tg">Houseboats from Poland</div></div>
+      <div class="ws"><img id="wa" alt=""><img id="wg" alt=""></div><div class="qr" id="qr2"></div></div>
+  </div>
+  <div class="b" id="b"></div>
+  <div class="foot"><i></i>Timbro</div>
+</div>
+<script src="../../../assets/vendor/qrcode.js"></script>
+<script src="../../../assets/js/config.js"></script>
+<script src="../../../assets/js/i18n.js"></script>
+<script src="../../../assets/js/stamps.js"></script>
+<script src="../../../assets/js/ui.js"></script>
+<script>
+const LANG = (new URLSearchParams(location.search).get('lang') || 'en').replace(/[^a-z]/g, '');
+const LI = '<span class="li">in</span>';
+const C = {
+  en: { t: LI + ' LinkedIn just<br><em>copied</em> my idea.', b: 'But mine are<br><em>better.</em>' },
+  it: { t: LI + ' LinkedIn ha <em>copiato</em><br>la mia idea.', small: 1, b: 'Ma i miei sono<br><em>migliori.</em>' },
+  pl: { t: LI + ' LinkedIn <em>skopiował</em><br>mój pomysł.', small: 1, b: 'Ale moje są<br><em>lepsze.</em>' }
+}[LANG];
+document.getElementById('t').innerHTML = C.t; if (C.small) document.getElementById('t').style.fontSize = '84px'; document.getElementById('b').innerHTML = C.b;
+const badge = (k, l) => `../../../assets/wallet/${k}-wallet-${l}.svg`;
+for (const [id, k] of [['wa', 'apple'], ['wg', 'google']]) { const el = document.getElementById(id); el.src = badge(k, LANG); el.onerror = () => { el.onerror = null; el.src = badge(k, 'en'); }; }
+document.getElementById('qr1').innerHTML = UI.qrSvg('https://example.com/card');
+document.getElementById('qr2').innerHTML = UI.qrSvg(CONFIG.siteUrl.replace(/\/$/, '') + '/wizytowki/');
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.complete ? 0 : new Promise(ok => { i.onload = i.onerror = ok; }))]).then(() => { window.READY = true; });
+</script>
+</body>
+</html>
