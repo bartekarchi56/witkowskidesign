@@ -13,7 +13,7 @@ The difference? Theirs looks the same for everyone. Mine carry your brand, your 
 
 €12, one time. No subscription.
 
-Comment CARD and I'll send you the link.
+Comment TIMBRO and we'll design it for you.
 
 #businesscard #applewallet #digitalbusinesscard
 
@@ -25,7 +25,7 @@ La differenza? Il loro è uguale per tutti. Il mio ha il tuo brand, i tuoi color
 
 12 €, una volta sola. Senza abbonamento.
 
-Scrivi BIGLIETTO nei commenti e ti mando il link.
+Commenta TIMBRO e lo disegniamo noi per te.
 
 #bigliettodavisita #applewallet #bigliettodigitale
 
@@ -37,6 +37,6 @@ Różnica? Ich wizytówka wygląda tak samo u wszystkich. Moja ma Twoją markę,
 
 49 zł, jednorazowo. Bez abonamentu.
 
-Napisz WIZYTÓWKA w komentarzu, a wyślę Ci link.
+Skomentuj TIMBRO, a zaprojektujemy ją dla Ciebie.
 
 #wizytówka #applewallet #wizytowkacyfrowa
