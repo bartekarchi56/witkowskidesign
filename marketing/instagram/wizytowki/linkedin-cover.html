@@ -5,57 +5,62 @@
 <title>LinkedIn copied my idea · cover</title>
 <link rel="stylesheet" href="../../../assets/css/base.css">
 <style>
-/* Cover for the LinkedIn reel, 1080 x 1920. Everything that matters sits in the middle 1080 x 1350,
-   the part the profile grid shows. The "in" tile only names LinkedIn (comparison); it is drawn, not their file.
+/* Cover for the LinkedIn reel, 1080 x 1920, in the style of the other reel covers on the grid:
+   blue gradient, pill label, wide heavy heading with one amber word, a notification over a tilted card.
+   Everything that matters sits in the middle 1080 x 1350 (what the profile grid shows).
+   The "in" tile only names LinkedIn (comparison); it is drawn here, not their file.
    Render: node make-cover.js  (→ linkedin-cover-en.png, -it, -pl) */
 html,body{margin:0;background:#0B0B0C}
-#post{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,#1E2147 0%,#0B0B0C 70%);color:#fff;font-family:var(--font)}
-.t{position:absolute;left:60px;right:60px;top:330px;text-align:center;font:800 100px/1.02 var(--font);letter-spacing:-.04em}
-.t em{font-style:normal;color:#FFD23F}
-.li{display:inline-block;position:relative;width:.74em;height:.74em;border-radius:.13em;background:#0A66C2;vertical-align:baseline;margin-right:.08em}
-/* the letters sit in an absolute box, so the tile's bottom lands on the text baseline and its top on the capitals */
-.li b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 .56em/1 Arial,Helvetica,sans-serif;letter-spacing:-.03em;padding-top:.04em}
-.cards{position:absolute;left:0;right:0;top:640px;height:720px}
-.card{position:absolute;width:430px;height:604px;border-radius:30px;overflow:hidden;box-shadow:0 50px 100px -30px rgba(0,0,0,.85)}
-.plain{left:110px;top:70px;transform:rotate(-8deg);background:#F7F7F5;padding:40px;box-sizing:border-box;filter:saturate(.6) brightness(.82)}
-.plain .av{width:100px;height:100px;border-radius:50%;background:#D6D6D2}
-.plain .nm{margin-top:100px;width:280px;height:40px;border-radius:10px;background:#CFCFCA}
-.plain .ln{margin-top:16px;width:210px;height:22px;border-radius:8px;background:#E2E2DE}
-.plain .ln.s{width:160px}
-.plain .qr{position:absolute;left:50%;bottom:46px;width:170px;height:170px;margin-left:-85px;background:#fff;border-radius:16px;padding:12px;box-sizing:border-box;box-shadow:0 0 0 2px #E2E2DE}
-.plain .tag{position:absolute;right:30px;top:40px}
-.plain .tag{font-size:94px;line-height:1}.plain .tag .li{margin:0;display:block}
+#post{width:1080px;height:1920px;position:relative;overflow:hidden;color:#fff;font-family:var(--font);
+  background:radial-gradient(ellipse 90% 60% at 70% 95%,#3A46FF 0%,rgba(43,50,255,0) 70%),linear-gradient(180deg,#0E1150 0%,#1A22B8 55%,#2B32FF 100%)}
+.pill{position:absolute;left:84px;top:300px;border:2.5px solid rgba(255,255,255,.85);border-radius:999px;padding:13px 30px 12px;font:700 26px/1 var(--font);letter-spacing:.2em;text-transform:uppercase}
+.t{position:absolute;left:80px;right:60px;top:385px;font:800 100px/1.02 var(--font);font-stretch:125%;letter-spacing:-.025em}
+.t em{font-style:normal;color:#F2B84B}
+.sub{position:absolute;left:84px;right:84px;top:720px;font:500 44px/1.3 var(--font)}
+.li{display:inline-block;position:relative;width:.74em;height:.74em;border-radius:.13em;background:#0A66C2;vertical-align:baseline}
+.li b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 .56em/1 Arial,Helvetica,sans-serif;font-stretch:100%;letter-spacing:-.03em;padding-top:.04em}
+/* the cards */
+.card{position:absolute;border-radius:34px;overflow:hidden;box-shadow:0 50px 100px -30px rgba(5,8,60,.85)}
+.plain{display:block;left:90px;top:1010px;width:400px;height:560px;transform:rotate(-9deg);background:#ECECEA;padding:38px;box-sizing:border-box}
+.plain .av{width:96px;height:96px;border-radius:50%;background:#D2D2CE}
+.plain .nm{margin-top:96px;width:260px;height:38px;border-radius:10px;background:#C9C9C4}
+.plain .ln{margin-top:16px;width:200px;height:22px;border-radius:8px;background:#DCDCD8}
+.plain .ln.s{width:150px}
+.plain .qr{position:absolute;left:50%;bottom:44px;width:160px;height:160px;margin-left:-80px;background:#fff;border-radius:16px;padding:12px;box-sizing:border-box}
+.plain .tag{position:absolute;right:30px;top:36px;font-size:90px;line-height:1}
+.plain .tag .li{display:block}
 .qr svg{width:100%;height:100%;display:block}
-.plain,.brand{display:block}
-.brand .hero{display:block;width:100%}
-.brand{right:100px;top:0;width:470px;height:660px;transform:rotate(5deg);background:#0A2233;color:#FAFAF8;box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 0 0 4px #FFD23F}
-.brand .hero{height:240px;position:relative}.brand .hero img{width:100%;height:100%;object-fit:cover;display:block}.brand .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,34,51,0) 40%,#0A2233)}
-.brand .in{padding:0 38px}
-.brand .lg{height:54px;display:block;margin:-6px 0 22px}
-.brand small{display:block;font:600 18px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#8FA4B4;margin-bottom:10px}
-.brand b{display:block;font:800 42px/1.05 var(--font);letter-spacing:-.02em}
-.brand .tg{margin-top:10px;font:600 23px/1.2 var(--font);color:#FFAE3A}
-.brand .qr{position:absolute;right:38px;bottom:38px;width:140px;height:140px;background:#fff;border-radius:14px;padding:10px;box-sizing:border-box}
-.brand .ws{position:absolute;left:38px;bottom:44px;display:flex;flex-direction:column;gap:10px}
-.brand .ws img{height:44px;display:block}
-.vs{position:absolute;left:50%;top:-40px;margin-left:-62px;width:124px;height:124px;border-radius:50%;background:#FFD23F;color:#0B0B0C;display:grid;place-items:center;font:900 46px/1 var(--font);letter-spacing:-.03em;box-shadow:0 20px 40px -10px rgba(0,0,0,.7);z-index:3}
-.b{position:absolute;left:60px;right:60px;top:1420px;text-align:center;font:800 84px/1.05 var(--font);letter-spacing:-.035em}
-.b em{font-style:normal;color:#FFD23F}
-.foot{position:absolute;left:0;right:0;bottom:120px;display:flex;justify-content:center;align-items:center;gap:14px;font:800 46px/1 var(--font);letter-spacing:-.02em;opacity:.9}
-.foot i{width:36px;height:36px;border-radius:50%;background:#2B32FF;box-shadow:inset 0 0 0 7px #0B0B0C,0 0 0 3px #2B32FF}
+.brand{display:block;left:440px;top:960px;width:500px;height:660px;transform:rotate(5deg);background:#0A2233;color:#FAFAF8}
+.brand .hero{display:block;width:100%;height:260px;position:relative}.brand .hero img{width:100%;height:100%;object-fit:cover;display:block}.brand .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,34,51,0) 40%,#0A2233)}
+.brand .in{padding:0 40px}
+.brand .lg{height:58px;display:block;margin:-6px 0 24px}
+.brand small{display:block;font:600 19px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#8FA4B4;margin-bottom:10px}
+.brand b{display:block;font:800 44px/1.05 var(--font);letter-spacing:-.02em}
+.brand .tg{margin-top:10px;font:600 24px/1.2 var(--font);color:#FFAE3A}
+.brand .qr{position:absolute;right:40px;bottom:40px;width:150px;height:150px;background:#fff;border-radius:14px;padding:10px;box-sizing:border-box}
+.brand .ws{position:absolute;left:40px;bottom:46px;display:flex;flex-direction:column;gap:10px}
+.brand .ws img{height:48px;display:block}
+/* the notification */
+.note{position:absolute;left:330px;top:860px;width:660px;z-index:5;background:#fff;color:#0B0B0C;border-radius:30px;padding:22px 26px;display:flex;gap:20px;align-items:center;box-shadow:0 30px 60px -20px rgba(5,8,60,.7);transform:rotate(-2deg)}
+.note i{flex:0 0 72px;height:72px;border-radius:16px;background:#2B32FF;color:#fff;display:grid;place-items:center;font:800 28px/1 var(--font);font-style:normal}
+.note div{flex:1;min-width:0}
+.note small{display:flex;justify-content:space-between;font:600 21px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;color:#6B6B76;margin-bottom:8px}
+.note small span{text-transform:none;letter-spacing:0;font-weight:500}
+.note p{margin:0;font:700 30px/1.2 var(--font)}
+/* the badge */
+.vs{position:absolute;z-index:6;right:70px;top:480px;width:150px;height:150px;border-radius:50%;background:#F7D348;color:#0B0B0C;display:grid;place-items:center;font:800 52px/1 var(--font);font-stretch:125%;letter-spacing:-.02em;box-shadow:0 20px 40px -10px rgba(5,8,60,.6);transform:rotate(-8deg)}
 </style>
 </head>
 <body>
 <div id="post">
+  <div class="pill" id="pill"></div>
   <div class="t" id="t"></div>
-  <div class="cards">
-    <div class="card plain"><div class="tag"><span class="li"><b>in</b></span></div><div class="av"></div><div class="nm"></div><div class="ln"></div><div class="ln s"></div><div class="qr" id="qr1"></div></div>
-    <div class="vs">VS</div>
-    <div class="card brand"><div class="hero"><img src="../../../wizytowka/lamare/lamare-photo.jpg" alt=""></div><div class="in"><img class="lg" src="../../../wizytowka/lamare/lamare-white.png" alt=""><small>Designer</small><b>Bartosz Witkowski</b><div class="tg">Houseboats from Poland</div></div>
-      <div class="ws"><img id="wa" alt=""><img id="wg" alt=""></div><div class="qr" id="qr2"></div></div>
-  </div>
-  <div class="b" id="b"></div>
-  <div class="foot"><i></i>Timbro</div>
+  <div class="sub" id="sub"></div>
+  <div class="vs">VS</div>
+  <div class="card plain"><div class="tag"><span class="li"><b>in</b></span></div><div class="av"></div><div class="nm"></div><div class="ln"></div><div class="ln s"></div><div class="qr" id="qr1"></div></div>
+  <div class="card brand"><div class="hero"><img src="../../../wizytowka/lamare/lamare-photo.jpg" alt=""></div><div class="in"><img class="lg" src="../../../wizytowka/lamare/lamare-white.png" alt=""><small>Designer</small><b>Bartosz Witkowski</b><div class="tg">Houseboats from Poland</div></div>
+    <div class="ws"><img id="wa" alt=""><img id="wg" alt=""></div><div class="qr" id="qr2"></div></div>
+  <div class="note"><i>TI</i><div><small>Timbro <span id="now"></span></small><p id="np"></p></div></div>
 </div>
 <script src="../../../assets/vendor/qrcode.js"></script>
 <script src="../../../assets/js/config.js"></script>
@@ -66,11 +71,11 @@ html,body{margin:0;background:#0B0B0C}
 const LANG = (new URLSearchParams(location.search).get('lang') || 'en').replace(/[^a-z]/g, '');
 const LI = '<span class="li"><b>in</b></span>';
 const C = {
-  en: { t: LI + ' LinkedIn just<br><em>copied</em> my idea.', b: 'But mine are<br><em>better.</em>' },
-  it: { t: LI + ' LinkedIn ha <em>copiato</em><br>la mia idea.', small: 1, b: 'Ma i miei sono<br><em>migliori.</em>' },
-  pl: { t: LI + ' LinkedIn <em>skopiował</em><br>mój pomysł.', small: 1, b: 'Ale moje są<br><em>lepsze.</em>' }
+  en: { pill: 'Business cards', t: LI + ' LinkedIn<br>just <em>copied</em><br>my idea.', sub: 'But mine are better.', now: 'now', np: 'Your card is in Apple Wallet ✓' },
+  it: { pill: 'Biglietti da visita', t: LI + ' LinkedIn<br>ha <em>copiato</em><br>la mia idea.', sub: 'Ma i miei sono migliori.', now: 'ora', np: 'Il tuo biglietto è nel Wallet ✓' },
+  pl: { pill: 'Wizytówki', t: LI + ' LinkedIn<br><em>skopiował</em><br>mój pomysł.', sub: 'Ale moje są lepsze.', now: 'teraz', np: 'Twoja wizytówka jest w Portfelu ✓' }
 }[LANG];
-document.getElementById('t').innerHTML = C.t; if (C.small) document.getElementById('t').style.fontSize = '84px'; document.getElementById('b').innerHTML = C.b;
+for (const k of ['pill', 't', 'sub', 'now', 'np']) document.getElementById(k).innerHTML = C[k];
 const badge = (k, l) => `../../../assets/wallet/${k}-wallet-${l}.svg`;
 for (const [id, k] of [['wa', 'apple'], ['wg', 'google']]) { const el = document.getElementById(id); el.src = badge(k, LANG); el.onerror = () => { el.onerror = null; el.src = badge(k, 'en'); }; }
 document.getElementById('qr1').innerHTML = UI.qrSvg('https://example.com/card');
