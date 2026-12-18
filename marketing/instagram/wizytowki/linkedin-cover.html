@@ -12,7 +12,9 @@ html,body{margin:0;background:#0B0B0C}
 #post{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,#1E2147 0%,#0B0B0C 70%);color:#fff;font-family:var(--font)}
 .t{position:absolute;left:60px;right:60px;top:330px;text-align:center;font:800 100px/1.02 var(--font);letter-spacing:-.04em}
 .t em{font-style:normal;color:#FFD23F}
-.li{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:18px;background:#0A66C2;color:#fff;font:800 70px/1 Arial,Helvetica,sans-serif;letter-spacing:-.04em;vertical-align:-10px;margin-right:6px;padding-bottom:6px;box-sizing:border-box}
+.li{display:inline-block;position:relative;width:.74em;height:.74em;border-radius:.13em;background:#0A66C2;vertical-align:baseline;margin-right:.08em}
+/* the letters sit in an absolute box, so the tile's bottom lands on the text baseline and its top on the capitals */
+.li b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 .56em/1 Arial,Helvetica,sans-serif;letter-spacing:-.03em;padding-top:.04em}
 .cards{position:absolute;left:0;right:0;top:640px;height:720px}
 .card{position:absolute;width:430px;height:604px;border-radius:30px;overflow:hidden;box-shadow:0 50px 100px -30px rgba(0,0,0,.85)}
 .plain{left:110px;top:70px;transform:rotate(-8deg);background:#F7F7F5;padding:40px;box-sizing:border-box;filter:saturate(.6) brightness(.82)}
@@ -22,7 +24,7 @@ html,body{margin:0;background:#0B0B0C}
 .plain .ln.s{width:160px}
 .plain .qr{position:absolute;left:50%;bottom:46px;width:170px;height:170px;margin-left:-85px;background:#fff;border-radius:16px;padding:12px;box-sizing:border-box;box-shadow:0 0 0 2px #E2E2DE}
 .plain .tag{position:absolute;right:30px;top:40px}
-.plain .tag .li{width:70px;height:70px;font-size:50px;border-radius:13px;vertical-align:0;margin:0;padding-bottom:4px}
+.plain .tag{font-size:94px;line-height:1}.plain .tag .li{margin:0;display:block}
 .qr svg{width:100%;height:100%;display:block}
 .plain,.brand{display:block}
 .brand .hero{display:block;width:100%}
@@ -47,7 +49,7 @@ html,body{margin:0;background:#0B0B0C}
 <div id="post">
   <div class="t" id="t"></div>
   <div class="cards">
-    <div class="card plain"><div class="tag"><span class="li">in</span></div><div class="av"></div><div class="nm"></div><div class="ln"></div><div class="ln s"></div><div class="qr" id="qr1"></div></div>
+    <div class="card plain"><div class="tag"><span class="li"><b>in</b></span></div><div class="av"></div><div class="nm"></div><div class="ln"></div><div class="ln s"></div><div class="qr" id="qr1"></div></div>
     <div class="vs">VS</div>
     <div class="card brand"><div class="hero"><img src="../../../wizytowka/lamare/lamare-photo.jpg" alt=""></div><div class="in"><img class="lg" src="../../../wizytowka/lamare/lamare-white.png" alt=""><small>Designer</small><b>Bartosz Witkowski</b><div class="tg">Houseboats from Poland</div></div>
       <div class="ws"><img id="wa" alt=""><img id="wg" alt=""></div><div class="qr" id="qr2"></div></div>
@@ -62,7 +64,7 @@ html,body{margin:0;background:#0B0B0C}
 <script src="../../../assets/js/ui.js"></script>
 <script>
 const LANG = (new URLSearchParams(location.search).get('lang') || 'en').replace(/[^a-z]/g, '');
-const LI = '<span class="li">in</span>';
+const LI = '<span class="li"><b>in</b></span>';
 const C = {
   en: { t: LI + ' LinkedIn just<br><em>copied</em> my idea.', b: 'But mine are<br><em>better.</em>' },
   it: { t: LI + ' LinkedIn ha <em>copiato</em><br>la mia idea.', small: 1, b: 'Ma i miei sono<br><em>migliori.</em>' },
