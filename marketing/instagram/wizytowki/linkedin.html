@@ -117,7 +117,7 @@ const out = x => 1 - Math.pow(1 - cl(x), 3), back = x => { x = cl(x); const c = 
 const fade = (t, a, b, f = .3) => cl((t - a) / f) * (1 - cl((t - b) / f));
 const set = (el, o, tr = '') => { el.style.opacity = o; el.style.transform = tr; };
 const rs = [...document.querySelectorAll('.r')];
-function renderAt(t) {
+const renderAt = function (t) {
   // 1. hook: the plain card lands, "LinkedIn just copied my idea" (0-2.8)
   set($('t1'), fade(t, .05, 2.7), `scale(${.85 + .15 * back((t - .05) / .45)})`);
   set($('s1'), fade(t, .7, 2.7));
@@ -146,9 +146,16 @@ function renderAt(t) {
   set(document.querySelector('.cta'), cl((t - 11.7) / .35), `translateY(${(1 - out((t - 11.7) / .45)) * 40}px) scale(${pulse})`);
   set(document.querySelector('.endlogo'), cl((t - 12.2) / .4));
 }
-window.renderAt = renderAt; window.DURATION = D; renderAt(0);
+// ?voice: stretch the timeline so each scene starts on its word in voice/<lang>.mp3 (ElevenLabs).
+// Pairs of [video second, animation second], read from the voiceover's word timings.
+const VOICE = { en: [[0, 0], [4.43, 2.85], [6.38, 4.85], [7.86, 6.7], [8.94, 7.25], [10.22, 7.8], [11.5, 8.35], [12.25, 10], [12.45, 10.3], [12.75, 10.7], [14.55, 11.7], [16.4, 13.5]],
+  it: [[0, 0], [4.06, 2.85], [5.56, 4.85], [7.02, 6.7], [8.14, 7.25], [9.62, 7.8], [10.7, 8.35], [11.5, 10], [11.65, 10.3], [11.85, 10.7], [13.66, 11.7], [15.5, 13.5]],
+  pl: [[0, 0], [4.3, 2.85], [5.74, 4.85], [7.34, 6.7], [8.54, 7.25], [9.98, 7.8], [10.91, 8.35], [12, 10], [12.15, 10.3], [12.3, 10.7], [14.62, 11.7], [16.6, 13.5]] }[LANG];
+const MAP = /[?&]voice/.test(location.search) && VOICE;
+const warp = v => { for (let i = 1; i < MAP.length; i++) if (v <= MAP[i][0]) { const [a, x] = MAP[i - 1], [b, y] = MAP[i]; return x + (y - x) * (v - a) / (b - a); } return D; };
+const draw = renderAt; window.renderAt = MAP ? v => draw(warp(v)) : draw; window.DURATION = MAP ? MAP[MAP.length - 1][0] : D; renderAt(0);
 Promise.all([document.fonts.ready, ...[...document.images].map(i => i.complete ? 0 : new Promise(ok => { i.onload = i.onerror = ok; }))]).then(() => { window.READY = true; });
-if (!location.search.includes('capture')) { const t0 = performance.now(); const loop = () => { renderAt(((performance.now() - t0) / 1000) % (D + .5)); requestAnimationFrame(loop); }; loop(); }
+if (!location.search.includes('capture')) { const t0 = performance.now(); const loop = () => { window.renderAt(((performance.now() - t0) / 1000) % (window.DURATION + .5)); requestAnimationFrame(loop); }; loop(); }
 </script>
 </body>
 </html>
