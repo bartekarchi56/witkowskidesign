@@ -30,6 +30,36 @@ h1{font-size:24px;font-stretch:112%;font-weight:800}
 .linked{font-size:14px;color:var(--muted);margin-top:24px}
 .linked button{margin-left:6px;font-size:14px}
 @media (max-width:420px){.appbar{padding:10px 16px}.appbar .right .btn{display:none}}
+/* Till mode (?till=1, remembered on this device): a hand scanner at the till types the card's code and Enter.
+   Big layout, no camera, the code is caught anywhere on the page, back to scanning by itself. */
+.tillbar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin-top:8px}
+.tillbar button{font-size:14px}
+.ready{display:none}
+body.till main{max-width:960px;padding-top:28px}
+body.till #cam,body.till .or{display:none}
+body.till .ready{display:grid;justify-items:center;gap:10px;text-align:center;padding:56px 20px;border-radius:26px;background:var(--ink);color:#fff}
+.ready i{width:22px;height:22px;border-radius:50%;background:#2FD27A;box-shadow:0 0 0 8px rgba(47,210,122,.18)}
+.ready b{font-size:34px;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+.ready span{color:#B5B5B8;font-size:18px}
+body.till.away .ready{background:#C0392B;cursor:pointer}
+body.till.away .ready i{background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.2)}
+body.till.away .ready span{color:#fff}
+body.till #find h1{display:none}
+body.till .code{max-width:520px;margin:18px auto 0}
+body.till .code input{font-size:30px}
+body.till .err{text-align:center;font-size:20px}
+@media (min-width:760px){
+  body.till .found{grid-template-columns:1fr 1fr;align-items:center;gap:28px}
+  body.till .found .who{grid-column:1/-1}
+  body.till #who-pass{grid-row:2/6}
+  body.till .found>.btn,body.till .found .minor{grid-column:2}
+}
+body.till .who h2{font-size:40px}
+body.till .who p{font-size:18px}
+body.till .big{font-size:26px;padding:30px}
+body.till .minor .btn{padding:18px;font-size:17px}
+.back{height:4px;border-radius:2px;background:var(--line);overflow:hidden;grid-column:1/-1;width:100%}
+.back div{height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
 </style>
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -63,13 +93,15 @@ h1{font-size:24px;font-stretch:112%;font-weight:800}
         <p data-i18n="s.camHint"></p>
       </div>
     </div>
+    <div class="ready" id="ready" role="status"><i></i><b id="ready-t"></b><span id="ready-p"></span></div>
     <p class="or" data-i18n="s.or"></p>
     <form class="code" id="code-form" autocomplete="off">
-      <input type="text" name="code" maxlength="6" placeholder="K7M2QX" data-i18n-attr="aria-label:s.code" autocapitalize="characters" spellcheck="false">
+      <input type="text" name="code" maxlength="10" placeholder="K7M2QX" data-i18n-attr="aria-label:s.code" autocapitalize="characters" spellcheck="false">
       <button class="btn" type="submit" data-i18n="s.find"></button>
     </form>
     <p class="err" id="err" role="alert"></p>
     <p class="linked" id="linked" hidden></p>
+    <div class="tillbar"><span id="till-info"></span><button class="link" type="button" id="till-toggle"></button></div>
   </section>
 
   <!-- step 2: stamp -->
@@ -83,6 +115,7 @@ h1{font-size:24px;font-stretch:112%;font-weight:800}
         <button class="btn line" type="button" id="undo" data-i18n="s.undo"></button>
         <button class="btn line" type="button" id="next" data-i18n="s.next"></button>
       </div>
+      <div class="back" id="back" hidden><div></div></div>
     </div>
   </section>
   <!-- Gift card scanned (codes starting with G): balance and what to take off -->
@@ -125,6 +158,8 @@ I18N.add({
     's.linkedTo': 'Collegato a {business} · {name}.', 's.unlink': 'Scollega', 's.unlinkQ': 'Scollegare questo telefono? Per timbrare servirà un nuovo codice.', 's.offline': 'Nessuna connessione. Controlla internet e riprova.',
     's.tDouble': 'Doppio timbro! ({have}/{need})', 's.tFriend': 'Primo timbro di un amico invitato: uno in più a lui e a chi l\'ha invitato.',
     's.bday': '🎂 Compleanno questa settimana', 's.gift': 'Dai il regalo di compleanno: {reward}', 's.tGift': 'Regalo di compleanno dato. Auguri!',
+    's.tillOn': 'Modalità cassa', 's.tillOff': 'Esci dalla modalità cassa', 's.tillUse': 'Hai uno scanner alla cassa?', 's.tillInfo': 'Modalità cassa: scanner collegato a questo computer.',
+    's.ready': 'Pronto: scansiona la carta', 's.readyP': 'Con lo scanner, il QR sul telefono del cliente.', 's.away': 'Clicca qui per scansionare', 's.awayP': 'Questa finestra non è attiva: lo scanner scrive in un altro programma.',
     's.tAdded': 'Timbro aggiunto ({have}/{need})', 's.tFull': 'Carta piena. Dai il premio!', 's.tGiven': 'Premio dato. La carta riparte.', 's.tRemoved': 'Timbro tolto'
   },
   en: {
@@ -140,6 +175,8 @@ I18N.add({
     's.linkedTo': 'Linked to {business} · {name}.', 's.unlink': 'Unlink', 's.unlinkQ': 'Unlink this phone? You will need a new code to stamp.', 's.offline': 'No connection. Check the internet and try again.',
     's.tDouble': 'Double stamps! ({have}/{need})', 's.tFriend': 'An invited friend\'s first stamp: one more for them and for whoever invited them.',
     's.bday': '🎂 Birthday this week', 's.gift': 'Give the birthday gift: {reward}', 's.tGift': 'Birthday gift given. Happy birthday!',
+    's.tillOn': 'Till mode', 's.tillOff': 'Leave till mode', 's.tillUse': 'Got a scanner at the till?', 's.tillInfo': 'Till mode: scanner connected to this computer.',
+    's.ready': 'Ready: scan the card', 's.readyP': 'With the scanner, the QR code on the customer\'s phone.', 's.away': 'Click here to scan', 's.awayP': 'This window isn\'t active: the scanner is typing into another program.',
     's.tAdded': 'Stamp added ({have}/{need})', 's.tFull': 'Card full. Give the reward!', 's.tGiven': 'Reward given. The card starts again.', 's.tRemoved': 'Stamp removed'
   },
   pl: {
@@ -155,6 +192,8 @@ I18N.add({
     's.linkedTo': 'Połączono: {business} · {name}.', 's.unlink': 'Odłącz', 's.unlinkQ': 'Odłączyć ten telefon? Aby przybijać pieczątki, potrzebny będzie nowy kod.', 's.offline': 'Brak połączenia. Sprawdź internet i spróbuj ponownie.',
     's.tDouble': 'Podwójna pieczątka! ({have}/{need})', 's.tFriend': 'Pierwsza pieczątka z zaproszenia: jedna więcej dla tej osoby i dla osoby, która zaprosiła.',
     's.bday': '🎂 Urodziny w tym tygodniu', 's.gift': 'Wydaj prezent urodzinowy: {reward}', 's.tGift': 'Prezent urodzinowy wydany. Sto lat!',
+    's.tillOn': 'Tryb kasy', 's.tillOff': 'Wyłącz tryb kasy', 's.tillUse': 'Masz skaner przy kasie?', 's.tillInfo': 'Tryb kasy: skaner podłączony do tego komputera.',
+    's.ready': 'Gotowe: zeskanuj kartę', 's.readyP': 'Skanerem, kod QR w telefonie klienta.', 's.away': 'Kliknij tutaj, żeby skanować', 's.awayP': 'To okno nie jest aktywne: skaner wpisuje kod do innego programu.',
     's.tAdded': 'Pieczątka dodana ({have}/{need})', 's.tFull': 'Karta pełna. Wydaj nagrodę!', 's.tGiven': 'Nagroda wydana. Karta zaczyna się od nowa.', 's.tRemoved': 'Pieczątka usunięta'
   }
 });
@@ -218,6 +257,7 @@ I18N.add({
     $('find').hidden = true; $('stamp').hidden = false;
     draw();
     $('main-action').focus();
+    if (TILL) backLater();
     return true;
   }
   $('code-form').addEventListener('submit', e => { e.preventDefault(); open(e.target.code.value); });
@@ -313,7 +353,7 @@ I18N.add({
   async function act(fn) {
     if (busy) return; busy = true;
     $('main-action').disabled = $('undo').disabled = true;
-    try { return await fn(); } catch (err) { fail(err); } finally { busy = false; $('main-action').disabled = false; if (state) $('undo').disabled = state.customer.stamps === 0; }
+    try { return await fn(); } catch (err) { fail(err); } finally { busy = false; $('main-action').disabled = false; if (state) $('undo').disabled = state.customer.stamps === 0; if (TILL && state) backLater(); }
   }
   $('main-action').addEventListener('click', e => act(async () => {
     const code = state.customer.id;
@@ -326,14 +366,68 @@ I18N.add({
   }));
   $('gift').addEventListener('click', () => act(async () => { state = await api.gift(state.customer.id); draw(); UI.toast(t('s.tGift')); }));
   $('undo').addEventListener('click', () => act(async () => { state = await api.stamp(state.customer.id, -1); draw(); UI.toast(t('s.tRemoved')); }));
-  $('next').addEventListener('click', () => {
+  function toScan() {
+    clearTimeout(backTimer); $('back').hidden = true;
     state = null; $('stamp').hidden = true; $('find').hidden = false;
     const input = document.querySelector('#code-form input'); input.value = ''; input.focus();
-  });
+  }
+  $('next').addEventListener('click', toScan);
+
+  // ---------- till mode: a hand scanner (it types the code, then Enter) ----------
+  // On: ?till=1 (or the switch at the bottom), remembered on this device; off: ?till=0.
+  const KEY = 'timbro.till', q = new URLSearchParams(location.search).get('till');
+  try { if (q === '1') localStorage.setItem(KEY, '1'); if (q === '0') localStorage.removeItem(KEY); } catch (e) {}
+  let TILL = false; try { TILL = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  let backTimer = null, lock = null;
+  // After a stamp the screen goes back to scanning by itself (a full card waits for the reward).
+  function backLater() {
+    clearTimeout(backTimer);
+    const full = state && state.customer.stamps >= state.card.stampsNeeded, ms = full ? 15000 : 6000;
+    const bar = $('back').firstElementChild;
+    $('back').hidden = false; bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)';
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(0)'; }));
+    backTimer = setTimeout(() => { if (!busy && !$('stamp').hidden) toScan(); }, ms);
+  }
+  // Keys typed outside a text field are the scanner: collect them, Enter opens the card
+  // (also from the stamp screen: the next customer's card goes straight to their stamp).
+  let buf = '', bufAt = 0;
+  document.addEventListener('keydown', e => {
+    if (!TILL || e.ctrlKey || e.metaKey || e.altKey) return;
+    const el = e.target, typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && !el.closest('#code-form');
+    if (typing || (el && el.closest && el.closest('#code-form'))) return;
+    const now = Date.now(); if (now - bufAt > 800) buf = ''; bufAt = now;
+    if (/^[a-z0-9]$/i.test(e.key)) { buf += e.key.toUpperCase(); e.preventDefault(); return; }
+    if ((e.key === 'Enter' || e.key === 'Tab') && /^([A-Z0-9]{6}|G[A-Z0-9]{9})$/.test(buf)) {
+      e.preventDefault(); const code = buf; buf = '';
+      if (!$('voucher').hidden) { voucher = null; $('voucher').hidden = true; }
+      clearTimeout(backTimer); open(code).then(ok => { if (ok) navigator.vibrate && navigator.vibrate(40); else { toScan(); $('err').textContent = t('s.notFound', { code }); } });
+    }
+  }, true);
+  // The scanner only reaches this page while its window is the active one: say so when it isn't.
+  function focusState() {
+    const away = TILL && !document.hasFocus();
+    document.body.classList.toggle('away', away);
+    $('ready-t').textContent = t(away ? 's.away' : 's.ready'); $('ready-p').textContent = t(away ? 's.awayP' : 's.readyP');
+  }
+  $('ready').addEventListener('click', () => { const i = document.querySelector('#code-form input'); i.focus(); focusState(); });
+  async function keepAwake() { try { if (TILL && navigator.wakeLock && document.visibilityState === 'visible') lock = await navigator.wakeLock.request('screen'); } catch (e) {} }
+  function applyTill() {
+    document.body.classList.toggle('till', TILL);
+    $('till-info').textContent = TILL ? t('s.tillInfo') : t('s.tillUse');
+    $('till-toggle').textContent = TILL ? t('s.tillOff') : t('s.tillOn');
+    if (TILL) { stopCamera(); keepAwake(); if (!$('find').hidden) document.querySelector('#code-form input').focus(); }
+    else if (lock) { lock.release().catch(() => {}); lock = null; }
+    focusState();
+  }
+  $('till-toggle').addEventListener('click', () => { TILL = !TILL; try { TILL ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {} applyTill(); });
+  window.addEventListener('focus', () => { focusState(); if (TILL && !$('find').hidden) document.querySelector('#code-form input').focus(); });
+  window.addEventListener('blur', focusState);
+  document.addEventListener('visibilitychange', () => { if (TILL && document.visibilityState === 'visible') keepAwake(); });
+  applyTill();
 
   I18N.switchers();
   I18N.apply();
-  document.addEventListener('langchange', () => { if (state) draw(); if (lastErr) $('err').textContent = t(lastErr.key, lastErr.v); showLinked(); });
+  document.addEventListener('langchange', () => { if (state) draw(); if (lastErr) $('err').textContent = t(lastErr.key, lastErr.v); showLinked(); applyTill(); });
   if (Remote.demo) document.querySelector('a[href="dashboard.html"]').href = 'dashboard.html?card=the-coffee';
   if (Remote.enabled) {
     const code = new URLSearchParams(location.search).get('link');
