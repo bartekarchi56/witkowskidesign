@@ -49,6 +49,6 @@ def mix():
 if '--still' in sys.argv: i = sys.argv.index('--still'); t = float(sys.argv[i + 1]); words(picture(round(t * FPS)), t).save(sys.argv[i + 2], quality=93); sys.exit()
 a = mix()
 if '--audio' in sys.argv: sys.exit()
-N = sum(n for _, _, n in film.frames(K)); ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', a, '-t', str(END), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', f'out/{K}.mp4'], stdin=subprocess.PIPE)
+N = sum(n for _, _, n in film.frames(K)); ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', a, '-t', str(END), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '7M', '-bufsize', '14M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', f'out/{K}.mp4'], stdin=subprocess.PIPE)
 for i in range(N): ff.stdin.write(words(picture(i), i / FPS).tobytes())
 ff.stdin.close(); assert ff.wait() == 0; print('done', K, N, 'frames')
