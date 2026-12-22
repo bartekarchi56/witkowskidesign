@@ -149,9 +149,11 @@ async function passkit(req, res, url) {
 
 const send = (res, status, body, headers = {}) => { res.writeHead(status, { 'content-type': 'text/plain; charset=utf-8', ...headers }); res.end(body); };
 
+// The iPhone app's pages run on this address; without it a stamp given in the app never reached Wallet.
+const APP_ORIGIN = 'capacitor://localhost';
 function originAllowed(req) {
   if (!settings.allowedOrigins.length) return true;
-  return settings.allowedOrigins.includes(req.headers.origin || '');
+  return req.headers.origin === APP_ORIGIN || settings.allowedOrigins.includes(req.headers.origin || '');
 }
 
 export const server = http.createServer(async (req, res) => {

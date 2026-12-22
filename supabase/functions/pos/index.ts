@@ -19,6 +19,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, { db: { schema: 'timbro' } });
 const WALLET = (Deno.env.get('WALLET_API') || 'https://timbro-wallet.onrender.com').replace(/\/$/, '');
+const SITE = (Deno.env.get('SITE_ORIGIN') || 'https://timbro.witkowskidesign.com').replace(/\/$/, '');
 
 const CORS = {
   'access-control-allow-origin': '*',
@@ -67,9 +68,14 @@ async function rpc(fn: string, args: Record<string, unknown>) {
   return data;
 }
 
-// Fire and forget: the stamp is already saved; the Wallet card catches up.
+// The stamp is already saved; the Wallet card catches up. The wallet server only answers our own site's
+// Origin (ALLOWED_ORIGINS), and waitUntil keeps the function alive until it has answered.
 function wake(key: string, code: string) {
-  fetch(WALLET + '/notify', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ token: key, code }) }).catch(() => {});
+  const job = fetch(WALLET + '/notify', { method: 'POST', headers: { 'content-type': 'text/plain', origin: SITE }, body: JSON.stringify({ token: key, code }) })
+    .then(async r => { if (!r.ok) console.log('pos wallet:', r.status, (await r.text()).slice(0, 200)); })
+    .catch(e => console.log('pos wallet:', String(e && e.message || e)));
+  const rt = (globalThis as any).EdgeRuntime;
+  if (rt && rt.waitUntil) rt.waitUntil(job);
 }
 
 export async function handle(req: Request): Promise<Response> {
