@@ -160,7 +160,7 @@ def s_shopping():
     for k, (x, y, s, a, b, ph) in enumerate(((-1.0, 0, 1.0, '#D98C97', '#FBEFEA', 0), (1.0, .7, 1.2, '#5B2145', '#C79A5B', 1.4))):
         p = mat(a, .65); hh = 2.7 * s; o = [box((1.9 * s, 1.0 * s, hh), (0, 0, -hh/2 - 1.2), p, .03), box((1.95 * s, 1.05 * s, .4), (0, 0, -hh * .55 - 1.2), mat(b, .5), .02), blob([('e', (.1, 0, -1.2), (.7 * s, .35 * s, .4))], mat('#FFFFFF', .9, bump=.4), .05, 3)]
         for q in (-.3, .3): o.append(tube([(-.5 * s, q, -1.25), (-.42 * s, q * .5, -.4), (0, 0, 0), (.42 * s, q * .5, -.4), (.5 * s, q, -1.25)], .035, mat(b, .6)))
-        g = group(o, (x, y, 13.0 + .3 * k)); h = hand(skin('light'), 'fist', 1); h.location = (0, .1, .08); h.rotation_euler = (R(180), 0, 0); h.parent = g; t = tube([(0, .1, 1.0), (.1, .15, 3), (.2, .2, 5)], [.33, .42, .5], mat('#F3E8DF', .85)); t.parent = g
+        g = group(o, (x, y, 13.0 + .3 * k)); h = hand(skin('light'), 'fist', 1); h.location = (0, .1, .08); h.rotation_euler = (R(180), 0, 0); h.parent = g; t = tube([(0, .1, 1.35), (.06, .13, 3), (.12, .16, 5)], [.56, .6, .66], mat('#F3E8DF', .85)); t.parent = g
         for i in range(8): t = i * .2; g.rotation_euler = (0, R(7 * math.sin(t * 5 + ph)), R(12)); g.location.z = 13.0 + .3 * k + .09 * abs(math.sin(t * 5 + ph)); g.keyframe_insert('rotation_euler', frame=T(t)); g.keyframe_insert('location', frame=T(t))
     c = camera(0, 0, keys=[(0, (1.2, -17, 11.6), (.1, 0, 11.3), (0, 0, 11)), (T(1.7), (.4, -16, 11.5), (.1, 0, 11.3), (0, 0, 11))], fstop=2.); handheld(c, 1.7, .09, 7); return dict(exposure=-.45)
 @shot

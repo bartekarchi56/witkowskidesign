@@ -102,7 +102,7 @@ def props():
     for k in range(9): d.rectangle((70, 420 + k * 62, (620, 500, 580)[k % 3], 438 + k * 62), fill='#B8AE8E')
     for x in range(70, 630, 14): d.rectangle((x, 1010, x + random.Random(x).choice((4, 8)), 1130), fill='#2A2A2A')
     im.save(f'{OUT}/ticket.png')
-    im = Image.new('RGB', (1600, 1000), '#F4F1F6'); d = ImageDraw.Draw(im); d.rectangle((0, 0, 1600, 110), fill='#3B3550'); d.text((50, 55), 'Monday: 9 meetings', font=F('k', 60), fill='#FFFFFF', anchor='lm'); rnd = random.Random(6)
+    im = Image.new('RGB', (1600, 1000), '#F4F1F6'); d = ImageDraw.Draw(im); d.rectangle((0, 0, 1600, 110), fill='#3B3550'); d.text((400, 55), 'Monday: 9 meetings', font=F('k', 60), fill='#FFFFFF', anchor='lm'); rnd = random.Random(6)
     for c in range(5):
         for k in range(6):
             if rnd.random() < .85: d.rounded_rectangle((40 + c * 310, 150 + k * 138, 330 + c * 310, 272 + k * 138), 14, fill=rnd.choice(('#E9A7AE', '#B9A5D6', '#F2C98A', '#9CC3BD')))
