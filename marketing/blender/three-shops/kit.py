@@ -43,10 +43,14 @@ def wood(a, b, rough=.42, scale=.55, coat=.25, axis='X'):
     nt.links.new(cr.outputs[0], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = rough; bs.inputs['Coat Weight'].default_value = coat; bs.inputs['Coat Roughness'].default_value = .2
     return m
 
+LIVE = []   # [(texture node, fn(seconds) -> PIL image)]: screens redrawn for every frame
 def pic(name, emit=1., rough=.4, paper=False):
     """image as a lit screen, or as printed paper"""
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
-    t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(os.path.join(TEX, name + '.png'), check_existing=True); t.interpolation = 'Cubic'
+    m = bpy.data.materials.new('pic'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    t = nt.nodes.new('ShaderNodeTexImage')
+    if callable(name): LIVE.append((t, name))
+    else: t.image = bpy.data.images.load(os.path.join(TEX, name + '.png'), check_existing=True)
+    t.extension = 'EXTEND'; t.interpolation = 'Cubic'
     nt.links.new(t.outputs['Alpha'], b.inputs['Alpha']); b.inputs['Roughness'].default_value = rough
     if paper: nt.links.new(t.outputs['Color'], b.inputs['Base Color'])
     else:
@@ -146,8 +150,8 @@ def head(m, neck=True):
 def face(brow='#2A1B14', lip='#A85748'):
     out = []
     for s in (-1, 1):
-        out += [ball(.075, (s * .27, .845, .0), mat('#17110F', .12, coat=1), (1, .6, 1.25)), ball(.017, (s * .27 + .025, .895, .035), mat('#FFFFFF', .3, emit=2))]
-        out.append(tube([(s * .4, .78, .2), (s * .28, .88, .265), (s * .14, .92, .225)], [.018, .036, .025], mat(brow, .7)))
+        out += [ball(.075, (s * .27, .845, .0), mat('#17110F', .12, coat=1), (1, .6, 1.25)), ball(.017, (s * .27 + .025, .895, .035), mat('#FFFFFF', .3, emit=.5))]
+        out.append(tube([(s * .42, .78, .2), (s * .29, .88, .27), (s * .15, .915, .265)], [.018, .036, .025], mat(brow, .7)))
     out.append(tube([(-.2, .83, -.5), (0, .93, -.55), (.2, .83, -.5)], [.012, .036, .012], mat(lip, .4))); return out
 def fuzz(o, c, n, length, fn, rough=.05, radius=.012, seed=3, comb=(0, 0, 0), taper=False):
     """strands on a mesh; fn(co) -> 0..1 gives density and length (a fade)"""
@@ -195,7 +199,7 @@ def haze(density=.004, c='#FFFFFF', size=60, loc=(0, 0, 10)):
     v.inputs['Color'].default_value = lin(c); v.inputs['Density'].default_value = density; v.inputs['Anisotropy'].default_value = .35; nt.links.new(v.outputs[0], o.inputs['Volume'])
     b = box((size,) * 3, loc, m, 0); return b
 def reset():
-    bpy.ops.wm.read_factory_settings(use_empty=True); _m.clear(); random.seed(7)
+    bpy.ops.wm.read_factory_settings(use_empty=True); _m.clear(); LIVE.clear(); random.seed(7)
 def setup(engine='EEVEE', pct=100, samples=32, look='AgX - Medium High Contrast', exposure=0.):
     s = bpy.context.scene; s.render.resolution_x, s.render.resolution_y = 1080, 1920; s.render.resolution_percentage = pct; s.render.fps = 30
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = look; s.view_settings.exposure = exposure; s.render.image_settings.file_format = 'PNG'; s.render.hair_type = 'STRIP'; s.render.use_persistent_data = True
@@ -221,20 +225,20 @@ def hair_mat(c, rough=.32):
     m = bpy.data.materials.new('hair'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new('ShaderNodeOutputMaterial'); h = nt.nodes.new('ShaderNodeBsdfHairPrincipled')
     h.parametrization = 'COLOR'; h.inputs['Color'].default_value = lin(c); h.inputs['Roughness'].default_value = rough; h.inputs['Radial Roughness'].default_value = .45; h.inputs['Random Roughness'].default_value = .2
     nt.links.new(h.outputs[0], o.inputs['Surface']); return m
-def long_hair(m, length=2.7, n=26000, wave=.09, sway=0., loc=(0, 0, 0), seed=2, part=.12):
+def long_hair(m, length=2.7, n=32000, wave=.05, sway=0., loc=(0, 0, 0), seed=2, part=.12):
     """shoulder-length hair on head(): roots on the scalp, falls over the skull, clumps in soft waves"""
     g = np.random.default_rng(seed); k = 22; u = g.uniform(0, 2 * pi, n); el = np.arcsin(g.uniform(.02, 1, n))
     d = np.stack([np.cos(el) * np.cos(u), np.cos(el) * np.sin(u), np.sin(el)], 1); c = np.array([0, -.12, .28]); rad = np.array([.83, .98, .92])
-    face = (d[:, 1] > .38) & (d[:, 2] < .72); d = d[~face]; n = len(d); root = c + d * rad
+    face = (d[:, 1] > .38) & (d[:, 2] < .56); d = d[~face]; n = len(d); root = c + d * rad
     out = np.zeros((n, k, 3)); el = np.arcsin(np.clip(d[:, 2], -1, 1)); az = np.arctan2(d[:, 1], d[:, 0]); side = np.where(d[:, 0] > part, 1., -1.)
     frontal = np.clip((d[:, 1] + .25) / .6, 0, 1); ang = np.arctan2(d[:, 1] * (1 - frontal) - .12 * frontal, d[:, 0] + side * .45 * frontal)
-    dz = (ang - az + pi) % (2 * pi) - pi; L = length * g.uniform(.9, 1.03, n); depth = g.uniform(0, 1, n) ** .6; clump = np.round(ang * 8 + g.normal(0, .12, n)) / 8; ph = np.sin(clump * 37) * 3; arc = np.maximum(.05, el * .95)
+    dz = (ang - az + pi) % (2 * pi) - pi; L = length * (1.04 - .3 * g.uniform(0, 1, n) ** 2.2); depth = g.uniform(0, 1, n) ** .6; clump = np.round(ang * 8 + g.normal(0, .12, n)) / 8; ph = np.sin(clump * 37) * 3; arc = np.maximum(.05, el * .95)
     for j in range(k):
         s = j / (k - 1) * (L + arc); e = np.clip(s / arc, 0, 1); phi = el * (1 - e); a1 = az + dz * e * e * (3 - 2 * e); f = np.clip(s - arc, 0, None); w = np.clip(f / 1.3, 0, 1); w = w * w * (3 - 2 * w)
-        a2 = a1 + (clump - a1) * .3 * w; rr = 1 + .02 + .09 * depth * np.clip(e + .3, 0, 1) - .13 * w + wave * w * np.sin(f * 3.4 + ph)
+        a2 = a1 + (clump - a1) * .1 * w; rr = 1 + .02 + .09 * depth * np.clip(e + .3, 0, 1) - .13 * w + wave * w * np.sin(f * 3.4 + ph)
         p = np.stack([c[0] + rad[0] * rr * np.cos(phi) * np.cos(a2), c[1] + rad[1] * rr * np.cos(phi) * np.sin(a2), c[2] + rad[2] * (1 + .05 * depth) * np.sin(phi) - f], 1)
         p[:, 0] += sway * w * .6; out[:, j] = p + g.normal(0, .005, p.shape) * j / k
-    return strands(out, .0075, m, loc)
+    return strands(out, .0068, m, loc)
 def bun(m, loc=(0, 0, 0), n=9000, seed=4):
     g = np.random.default_rng(seed); u = g.uniform(0, 2 * pi, n); el = np.arcsin(g.uniform(-.35, 1, n)); d = np.stack([np.cos(el) * np.cos(u), np.cos(el) * np.sin(u), np.sin(el)], 1)
     d = d[~((d[:, 1] > .3) & (d[:, 2] < .72))]; tgt = np.array([0, -1.0, .75]); c = np.array([0, -.12, .28]); rad = np.array([.82, .97, .91]); out = []
@@ -244,22 +248,22 @@ def bun(m, loc=(0, 0, 0), n=9000, seed=4):
     out = [(q * math.cos(t) + ax * math.sin(t)) * .42 * (1 + .1 * np.sin(q[:, :1] * 9)) + np.array([0, -1.25, 1.0]) for t in np.linspace(0, 1.5, 10)]; return [A, strands(np.stack(out, 1), .009, m, loc)]
 def torso(m, arm_l=None, arm_r=None, woman=False, legs=None, sleeve=None):
     """shoulders to hips around x=y=0, neck base at z=0; arms = [shoulder, elbow, wrist]"""
-    w = 1.55 if woman else 1.95; P = [('c', (-w + .5, -.1, -.62), (w - .5, -.1, -.62), .5, .5), ('e', (0, -.05, -1.5), (w * .78, .85, 1.3)), ('e', (0, -.05, -3.1), (w * (.62 if woman else .75), .75, 1.3)), ('e', (0, -.05, -4.6), (w * .8, .9, 1.2)), ('c', (0, -.15, .02), (0, -.15, -.6), .62, .9)]
+    w = 1.55 if woman else 1.95; P = [('c', (-w + .5, -.1, -.62), (w - .5, -.1, -.62), .5, .5), ('e', (0, -.05, -1.6), (w * .8, .85, 1.7)), ('e', (0, -.05, -2.5), (w * (.68 if woman else .8), .8, 2.0)), ('e', (0, -.05, -3.5), (w * (.66 if woman else .79), .78, 2.0)), ('e', (0, -.05, -4.5), (w * .8, .86, 1.5)), ('c', (0, -.15, .02), (0, -.15, -.6), .62, .9)]
     out = [blob(P, m, .09, 14, 'torso')]
     if legs:
         out.append(blob([('e', (0, -.05, -4.7), (w * .84, .95, 1.1)), ('c', (-.62, 0, -5), (-.7, 0, -12), .72, .42), ('c', (.62, 0, -5), (.75, .1, -12), .72, .42)], legs, .1, 10))
     for s, arm in ((-1, arm_l), (1, arm_r)):
         if arm: a = [V(p) for p in arm]; out.append(blob([('c', a[0], a[1], .5 if not woman else .4, .38 if not woman else .3), ('c', a[1], a[2], .37 if not woman else .29, .27 if not woman else .22)], sleeve or m, .07, 8, 'arm'))
     return out
-def grip(m, sleeve=None):
+def grip(m, sleeve=None, wrist=(.75, .8, -2.1)):
     """right hand holding phone() from behind, thumb on the right edge"""
-    P = [('e', (.1, .3, -.52), (.42, .17, .5)), ('c', (.22, .36, -.85), (.75, .8, -2.1), .28, .33)]
+    P = [('e', (.1, .3, -.52), (.42, .17, .5)), ('c', (.22, .36, -.85), wrist, .28, .33)]; out = []
     for i, z in enumerate((-.06, -.245, -.425, -.59)):
-        p = [(.0, .27, z - .05), (-.35, .24, z + .01), (-.465, .07, z + .02), (-.36, -.12, z + .03)]; r = .108 - i * .006
-        for a, b in zip(p, p[1:]): P.append(('c', a, b, r, r - .006))
+        p = [(.0, .27, z - .05), (-.35, .24, z + .01), (-.45, .06, z + .02), (-.39, -.1, z + .03)]; r = .09 - i * .005
+        out.append(blob([('c', a, b, r, r - .006) for a, b in zip(p, p[1:])], m, .022, 5, 'finger'))
     p = [(.34, .28, -.75), (.53, .1, -.42), (.485, -.06, -.1), (.37, -.115, .1)]
     for a, b, r in zip(p, p[1:], (.15, .12, .1)): P.append(('c', a, b, r, r - .02))
-    out = [blob(P, m, .028, 9, 'grip')]; nail = mat('#EFC3AE', .22, coat=.6)
+    out.append(blob(P, m, .028, 9, 'grip')); nail = mat('#EFC3AE', .22, coat=.6)
     out.append(ball(.07, (.365, -.205, .1), nail, (.85, .2, 1.15), 20)); out[-1].rotation_euler = (R(-8), R(-12), 0)
     if sleeve: out.append(tube([(.62, .68, -1.75), (.95, .95, -2.7), (1.7, 1.6, -4.6)], [.42, .5, .62], sleeve))
     return out
@@ -271,3 +275,25 @@ def cup(c='#FBF7EF', drink='#C08A5A', art=True, saucer=True, s=1.):
         for k, (y, r) in enumerate(((-.16, .2), (.0, .17), (.14, .125), (.25, .07))): o.append(ball(r, (0, y, .597), w, (1.15, .55, .02), 24)); o.append(ball(r * .72, (0, y + .035, .599), mat(drink, .25), (1.1, .4, .02), 24)) if k < 3 else None
     if saucer: o.append(lathe([(0, .0), (.35, .0), (.72, .1), (.74, .12), (.7, .13), (.35, .05), (0, .05)], (0, 0, 0), m, sub=1))
     return [x for x in o if x]
+
+# ---------- timing ----------
+def T(sec): return sec * 30   # keyframes are written at 30 a second, whatever the film's frame rate
+def move(o, keys, ease=None):
+    """keys: [(seconds, location, rotation in degrees or None[, scale])]"""
+    for t, l, r, *sc in keys:
+        if l is not None: o.location = l; o.keyframe_insert('location', frame=T(t))
+        if r is not None: o.rotation_euler = [R(x) for x in r]; o.keyframe_insert('rotation_euler', frame=T(t))
+        if sc: o.scale = (sc[0],) * 3; o.keyframe_insert('scale', frame=T(t))
+    return o
+def show(o, a=None, b=None):
+    """visible from a to b seconds, children included"""
+    for x in [o, *o.children_recursive]:
+        x.hide_render = a is not None; x.keyframe_insert('hide_render', frame=-1)
+        if a is not None: x.hide_render = False; x.keyframe_insert('hide_render', frame=T(a))
+        if b is not None: x.hide_render = True; x.keyframe_insert('hide_render', frame=T(b))
+def handheld(c, sec, amp=.05, seed=1):
+    g = random.Random(seed)
+    for k in range(int(sec * 5) + 3): c.delta_location = [g.uniform(-amp, amp) for _ in 'xyz']; c.keyframe_insert('delta_location', frame=k * 6)
+def shift(seen, d):
+    for o in set(bpy.data.objects) - seen:
+        if o.parent is None: o.location = o.location + V(d)

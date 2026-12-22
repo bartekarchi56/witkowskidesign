@@ -92,10 +92,11 @@ def stand(shop):
     s = SHOPS[shop]; w, h = 900, 1200; im = Image.new('RGB', (w, h), s['bg']); d = ImageDraw.Draw(im)
     d.text((w/2, 130), s['name'], font=F('k', 84), fill=s['ink'], anchor='mm'); d.rounded_rectangle((130, 230, 770, 870), 40, fill='#FFFFFF'); qr(d, 175, 275, 550, '#111111')
     d.text((w/2, 970), 'SCAN FOR YOUR CARD', font=F('k', 58), fill=s['ink'], anchor='mm'); d.text((w/2, 1060), 'No app to download', font=F('s', 50), fill=s['ink'], anchor='mm'); im.save(f'{OUT}/{shop}-stand.png')
-for s in SHOPS:
-    for n in range(SHOPS[s]['slots'] + 1): wallet(s, n)
-    wallet(s, 0, True); stand(s); card(s, SHOPS[s]['slots']).save(f'{OUT}/{s}-card.png')
-paper('barber', 5); paper('cafe', 7); paper('cafe', 3); paper('cafe', 0)
-lock('barber', ['Hi Marco! Just 1 stamp to go for', 'a free haircut. Come and see us', 'at Barber Nine.'], 'Friday 21 May', '21:07')
-lock('salon', ['Hi Sofia! Just 2 stamps to go for', 'a free blow-dry. Come and see us', 'at Salon Luna.'], 'Tuesday 18 May', '19:40')
-lock('cafe', ['Just 1 stamp to go for a free', 'coffee! See you at Bar Aurora.'], 'Thursday 20 May', '8:12')
+if __name__ == '__main__':
+    for s in SHOPS:
+        for n in range(SHOPS[s]['slots'] + 1): wallet(s, n)
+        wallet(s, 0, True); stand(s); card(s, SHOPS[s]['slots']).save(f'{OUT}/{s}-card.png')
+    paper('barber', 5); paper('cafe', 7); paper('cafe', 3); paper('cafe', 0)
+    lock('barber', ['Hi Marco! Just 1 stamp to go for', 'a free haircut. Come and see us', 'at Barber Nine.'], 'Friday 21 May', '21:07')
+    lock('salon', ['Hi Sofia! Just 2 stamps to go for', 'a free blow-dry. Come and see us', 'at Salon Luna.'], 'Wednesday 19 May', '19:40')
+    lock('cafe', ['Just 1 stamp to go for a free', 'coffee! See you at Bar Aurora.'], 'Thursday 20 May', '8:12')

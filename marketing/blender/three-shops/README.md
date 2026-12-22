@@ -6,12 +6,22 @@ Shop names, people, rewards and stamp counts are examples.
 
 | File | What it does |
 | --- | --- |
-| `kit.py` | Blender building blocks: materials, people, hands, hair, phone, camera, lights |
-| `shots.py` | One function per shot |
-| `ui.py` | Draws the phone screens and paper cards into `tex/` |
-| `type.py` | On-screen words, inside the Instagram safe zone |
-| `stills.sh`, `final-stills.sh`, `sheet.py` | Test stills, approval stills, contact sheet |
+| `film.py` | The cut of each film: shots, on-screen words, sounds, music level |
+| `kit.py` | Building blocks: materials, people, hands, hair, phone, camera, lights |
+| `sets.py`, `shots.py` | Rooms and furniture; one function per shot |
+| `ui.py`, `screens.py` | Phone screens and printed paper (`tex/`), and the moving screens |
+| `render.py` | Renders the frames into `frames/`; stop and start it as you like |
+| `finish.py` | Adds glow, grain, words and sound, writes `out/FILM.mp4` |
+| `look.sh` | Quick look at chosen seconds: `./look.sh OUT.png 22 b_neck:1.5` |
 | `audio/` | ElevenLabs voices, music and sounds; `words-*.json` holds the time of each word |
+
+```bash
+/opt/bpy5/bin/python render.py barber salon cafe
+```
+
+```bash
+python3 finish.py barber
+```
 
 Needs Blender 5.3 as a Python module:
 
