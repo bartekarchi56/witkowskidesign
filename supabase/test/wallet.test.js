@@ -26,6 +26,8 @@ const google = http.createServer((req, res) => {
     if (req.method === 'PATCH' && m && req.headers.authorization === 'Bearer tok') {
       const id = decodeURIComponent(m[1]);
       if (!saved.has(id)) { res.writeHead(404); return res.end(); }
+      // Like the real API: an approved class only changes when the request says UNDER_REVIEW.
+      if (/loyaltyClass/.test(req.url) && JSON.parse(body).reviewStatus !== 'UNDER_REVIEW') { res.writeHead(400); return res.end('Invalid review status'); }
       patches.push({ id, body: JSON.parse(body) }); res.writeHead(200); return res.end('{}');
     }
     res.writeHead(400); res.end();

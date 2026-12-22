@@ -102,15 +102,17 @@ async function accessToken() {
 // Returns the API's status: 200 updated, 404 the customer never saved it to Google Wallet.
 // The class (colour, logo, name) is shared by everyone who saved the card. Google keeps the class
 // from the first save, so after a design change it must be changed here, or Android shows the old look.
+// Google refuses a change to an approved class unless it carries reviewStatus UNDER_REVIEW.
 // Returns the API's status (404: nobody has saved this card yet).
 export async function updateGoogleClass(data, live = true) {
   const { loyaltyClass } = passParts(data, live);
-  const { id, reviewStatus, ...change } = loyaltyClass;
+  const { id, ...change } = loyaltyClass;
   const r = await fetch(`${settings.google.api}/walletobjects/v1/loyaltyClass/${encodeURIComponent(id)}`, {
     method: 'PATCH',
     headers: { authorization: `Bearer ${await accessToken()}`, 'content-type': 'application/json' },
     body: JSON.stringify(change)
   });
+  if (!r.ok && r.status !== 404) console.log(`Google class ${id}: ${r.status} ${(await r.text()).slice(0, 300)}`);
   return r.status;
 }
 

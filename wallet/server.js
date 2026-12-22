@@ -223,7 +223,10 @@ export const server = http.createServer(async (req, res) => {
           const data = readPassRequest({ lang, card: live.card, customer: live.customer });
           // Once per card since the server started: the shared class too, so older saves get its current name and colours.
           const cls = data.card.id + (data.card.look ? '_b' : '');
-          if (!classesDone.has(cls) && await updateGoogleClass(data).catch(e => e.message) === 200) classesDone.add(cls);
+          if (!classesDone.has(cls)) {
+            out.googleClass = await updateGoogleClass(data).catch(e => e.message);
+            if (out.googleClass === 200) classesDone.add(cls);
+          }
           out.google = await updateGoogleObject(data).catch(e => e.message);
         }
       }
