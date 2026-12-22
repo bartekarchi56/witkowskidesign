@@ -18,6 +18,10 @@ function passParts({ card, customer, lang }, live) {
   const { bg, ink } = colours(card);
   const en = lang === 'en';
   const title = (en && card.titleEn) || card.title;
+  // The class is shared by everyone who saved the card, so its name never follows one visitor's language:
+  // it is the café's own, with the English title as a translation for phones set to English.
+  const name = card.hideFields ? card.business : card.title;   // hideFields: no card name on the front
+  const nameEn = !card.hideFields && card.lang !== 'en' && card.titleEn;
   const reward = (en && card.rewardEn) || card.reward;
   const img = (path, q) => ({ sourceUri: { uri: `${settings.publicUrl}${path}?${new URLSearchParams(q)}` } });
   const look = live
@@ -32,7 +36,8 @@ function passParts({ card, customer, lang }, live) {
   const loyaltyClass = {
     id: classId,
     issuerName: card.business,
-    programName: card.hideFields ? card.business : title,   // hideFields: no card name on the front
+    programName: name,
+    localizedProgramName: { defaultValue: { language: card.lang, value: name }, translatedValues: nameEn ? [{ language: 'en', value: nameEn }] : [] },
     programLogo: img('/img/icon', look),
     hexBackgroundColor: bg,
     reviewStatus: 'UNDER_REVIEW',
