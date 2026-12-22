@@ -98,5 +98,5 @@ if __name__ == '__main__':
         wallet(s, 0, True); stand(s); card(s, SHOPS[s]['slots']).save(f'{OUT}/{s}-card.png')
     paper('barber', 5); paper('cafe', 7); paper('cafe', 3); paper('cafe', 0)
     lock('barber', ['Hi Marco! Just 1 stamp to go for', 'a free haircut. Come and see us', 'at Barber Nine.'], 'Friday 21 May', '21:07')
-    lock('salon', ['Hi Sofia! Just 2 stamps to go for', 'a free blow-dry. Come and see us', 'at Salon Luna.'], 'Wednesday 19 May', '19:40')
+    lock('salon', ['Hi Sofia! Just 2 stamps to go for', 'a free blow-dry. Come and see us', 'at Salon Luna.'], 'Wednesday 9 June', '19:40')
     lock('cafe', ['Just 1 stamp to go for a free', 'coffee! See you at Bar Aurora.'], 'Thursday 20 May', '8:12')

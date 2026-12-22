@@ -173,7 +173,7 @@ def s_stamps():
     """a new hairstyle in the mirror with every stamp"""
     ex = place('salon'); H = [2.08, 2.92, 3.64, 4.40]; inhand('salon', S.stamps('salon', 0, H)); st = [('#8A4322', 2.6), ('#2A1912', 1.5), ('#D98E4A', 3.0), ('#5B2145', 1.1), ('#B4502A', 2.2)]
     for k, (c, l) in enumerate(st):
-        g = person(-1.55, 7.6, 11.2, -12, 'light', 'long', c, m=mat('#F9EFE8', .85, bump=.1), woman=True, length=l); show(g, -1 if k == 0 else H[k - 1] + .04, H[k] + .04 if k < 4 else None)
+        g = person(-1.55, 7.6, 11.2, -12, 'light', 'long', c, m=mat('#F9EFE8', .85, bump=.1), woman=True, length=l); show(g, 0 if k == 0 else H[k - 1] + .04, H[k] + .04 if k < 4 else None)
     p = V(P0['salon']); camera(0, 0, keys=[(0, p + V((.75, -7.6, .75)), p + V((-.12, 0, .22)), p + V((0, -.05, 0)))], fstop=3.4); return dict(exposure=ex)
 @shot
 def s_dusk():
