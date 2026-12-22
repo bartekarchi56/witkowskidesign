@@ -10,7 +10,7 @@ def row(t, size, bar):
     if bar: d.rounded_rectangle((30, 30, 78 + w, 22 + h), 16, fill=BAR[0]); d.text((54, 30 + (h - 8) / 2), t, font=f, fill=BAR[1], anchor='lm'); return im
     d.text((34, 34 + (h - 8) / 2), t, font=f, fill=(0, 0, 0, 185), anchor='lm'); im = im.filter(ImageFilter.GaussianBlur(12)); ImageDraw.Draw(im).text((34, 30 + (h - 8) / 2), t, font=f, fill='#FFFFFF', anchor='lm'); return im
 def words(im, t):
-    for a, b, rows, y in film.WORDS[K]:
+    for a, b, rows, y, *X in film.WORDS[K]:
         if not a <= t < b: continue
         rows = [(r, a + .09 * i) if isinstance(r, str) else r for i, r in enumerate(rows)]; size = 128 if 'TIMBRO' in rows[-1][0] else 104
         while max(ImageFont.truetype(FT, size).getlength(r.strip('[]')) for r, _ in rows) > 780: size -= 2
@@ -20,7 +20,7 @@ def words(im, t):
             g = row(r.strip('[]'), size, r[0] == '['); yy = int(y + i * int(size * 1.22) - 30 + 26 * (1 - u))
             if r[0] == '[' and u < 1: m = Image.new('L', g.size, 0); ImageDraw.Draw(m).rectangle((0, 0, int(30 + (g.width - 30) * u), g.height), fill=255); g = g.copy(); g.putalpha(ImageChops.multiply(g.getchannel('A'), m))
             elif u < 1: g = g.copy(); g.putalpha(g.getchannel('A').point(lambda v: int(v * u)))
-            im.paste(g, (30, yy), g)
+            im.paste(g, (X[0] if X else 30, yy), g)
     return im
 rng = np.random.default_rng(7); GR = [np.repeat(rng.normal(0, 2.3, (1920, 1080, 1)), 3, 2).astype(np.float32) for _ in range(8)]
 def picture(i):
