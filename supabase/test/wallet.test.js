@@ -17,12 +17,12 @@ run('openssl x509 -req -in signer.csr -CA wwdr.pem -CAkey wwdr.key -CAcreateseri
 run('openssl genrsa -out google.key 2048');
 fs.writeFileSync(path.join(dir, 'service-account.json'), JSON.stringify({ client_email: 'timbro@test.iam.gserviceaccount.com', private_key: fs.readFileSync(path.join(dir, 'google.key'), 'utf8') }));
 
-// Fake Google: hands out a token and accepts PATCHes to loyalty objects it knows.
+// Fake Google: hands out a token and accepts PATCHes to loyalty objects and classes it knows.
 const GOO = 8798, patches = [], saved = new Set();
 const google = http.createServer((req, res) => {
   let body = ''; req.on('data', c => body += c); req.on('end', () => {
     if (req.url === '/token') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ access_token: 'tok', expires_in: 3600 })); }
-    const m = /^\/walletobjects\/v1\/loyaltyObject\/(.+)$/.exec(req.url);
+    const m = /^\/walletobjects\/v1\/loyalty(?:Object|Class)\/(.+)$/.exec(req.url);
     if (req.method === 'PATCH' && m && req.headers.authorization === 'Bearer tok') {
       const id = decodeURIComponent(m[1]);
       if (!saved.has(id)) { res.writeHead(404); return res.end(); }
@@ -53,6 +53,7 @@ try {
   const u = (await pool.query(`insert into auth.users (email) values ('live-${Date.now()}@test.local') returning id`)).rows[0].id;
   const owner = { role: 'authenticated', sub: u }, id = 'live-' + Date.now().toString(36);
   await call(owner, 'owner_save_card', { p_card: { id, business: 'Bar Live', title: 'Carta', reward: 'un caffè', stampsNeeded: 5, lang: 'it' } });
+  await pool.query(`update timbro.cards set title_en = 'Coffee card' where id = $1`, [id]);
   await pool.query(`update timbro.businesses set billing_status = 'active' where owner_id = $1`, [owner.sub]);   // tills need a plan
   const dev = await call({ role: 'anon' }, 'device_link', { p_code: (await call(owner, 'owner_link_code')).code, p_name: 'Cassa' });
   const me = await call({ role: 'anon' }, 'join_card', { p_card_id: id, p_name: 'Giulia Rossi', p_email: 'g@test.it', p_phone: '+393331234567', p_birth: '1995-01-01' });
@@ -96,15 +97,22 @@ try {
   const jwtPayload = JSON.parse(Buffer.from(g.headers.get('location').split('/').pop().split('.')[1], 'base64url'));
   const obj = jwtPayload.payload.loyaltyObjects[0];
   assert.equal(obj.loyaltyPoints.balance.string, '1/5');
+  // The shared class keeps the café's own title whatever the visitor's language; English is a translation.
+  const gEn = await W('/google', { method: 'POST', redirect: 'manual', headers: { origin: ORIGIN, 'content-type': 'application/json' }, body: JSON.stringify({ lang: 'en', card: { id }, customer: { id: me.id, secret: me.secret } }) });
+  const cl = JSON.parse(Buffer.from(gEn.headers.get('location').split('/').pop().split('.')[1], 'base64url')).payload.loyaltyClasses[0];
+  assert.equal(cl.programName, 'Carta'); assert.deepEqual(cl.localizedProgramName, { defaultValue: { language: 'it', value: 'Carta' }, translatedValues: [{ language: 'en', value: 'Coffee card' }] });
   const hero = new URL(obj.heroImage.sourceUri.uri);
   assert.equal(hero.searchParams.get('card'), id);
   const png = await W(hero.pathname + hero.search);
   assert.equal(png.status, 200); assert.equal(png.headers.get('content-type'), 'image/png');
   saved.add(obj.id);   // the customer taps "Save" on Google's page
+  saved.add(cl.id);
   await call({ role: 'anon' }, 'stamper_stamp', { p_token: dev.token, p_code: me.id, p_delta: 1 });
   const gn = await (await W('/notify', { method: 'POST', headers: { origin: ORIGIN, 'content-type': 'text/plain' }, body: JSON.stringify({ token: dev.token, code: me.id }) })).json();
   assert.equal(gn.google, 200);
   const last = patches.at(-1);
+  const cp = patches.filter(p => p.id === cl.id);
+  assert.equal(cp.length, 1); assert.equal(cp[0].body.programName, 'Carta');   // the stamp also refreshes the shared class
   assert.equal(last.id, obj.id); assert.equal(last.body.loyaltyPoints.balance.string, '2/5');
   assert.equal(new URL(last.body.heroImage.sourceUri.uri).searchParams.get('have'), '2');
   ok('Google Wallet: the saved card shows the café\'s pictures and gets the new stamp after the till\'s stamp');

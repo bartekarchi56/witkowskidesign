@@ -149,6 +149,8 @@ async function passkit(req, res, url) {
 
 const send = (res, status, body, headers = {}) => { res.writeHead(status, { 'content-type': 'text/plain; charset=utf-8', ...headers }); res.end(body); };
 
+const classesDone = new Set();   // Google classes brought up to date since the start
+
 // The iPhone app's pages run on this address; without it a stamp given in the app never reached Wallet.
 const APP_ORIGIN = 'capacitor://localhost';
 function originAllowed(req) {
@@ -218,7 +220,11 @@ export const server = http.createServer(async (req, res) => {
         if (live) {
           looks.delete(live.card.id);
           const lang = CARD_LANGS.includes(live.card.lang) ? live.card.lang : 'it';
-          out.google = await updateGoogleObject(readPassRequest({ lang, card: live.card, customer: live.customer })).catch(e => e.message);
+          const data = readPassRequest({ lang, card: live.card, customer: live.customer });
+          // Once per card since the server started: the shared class too, so older saves get its current name and colours.
+          const cls = data.card.id + (data.card.look ? '_b' : '');
+          if (!classesDone.has(cls) && await updateGoogleClass(data).catch(e => e.message) === 200) classesDone.add(cls);
+          out.google = await updateGoogleObject(data).catch(e => e.message);
         }
       }
       return send(res, 200, JSON.stringify(out), { ...cors, 'content-type': 'application/json' });
