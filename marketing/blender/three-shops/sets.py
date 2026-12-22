@@ -229,7 +229,7 @@ def c_fall():
         q = [((1 - ins) * x, 0, (1 - ins) * z) for x, _, z in pts]; t = [tube([a, bb], .014, st, res=2) for a, bb in zip(q, q[1:] + q[:1])]
         for k in t: k.parent = p; k.location = (0, -.075, 0)
     c = paper_card('cafe-paper-7', (1.15, -1.5, 9.35), (R(-18), R(24), R(-14)), .16)
-    for f, l, r in ((0, (.45, -.24, 11.5), (2, 10, 3)), (16, (.95, -.85, 11.35), (-6, 26, -4)), (30, (1.15, -1.3, 10.5), (-14, 30, -10)), (75, (1.25, -1.6, 8.3), (-34, 34, -30))): c.location = l; c.rotation_euler = [R(k) for k in r]; c.keyframe_insert('location', frame=f); c.keyframe_insert('rotation_euler', frame=f)
+    for f, l, r in ((0, (.2, -.16, 11.5), (4, 5, 14)), (10, (.27, -.16, 12.0), (4, 9, 14)), (15, (.4, -.36, 12.3), (2, 13, 12)), (21, (.68, -.85, 12.12), (-4, 20, 4)), (36, (1.05, -1.3, 10.75), (-14, 29, -8)), (75, (1.25, -1.6, 8.3), (-34, 34, -30))): c.location = l; c.rotation_euler = [R(k) for k in r]; c.keyframe_insert('location', frame=f); c.keyframe_insert('rotation_euler', frame=f)
     bl = lathe([(1.0, -.32), (1.03, -.3), (1.03, .3), (1.0, .32)], (-1.2, 2.2, 13.1), mat('#6B3E22', .45, coat=.3, bump=.1), sub=1); bl.scale = (2.95, 2.15, 1)
     for x, y in ((-2.6, .3), (.2, .25), (1.2, 1.0)): box((.28, .12, 1.0), (x, y - .1, 13.1), dn, .05)
     morning(.8); area((4, 5, 13), (0, 0, 10), 2, 60, '#FFD9A8')

@@ -217,8 +217,8 @@ def c_dash():
     tube([(-9, 5, 9), (-8, 4.6, 14), (-6, 4, 19)], .5, d); torus(3.1, .24, (-3.6, -2.6, 9.0), mat('#17181C', .5), (R(64), 0, R(8))); ball(.95, (-3.6, -2.4, 8.9), mat('#1E2025', .5), (1, .5, 1))
     ind = mat('#3BE06A', .4, emit=6); a = ball(.09, (-2.2, -1.9, 9.55), ind)
     for k in range(9): a.hide_render = k % 2 == 1; a.keyframe_insert('hide_render', frame=T(k * .33))
-    flat = lambda n, w, h, a: group([quad(w, h, (0, 0, 0), pic(n, paper=True, rough=.7), (0, R(a), 0))]); c = paper_card('cafe-paper-3', (0, 0, 0), (0, 0, 0), .06); c.scale = (1.35,) * 3; c.location = (.55, -.55, 10.02); c.rotation_euler = (R(-58), R(-6), 0)
-    for k, (t, l, r) in enumerate(((.75, (.95, -.6, 10.12), 14), (1.15, (.2, -.63, 10.17), -11), (1.5, (.75, -.66, 10.22), 5))): g = flat('ticket', 1.5, 2.55, r); move(g, [(0, (6, .6, 11.4), (-58, 0, 0)), (t - .42, (6, .6, 11.4), (-58, 0, 0)), (t, l, (-58, 0, 0))]); show(g, t - .42)
+    flat = lambda n, w, h, a: group([quad(w, h, (0, 0, 0), pic(n, paper=True, rough=.7), (0, R(a), 0))]); c = paper_card('cafe-paper-3', (0, 0, 0), (0, 0, 0), .06); c.scale = (1.35,) * 3; c.location = (.55, -.61, 10.12); c.rotation_euler = (R(-58), R(-6), 0)
+    for k, (t, l, r) in enumerate(((.75, (.95, -.66, 10.22), 14), (1.15, (.2, -.69, 10.27), -11), (1.5, (.75, -.72, 10.32), 5))): g = flat('ticket', 1.5, 2.55, r); move(g, [(0, (6, .6, 11.4), (-58, 0, 0)), (t - .42, (6, .6, 11.4), (-58, 0, 0)), (t, l, (-58, 0, 0))]); show(g, t - .42)
     area((-8, 8, 20), (0, 0, 9), 5, 520, '#FFE8CC'); area((6, -8, 18), (0, 0, 9), 6, 160, '#EAF0FF'); cm = camera(0, 0, keys=[(0, (.9, -11.5, 15.6), (.5, 0, 10.35), (.5, -.5, 10)), (T(2.6), (.5, -10.8, 15.2), (.5, 0, 10.3), (.5, -.5, 10))], fstop=2.4); handheld(cm, 2.6, .07, 9); return dict(exposure=-.5)
 @shot
 def c_coat():
