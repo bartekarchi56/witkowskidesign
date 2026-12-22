@@ -1,4 +1,4 @@
--- Timbro database, part 12 of 13. Run the parts in order.
+-- Timbro database, part 12 of 14. Run the parts in order.
 set search_path = timbro, extensions;
 
 create table if not exists leads (
@@ -75,21 +75,22 @@ begin
   return jsonb_build_object('ok', true);
 end $$;
 
-grant usage on schema timbro to anon, authenticated;
+alter table businesses add column if not exists stripe_account text;              -- the café's Connect account (acct_...)
 
-revoke all on all tables in schema timbro from anon, authenticated;
+alter table businesses add column if not exists gift jsonb not null default '{}';  -- { on, amounts: [{amount, bonus}], months }
 
-revoke execute on all functions in schema timbro from public, anon, authenticated;
+create table if not exists vouchers (
+  id           text primary key,                                   -- the code under the QR (G + 9 characters)
+  business_id  uuid not null references businesses(id) on delete cascade,
+  amount       int  not null check (amount > 0),                   -- cents paid
+  bonus        int  not null default 0 check (bonus >= 0),         -- cents of extra credit
+  balance      int  not null check (balance >= 0),                 -- cents left
+  buyer_email  text not null default '',
+  recipient    text not null default '',
+  note         text not null default '',
+  session      text unique,                                        -- the Stripe Checkout session (one card per payment)
+  created_at   timestamptz not null default now(),
+  expires_at   timestamptz
+);
 
-grant execute on function get_card(text), join_card(text, text, text, text, date, boolean, text, int), get_my_card(text, text),
-  device_link(text, text), stamper_lookup(text, text), stamper_stamp(text, text, int), stamper_redeem(text, text), stamper_gift(text, text),
-  wallet_register(text, text, text, text), wallet_unregister(text, text, text), wallet_updated(text, bigint), wallet_targets(text, text), reminders_due(text)
-  to anon, authenticated;
-
-grant execute on function owner_data(), owner_save_card(jsonb), owner_choose_look(text), owner_save_messages(text, jsonb), owner_send_design(text, text, jsonb, text, jsonb, jsonb),
-  owner_link_code(), owner_remove_device(uuid), owner_set_device_location(uuid, text), owner_send_news(text, text), owner_news_targets(text),
-  owner_import_orders(text, jsonb), owner_online_orders(text), owner_clear_orders(text, text), owner_delete_account(),
-  admin_cards(), admin_publish(text, jsonb), admin_ask_changes(text, text), admin_set_plan(text, text), admin_delete_cards(text[])
-  to authenticated;
-
-grant usage on schema timbro to service_role;
+create index if not exists vouchers_business on vouchers(business_id, created_at);

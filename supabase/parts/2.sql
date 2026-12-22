@@ -1,4 +1,4 @@
--- Timbro database, part 2 of 13. Run the parts in order.
+-- Timbro database, part 2 of 14. Run the parts in order.
 set search_path = timbro, extensions;
 
 alter table devices add column if not exists location text not null default '';

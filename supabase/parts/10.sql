@@ -1,4 +1,4 @@
--- Timbro database, part 10 of 13. Run the parts in order.
+-- Timbro database, part 10 of 14. Run the parts in order.
 set search_path = timbro, extensions;
 
 create or replace function reminders_due(p_key text) returns jsonb

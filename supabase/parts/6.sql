@@ -1,4 +1,4 @@
--- Timbro database, part 6 of 13. Run the parts in order.
+-- Timbro database, part 6 of 14. Run the parts in order.
 set search_path = timbro, extensions;
 
 create or replace function owner_choose_look(p_card_id text) returns jsonb

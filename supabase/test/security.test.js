@@ -271,7 +271,7 @@ const before = (await calls()).length;
 const alertUser = (await pool.query(`insert into auth.users (email) values ('alert-${Date.now()}@test.local') returning id`)).rows[0].id;
 const alertOwner = { role: 'authenticated', sub: alertUser }, aid = 'alert-' + Date.now().toString(36);
 await call(alertOwner, 'owner_save_card', { p_card: { id: aid, business: 'Bar Alert', title: 'Carta', reward: 'un caffè' } });
-await call(alertOwner, 'owner_save_card', { p_card: { id: aid + 'b', business: 'Bar Alert', title: 'Carta 2', reward: 'un caffè' } });
+await rejects(call(alertOwner, 'owner_save_card', { p_card: { id: aid + 'b', business: 'Bar Alert', title: 'Carta 2', reward: 'un caffè' } }), /CARD_LIMIT/);   // Start: one design
 let got = (await calls()).slice(before);
 assert.equal(got.length, 1, 'one alert for the first card only'); assert.equal(got[0].kind, 'signup'); assert.equal(got[0].data.business, 'Bar Alert');
 assert.match(got[0].data.email, /^alert-/); assert.deepEqual(got[0].data.cards, [aid]);
@@ -316,10 +316,10 @@ ok('only the café uploads, reads and removes its online orders; the same order 
 // ---- no function is open by accident (Postgres lets PUBLIC run new functions) ----
 const open = async role => (await pool.query(`select coalesce(string_agg(p.proname, ',' order by p.proname), '') as f from pg_proc p
   join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'timbro' and has_function_privilege($1, p.oid, 'execute')`, [role])).rows[0].f.split(',').filter(Boolean);
-const PUBLIC_FNS = ['device_link', 'get_card', 'get_my_card', 'join_card', 'reminders_due', 'stamper_gift', 'stamper_lookup', 'stamper_redeem', 'stamper_stamp', 'wallet_register', 'wallet_targets', 'wallet_unregister', 'wallet_updated'];
+const PUBLIC_FNS = ['device_link', 'get_card', 'get_my_card', 'gift_by_session', 'gift_get', 'gift_shop', 'join_card', 'reminders_due', 'stamper_gift', 'stamper_lookup', 'stamper_redeem', 'stamper_stamp', 'stamper_voucher', 'stamper_voucher_spend', 'wallet_register', 'wallet_targets', 'wallet_unregister', 'wallet_updated'];
 assert.deepEqual(await open('anon'), PUBLIC_FNS);
-assert.deepEqual(await open('authenticated'), [...PUBLIC_FNS, 'admin_ask_changes', 'admin_cards', 'admin_publish', 'admin_set_plan',
-  'owner_clear_orders', 'owner_data', 'owner_import_orders', 'owner_link_code', 'owner_news_targets', 'owner_online_orders', 'owner_remove_device', 'owner_save_card', 'owner_set_device_location', 'owner_save_messages', 'owner_send_design', 'owner_send_news'].sort());
+assert.deepEqual(await open('authenticated'), [...PUBLIC_FNS, 'admin_ask_changes', 'admin_cards', 'admin_delete_cards', 'admin_publish', 'admin_set_plan',
+  'owner_choose_look', 'owner_clear_orders', 'owner_data', 'owner_delete_account', 'owner_gift_save', 'owner_gifts', 'owner_import_orders', 'owner_link_code', 'owner_news_targets', 'owner_online_orders', 'owner_remove_device', 'owner_save_card', 'owner_set_device_location', 'owner_save_messages', 'owner_send_design', 'owner_send_news'].sort());
 ok('only the intended functions can be called by visitors and logged-in users');
 
 console.log(`\nAll ${n} checks passed.`);

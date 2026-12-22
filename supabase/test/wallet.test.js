@@ -53,6 +53,7 @@ try {
   const u = (await pool.query(`insert into auth.users (email) values ('live-${Date.now()}@test.local') returning id`)).rows[0].id;
   const owner = { role: 'authenticated', sub: u }, id = 'live-' + Date.now().toString(36);
   await call(owner, 'owner_save_card', { p_card: { id, business: 'Bar Live', title: 'Carta', reward: 'un caffè', stampsNeeded: 5, lang: 'it' } });
+  await pool.query(`update timbro.businesses set billing_status = 'active' where owner_id = $1`, [owner.sub]);   // tills need a plan
   const dev = await call({ role: 'anon' }, 'device_link', { p_code: (await call(owner, 'owner_link_code')).code, p_name: 'Cassa' });
   const me = await call({ role: 'anon' }, 'join_card', { p_card_id: id, p_name: 'Giulia Rossi', p_email: 'g@test.it', p_phone: '+393331234567', p_birth: '1995-01-01' });
   const serial = `${id}-${me.id}`, auth = { authorization: `ApplePass ${me.secret}` };
@@ -86,6 +87,7 @@ try {
   assert.equal(passJson(Buffer.from(await fresh.arrayBuffer())).storeCard.headerFields[0].value, '1/5');
   assert.equal((await W(`/passkit/v1/passes/${PT}/${serial}`, { headers: { authorization: 'ApplePass ' + '0'.repeat(48) } })).status, 401);
   assert.equal((await W('/notify', { method: 'POST', headers: { origin: 'http://evil.test' }, body: '{}' })).status, 403);
+  assert.notEqual((await W('/notify', { method: 'POST', headers: { origin: 'capacitor://localhost', 'content-type': 'text/plain' }, body: JSON.stringify({ token: dev.token, code: me.id }) })).status, 403, 'the iPhone app');
   ok('after a stamp the till wakes the phone and Wallet downloads the pass with the new stamp');
 
   // Google Wallet: the save link points at the card's own pictures; after a stamp the saved card is updated.
