@@ -55,7 +55,11 @@ def b_neck():
     sl = tube([(1.75, -.4, -.72), (3, -.8, -1.2), (5, -1.6, -2.2)], [.36, .5, .7], mat('#E9E4DA', .8, bump=.1)); c += [hh, sl]
     g = group(c, (.24, -1.02, 11.42), (R(-13), R(7), 0)); g.keyframe_insert('location', frame=0); g.location = (.2, -1.22, 12.05); g.keyframe_insert('location', frame=75)
     rnd = random.Random(5)
-    for k in range(60):   # cut hairs falling through the light
+    for k in range(90):   # cut hairs drop from the blades and tumble through the light
+        t0 = rnd.uniform(-.7, 3.7); u = max(0, min(1, t0 / 2.5)); x, y, z = .24 + rnd.uniform(-.3, .3), rnd.uniform(-1.5, -1.15), 12.1 + .6 * u; vx, vy = rnd.uniform(-.55, .45), rnd.uniform(-.7, -.1); w = [rnd.uniform(-5, 5) for _ in 'xyz']
+        t = tube([(0, 0, 0), (.02, .01, .035), (.03, 0, .08)], .005, dark, res=2); t.scale = (rnd.uniform(.6, 1.2),) * 3
+        for j in range(8): q = j * .1; t.location = (x + vx * q, y + vy * q, z - 5.2 * q * q - .25 * q); t.rotation_euler = [c * q for c in w]; t.keyframe_insert('location', frame=T(t0 + q)); t.keyframe_insert('rotation_euler', frame=T(t0 + q))
+        show(t, t0, t0 + .7)
         x, z, y = rnd.uniform(-.5, .7), rnd.uniform(-2.2, .2), rnd.uniform(-1.9, -1.1); t = tube([(0, 0, 0), (.03, .01, .05), (.05, 0, .11)], .006, dark, res=2); t.location = (x, y, 11.9 + z); t.rotation_euler = [rnd.uniform(0, 6) for _ in 'xyz']
     area((-5, 3, 16), (0, 0, 12), 3, 110, '#FFB870'); area((5.5, 2, 14.5), (0, 0, 12), 2, 70, '#FFC98C'); area((-4, -7, 15), (0, 0, 11.6), 5, 60, '#E9EEFF'); area((.5, -3, 19), (0, -.3, 13), 4, 190, '#FFD9A8')
     for o in bpy.data.objects: o.visible_glossy = o.type != 'LIGHT' or o.location.y > -4
@@ -91,6 +95,9 @@ def b_night():
     area((7, 12, 20), (0, 0, 10), 4, 160, '#7FA2FF'); area((-5, -2, 14), (0, 0, 10), 4, 7, '#5B78C8'); point((0, -1.4, 11), .8, '#C9D8FF', .4)
     camera(0, 0, keys=[(0, (-.75, -7.2, 11.5), (0, 0, 10.85), (0, -.1, 10.9)), (120, (-.35, -4.6, 11.15), (0, 0, 10.88), (0, -.1, 10.9))], fstop=1.8); return dict(exposure=.2)
 
+def alive(g, turn, sec, a=2., lean=0.):
+    """small weight shifts, ease in and out"""
+    for k, f in enumerate((-1, .6, -.3, 1)): g.rotation_euler = (R(lean * f), 0, R(turn + a * f)); g.keyframe_insert('rotation_euler', frame=T(sec * k / 3))
 def person(x, y, z, turn=0, tone='light', kind='crop', hairc='#2C1B11', faces=True, **t):
     """head and torso; the neck base sits at z"""
     h = head(skin(tone)); hd = h[0]
@@ -111,7 +118,7 @@ def b_chair():
     sh = mat('#EFE6D6', .8, bump=.1, bscale=30); ap = mat('#5A3821', .55, bump=.08)
     b = person(4.2, -.9, 13.4, 32, 'tan', 'crop', '#3A2A22', m=sh, legs=mat('#1A2233', .85), arm_l=[(-1.5, -.1, -.6), (-2.3, .5, -2.4), (-2.35, 2.0, -2.45)], arm_r=[(1.5, -.1, -.6), (2.1, .2, -2.8), (1.3, 1.7, -3.4)])
     hl = hand(skin('tan'), 'flat', -1); hl.parent = b; hl.location = (-2.35, 2.6, -2.55); hl.rotation_euler = (R(-88), R(0), R(8)); hl.scale = (.95,) * 3
-    a = lathe([(1.78, -9), (1.72, -5.6), (1.66, -4), (1.6, -2.9)], (0, -.05, 0), ap, fold=lambda a, t: 1 - .3 * abs(math.sin(a)) ** 1.5, sub=1); a.parent = b
+    alive(b, 32, 2.5, 2.5, .6); a = lathe([(1.78, -9), (1.72, -5.6), (1.66, -4), (1.6, -2.9)], (0, -.05, 0), ap, fold=lambda a, t: 1 - .3 * abs(math.sin(a)) ** 1.5, sub=1); a.parent = b
     area((-9, 4, 17), (0, 0, 11), 4, 330, '#FFB870'); area((9, 7, 17), (0, 0, 12), 3, 260, '#FFC98C'); area((-8, -14, 20), (0, 0, 10), 8, 560, '#F2F0FF'); area((0, 2, 22), (0, 0, 12), 5, 300, '#FFE2BC'); area((0, 10, 13), (0, 0, 12.5), 3, 150, '#FFE2BC')
     camera(0, 0, keys=[(0, (-8.5, -37, 14.6), (.9, 0, 11.6), (0, -.6, 12.3)), (90, (-8, -33, 14.4), (.9, 0, 11.8), (0, -.6, 12.3))], fstop=1.6); return dict(exposure=.2)
 
@@ -165,7 +172,7 @@ def s_taken():
     """0:33: the same frame, and she is back in it"""
     world('#FFE9E0', .35); salon_room(); window_light(); salon_chair((0, 4, 0), 0); vase((5.6, 11.6, 0), 1.9)
     person(0, 3.9, 10.1, 0, 'light', 'long', '#8A4322', m=mat('#F9EFE8', .85, bump=.1), woman=True, length=2.3)
-    kn = mat('#2E2A33', .85, bump=.12, bscale=30); b = person(-3.3, 2.0, 12.4, -38, 'tan', 'bun', '#2A1912', m=kn, woman=True, legs=mat('#F3E8DF', .85), arm_l=[(-1.1, -.1, -.6), (-1.6, .8, -2.1), (-.1, 2.2, -1.7)], arm_r=[(1.1, -.1, -.6), (1.8, .4, -2.0), (1.35, 2.3, -1.5)])
+    kn = mat('#2E2A33', .85, bump=.12, bscale=30); b = person(-3.3, 2.0, 12.4, -38, 'tan', 'bun', '#2A1912', m=kn, woman=True, legs=mat('#F3E8DF', .85), arm_l=[(-1.1, -.1, -.6), (-1.6, .8, -2.1), (-.1, 2.2, -1.7)], arm_r=[(1.1, -.1, -.6), (1.8, .4, -2.0), (1.35, 2.3, -1.5)]); alive(b, -38, 2.4, 2.2, .5)
     for loc, sd in (((0.1, 2.65, -1.6), 1), ((1.35, 2.75, -1.4), -1)): h = hand(skin('tan'), 'hold', sd); h.parent = b; h.location = loc; h.rotation_euler = (R(-75), 0, R(180)); h.scale = (.85,) * 3
     camera(0, 0, keys=[(0, (-1.5, -36, 11), (.4, 4, 8.6), (0, 4, 10)), (60, (-1.2, -31, 10.6), (.3, 4, 8.6), (0, 4, 10))], fstop=2.); return dict(exposure=-.35)
 
@@ -174,7 +181,8 @@ def s_mirror():
     """0:03: Sofia loves her colour"""
     world('#FFE9E0', .35); salon_room(); window_light(); salon_chair((0, 6.5, 0), 0)
     g = person(0, 6.4, 9.6, 0, 'light', 'long', '#8A4322', m=mat('#F9EFE8', .85, bump=.1), woman=True, length=2.6, sway=.35, arm_l=[(-1.1, -.1, -.6), (-1.6, .1, -2.4), (-1, 1.4, -3.4)], arm_r=[(1.1, -.1, -.6), (1.6, .1, -2.4), (1, 1.4, -3.4)])
-    h = hand(skin('tan'), 'hold', -1); h.location = (1.1, 5.2, 10.0); h.rotation_euler = (R(-20), R(35), R(170)); tube([(1.25, 5.0, 9.2), (2.4, 3.6, 7.6), (4.4, 1.4, 6.2)], [.26, .34, .5], mat('#2E2A33', .85, bump=.12, bscale=30))
+    alive(g, 0, 3.7, 9, .8); h = hand(skin('tan'), 'hold', -1); h.location = (1.1, 5.2, 10.0); h.rotation_euler = (R(-20), R(35), R(170)); sl = tube([(1.25, 5.0, 9.2), (2.4, 3.6, 7.6), (4.4, 1.4, 6.2)], [.26, .34, .5], mat('#2E2A33', .85, bump=.12, bscale=30))
+    gg = group([h, sl]); move(gg, [(0, (.15, 0, 0), (0, 0, 0)), (1.0, (.05, .05, .25), (0, 0, 0)), (2.0, (.12, 0, -.1), (0, 0, 0)), (2.6, (.1, .05, .1), (0, 0, 0)), (3.5, (1.6, -.6, -1.2), (0, 0, 0))])
     camera(0, 0, keys=[(0, (-4.2, -10, 12.6), (.2, 9, 11.0), (0, 6, 11.2)), (100, (-3.2, -10, 12.6), (.2, 9, 11.0), (0, 6, 11.2))], fstop=1.8); return dict(exposure=-.3)
 
 @shot
@@ -272,6 +280,7 @@ def c_house():
     """0:30: the eighth stamp lands, the cup slides over"""
     world('#EBD9BF', .4); cafe_room(22); box((70, 7, .7), (0, 2, 9.4), wood('#3E2719', '#6E4B34', .32, .5, .35), .15); counter_front(); machine((-4.6, 13, 9.4), 12); box((70, 5, 2), (0, 13, 8.4), wood('#4A2C1B', '#7E5336'), .1)
     sh = mat('#F6EEDF', .85, bump=.1, bscale=30); b = person(2.4, 7.4, 14.0, 172, 'deep', 'crop', '#17100C', m=sh, arm_l=[(-1.5, -.1, -.6), (-2.2, .8, -2.6), (-1.3, 3.0, -3.6)], arm_r=[(1.5, -.1, -.6), (2.3, .5, -2.7), (1.6, 2.6, -3.9)])
+    alive(b, 172, 2.9, 2, 1)
     a = lathe([(1.5, -5.6), (1.53, -4), (1.36, -2.6), (1.42, -1.7)], (0, -.02, 0), mat(COB, .7, bump=.1), sub=1); a.parent = b
     for sd, l in ((1, (1.55, 3.0, -3.95)), (-1, (-1.25, 3.4, -3.65))): h = hand(skin('deep'), 'flat', sd); h.parent = b; h.location = l; h.rotation_euler = (R(-85), 0, 0); h.scale = (.95,) * 3
     c = group(cup(), (1.0, -.2, 9.75), (0, 0, R(-40))); c.location = (1.7, 2.6, 9.75); c.keyframe_insert('location', frame=T(1.0)); c.location = (1.0, -.2, 9.75); c.keyframe_insert('location', frame=T(1.7))
