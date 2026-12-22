@@ -10,7 +10,7 @@ def frames(f):
 
 # On-screen words: (from, to, [rows], top of the first row). A row in [brackets] sits on the colour bar. (row, second) appears later.
 WORDS = dict(
- barber=[(2.16, 3.76, ['HIS MEMORY', "[DOESN'T]"], 250), (4.72, 6.72, ['A MILLION', '[BUCKS]'], 250), (7.04, 10.13, [('MONDAY', 7.04), ('MONDAY', 8.4), ('[MONDAY]', 9.04)], 250), (11.0, 12.96, ['UNDER THE', '[PIZZA MENU]'], 250), (13.44, 15.04, ['WHERE HE LOOKS', '[ALL DAY]'], 250),
+ barber=[(2.16, 3.76, ['HIS MEMORY', "[DOESN'T]"], 250), (4.72, 6.72, ['A MILLION', '[BUCKS]'], 1000), (7.04, 10.13, [('MONDAY', 7.04), ('MONDAY', 8.4), ('[MONDAY]', 9.04)], 250), (11.0, 12.96, ['UNDER THE', '[PIZZA MENU]'], 250), (13.44, 15.04, ['WHERE HE LOOKS', '[ALL DAY]'], 250),
   (15.04, 17.6, [('ONE SCAN.', 15.04), ('[NO APP.]', 16.32)], 250), (17.6, 20.6, [('YOUR LOGO.', 17.6), ('[YOUR COLOURS.]', 18.48)], 250), (24.88, 25.72, ['[5 OF 6]'], 250), (25.92, 27.67, ['3 WEEKS', '[LATER]'], 250), (29.84, 32.32, ['[1 TO GO]'], 250), (32.32, 34.8, [('SATURDAY,', 32.32), ('[10 A.M.]', 32.64)], 250), (35.76, 37.07, ['[FREE HAIRCUT]'], 250), (37.07, 41, ['COMMENT', '[TIMBRO]'], 260)],
  salon=[(2.59, 3.99, ['THEY STOP', '[BOOKING]'], 250), (6.08, 7.68, ['SHE EVEN', '[HUGGED YOU]'], 250), (9.32, 10.96, [('TUESDAY:', 9.32), ('[EMPTY]', 10.12)], 250), (12.96, 14.4, ['LIFE GOT', '[FULL]'], 250), (14.64, 16.56, ['STAY', '[IN SIGHT]'], 250), (17.24, 19.16, ['YOUR', '[COLOURS]'], 250), (19.36, 22.32, [('ONE SCAN.', 19.36), ('[NO APP.]', 20.8)], 250),
   (26.72, 27.36, ['[4 OF 6]'], 250), (28.8, 31.44, ['3 WEEKS', '[IN]'], 250), (32.56, 35.02, ['[2 TO GO]'], 250), (36.16, 37.15, ['SHE', '[CALLS]'], 250), (37.28, 39.52, [('TUESDAY:', 37.28), ('[TAKEN]', 38.4)], 1060), (39.52, 44.4, ['COMMENT', '[TIMBRO]'], 260)],
