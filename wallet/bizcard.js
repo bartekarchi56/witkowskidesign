@@ -30,6 +30,7 @@ export const PEOPLE = {
   'malgorzata-witkowska': { ...LAMARE, name: 'Małgorzata Witkowska', role: 'Designer', phone: '+48 516 005 988', email: 'info@lamare.pl' },
   'bartosz-witkowski-lamare': { ...LAMARE, name: 'Bartosz Witkowski', role: 'Designer', phone: '+48 530 340 988', email: 'bartek.archi56@gmail.com' },
   'teresa-erbetta': { ...LAMARE, name: 'Teresa Erbetta', hero: 'lamare-dubai-hero.jpg', role: 'Advisor', phone: '+971 58 563 1550', email: 'teresadiana.erbetta@gmail.com' },
+  'yaro-drozdz': { ...LAMARE, name: 'Yaro Drozdz', hero: 'lamare-dubai-hero.jpg', role: 'Manager, New Markets', phone: '+48 790 513 264', email: 'global@lamare.pl', web: 'https://lamare.pl/en/' },
   // Bartek's Timbro card in blue and white, in English, to share with anyone.
   'bartosz-timbro': {
     name: 'Bartosz Witkowski', role: 'Founder', company: 'Timbro', phone: '+48 530 340 988', email: 'abit@witkowskidesign.com',
@@ -46,7 +47,7 @@ const W = ME => (pl, en) => ME.en ? en : pl;
 const rgb = c => `rgb(${c.join(', ')})`;
 // The QR on the card opens the card's web page (Wallet buttons and "save contact"), not just the contact file.
 const CARD_SITE = 'https://timbro.witkowskidesign.com';
-const PAGES = { 'witold-witkowski': 'lamare/witold/', 'michal-witkowski': 'lamare/michal/', 'malgorzata-witkowska': 'lamare/malgorzata/', 'bartosz-witkowski-lamare': 'lamare/bartosz/', 'teresa-erbetta': 'lamare/teresa/', 'bartosz-timbro': 'timbro/' };
+const PAGES = { 'witold-witkowski': 'lamare/witold/', 'michal-witkowski': 'lamare/michal/', 'malgorzata-witkowska': 'lamare/malgorzata/', 'bartosz-witkowski-lamare': 'lamare/bartosz/', 'teresa-erbetta': 'lamare/teresa/', 'yaro-drozdz': 'lamare/yaro/', 'bartosz-timbro': 'timbro/' };
 const pageUrl = id => `${CARD_SITE}/wizytowka/${PAGES[id] || ''}`;
 const vcfUrl = id => id === 'bartosz-witkowski' ? `${settings.publicUrl}/bizcard.vcf` : `${settings.publicUrl}/bizcard/${id}.vcf`;
 const ascii = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L');
@@ -64,7 +65,7 @@ export function vcard(id = 'bartosz-witkowski') {
 
 export async function buildBizcard(id = 'bartosz-witkowski') {
   const ME = person(id);
-  const tel = ME.phone.replace(/\s/g, ''), w = W(ME);
+  const tel = ME.phone.replace(/\s/g, ''), w = W(ME), longRole = ME.role.length > 12;
   const passJson = {
     formatVersion: 1,
     passTypeIdentifier: settings.apple.passTypeIdentifier,
@@ -78,9 +79,10 @@ export async function buildBizcard(id = 'bartosz-witkowski') {
     // With a photo (ME.strip): Apple's "event ticket" layout (company, then phone and e-mail, in two rows), the name over the photo; else the plain "generic" card.
     [ME.strip ? 'eventTicket' : 'generic']: {
       ...(ME.strip ? {
-        headerFields: [{ key: 'role', label: ME.role.toUpperCase(), value: ' ' }],
+        // A long role would be cut off next to the logo: it goes above the name instead of the company (the logo and the back say that).
+        headerFields: longRole ? [] : [{ key: 'role', label: ME.role.toUpperCase(), value: ' ' }],
         primaryFields: [],   // nothing over the photo (bizcard/lamare/strip-<id>.png)
-        secondaryFields: [{ key: 'name', label: ME.company.toUpperCase(), value: ME.name }],   // the name under the photo, the company as its label
+        secondaryFields: [{ key: 'name', label: (longRole ? ME.role : ME.company).toUpperCase(), value: ME.name }],   // the name under the photo, the company as its label
         auxiliaryFields: [
           { key: 'phone', label: w('TELEFON', 'PHONE'), value: ME.phone },
           { key: 'email', label: 'E-MAIL', value: ME.email, textAlignment: 'PKTextAlignmentRight' }
