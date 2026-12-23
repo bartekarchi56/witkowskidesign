@@ -6,11 +6,11 @@ Paste as they are.
 
 Comment TIMBRO and we'll design a loyalty card for your barbershop.
 
-A good fade brings a client in once. Knowing there's one stamp left before a free cut gives him a reason to come back.
+A fade lasts three weeks. His memory doesn't. He walks out feeling like a million bucks, and then three Mondays go by and he hasn't booked.
 
 Timbro is a digital loyalty card for barbers. He scans one QR code and the card sits in Apple Wallet or Google Wallet, in your colours, with your logo. No app to download, no paper to lose.
 
-And when he goes quiet for a few weeks, his phone reminds him where he stands.
+Then he goes quiet. Three weeks later his phone lights up: just 1 stamp to go for a free haircut.
 
 30 days free, then from €19 a month.
 
