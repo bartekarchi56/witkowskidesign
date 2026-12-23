@@ -30,7 +30,7 @@ export const PEOPLE = {
   'malgorzata-witkowska': { ...LAMARE, name: 'Małgorzata Witkowska', role: 'Designer', phone: '+48 516 005 988', email: 'info@lamare.pl' },
   'bartosz-witkowski-lamare': { ...LAMARE, name: 'Bartosz Witkowski', role: 'Designer', phone: '+48 530 340 988', email: 'bartek.archi56@gmail.com' },
   'teresa-erbetta': { ...LAMARE, name: 'Teresa Erbetta', hero: 'lamare-dubai-hero.jpg', role: 'Advisor', phone: '+971 58 563 1550', email: 'teresadiana.erbetta@gmail.com' },
-  'yaro-drozdz': { ...LAMARE, name: 'Yaro Drozdz', hero: 'lamare-dubai-hero.jpg', role: 'Manager, New Markets', phone: '+48 790 513 264', email: 'global@lamare.pl', web: 'https://lamare.pl/en/' },
+  'yaro-drozdz': { ...LAMARE, name: 'Yaro Drozdz', hero: 'lamare-sunset-hero.jpg', googleVer: 'v4', role: 'Manager, New Markets', phone: '+48 790 513 264', email: 'global@lamare.pl', web: 'https://lamare.pl/en/' },
   // Bartek's Timbro card in blue and white, in English, to share with anyone.
   'bartosz-timbro': {
     name: 'Bartosz Witkowski', role: 'Founder', company: 'Timbro', phone: '+48 530 340 988', email: 'abit@witkowskidesign.com',
@@ -122,7 +122,7 @@ export function bizcardGoogleUrl(origin, id = 'bartosz-witkowski') {
   const ME = person(id), w = W(ME), lang = ME.en ? 'en' : 'pl';
   const site = ME.page ? `${SITE}/${ME.page}` : SITE;
   const { issuerId, serviceAccount } = settings.google;
-  const objectId = `${issuerId}.bizcard_${ascii(id).replace(/-/g, '_')}_v3`;
+  const objectId = `${issuerId}.bizcard_${ascii(id).replace(/-/g, '_')}_${ME.googleVer || 'v3'}`;   // a new number when a card changes: Google keeps the saved one as it was
   const img = (n, d) => ({ sourceUri: { uri: `${site}/${n}` }, contentDescription: { defaultValue: { language: lang, value: d } } });
   const genericObject = {
     id: objectId, classId: `${issuerId}.bizcard`, state: 'ACTIVE',
