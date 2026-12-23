@@ -12,6 +12,7 @@ Shop names, people, rewards and stamp counts are examples.
 | `ui.py`, `screens.py` | Phone screens and printed paper (`tex/`), and the moving screens |
 | `render.py` | Renders the frames into `frames/`; stop and start it as you like |
 | `finish.py` | Adds glow, grain, words and sound, writes `out/FILM.mp4` |
+| `cover.py` | Instagram covers: `cover.py render FILM` (with Blender's Python), then `cover.py type FILM` |
 | `look.sh` | Quick look at chosen seconds: `./look.sh OUT.png 22 b_neck:1.5` |
 | `audio/` | ElevenLabs voices, music and sounds; `words-*.json` holds the time of each word |
 
