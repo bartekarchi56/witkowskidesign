@@ -14,7 +14,7 @@ const LAMARE = {
   company: 'LA MARE Sp. z o.o.', web: 'https://lamare.pl/', dir: 'lamare', page: 'lamare',
   vcardOrg: 'La Mare Houseboats', note: 'Houseboats production from Poland',   // what the saved contact shows
   bg: [2, 20, 34], fg: [250, 250, 248], label: [255, 174, 58], hex: '#021422',
-  logo: 'lamare-white.png', googleLogo: 'lamare-icon.png', hero: 'lamare-photo-hero.jpg', strip: true,   // strip: Apple card with the houseboat photo
+  logo: 'lamare-white.png', googleLogo: 'lamare-icon.png', hero: 'lamare-sunset-hero.jpg', googleVer: 'v4', strip: true,   // strip: Apple card with the houseboat photo
   about: ['La Mare Houseboats', 'Houseboats production from Poland.'], en: true   // en: the card is in English
 };
 // Each card: /bizcard/<id>.pkpass, /bizcard/<id>.vcf, /bizcard/<id>/google (Bartek's also at the old /bizcard.* paths).
@@ -25,12 +25,12 @@ export const PEOPLE = {
     dir: '', page: '', bg: [27, 27, 25], fg: [250, 250, 248], label: [150, 150, 146], hex: '#1B1B19',
     googleLogo: 'abit-icon.png', hero: 'abit-hero.png', about: ['Timbro', TIMBRO_TEXT]
   },
-  'witold-witkowski': { ...LAMARE, name: 'Witold Witkowski', hero: 'lamare-dubai-hero.jpg', role: 'CEO', phone: '+48 516 005 998', email: 'biuro@lamare.pl' },
-  'michal-witkowski': { ...LAMARE, name: 'Michał Witkowski', hero: 'lamare-dubai-hero.jpg', role: 'Sales', phone: '+48 531 005 988', email: 'info@lamare.pl' },
+  'witold-witkowski': { ...LAMARE, name: 'Witold Witkowski', role: 'CEO', phone: '+48 516 005 998', email: 'biuro@lamare.pl' },
+  'michal-witkowski': { ...LAMARE, name: 'Michał Witkowski', role: 'Sales', phone: '+48 531 005 988', email: 'info@lamare.pl' },
   'malgorzata-witkowska': { ...LAMARE, name: 'Małgorzata Witkowska', role: 'Designer', phone: '+48 516 005 988', email: 'info@lamare.pl' },
   'bartosz-witkowski-lamare': { ...LAMARE, name: 'Bartosz Witkowski', role: 'Designer', phone: '+48 530 340 988', email: 'bartek.archi56@gmail.com' },
-  'teresa-erbetta': { ...LAMARE, name: 'Teresa Erbetta', hero: 'lamare-dubai-hero.jpg', role: 'Advisor', phone: '+971 58 563 1550', email: 'teresadiana.erbetta@gmail.com' },
-  'yaro-drozdz': { ...LAMARE, name: 'Yaro Drozdz', hero: 'lamare-sunset-hero.jpg', googleVer: 'v4', role: 'Manager, New Markets', phone: '+48 790 513 264', email: 'global@lamare.pl', web: 'https://lamare.pl/en/' },
+  'teresa-erbetta': { ...LAMARE, name: 'Teresa Erbetta', role: 'Advisor', phone: '+971 58 563 1550', email: 'teresadiana.erbetta@gmail.com' },
+  'yaro-drozdz': { ...LAMARE, name: 'Yaro Drozdz', role: 'Manager, New Markets', phone: '+48 790 513 264', email: 'global@lamare.pl', web: 'https://lamare.pl/en/' },
   // Bartek's Timbro card in blue and white, in English, to share with anyone.
   'bartosz-timbro': {
     name: 'Bartosz Witkowski', role: 'Founder', company: 'Timbro', phone: '+48 530 340 988', email: 'abit@witkowskidesign.com',
