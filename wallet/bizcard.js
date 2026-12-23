@@ -58,7 +58,7 @@ const file = (dir, n) => fs.readFileSync(path.join(DIR, dir, n));
 export function vcard(id = 'bartosz-witkowski') {
   const ME = person(id);
   const [first, ...rest] = ME.name.split(' ');
-  return ['BEGIN:VCARD', 'VERSION:3.0', `N:${rest.join(' ')};${first};;;`, `FN:${ME.name}`, `ORG:${ME.vcardOrg || ME.company}`, `TITLE:${ME.role}`,
+  return ['BEGIN:VCARD', 'VERSION:3.0', `N:${rest.join(' ')};${first};;;`, `FN:${ME.name}`, `ORG:${ME.vcardOrg || ME.company}`, `TITLE:${ME.role.replace(/,/g, '\\,')}`,
     `TEL;TYPE=CELL:${ME.phone.replace(/\s/g, '')}`, `EMAIL;TYPE=WORK:${ME.email}`, `URL:${ME.web}`, ...(ME.note ? [`NOTE:${ME.note}`] : []),
     ...(ME.instagram ? [`X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/${ME.instagram.replace('@', '')}`] : []), 'END:VCARD', ''].join('\r\n');
 }
