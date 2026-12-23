@@ -30,7 +30,7 @@ export const PEOPLE = {
   'malgorzata-witkowska': { ...LAMARE, name: 'Małgorzata Witkowska', role: 'Designer', phone: '+48 516 005 988', email: 'info@lamare.pl' },
   'bartosz-witkowski-lamare': { ...LAMARE, name: 'Bartosz Witkowski', role: 'Designer', phone: '+48 530 340 988', email: 'bartek.archi56@gmail.com' },
   'teresa-erbetta': { ...LAMARE, name: 'Teresa Erbetta', role: 'Advisor', phone: '+971 58 563 1550', email: 'teresadiana.erbetta@gmail.com' },
-  'yaro-drozdz': { ...LAMARE, name: 'Yaro Drozdz', role: 'Manager, New Markets', phone: '+48 790 513 264', email: 'global@lamare.pl', web: 'https://lamare.pl/en/' },
+  'yaro-drozdz': { ...LAMARE, name: 'Yaro Drozdz', role: 'Manager, New Markets', phone: '+48 790 513 264', email: 'info.usa@lamare.pl', googleVer: 'v5', web: 'https://lamare.pl/en/' },
   // Bartek's Timbro card in blue and white, in English, to share with anyone.
   'bartosz-timbro': {
     name: 'Bartosz Witkowski', role: 'Founder', company: 'Timbro', phone: '+48 530 340 988', email: 'abit@witkowskidesign.com',
