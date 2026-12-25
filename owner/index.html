@@ -434,16 +434,19 @@ body.an-dark .ob-tick{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(2
 body.an-dark .muted{color:var(--muted)}
 body.an-dark ::selection{background:rgba(76,84,255,.5)}
 </style>
+<link rel="stylesheet" href="ios.css">
 </head>
 <body>
 <div class="lang" data-langs="it,en,es,pl,ru" style="display:none"></div>
 <div id="ob" class="ob" hidden></div>
 <div class="app" id="app">
   <header class="hd">
-    <div class="who"><small id="hd-sub"></small><h1 id="hd-name">Timbro</h1></div>
-    <span class="demo-tag" id="demo-tag" hidden>Demo</span>
-    <select class="cardsel" id="cardsel" aria-label="Card" hidden></select>
+    <span><button class="hd-back" id="hd-back" type="button" hidden></button><span class="demo-tag" id="demo-tag" hidden>Demo</span></span>
+    <span class="hd-mini" id="hd-mini" aria-hidden="true"></span>
+    <span class="hd-r">
+    <select class="cardsel" id="cardsel" aria-label="Card" hidden></select></span>
   </header>
+  <div class="who" id="who"><small id="hd-sub"></small><h1 id="hd-name">Timbro</h1></div>
 
   <section class="view" id="v-today" aria-labelledby="t-today"></section>
   <section class="view" id="v-till" aria-labelledby="t-till" hidden></section>
@@ -452,6 +455,7 @@ body.an-dark ::selection{background:rgba(76,84,255,.5)}
   <section class="view" id="v-more" aria-labelledby="t-more" hidden></section>
 </div>
 
+<div class="edge" id="edge" hidden></div>
 <nav class="tabs" role="tablist" aria-label="Timbro">
   <button role="tab" id="t-today" data-v="today" aria-selected="true"><span data-ti="today"></span><span data-i18n="o.tToday"></span></button>
   <button role="tab" id="t-people" data-v="people" aria-selected="false"><span data-ti="people"></span><span data-i18n="o.tPeople"></span></button>
@@ -675,11 +679,11 @@ I18N.add({
 });
 
 I18N.add({
-  en: { 'o.sAs': 'This phone: <b>{name}</b> at {biz}', 'o.sLeave': 'Unlink this phone', 'o.sLeaveQ': 'Unlink this phone from {biz}? To stamp cards again you need a new code from the owner.', 'o.sOwner': 'Are you the owner?', 'o.sGone': 'The owner unlinked this phone from the till.', 'o.sOnly': 'Scan cards and add stamps. Customers and settings stay on the owner\'s phone.' },
-  it: { 'o.sAs': 'Questo telefono: <b>{name}</b> da {biz}', 'o.sLeave': 'Scollega questo telefono', 'o.sLeaveQ': 'Scollegare questo telefono da {biz}? Per timbrare di nuovo serve un nuovo codice dal titolare.', 'o.sOwner': 'Sei il titolare?', 'o.sGone': 'Il titolare ha scollegato questo telefono dalla cassa.', 'o.sOnly': 'Inquadra le carte e metti i timbri. Clienti e impostazioni restano sul telefono del titolare.' },
-  pl: { 'o.sAs': 'Ten telefon: <b>{name}</b> w {biz}', 'o.sLeave': 'Odłącz ten telefon', 'o.sLeaveQ': 'Odłączyć ten telefon od {biz}? Żeby znów dodawać pieczątki, potrzebny będzie nowy kod od właściciela.', 'o.sOwner': 'Jesteś właścicielem?', 'o.sGone': 'Właściciel odłączył ten telefon od kasy.', 'o.sOnly': 'Skanuj karty i dodawaj pieczątki. Klienci i ustawienia zostają w telefonie właściciela.' },
-  es: { 'o.sAs': 'Este móvil: <b>{name}</b> en {biz}', 'o.sLeave': 'Desvincular este móvil', 'o.sLeaveQ': '¿Desvincular este móvil de {biz}? Para volver a poner sellos necesitas un código nuevo del dueño.', 'o.sOwner': '¿Eres el dueño?', 'o.sGone': 'El dueño ha desvinculado este móvil de la caja.', 'o.sOnly': 'Escanea tarjetas y pon sellos. Los clientes y los ajustes se quedan en el móvil del dueño.' },
-  ru: { 'o.sAs': 'Этот телефон: <b>{name}</b>, {biz}', 'o.sLeave': 'Отвязать этот телефон', 'o.sLeaveQ': 'Отвязать этот телефон от {biz}? Чтобы снова ставить штампы, нужен новый код от владельца.', 'o.sOwner': 'Вы владелец?', 'o.sGone': 'Владелец отвязал этот телефон от кассы.', 'o.sOnly': 'Сканируйте карты и ставьте штампы. Клиенты и настройки остаются в телефоне владельца.' }
+  en: { 'o.times': 'Busy times', 'o.orCode': 'Or type the code under the QR', 'o.nOn': '{n} on', 'o.sAs': 'This phone: <b>{name}</b> at {biz}', 'o.sLeave': 'Unlink this phone', 'o.sLeaveQ': 'Unlink this phone from {biz}? To stamp cards again you need a new code from the owner.', 'o.sOwner': 'Are you the owner?', 'o.sGone': 'The owner unlinked this phone from the till.', 'o.sOnly': 'Scan cards and add stamps. Customers and settings stay on the owner\'s phone.' },
+  it: { 'o.times': 'Ore e giorni di punta', 'o.orCode': 'Oppure scrivi il codice sotto il QR', 'o.nOn': '{n} attivi', 'o.sAs': 'Questo telefono: <b>{name}</b> da {biz}', 'o.sLeave': 'Scollega questo telefono', 'o.sLeaveQ': 'Scollegare questo telefono da {biz}? Per timbrare di nuovo serve un nuovo codice dal titolare.', 'o.sOwner': 'Sei il titolare?', 'o.sGone': 'Il titolare ha scollegato questo telefono dalla cassa.', 'o.sOnly': 'Inquadra le carte e metti i timbri. Clienti e impostazioni restano sul telefono del titolare.' },
+  pl: { 'o.times': 'Najwięcej wizyt', 'o.orCode': 'Albo wpisz kod spod QR', 'o.nOn': 'Włączone: {n}', 'o.sAs': 'Ten telefon: <b>{name}</b> w {biz}', 'o.sLeave': 'Odłącz ten telefon', 'o.sLeaveQ': 'Odłączyć ten telefon od {biz}? Żeby znów dodawać pieczątki, potrzebny będzie nowy kod od właściciela.', 'o.sOwner': 'Jesteś właścicielem?', 'o.sGone': 'Właściciel odłączył ten telefon od kasy.', 'o.sOnly': 'Skanuj karty i dodawaj pieczątki. Klienci i ustawienia zostają w telefonie właściciela.' },
+  es: { 'o.times': 'Horas y días punta', 'o.orCode': 'O escribe el código que hay bajo el QR', 'o.nOn': '{n} activos', 'o.sAs': 'Este móvil: <b>{name}</b> en {biz}', 'o.sLeave': 'Desvincular este móvil', 'o.sLeaveQ': '¿Desvincular este móvil de {biz}? Para volver a poner sellos necesitas un código nuevo del dueño.', 'o.sOwner': '¿Eres el dueño?', 'o.sGone': 'El dueño ha desvinculado este móvil de la caja.', 'o.sOnly': 'Escanea tarjetas y pon sellos. Los clientes y los ajustes se quedan en el móvil del dueño.' },
+  ru: { 'o.times': 'Часы и дни пик', 'o.orCode': 'Или введите код под QR', 'o.nOn': '{n} вкл.', 'o.sAs': 'Этот телефон: <b>{name}</b>, {biz}', 'o.sLeave': 'Отвязать этот телефон', 'o.sLeaveQ': 'Отвязать этот телефон от {biz}? Чтобы снова ставить штампы, нужен новый код от владельца.', 'o.sOwner': 'Вы владелец?', 'o.sGone': 'Владелец отвязал этот телефон от кассы.', 'o.sOnly': 'Сканируйте карты и ставьте штампы. Клиенты и настройки остаются в телефоне владельца.' }
 });
 (function () {
   const $ = id => document.getElementById(id);
@@ -726,6 +730,12 @@ I18N.add({
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
+  // A tap you can feel: the iPhone's own haptics in the app (Safari has none), vibration on Android.
+  function haptic(kind) {
+    const h = NATIVE && Capacitor.Plugins && Capacitor.Plugins.Haptics;
+    if (h) { (kind === 'light' ? h.impact({ style: 'LIGHT' }) : h.notification({ type: kind === 'error' ? 'ERROR' : 'SUCCESS' })).catch(() => {}); return; }
+    if (navigator.vibrate) navigator.vibrate(kind === 'double' ? [30, 60, 30] : kind === 'error' ? [60, 40, 60] : kind === 'light' ? 10 : 30);
+  }
   const fmt = n => Math.round(n).toLocaleString(I18N.locale());
   const pct = n => Math.round(n * 100) + '%';
   const date = (ts, long) => new Date(ts).toLocaleDateString(I18N.locale(), long ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short' });
@@ -755,37 +765,67 @@ I18N.add({
   function look() {
     const t = themeOf(), on = t === 'dark' || (t === 'auto' && DARK.matches);
     document.body.classList.toggle('an-dark', on);
-    const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = on ? '#07080C' : '#F4F4F2';
+    const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = on ? '#000000' : '#F2F2F7';
     const sb = NATIVE && window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.StatusBar;
     if (sb) sb.setStyle({ style: on ? 'DARK' : 'LIGHT' }).catch(() => {});
   }
   look();
   DARK.addEventListener('change', () => { look(); if (view === 'today') renderToday(); });
+  // An inner screen of a tab (More: news, auto, plan, phones; Today: times), or null.
+  let sub = null, subFrom = 0;
+  const SUBS = { times: 'o.times', news: 'o.newsT', auto: 'o.autoT', plan: 'o.planT', phones: 'o.staffT' };
+  const TITLE = { today: 'o.tToday', people: 'o.tPeople', till: 'o.tTill', card: 'o.tCard', more: 'o.tMore' };
+  function openSub(name) { subFrom = window.scrollY; sub = name; show(view, { push: 'in' }); }
+  function closeSub(swiped) { if (!sub) return; const y = subFrom; sub = null; show(view, { push: swiped ? 'none' : 'out' }); window.scrollTo(0, y); }
   function show(v, opts = {}) {
     if (STAFF) v = 'till';
+    if (!opts.push && !opts.keep) sub = null;
     if (v !== 'till') stopCamera();
     view = v; keep(KEY_VIEW, v); document.body.classList.toggle('v-today', v === 'today'); look(); if (!opts.keep) introNext = true;
     document.querySelectorAll('.tabs [role=tab]').forEach(b => { const on = b.dataset.v === v; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
     VIEWS.forEach(x => { const el = $('v-' + x); el.hidden = x !== v; });
     const el = $('v-' + v);
-    if (!opts.keep) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+    if (!opts.keep) { el.classList.remove('push-in', 'push-out'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = opts.push === 'none' ? 'none' : ''; if (opts.push && opts.push !== 'none') el.classList.add('push-' + opts.push); }
+    if (!STAFF) header();
     RENDER[v]();
     history.replaceState(null, '', location.pathname + location.search + '#' + v);
     if (!opts.keep) window.scrollTo(0, 0);
   }
-  document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) show(b.dataset.v); });
+  document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) { if (b.dataset.v === view && sub) { closeSub(); return; } if (b.dataset.v === 'till') tillState = voucher = null; show(b.dataset.v); } });   // the Till tab is always ready for the next customer
+  document.addEventListener('click', e => { const o = e.target.closest('[data-sub]'); if (o) openSub(o.dataset.sub); });
   document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { closeSheet(); show(g.dataset.go); } });
 
   function header() {
-    const h = new Date().getHours();
-    $('hd-sub').textContent = t(h < 12 ? 'o.hello' : h < 18 ? 'o.helloA' : 'o.helloE');
-    $('hd-name').textContent = current ? current.business : 'Timbro';
+    const title = t(sub ? SUBS[sub] : TITLE[view]);
+    $('hd-sub').textContent = !sub && current ? current.business : '';
+    $('hd-name').textContent = $('hd-mini').textContent = title;
+    $('hd-back').hidden = $('edge').hidden = !sub;
+    $('hd-back').innerHTML = sub ? `${ICON.chev}<span>${esc(t(TITLE[view]))}</span>` : '';
     const cards = cardList();
-    $('cardsel').hidden = cards.length < 2;
+    $('cardsel').hidden = cards.length < 2 || !!sub;
     $('cardsel').innerHTML = cards.map(c => `<option value="${esc(c.id)}"${current && c.id === current.id ? ' selected' : ''}>${esc((I18N.lang === 'en' && c.titleEn) || c.title)}</option>`).join('');
-    $('demo-tag').hidden = connected();
+    $('demo-tag').hidden = connected() || !!sub;
+    $('app').classList.toggle('solo', !sub && connected() && cards.length < 2);
   }
   $('cardsel').addEventListener('change', e => { current = Store.getCard(e.target.value); keep(KEY_CARD, current.id); header(); show(view); });
+
+  $('hd-back').addEventListener('click', () => closeSub());
+  // The large title slides under the bar, then the bar shows it small.
+  new IntersectionObserver(([e]) => document.querySelector('.hd').classList.toggle('stuck', !e.isIntersecting && e.boundingClientRect.top < 60), { rootMargin: '-56px 0px 0px 0px' }).observe($('hd-name'));
+  // Swipe from the left edge to go back: the screen follows the finger, a flick is enough.
+  (function () {
+    const g = $('edge'); let x0 = null, pts = [];
+    g.addEventListener('pointerdown', e => { if (!sub) return; g.setPointerCapture(e.pointerId); x0 = e.clientX; pts = [[e.clientX, e.timeStamp]]; $('v-' + view).style.animation = 'none'; });
+    g.addEventListener('pointermove', e => { if (x0 === null) return; pts.push([e.clientX, e.timeStamp]); pts = pts.slice(-5); const el = $('v-' + view); el.style.transition = 'none'; el.style.transform = `translateX(${Math.max(0, e.clientX - x0)}px)`; });
+    const end = e => {
+      if (x0 === null) return;
+      const el = $('v-' + view), a = pts[0], b = pts[pts.length - 1], dx = b[0] - x0, v = (b[0] - a[0]) / Math.max(1, b[1] - a[1]); x0 = null;
+      const back = e.type === 'pointerup' && dx + v * 200 > innerWidth / 2;
+      el.style.transition = 'transform 260ms var(--ease-drawer)'; el.style.transform = back ? 'translateX(100%)' : '';
+      setTimeout(() => { el.style.transition = el.style.transform = ''; if (back) closeSub(true); }, 260);
+    };
+    g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+  })();
 
   // ---------- Today ----------
   function delta(now, prev, show) {
@@ -810,30 +850,27 @@ I18N.add({
     const hasBefore = days > 0 && list.some(c => (c.joinedAt || 0) < r.from);
     const range = `<div class="seg" role="group" aria-label="Period">${[[7, 'o.r7'], [30, 'o.r30'], [90, 'o.r90'], [0, 'o.rAll']].map(([d, k]) => `<button type="button" data-days="${d}" aria-pressed="${d === days}">${t(k)}</button>`).join('')}</div>`;
     const people = (arr, empty) => arr.length ? `<ul class="list">${arr.slice(0, 4).map(c => personRow(c)).join('')}</ul>${arr.length > 4 ? `<p class="more">${t('o.more', { n: arr.length - 4 })}</p>` : ''}` : `<p class="note" style="margin-top:8px">${empty}</p>`;
+    const peak = r.weekday.indexOf(Math.max(...r.weekday)), dayName = (i, w) => new Date(Date.UTC(2024, 0, i + 1)).toLocaleDateString(I18N.locale(), { weekday: w, timeZone: 'UTC' });
+    if (sub === 'times') { renderTimes(v, r, range, intro); return; }
     v.innerHTML = `
-      ${ex ? `<div class="sample"><span>${t(demo ? 'o.sampleDemo' : 'o.sample')}</span>${!demo && real.length >= 3 ? `<button type="button" id="ex-off">${t('o.showMine')}</button>` : ''}</div>`
-        : `${real.length >= 3 ? '' : ''}`}
+      ${ex && !demo ? `<div class="sample"><span>${t('o.sample')}</span>${real.length >= 3 ? `<button type="button" id="ex-off">${t('o.showMine')}</button>` : ''}</div>` : ''}
+      <div class="range">${range}</div>
       <div class="card-s hero2">
-        <div class="hi">${t(new Date().getHours() < 12 ? 'o.hello' : new Date().getHours() < 18 ? 'o.helloA' : 'o.helloE')}</div>
-        <div class="biz">${esc(current.business)}</div>
         <div class="mid">
           <div><span class="lab">${t('o.kMembers')}</span><span class="val" data-k="m"></span><span class="pill"><b>+${fmt(r.newMembers)}</b> ${t('o.kNew')}</span></div>
-          <div class="gauge"><div class="ring"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="38" fill="none" stroke="var(--line)" stroke-width="8"/><circle class="arc" cx="44" cy="44" r="38" fill="none" stroke="var(--pop)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${ARC}" stroke-dashoffset="${lastArc}"/></svg><b data-k="ret"></b></div><span>${t('o.kReturning')}</span></div>
+          <div class="gauge"><div class="ring"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="38" fill="none" stroke="var(--fill)" stroke-width="9"/><circle class="arc" cx="44" cy="44" r="38" fill="none" stroke="var(--pop)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${ARC}" stroke-dashoffset="${lastArc}"/></svg><b data-k="ret"></b></div><span>${t('o.kReturning')}</span></div>
         </div>
-        ${range}
       </div>
       <div class="trio">
-        <div class="kpi">${TICON.tile('till', 'k')}<span class="lab">${t('o.kVisits')}</span><span class="val" data-k="v"></span>${delta(r.visits, r.prevVisits, hasBefore)}</div>
-        <div class="kpi">${TICON.tile('ready', 'k')}<span class="lab">${t('o.kRewards')}</span><span class="val" data-k="r"></span>${delta(r.rewards, r.prevRewards, hasBefore)}</div>
-        <div class="kpi">${TICON.tile('today', 'k')}<span class="lab">${t('o.kPer')}</span><span class="val" data-k="per"></span></div>
+        <div class="kpi"><span class="lab">${t('o.kVisits')}</span><span class="val" data-k="v"></span>${delta(r.visits, r.prevVisits, hasBefore)}</div>
+        <div class="kpi"><span class="lab">${t('o.kRewards')}</span><span class="val" data-k="r"></span>${delta(r.rewards, r.prevRewards, hasBefore)}</div>
+        <div class="kpi"><span class="lab">${t('o.kPer')}</span><span class="val" data-k="per"></span></div>
       </div>
       <section class="card-s sec"><div class="sec-h"><h2>${t('o.cVisits')}</h2><span class="legend"><span><i></i>${t('o.thisP')}</span>${hasBefore ? `<span><i class="was"></i>${t('o.lastP')}</span>` : ''}</span></div><div class="chart" id="ch-visits"></div></section>
-      <section class="card-s sec bare"><h2>${t('o.hT')}</h2><p class="note">${t('o.hN')}</p><div class="hstats"><div><span>${t('o.hTotal')}</span><b>${fmt(r.heatTotal)}</b></div><div><span>${t('o.hBusiest')}</span><b>${fmt(r.busiest.v)}<small>${r.busiest.t ? date(r.busiest.t) : ''}</small></b></div></div><div class="chart" id="ch-heat"></div></section>
-      <section class="card-s sec"><h2>${t('o.cHours')}</h2><div class="chart" id="ch-hours"></div></section>
-      <section class="card-s sec"><h2>${t('o.cDays')}</h2><div class="chart" id="ch-days"></div></section>
+      <ul class="list push"><li><button type="button" class="linkrow" data-sub="times">${row('today', t('o.times'))}<span class="r">${r.visits ? esc(dayName(peak, 'long')) : ''}${ICON.chev}</span></button></li></ul>
       <section class="card-s sec"><h2>${t('o.close')}</h2><p class="note">${t('o.closeN')}</p>${people(r.close, t('o.nobody'))}</section>
       <section class="card-s sec"><h2>${t('o.lapsed')}</h2>${people(r.lapsed, t('o.nobody'))}</section>
-      ${!demo && !ex && real.length >= 3 ? `<p class="note" style="text-align:center;margin-top:20px"><button type="button" class="link" id="ex-on">${t('o.showEx')}</button></p>` : ''}`;
+      ${!demo && !ex && real.length >= 3 ? `<p class="note" style="text-align:center;margin-top:20px"><button type="button" class="ob-link" id="ex-on">${t('o.showEx')}</button></p>` : ''}`;
     const q = s => v.querySelector(s);
     ANALYTICS.countUp(q('[data-k=m]'), r.members, fmt);
     ANALYTICS.countUp(q('[data-k=v]'), r.visits, fmt);
@@ -845,21 +882,26 @@ I18N.add({
     q('[data-k=per]').textContent = r.perVisitor.toLocaleString(I18N.locale(), { maximumFractionDigits: 1 });
     const dlab = p => r.bucket === 'month' ? new Date(p.t).toLocaleDateString(I18N.locale(), { month: 'short' }) : date(p.t);
     ANALYTICS.area($('ch-visits'), r.visitSeries, hasBefore ? r.prevSeries : null, { label: t('o.cVisits'), fmt, height: 190, labels: { now: t('o.thisP'), before: t('o.lastP') }, date: (tt, long) => dlab({ t: tt }) });
+    v.querySelectorAll('[data-days]').forEach(b => b.addEventListener('click', () => { days = +b.dataset.days; introNext = true; renderToday(); }));
+    const on = $('ex-on'), off = $('ex-off');
+    if (on) on.addEventListener('click', () => { useExample = true; renderToday(); });
+    if (off) off.addEventListener('click', () => { useExample = false; renderToday(); });
+    v.querySelectorAll('[data-person]').forEach(b => b.addEventListener('click', () => { const c = list.find(x => x.id === b.dataset.person); if (c) personSheet(c, ex); }));
+  }
+
+  // Today, one step in: which weeks, days and hours are the busy ones.
+  function renderTimes(v, r, range, intro) {
+    v.innerHTML = `<div class="range">${range}</div>
+      <section class="card-s sec" style="margin-top:0"><h2>${t('o.cHours')}</h2><div class="chart" id="ch-hours"></div></section>
+      <section class="card-s sec"><h2>${t('o.cDays')}</h2><div class="chart" id="ch-days"></div></section>
+      <section class="card-s sec bare" style="margin-top:28px"><h2>${t('o.hT')}</h2><p class="note">${t('o.hN')}</p><div class="hstats"><div><span>${t('o.hTotal')}</span><b>${fmt(r.heatTotal)}</b></div><div><span>${t('o.hBusiest')}</span><b>${fmt(r.busiest.v)}<small>${r.busiest.t ? date(r.busiest.t) : ''}</small></b></div></div><div class="chart" id="ch-heat"></div></section>`;
     const wdl = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2024, 0, i + 1)).toLocaleDateString(I18N.locale(), { weekday: 'short', timeZone: 'UTC' }).replace('.', ''));
     ANALYTICS.weeks($('ch-heat'), r.heat, { label: t('o.hT'), fmt, date: tt => date(tt), week: tt => t('o.hWeek', { d: date(tt) }), thisWeek: t('o.hThis'), vs: t('o.hVs'), vsAvg: n => t('o.hVsAvg', { n }), best: d => t('o.hBest', { d }), perDay: t('o.hPerDay'), days: wdl, months: tt => new Date(tt).toLocaleDateString(I18N.locale(), { month: 'short' }) });
     const open = r.hours.map((x, h) => ({ v: x, h })).filter((x, i, a) => a.slice(0, i + 1).some(y => y.v) && a.slice(i).some(y => y.v));
     ANALYTICS.columns($('ch-hours'), (open.length ? open : [{ v: 0, h: 9 }]).map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: t('o.cHours'), fmt, height: 150, hi: true, grow: intro });
     const wd = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2024, 0, i + 1)));
     ANALYTICS.columns($('ch-days'), r.weekday.map((x, i) => ({ v: x, label: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'narrow', timeZone: 'UTC' }), title: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'long', timeZone: 'UTC' }) })), { label: t('o.cDays'), fmt, height: 150, hi: true, avg: t('o.avg'), grow: intro });
-    // The look: a drifting wave under the hero and the chart cards, and text that comes out of a blur.
-    ANALYTICS.wave(q('.hero2'), { height: '70%' });
-    ['#ch-visits', '#ch-hours', '#ch-days'].forEach(id => ANALYTICS.wave(q(id).closest('.sec'), { height: '45%', opacity: .7 }));
-    ANALYTICS.reveal(v.querySelectorAll('.hero2 .hi, .hero2 .biz, .hero2 .mid, .trio .kpi, .sec > h2, .sec > .note, .sec-h, .hstats'), !intro);
     v.querySelectorAll('[data-days]').forEach(b => b.addEventListener('click', () => { days = +b.dataset.days; introNext = true; renderToday(); }));
-    const on = $('ex-on'), off = $('ex-off');
-    if (on) on.addEventListener('click', () => { useExample = true; renderToday(); });
-    if (off) off.addEventListener('click', () => { useExample = false; renderToday(); });
-    v.querySelectorAll('[data-person]').forEach(b => b.addEventListener('click', () => { const c = list.find(x => x.id === b.dataset.person); if (c) personSheet(c, ex); }));
   }
 
   // ---------- Customers ----------
@@ -951,8 +993,8 @@ I18N.add({
   (function () {
     const s = $('sheet'); let y0 = 0, dy = 0, t0 = 0, dragging = false;
     s.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'mouse' || s.scrollTop > 0 || e.target.closest('input,textarea,select,button,a,.chart')) return;
-      dragging = true; y0 = e.clientY; dy = 0; t0 = Date.now(); s.style.transition = 'none';
+      if (!e.target.closest('.grab,h3')) return;
+      dragging = true; y0 = e.clientY; dy = 0; t0 = Date.now(); e.target.setPointerCapture(e.pointerId); s.style.transition = 'none';
     });
     s.addEventListener('pointermove', e => {
       if (!dragging) return;
@@ -1007,11 +1049,13 @@ I18N.add({
     }
     if (voucher) return drawVoucher();
     if (tillState) return drawStamp();
+    stopCamera();
     v.innerHTML = `<div class="cam an-dark" id="cam"><div class="start" id="cam-start">${TICON('till')}<b>${t('o.scanT')}</b><span class="muted" style="color:#C9C9CD">${t('o.scanP')}</span><button class="btn white" type="button" id="cam-on">${t('o.camOn')}</button></div></div>
+      <p class="or">${t('o.orCode')}</p>
       <form class="codeform" id="code-form" autocomplete="off"><input name="code" maxlength="12" autocapitalize="characters" spellcheck="false" placeholder="${esc(t('o.codePh'))}" aria-label="${esc(t('o.code'))}"><button class="btn pop" type="submit">${t('o.find')}</button></form>
       <p class="err" id="till-err" role="alert"></p>${STAFF ? staffFoot() : ''}`;
-    ANALYTICS.wave($('cam'), { height: '55%' });
-    $('cam-on').addEventListener('click', startCamera);
+    $('cam-on').addEventListener('click', () => startCamera());
+    if (store(KEY_CAM) === '1' && !document.hidden) startCamera(true);   // allowed before: ready to scan, no extra tap
     if (STAFF) bindStaffFoot();
     $('code-form').addEventListener('submit', e => { e.preventDefault(); openCode(e.target.code.value); });
   }
@@ -1034,15 +1078,15 @@ I18N.add({
   function staffHeader() {
     const d = Remote.device() || {};
     $('hd-sub').textContent = t('o.tTill') + (d.name ? ' · ' + d.name : '');
-    $('hd-name').textContent = d.business || 'Timbro';
+    $('hd-name').textContent = $('hd-mini').textContent = d.business || 'Timbro';
   }
   function enterStaff() {
     STAFF = true; current = null;
-    document.body.classList.add('staff');
+    document.body.classList.add('staff'); $('app').classList.add('solo');
     staffHeader();
     show('till');
   }
-  const fail = err => { const m = navigator.onLine === false ? t('o.offline') : err.message; const el = $('till-err'); if (el) el.textContent = m; UI.toast(m); };
+  const fail = err => { const m = navigator.onLine === false ? t('o.offline') : err.message; const el = $('till-err'); if (el) el.textContent = m; haptic('error'); UI.toast(m); };
   async function openCode(raw) {
     const code = String(raw || '').trim().toUpperCase().replace(/^.*[?&]c(?:ode)?=([A-Z0-9]+).*$/i, '$1');
     if (!code) return false;
@@ -1059,7 +1103,7 @@ I18N.add({
     const { customer: c, card } = tillState, v = $('v-till');
     const full = c.stamps >= card.stampsNeeded;
     const bday = UI.messagesOf(card).birthday.on && c.birthday;
-    v.innerHTML = `<div class="box"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h2 style="margin:0;font-size:22px">${esc(c.name)}</h2><span class="muted">${esc(c.id)}</span></div>
+    v.innerHTML = `<div class="box"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h2 style="margin:0;font-size:22px;min-width:0;overflow-wrap:anywhere">${esc(c.name)}</h2><span class="muted">${esc(c.id)}</span></div>
       <div class="passbox" style="margin-top:12px"><div class="fit" id="till-pass">${UI.renderPass(card, c, { pop, compact: true })}</div></div>
       <div class="acts">
         ${bday ? `<button class="btn line block" type="button" id="till-gift">${esc(t('o.bday', { reward: reward(card) }))}</button>` : ''}
@@ -1069,11 +1113,11 @@ I18N.add({
     fitIn($('till-pass'));
     $('till-main').addEventListener('click', () => act(async () => {
       const code = c.id;
-      if (full) { tillState = await api.redeem(code); drawStamp(); UI.toast(t('o.tGiven')); return; }
+      if (full) { tillState = await api.redeem(code); drawStamp(); haptic('ok'); UI.toast(t('o.tGiven')); return; }
       tillState = await api.stamp(code, 1);
       const { customer: n, card: k, extra = {} } = tillState;
       drawStamp(n.stamps - 1);
-      navigator.vibrate && navigator.vibrate(extra.double || extra.friend ? [30, 60, 30] : 30);
+      haptic(extra.double || extra.friend ? 'double' : 'ok');
       UI.toast(n.stamps >= k.stampsNeeded ? t('o.tFull') : extra.friend ? t('o.tFriend') : extra.double ? t('o.tDouble') : t('o.tAdded', { have: n.stamps, need: k.stampsNeeded }));
     }));
     $('till-undo').addEventListener('click', () => act(async () => { tillState = await api.stamp(c.id, -1); drawStamp(); UI.toast(t('o.tRemoved')); }));
@@ -1098,14 +1142,19 @@ I18N.add({
       e.preventDefault();
       const cents = Math.round(parseFloat(String(f.eur.value).replace(',', '.')) * 100);
       if (!(cents > 0)) return;
-      try { voucher = await Remote.voucherSpend(voucher.code, cents); navigator.vibrate && navigator.vibrate(40); UI.toast(t('o.vDone', { x: eur(cents) })); drawVoucher(); } catch (err) { $('till-err').textContent = err.message; }
+      try { voucher = await Remote.voucherSpend(voucher.code, cents); haptic('ok'); UI.toast(t('o.vDone', { x: eur(cents) })); drawVoucher(); } catch (err) { $('till-err').textContent = err.message; }
     });
     $('v-next').addEventListener('click', () => { voucher = null; renderTill(); });
   }
-  async function startCamera() {
-    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); }
-    catch (e) { $('till-err').textContent = t(NATIVE ? 'o.camBlockedApp' : 'o.camBlocked'); return; }
-    const cam = $('cam'); if (!cam) { stopCamera(); return; }
+  const KEY_CAM = 'timbro:owner:camera';
+  let camTry = 0;
+  async function startCamera(quiet) {
+    const mine = ++camTry; let got;
+    try { got = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); }
+    catch (e) { if (mine !== camTry) return; keep(KEY_CAM, '0'); if (!quiet) $('till-err').textContent = t(NATIVE ? 'o.camBlockedApp' : 'o.camBlocked'); return; }
+    // Left the screen (or asked again) while the iPhone was opening the camera: let it go.
+    const cam = $('cam'); if (mine !== camTry || !cam || view !== 'till') { got.getTracks().forEach(tr => tr.stop()); return; }
+    stream = got; keep(KEY_CAM, '1');
     $('cam-start').hidden = true;
     const video = document.createElement('video'); video.setAttribute('playsinline', ''); video.muted = true; video.srcObject = stream;
     const frame = document.createElement('div'); frame.className = 'frame';
@@ -1121,18 +1170,18 @@ I18N.add({
         let text = null;
         if (detector) { const r = await detector.detect(video).catch(() => []); text = r[0] && r[0].rawValue; }
         else { canvas.width = video.videoWidth; canvas.height = video.videoHeight; ctx.drawImage(video, 0, 0); const r = jsQR(ctx.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height); text = r && r.data; }
-        if (text && !busy) { busy = true; const ok = await openCode(text); busy = false; if (ok) { navigator.vibrate && navigator.vibrate(40); return; } }
+        if (text && !busy) { busy = true; const ok = await openCode(text); busy = false; if (ok) { haptic('light'); return; } }
       }
       requestAnimationFrame(tick);
     };
     tick();
   }
   function stopCamera() {
-    scanning = false;
+    scanning = false; camTry++;
     if (stream) stream.getTracks().forEach(tr => tr.stop());
     stream = null;
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden && stream) { stopCamera(); if (view === 'till' && !tillState && !voucher) renderTill(); } });
+  document.addEventListener('visibilitychange', () => { if (view !== 'till' || tillState || voucher || !$('cam')) return; if (document.hidden ? stream : !stream && store(KEY_CAM) === '1') renderTill(); });
 
   // ---------- Card ----------
   function renderCard() {
@@ -1142,16 +1191,16 @@ I18N.add({
     const plang = UI.cardLang(current);
     v.innerHTML = `
       <div style="display:grid;justify-items:center;gap:12px;margin:6px 0 4px"><div class="platform" id="c-plat"></div><div class="fit" id="c-pass"></div></div>
-      <h2>${t('o.cardT')}</h2>
-      <form class="box" id="c-form" novalidate>
+      <p class="group-t">${t('o.cardT')}</p>
+      <form id="c-form" novalidate><div class="box rows">
         <label class="fld"><span>${t('o.bizName')}</span><input name="business" maxlength="40" value="${esc(current.business)}"></label>
         <label class="fld"><span>${t('o.title')}</span><input name="title" maxlength="40" value="${esc(current.title)}"></label>
         <label class="fld"><span>${t('o.reward')}</span><input name="reward" maxlength="40" value="${esc(current.reward)}"></label>
-        <div class="fld"><span id="c-st-l">${t('o.stamps')}</span><div class="stepper" role="group" aria-labelledby="c-st-l"><button type="button" data-st="-1" aria-label="-1">−</button><output id="c-st">${current.stampsNeeded}</output><button type="button" data-st="1" aria-label="+1">+</button></div></div>
-        <p class="note" style="margin:0 0 14px">${t('o.cardP')}</p>
-        <button class="btn pop block" type="submit" id="c-save">${t('o.save')}</button>
+        <div class="fld"><span id="c-st-l">${t('o.stamps')}</span><div class="stepper" role="group" aria-labelledby="c-st-l"><button type="button" data-st="-1" aria-label="-1">−</button><output id="c-st">${current.stampsNeeded}</output><button type="button" data-st="1" aria-label="+1">+</button></div></div></div>
+        <p class="foot">${t('o.cardP')}</p>
+        <button class="btn pop block" type="submit" id="c-save" style="margin-top:14px">${t('o.save')}</button>
       </form>
-      <ul class="list" style="margin-top:12px"><li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#design">${row('design', t('o.design'))}${ICON.chev}</a></li></ul>
+      <ul class="list" style="margin-top:14px"><li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#design">${row('design', t('o.design'))}${ICON.chev}</a></li></ul>
       <h2>${t('o.shareT')}</h2>
       <div class="box"><div class="qrrow"><div class="qr">${UI.qrSvg(url)}</div><div><p class="note" style="margin:0 0 10px">${t('o.shareP')}</p><p style="margin:0;font-size:13px;overflow-wrap:anywhere" class="muted">${esc(url)}</p></div></div>
         <div class="acts" style="margin-top:14px"><div class="two"><button class="btn line block" type="button" id="c-copy">${t('o.copy')}</button><button class="btn line block" type="button" id="c-dl">${t('o.dlQr')}</button></div>
@@ -1163,6 +1212,7 @@ I18N.add({
       const draft = { ...current, business: f.business.value.trim() || current.business, title: f.title.value.trim() || current.title, reward: f.reward.value.trim() || current.reward, stampsNeeded: st };
       $('c-pass').innerHTML = UI.renderPass(draft, null, { stamps: Math.min(3, st) });
       $('c-st').textContent = st; fitIn($('c-pass'));
+      $('c-save').disabled = ['business', 'title', 'reward', 'stampsNeeded'].every(k => draft[k] === current[k]);
     };
     UI.platformSwitch($('c-plat'), draw);
     draw();
@@ -1175,7 +1225,7 @@ I18N.add({
       if (patch.title !== current.title) patch.titleEn = current.lang === 'en' ? patch.title : current.titleEn;
       if (patch.reward !== current.reward && current.lang !== 'en') patch.rewardEn = '';
       current = Store.saveCard(patch);
-      header(); UI.toast(t('o.saved'));
+      header(); $('c-save').disabled = true; UI.toast(t('o.saved'));
     });
     $('c-copy').addEventListener('click', () => UI.copy(url));
     $('c-dl').addEventListener('click', () => {
@@ -1204,45 +1254,53 @@ I18N.add({
     const money = n => new Intl.NumberFormat(I18N.lang === 'en' ? 'en-IE' : I18N.locale(), { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
     const planName = I18N.pick(planOf(live ? { plan: b.plan } : current)).name;
     const wa = (CONFIG.contact.phone || '').replace(/\D/g, '');
+    const on = AUTO.filter(([k]) => msgs[k].on).length, go = (id, icon, text, r) => `<li><button type="button" class="linkrow" data-sub="${id}">${row(icon, text)}<span class="r">${r}${ICON.chev}</span></button></li>`;
     v.innerHTML = `
-      <h2 style="margin-top:6px">${t('o.newsT')}</h2>
-      <form class="box" id="m-news">
-        ${news ? `<p class="note" style="margin:0 0 10px">${esc(t('o.live', { text: news }))}</p>` : ''}
-        <label class="fld" style="margin-bottom:4px"><span class="muted" style="font-weight:400">${t('o.newsP')}</span><textarea name="text" maxlength="140" placeholder="${esc(t('o.newsPh'))}"></textarea></label>
-        <div class="count" id="m-count">0/140</div>
-        <button class="btn pop block" type="submit">${t('o.send')}</button>
-      </form>
-      <h2>${t('o.autoT')}</h2>
-      <ul class="list">${AUTO.map(([k, l, p]) => `<li><div class="toggle"><button class="edit" type="button" data-edit="${k}"><span class="lr">${TICON.tile(k)}<span><b>${t(l)}</b><small>${t(p, { n: msgs.remind.days || 21 })}</small></span></span>${ICON.chev}</button><input class="sw" type="checkbox" data-msg="${k}" aria-label="${esc(t(l))}"${msgs[k].on ? ' checked' : ''}></div></li>`).join('')}</ul>
-
-      <h2>${t('o.planT')}</h2>
-      <div class="box"><div class="plan"><span class="lr">${TICON.tile('plan')}<span><b>${esc(planName)}</b><span class="note" style="display:block;margin-top:2px">${esc(billText())}</span></span></span></div>
-        ${!NATIVE && connected() && current.plan !== 'chain' ? (live && b.customer
-          ? `<button class="btn ${b.plan === 'start' ? 'pop' : 'line'} block" type="button" id="b-manage" style="margin-top:14px">${t(b.plan === 'start' ? 'o.changePlan' : 'o.manage')}</button>${NATIVE ? `<p class="note" style="margin:10px 0 0;text-align:center">${t('o.planSafari')}</p>` : ''}`
-          : `<div class="acts" style="margin-top:14px">${CONFIG.plans.filter(p => !p.hidden && !p.contact).map(p => `<button class="btn ${p.popular ? 'pop' : 'line'} block" type="button" data-buy="${p.id}">${esc(t('o.choose', { plan: I18N.pick(p).name }))} · ${money(CONFIG.planPrice(p, 1))} ${t('o.perMonth')}</button>`).join('')}<p class="note" style="text-align:center">${t('o.vat')}${NATIVE ? ' · ' + t('o.planSafari') : ''}</p></div>`) : ''}
-      </div>
-
-      <h2>${t('o.staffT')}</h2>
-      <div class="box" style="padding:0;overflow:hidden">
-        <ul class="list" id="m-devs" style="border-radius:0">${!connected() ? `<li><button class="linkrow" type="button" id="m-till">${row('phones', t('o.tTill'))}${ICON.chev}</button></li>` : devices.length ? devices.map(d => `<li><div class="row static"><span><b>${esc(d.name)}${Remote.device() && Remote.device().name === d.name ? ` <span class="muted">· ${t('o.thisPhone')}</span>` : ''}</b><small>${d.lastUsed ? esc(t('o.lastUsed', { ago: UI.timeAgo(d.lastUsed) })) : t('o.notUsed')}${d.location ? ' · ' + esc(d.location) : ''}</small></span><button class="btn line small" type="button" data-dev="${esc(d.id)}">${t('o.remove')}</button></div></li>`).join('') : `<li><p class="note" style="padding:14px;margin:0">${t('o.noPhones')}</p></li>`}</ul>
-        ${connected() ? `<div style="padding:14px;border-top:1px solid var(--line)"><p class="note" style="margin:0 0 10px">${t('o.staffP')}</p><div id="m-link"></div><button class="btn line block" type="button" id="m-addphone">${t('o.addPhone')}</button></div>` : ''}
-      </div>
-
-      <h2>${t('o.giftT')}</h2>
-      <ul class="list"><li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#gift">${row('gift', t('o.giftSet'))}<span class="r"><span id="m-gift"></span>${ICON.chev}</span></a></li></ul>
-
-      <h2>${t('o.otherT')}</h2>
-      <ul class="list">
+      <div data-page="">
+        <ul class="list group">${go('news', 'news', t('o.newsT'), '')}${go('auto', 'auto', t('o.autoT'), t('o.nOn', { n: on }))}</ul>
+        <ul class="list group">${go('plan', 'plan', t('o.planT'), esc(planName))}${go('phones', 'phones', t('o.staffT'), connected() ? devices.length || '' : '')}
+          <li><a class="linkrow" href="../app/dashboard.html?card=${encodeURIComponent(current.id)}${connected() ? '' : '&demo'}#gift">${row('gift', t('o.giftT'))}<span class="r"><span id="m-gift"></span>${ICON.chev}</span></a></li></ul>
+        <ul class="list group">
         <li><div class="linkrow" style="cursor:default">${row('lang', t('o.lang'))}<div class="lang" id="m-lang"></div></div></li>
         <li><div class="linkrow thm-row" style="cursor:default">${row('theme', t('o.theme'))}<div class="seg" id="m-theme" role="group" aria-label="${esc(t('o.theme'))}">${['auto', 'light', 'dark'].map(k => `<button type="button" data-th="${k}" aria-pressed="${themeOf() === k}">${t('o.th_' + k)}</button>`).join('')}</div></div></li>
         ${NATIVE ? '' : `<li><button class="linkrow" type="button" id="m-install">${row('install', t('o.install'))}${ICON.chev}</button></li>`}
         <li><a class="linkrow" href="../app/dashboard.html${connected() ? '' : '?demo'}">${row('dash', t('o.dash'))}${ICON.chev}</a></li>
         ${wa ? `<li><a class="linkrow" href="https://wa.me/${wa}" target="_blank" rel="noopener">${row('help', t('o.help'))}${ICON.chev}</a></li>` : ''}
       </ul>
-      ${connected() ? `<h2>${t('o.accT')}</h2><ul class="list">
+      ${connected() ? `<ul class="list group">
         <li><button class="linkrow" type="button" id="m-logout">${row('logout', t('o.logout'))}${ICON.chev}</button></li>
-        <li><button class="linkrow" type="button" id="m-delete" style="color:#B42318">${row('trash', t('o.delT'), 'danger')}</button></li></ul>` : ''}
-      <p class="note" style="text-align:center;margin-top:22px">Timbro · Witkowski Design</p>`;
+        <li><button class="linkrow" type="button" id="m-delete" style="color:var(--red)">${row('trash', t('o.delT'), 'danger')}</button></li></ul>` : ''}
+      <p class="note" style="text-align:center;margin-top:22px">Timbro · Witkowski Design</p>
+      </div>
+      <div data-page="news">
+      <form class="box" id="m-news">
+        ${news ? `<p class="note" style="margin:0 0 10px">${esc(t('o.live', { text: news }))}</p>` : ''}
+        <label class="fld" style="margin-bottom:4px"><span class="muted" style="font-weight:400">${t('o.newsP')}</span><textarea name="text" maxlength="140" placeholder="${esc(t('o.newsPh'))}"></textarea></label>
+        <div class="count" id="m-count">0/140</div>
+        <button class="btn pop block" type="submit">${t('o.send')}</button>
+      </form>
+      </div>
+      <div data-page="auto">
+      <ul class="list">${AUTO.map(([k, l, p]) => `<li><div class="toggle"><button class="edit" type="button" data-edit="${k}"><span class="lr">${TICON.tile(k)}<span><b>${t(l)}</b><small>${t(p, { n: msgs.remind.days || 21 })}</small></span></span>${ICON.chev}</button><input class="sw" type="checkbox" data-msg="${k}" aria-label="${esc(t(l))}"${msgs[k].on ? ' checked' : ''}></div></li>`).join('')}</ul>
+
+      </div>
+      <div data-page="plan">
+      <div class="box"><div class="plan"><span class="lr">${TICON.tile('plan')}<span><b>${esc(planName)}</b><span class="note" style="display:block;margin-top:2px">${esc(billText())}</span></span></span></div>
+        ${!NATIVE && connected() && current.plan !== 'chain' ? (live && b.customer
+          ? `<button class="btn ${b.plan === 'start' ? 'pop' : 'line'} block" type="button" id="b-manage" style="margin-top:14px">${t(b.plan === 'start' ? 'o.changePlan' : 'o.manage')}</button>${NATIVE ? `<p class="note" style="margin:10px 0 0;text-align:center">${t('o.planSafari')}</p>` : ''}`
+          : `<div class="acts" style="margin-top:14px">${CONFIG.plans.filter(p => !p.hidden && !p.contact).map(p => `<button class="btn ${p.popular ? 'pop' : 'line'} block" type="button" data-buy="${p.id}">${esc(t('o.choose', { plan: I18N.pick(p).name }))} · ${money(CONFIG.planPrice(p, 1))} ${t('o.perMonth')}</button>`).join('')}<p class="note" style="text-align:center">${t('o.vat')}${NATIVE ? ' · ' + t('o.planSafari') : ''}</p></div>`) : ''}
+      </div>
+
+      </div>
+      <div data-page="phones">
+      <div class="box" style="padding:0;overflow:hidden">
+        <ul class="list" id="m-devs" style="border-radius:0">${!connected() ? `<li><button class="linkrow" type="button" id="m-till">${row('phones', t('o.tTill'))}${ICON.chev}</button></li>` : devices.length ? devices.map(d => `<li><div class="row static"><span><b>${esc(d.name)}${Remote.device() && Remote.device().name === d.name ? ` <span class="muted">· ${t('o.thisPhone')}</span>` : ''}</b><small>${d.lastUsed ? esc(t('o.lastUsed', { ago: UI.timeAgo(d.lastUsed) })) : t('o.notUsed')}${d.location ? ' · ' + esc(d.location) : ''}</small></span><button class="btn line small" type="button" data-dev="${esc(d.id)}">${t('o.remove')}</button></div></li>`).join('') : `<li><p class="note" style="padding:14px;margin:0">${t('o.noPhones')}</p></li>`}</ul>
+        ${connected() ? `<div style="padding:14px;border-top:1px solid var(--line)"><p class="note" style="margin:0 0 10px">${t('o.staffP')}</p><div id="m-link"></div><button class="btn line block" type="button" id="m-addphone">${t('o.addPhone')}</button></div>` : ''}
+      </div>
+
+      </div>`;
+
+    v.querySelectorAll('[data-page]').forEach(p => { p.hidden = p.dataset.page !== (sub || ''); });
 
     // appearance: auto (the iPhone's setting), light or dark, for the whole app
     v.querySelectorAll('[data-th]').forEach(btn => btn.addEventListener('click', () => {

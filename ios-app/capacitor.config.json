@@ -4,7 +4,7 @@
   "webDir": "www",
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#F4F4F2",
+    "backgroundColor": "#F2F2F7",
     "limitsNavigationsToAppBoundDomains": false,
     "scheme": "Timbro"
   }
