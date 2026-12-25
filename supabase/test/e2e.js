@@ -22,7 +22,7 @@ const browser = await chromium.launch();
 async function context(opts = {}) {
   const ctx = await browser.newContext({ locale: 'it-IT', viewport: { width: 1280, height: 900 }, ...opts });
   // Point the site at the test database without touching config.js.
-  await ctx.route('**/assets/js/config.js', async route => {
+  await ctx.route('**/assets/js/config.js*', async route => {
     const res = await route.fetch();
     route.fulfill({ response: res, body: (await res.text()) + `\nCONFIG.supabase = { url: '${SUPABASE}', anonKey: 'test-anon-key' };` });
   });
