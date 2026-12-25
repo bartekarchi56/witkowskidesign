@@ -383,42 +383,47 @@ td code{font:500 13px var(--mono);background:var(--wash);padding:3px 7px;border-
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/apple.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
 </head>
 <body>
 <script>if (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()) document.documentElement.classList.add('native');</script>
-<header class="appbar">
+<!-- The sidebar: which card, the sections, the till page. On a phone it opens from the button in the bar. -->
+<nav class="side-nav" id="side" data-i18n-attr="aria-label:d.sections">
   <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Timbro</a>
-  <div class="right">
-    <div class="lang"></div>
-    <button class="btn line small" type="button" id="logout" hidden data-i18n="d.logout"></button>
-    <a class="btn small" href="stamper.html"><span class="hide-sm" data-i18n="d.openStamper"></span><span aria-hidden="true">→</span></a>
+  <div class="card-pick">
+    <label class="sr-only" for="card-select" data-i18n="d.card"></label>
+    <select id="card-select"></select>
+    <button class="btn line small" id="new-card" type="button"><span aria-hidden="true">+</span><span data-i18n="d.newCard"></span></button>
   </div>
+  <div class="tabs" role="tablist" aria-orientation="vertical" data-i18n-attr="aria-label:d.sections">
+    <button role="tab" id="t-design" aria-controls="tab-design" data-tab="design" data-ic="card"><span data-i18n="d.tDesign"></span></button>
+    <button role="tab" id="t-print" aria-controls="tab-print" data-tab="print" data-ic="poster"><span data-i18n="d.tPrint"></span></button>
+    <button role="tab" id="t-promote" aria-controls="tab-promote" data-tab="promote" data-ic="news"><span data-i18n="d.tPromote"></span></button>
+    <button role="tab" id="t-customers" aria-controls="tab-customers" data-tab="customers" data-ic="people" class="gap"><span data-i18n="d.tCustomers"></span></button>
+    <button role="tab" id="t-results" aria-controls="tab-results" data-tab="results" data-ic="today"><span data-i18n="d.tResults"></span></button>
+    <button role="tab" id="t-notify" aria-controls="tab-notify" data-tab="notify" data-ic="auto"><span data-i18n="d.tNotify"></span></button>
+    <button role="tab" id="t-till" aria-controls="tab-till" data-tab="till" data-ic="till" class="gap"><span data-i18n="d.tTill"></span></button>
+    <button role="tab" id="t-gift" aria-controls="tab-gift" data-tab="gift" data-ic="gift"><span data-i18n="d.tGift"></span></button>
+    <button role="tab" id="t-plan" aria-controls="tab-plan" data-tab="plan" data-ic="plan"><span data-i18n="d.tPlan"></span></button>
+  </div>
+  <div class="side-foot">
+    <a class="btn line small" href="stamper.html" data-ic="till"><span data-i18n="d.openStamper"></span></a>
+    <button class="btn line small" type="button" id="logout" data-ic="logout" hidden><span data-i18n="d.logout"></span></button>
+    <div class="lang"></div>
+  </div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<header class="appbar">
+  <button class="menu-b" type="button" id="menu-b" aria-controls="side" aria-expanded="false" data-i18n-attr="aria-label:d.sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <span class="bar-t" id="bar-t" aria-hidden="true"></span>
 </header>
 
 <main>
+  <h1 id="page-t"></h1>
   <div class="example" id="example" hidden>
     <span data-i18n-html="d.example"></span>
     <button class="btn pop small" type="button" id="example-new" data-i18n="d.createOwn"></button>
-  </div>
-
-  <div class="top">
-    <div class="card-pick">
-      <label class="sr-only" for="card-select" data-i18n="d.card"></label>
-      <select id="card-select"></select>
-      <button class="btn line small" id="new-card" type="button" data-i18n="d.newCard"></button>
-    </div>
-  </div>
-
-  <div class="tabs" role="tablist" data-i18n-attr="aria-label:d.sections">
-    <button role="tab" id="t-design" aria-controls="tab-design" data-tab="design" data-i18n="d.tDesign"></button>
-    <button role="tab" id="t-print" aria-controls="tab-print" data-tab="print" data-i18n="d.tPrint"></button>
-    <button role="tab" id="t-promote" aria-controls="tab-promote" data-tab="promote" data-i18n="d.tPromote"></button>
-    <button role="tab" id="t-customers" aria-controls="tab-customers" data-tab="customers" data-i18n="d.tCustomers"></button>
-    <button role="tab" id="t-results" aria-controls="tab-results" data-tab="results" data-i18n="d.tResults"></button>
-    <button role="tab" id="t-notify" aria-controls="tab-notify" data-tab="notify" data-i18n="d.tNotify"></button>
-    <button role="tab" id="t-till" aria-controls="tab-till" data-tab="till" data-i18n="d.tTill"></button>
-    <button role="tab" id="t-gift" aria-controls="tab-gift" data-tab="gift" data-i18n="d.tGift"></button>
-    <button role="tab" id="t-plan" aria-controls="tab-plan" data-tab="plan" data-i18n="d.tPlan"></button>
   </div>
 
   <!-- CARD DESIGN -->
@@ -679,6 +684,7 @@ td code{font:500 13px var(--mono);background:var(--wash);padding:3px 7px;border-
 <script src="../assets/vendor/supabase.js"></script>
 <script src="../assets/js/config.js?v=20261120b"></script>
 <script src="../assets/js/i18n.js"></script>
+<script src="../owner/icons.js"></script>
 <script src="../assets/js/native.js"></script>
 <script src="../assets/js/store.js"></script>
 <script src="../assets/js/stamps.js"></script>
@@ -1406,6 +1412,26 @@ I18N.add({
 
   // ---------- tabs ----------
   const tabs = [...document.querySelectorAll('[role=tab]')];
+  document.querySelectorAll('[data-ic]').forEach(e => e.insertAdjacentHTML('afterbegin', TICON(e.dataset.ic)));
+  const pageTitle = () => { const on = tabs.find(tb => tb.getAttribute('aria-selected') === 'true') || tabs[0]; $('page-t').textContent = $('bar-t').textContent = on.textContent.trim(); };
+  document.addEventListener('langchange', pageTitle);
+
+  // The sidebar on a phone: opens from the bar, closes with a choice, a tap outside or Esc.
+  function menu(on) {
+    document.documentElement.classList.toggle('menu-on', on);
+    $('menu-b').setAttribute('aria-expanded', String(on));
+    if (on) (tabs.find(tb => tb.tabIndex === 0) || tabs[0]).focus({ preventScroll: true });
+    else if ($('side').contains(document.activeElement)) $('menu-b').focus({ preventScroll: true });
+  }
+  const closeMenu = () => { if (document.documentElement.classList.contains('menu-on')) menu(false); };
+  $('menu-b').addEventListener('click', () => menu(true));
+  $('scrim').addEventListener('click', closeMenu);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  matchMedia('(max-width:899px)').addEventListener('change', closeMenu);
+  $('card-select').addEventListener('change', closeMenu);
+  addEventListener('scroll', () => document.querySelector('.appbar').classList.toggle('stuck', scrollY > 44), { passive: true });
+
+  let shown = '';
   function showTab(name) {
     tabs.forEach(tb => {
       const on = tb.dataset.tab === name;
@@ -1416,12 +1442,15 @@ I18N.add({
     if (name === 'notify') renderNotify();
     if (name === 'gift') renderGift();
     history.replaceState(null, '', location.search + '#' + name);
+    pageTitle();
+    if (shown && shown !== name) scrollTo({ top: 0, behavior: 'instant' });
+    shown = name; closeMenu();
   }
   tabs.forEach((tb, i) => {
     tb.addEventListener('click', () => showTab(tb.dataset.tab));
     tb.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); showTab(n.dataset.tab); }
+      const d = /^Arrow(Right|Down)$/.test(e.key) ? 1 : /^Arrow(Left|Up)$/.test(e.key) ? -1 : 0;
+      if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); showTab(n.dataset.tab); }
     });
   });
 
