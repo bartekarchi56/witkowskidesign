@@ -130,7 +130,7 @@ h2 .aside{float:right;font-weight:600;color:var(--pop);font-size:14px}
 .heat-key{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:11px;color:var(--muted);margin-top:6px}
 .heat-key i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .chart-tip.card{background:#fff;color:var(--ink);box-shadow:0 12px 30px -12px rgba(16,24,40,.35),0 0 0 1px rgba(16,24,40,.06);padding:9px 11px;border-radius:12px;min-width:140px}
-.chart-tip.card .tt-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:12px;margin-bottom:5px}
+.chart-tip.card .tt-h{color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:12px;margin-bottom:5px}
 .chart-tip.card .tt-r{display:flex;justify-content:space-between;gap:14px;font-size:12px;color:var(--muted);padding:2px 0 2px 8px;border-left:2.5px solid var(--pop)}
 .chart-tip.card .tt-r.was{border-left-style:dashed;border-left-color:#B4B8CC}
 .chart-tip.card .tt-r i{font-style:normal}
@@ -736,6 +736,12 @@ I18N.add({
     if (h) { (kind === 'light' ? h.impact({ style: 'LIGHT' }) : h.notification({ type: kind === 'error' ? 'ERROR' : 'SUCCESS' })).catch(() => {}); return; }
     if (navigator.vibrate) navigator.vibrate(kind === 'double' ? [30, 60, 30] : kind === 'error' ? [60, 40, 60] : kind === 'light' ? 10 : 30);
   }
+  // Sliding along a chart: a tick at every value, like the iPhone's own pickers.
+  ANALYTICS.onScrub = phase => {
+    const h = NATIVE && Capacitor.Plugins && Capacitor.Plugins.Haptics;
+    if (h) h[{ start: 'selectionStart', change: 'selectionChanged', end: 'selectionEnd' }[phase]]().catch(() => {});
+    else if (phase === 'change' && navigator.vibrate) navigator.vibrate(6);
+  };
   const fmt = n => Math.round(n).toLocaleString(I18N.locale());
   const pct = n => Math.round(n * 100) + '%';
   const date = (ts, long) => new Date(ts).toLocaleDateString(I18N.locale(), long ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short' });
@@ -882,11 +888,33 @@ I18N.add({
     q('[data-k=per]').textContent = r.perVisitor.toLocaleString(I18N.locale(), { maximumFractionDigits: 1 });
     const dlab = p => r.bucket === 'month' ? new Date(p.t).toLocaleDateString(I18N.locale(), { month: 'short' }) : date(p.t);
     ANALYTICS.area($('ch-visits'), r.visitSeries, hasBefore ? r.prevSeries : null, { label: t('o.cVisits'), fmt, height: 190, labels: { now: t('o.thisP'), before: t('o.lastP') }, date: (tt, long) => dlab({ t: tt }) });
-    v.querySelectorAll('[data-days]').forEach(b => b.addEventListener('click', () => { days = +b.dataset.days; introNext = true; renderToday(); }));
+    pickRange(v);
     const on = $('ex-on'), off = $('ex-off');
     if (on) on.addEventListener('click', () => { useExample = true; renderToday(); });
     if (off) off.addEventListener('click', () => { useExample = false; renderToday(); });
     v.querySelectorAll('[data-person]').forEach(b => b.addEventListener('click', () => { const c = list.find(x => x.id === b.dataset.person); if (c) personSheet(c, ex); }));
+  }
+
+  // The period, like the iPhone's segmented control: tap one, or slide along and let go.
+  function pickRange(v) {
+    const seg = v.querySelector('.range .seg'), bs = [...seg.children];
+    const press = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const choose = b => { if (+b.dataset.days === days) return; days = +b.dataset.days; introNext = true; renderToday(); };
+    let id = null, x0 = 0, over = null, slid = false;
+    seg.style.touchAction = 'pan-y';
+    seg.addEventListener('pointerdown', e => { if (id !== null) return; id = e.pointerId; x0 = e.clientX; over = null; slid = false; });
+    seg.addEventListener('pointermove', e => {
+      if (e.pointerId !== id || (!slid && Math.abs(e.clientX - x0) < 8)) return;
+      if (!slid) { slid = true; seg.setPointerCapture(id); ANALYTICS.onScrub('start'); }
+      const b = bs.find(x => e.clientX < x.getBoundingClientRect().right) || bs[bs.length - 1];
+      if (b !== over) { over = b; press(b); ANALYTICS.onScrub('change'); }
+    });
+    const end = e => {
+      if (e.pointerId !== id) return; id = null; if (!slid) return; ANALYTICS.onScrub('end');
+      setTimeout(() => { slid = false; if (e.type === 'pointerup' && over) choose(over); else press(bs.find(b => +b.dataset.days === days)); });
+    };
+    seg.addEventListener('pointerup', end); seg.addEventListener('pointercancel', end);
+    bs.forEach(b => b.addEventListener('click', () => { if (!slid) choose(b); }));
   }
 
   // Today, one step in: which weeks, days and hours are the busy ones.
@@ -901,7 +929,7 @@ I18N.add({
     ANALYTICS.columns($('ch-hours'), (open.length ? open : [{ v: 0, h: 9 }]).map(x => ({ v: x.v, label: String(x.h), title: `${x.h}:00-${x.h + 1}:00` })), { label: t('o.cHours'), fmt, height: 150, hi: true, grow: intro });
     const wd = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2024, 0, i + 1)));
     ANALYTICS.columns($('ch-days'), r.weekday.map((x, i) => ({ v: x, label: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'narrow', timeZone: 'UTC' }), title: wd[i].toLocaleDateString(I18N.locale(), { weekday: 'long', timeZone: 'UTC' }) })), { label: t('o.cDays'), fmt, height: 150, hi: true, avg: t('o.avg'), grow: intro });
-    v.querySelectorAll('[data-days]').forEach(b => b.addEventListener('click', () => { days = +b.dataset.days; introNext = true; renderToday(); }));
+    pickRange(v);
   }
 
   // ---------- Customers ----------
@@ -1491,7 +1519,7 @@ I18N.add({
         $('v-' + view).innerHTML = `<div class="empty"><h3>${esc(t('o.loadErr', { msg: err.message }))}</h3><button class="btn pop" type="button" onclick="location.reload()">${t('o.retry')}</button></div>`;
         return;
       }
-      if (!ticking) { ticking = true; setInterval(async () => { if (document.visibilityState !== 'visible' || $('sheet').classList.contains('on') || !current) return; await refresh(); if (view === 'today') renderToday(); if (view === 'people') renderPeople(true); }, 60000); }
+      if (!ticking) { ticking = true; setInterval(async () => { if (document.visibilityState !== 'visible' || $('sheet').classList.contains('on') || !current || ANALYTICS.busy()) return; await refresh(); if (ANALYTICS.busy()) return; if (view === 'today') renderToday(); if (view === 'people') renderPeople(true); }, 60000); }
       if (!Store.listCards().length) {
         // The answers from sign-up: this phone's draft, or the ones saved with the account.
         let d = null;

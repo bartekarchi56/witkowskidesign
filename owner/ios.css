@@ -99,6 +99,7 @@ body.an-dark .tile{background:var(--fill);box-shadow:none}
 
 /* Today */
 #v-today .hero2,#v-today .sec{padding:16px}
+#v-today .sec{overflow:visible} /* the bubble of a chart rises above its card */
 .hero2 .lab,.trio .kpi .lab{font-size:13px;font-weight:500}
 .hero2 .val{font-size:48px;font-weight:700;font-stretch:normal;letter-spacing:-.03em;margin:2px 0 8px}
 .pill{font-size:15px;font-weight:400}
