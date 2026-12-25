@@ -64,6 +64,10 @@ const db1 = await pool.query('select c.business, c.plan, c.type, b.contact_name,
 assert.deepEqual({ ...db1.rows[0] }, { business: 'Bar Prova', plan: 'start', type: 'pasticceria', contact_name: 'Mario Rossi', phone: '+39 333 123 4567', instagram: 'barprova', city: 'Milano' });
 ok('owner signs up with their café details; the first card is made from them and saved');
 
+// the sections open once a plan is chosen: put the café on its free trial, as Stripe's webhook would
+await pool.query(`update timbro.businesses b set billing_status = 'trialing', billing_plan = 'start', billing_period_end = now() + interval '30 days' from auth.users u where u.id = b.owner_id and u.email = $1`, [`owner-${stamp}@test.local`]);
+await o.reload(); await o.waitForSelector('#card-form input[name=business]');
+
 // ---- link the till phone ----
 await o.click('#t-till');
 await o.click('#link-new');
@@ -126,7 +130,7 @@ ok('owner sees Giulia and the stamps in Customers');
 await o.click('#t-results');
 await o.waitForFunction(() => document.querySelector('[data-k=visits]')?.textContent === '2' && document.querySelector('[data-k=members]')?.textContent === '1', null, { timeout: 8000 });
 assert.equal(await o.isVisible('#res-sample'), true);   // "not much data yet" + an example to look at
-assert.equal(await o.locator('#ch-growth svg').count(), 1);
+assert.equal(await o.locator('#ch-visits svg').count(), 1);
 ok('Results counts the real visits (1 customer, 2 visits) and draws the charts');
 
 await o.click('#t-notify');
@@ -165,9 +169,9 @@ await d.click('#approve'); await d.waitForTimeout(800);
 assert.equal((await pool.query('select design->>\'color\' c from timbro.cards where id = $1', [cardId])).rows[0].c, '#0B0B0C');
 await c.waitForFunction(() => getComputedStyle(document.querySelector('.pass')).backgroundColor === 'rgb(11, 11, 12)', null, { timeout: 12000 });
 ok('Witkowski Design approves in the Studio; the customer\'s card turns black');
-await d.selectOption('#w-plan', 'plus'); await d.waitForTimeout(600);
-assert.equal((await pool.query('select plan from timbro.cards where id = $1', [cardId])).rows[0].plan, 'plus');
-ok('Witkowski Design sets the café\'s plan to Plus from the Studio');
+await d.selectOption('#w-plan', 'pro'); await d.waitForTimeout(600);
+assert.equal((await pool.query('select plan from timbro.cards where id = $1', [cardId])).rows[0].plan, 'pro');
+ok('Witkowski Design sets the café\'s plan to Pro from the Studio');
 
 // ---- the poster shows this café's card; The Coffee's printed example stays a demo ----
 const pp = await owner.newPage();
@@ -188,19 +192,21 @@ ok('the poster shows the café\'s own card; The Coffee\'s brochure QR still open
 // ---- subscription: the Plan tab sends the owner to Stripe Checkout ----
 let asked = null;
 await owner.route('**/functions/v1/stripe-checkout', async route => { asked = route.request().postDataJSON(); route.fulfill({ json: { url: SITE + 'app/dashboard.html?billing=success#plan' } }); });
+await pool.query(`update timbro.businesses b set billing_status = '', billing_plan = '', billing_period_end = null from auth.users u where u.id = b.owner_id and u.email = $1`, [`owner-${stamp}@test.local`]);
+await o.reload(); await o.waitForSelector('#card-form input[name=business]', { state: 'attached' }); await o.waitForTimeout(800);
 await o.click('#t-plan');
 assert.match(await o.textContent('#bill-status'), /30 giorni sono gratis/);
 await o.click('#bill-interval button[data-i=year]');
-assert.match(await o.textContent('#bill-plans'), /390/);   // Plus yearly = 10 months
-await o.click('#bill-plans [data-buy=plus]');
+assert.match(await o.textContent('#bill-plans'), /390/);   // Pro yearly = 10 months
+await o.click('#bill-plans [data-buy=pro]');
 await o.waitForURL(/billing=success|#plan/); await o.waitForSelector('#toast, .toast', { state: 'attached' }).catch(() => {});
-assert.deepEqual(asked, { plan: 'plus', interval: 'year' });
-await pool.query(`update timbro.businesses b set stripe_customer = 'cus_e2e_' || $2, billing_status = 'trialing', billing_plan = 'plus', billing_interval = 'year',
+assert.deepEqual(asked, { plan: 'pro', interval: 'year', locations: 1 });
+await pool.query(`update timbro.businesses b set stripe_customer = 'cus_e2e_' || $2, billing_status = 'trialing', billing_plan = 'pro', billing_interval = 'year',
   billing_period_end = now() + interval '30 days' from auth.users u where u.id = b.owner_id and u.email = $1`, [`owner-${stamp}@test.local`, stamp]);
 await o.reload(); await o.waitForSelector('#card-form input[name=business]', { state: 'attached' }); await o.waitForTimeout(800);
 await o.click('#t-plan');
-assert.match(await o.textContent('#bill-status'), /Prova gratuita di Plus \(annuale\) fino al/);
-assert.match(await o.textContent('#bill-status'), /Plus \(annuale\)/);
+assert.match(await o.textContent('#bill-status'), /Prova gratuita di Pro \(annuale\) fino al/);
+assert.match(await o.textContent('#bill-status'), /Pro \(annuale\)/);
 assert.equal(await o.isVisible('#bill-manage'), true); assert.equal(await o.locator('[data-buy]').count(), 0);
 assert.equal(await o.isVisible('#bill-interval'), false);   // no monthly/yearly switch once subscribed
 assert.match(await o.textContent('#bill-plans'), /390/);    // prices shown for their own (yearly) period

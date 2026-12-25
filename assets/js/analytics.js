@@ -689,7 +689,7 @@
       const lab = (opts.fmt || String)(s.v), w = Math.max(40, lab.length * 8 + 18);
       el('rect', { x: xs[i] - w / 2, y: mid - 12, width: w, height: 24, rx: 12, fill: '#fff' }, svg);
       txt(svg, xs[i], mid + 4.5, lab, { 'text-anchor': 'middle', style: 'fill:var(--an-fg)', 'font-weight': 700 });
-      txt(svg, xs[i], H - bot + 24, s.label, { 'text-anchor': 'middle', style: 'fill:var(--an-fg)', 'font-weight': 600 });
+      txt(svg, xs[i], H - bot + 24, s.label, { 'text-anchor': 'middle', style: `fill:var(--an-fg);font-size:${Math.min(12, colW / Math.max(...steps.map(x => x.label.length)) * 1.75).toFixed(1)}px`, 'font-weight': 600 });
       txt(svg, xs[i], H - bot + 40, Math.round(s.v / max * 100) + '%', { 'text-anchor': 'middle' });
     });
   }
