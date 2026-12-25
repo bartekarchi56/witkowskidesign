@@ -215,6 +215,48 @@
     nodes.forEach(n => io.observe(n));
   }
 
+  // ---------- touch ----------
+  // One way to touch every chart. Mouse: hover. Finger: tap, or slide sideways; the nearest value follows the finger,
+  // also when it leaves the chart. A finger that moves up or down scrolls the page and picks nothing.
+  // pick(clientX, clientY, touch) returns the index it chose; hide() puts the chart back (optional).
+  // ANALYTICS.onScrub(phase) hears 'start', 'change' and 'end' of a touch (the app's haptics).
+  const open = new Set(); let scrubbing = 0;
+  document.addEventListener('pointerdown', e => open.forEach(o => { if (!o.host.isConnected) open.delete(o); else if (!o.host.contains(e.target)) { open.delete(o); o.hide(); } }), { passive: true });
+  function scrub(host, zone, pick, hide) {
+    zone.style.touchAction = 'pan-y';
+    const me = { host, hide: () => { clearTimeout(linger); at = -1; if (hide) hide(); } };
+    let id = null, x0 = 0, y0 = 0, x = 0, y = 0, shown = false, lock = false, at = -1, soon = 0, hold = 0, linger = 0;
+    const tell = ph => { if (window.ANALYTICS.onScrub) window.ANALYTICS.onScrub(ph); };
+    const go = touch => { const i = pick(x, y, touch); if (hide) open.add(me); if (i === at || i == null) return; at = i; if (touch) tell('change'); };
+    const reveal = () => { clearTimeout(soon); clearTimeout(linger); if (!shown) { shown = true; scrubbing++; tell('start'); } go(true); };
+    const end = keep => {
+      if (id === null) return; id = null; clearTimeout(soon); clearTimeout(hold);
+      if (shown) { scrubbing--; tell('end'); }
+      if (shown && hide) { if (keep) linger = setTimeout(me.hide, 2500); else me.hide(); }
+      shown = lock = false;
+    };
+    zone.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse') { x = e.clientX; y = e.clientY; go(false); return; }
+      if (id !== null) return;                    // a second finger changes nothing
+      id = e.pointerId; x = x0 = e.clientX; y = y0 = e.clientY;
+      soon = setTimeout(reveal, 90);              // resting on the chart is enough
+      hold = setTimeout(() => { lock = true; }, 350);
+    });
+    zone.addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse') { x = e.clientX; y = e.clientY; go(false); return; }
+      if (e.pointerId !== id) return;
+      x = e.clientX; y = e.clientY;
+      const dx = Math.abs(x - x0), dy = Math.abs(y - y0);
+      if (!lock) { if (dx > 5 && dx > dy) lock = true; else if (dy > 7) { clearTimeout(soon); clearTimeout(hold); return; } }
+      if (lock || shown) reveal();
+    });
+    zone.addEventListener('pointerup', e => { if (e.pointerId !== id) return; if (Math.abs(e.clientX - x0) < 8 && Math.abs(e.clientY - y0) < 8) reveal(); end(true); });
+    zone.addEventListener('pointercancel', e => { if (e.pointerId === id) end(false); });
+    // Once the slide has begun the page stays still, whatever the finger does.
+    zone.addEventListener('touchmove', e => { if (lock && e.cancelable) e.preventDefault(); }, { passive: false });
+    if (hide) zone.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { open.delete(me); me.hide(); } });
+  }
+
   // Shared frame: SVG, y grid with clean ticks, and one tooltip element.
   function frame(host, max, opts) {
     host.innerHTML = ''; host.classList.add('chart');
@@ -227,13 +269,24 @@
       txt(svg, m.l - 8, y(v) + 4, (opts.fmt || String)(v), { 'text-anchor': 'end' });
     }
     const tip = document.createElement('div'); tip.className = 'chart-tip'; tip.hidden = true; host.appendChild(tip);
-    const show = (x, yPx, value, label) => {
-      tip.replaceChildren(); const b = document.createElement('b'); b.textContent = value; const s = document.createElement('span'); s.textContent = label;
-      tip.append(b, s); tip.hidden = false;
-      const left = Math.min(Math.max(x / W * host.clientWidth, 60), host.clientWidth - 60);
-      tip.style.left = left + 'px'; tip.style.top = Math.max(0, yPx / H * H - 52) + 'px';
+    // The touch zone is larger than the drawing: up to the card's edges, so the first and last values are easy to reach.
+    const zone = document.createElement('div'); zone.className = 'chart-zone'; host.appendChild(zone);
+    // Under a finger the bubble sits above the chart, where the hand doesn't cover it; with a mouse, next to the value.
+    const place = (x, yPx, touch) => {
+      const was = tip.hidden; tip.hidden = false;
+      const w = tip.offsetWidth / 2, h = tip.offsetHeight, cw = host.clientWidth;
+      const left = Math.min(Math.max(x / W * cw, w - 8), cw - w + 8);
+      if (was) tip.style.transition = 'none';
+      tip.style.left = tip.style.top = '0';
+      tip.style.transform = `translate(${(left - w).toFixed(1)}px,${(touch ? 6 - h : Math.max(0, yPx - h - 10)).toFixed(1)}px)`;
+      if (was) { void tip.offsetWidth; tip.style.transition = ''; }
     };
-    return { svg, W, H, m, y, top, tip, show, hide: () => { tip.hidden = true; } };
+    const show = (x, yPx, value, label, touch) => {
+      tip.replaceChildren(); const b = document.createElement('b'); b.textContent = value; const s = document.createElement('span'); s.textContent = label;
+      tip.append(b, s); place(x, yPx, touch);
+    };
+    const toX = cx => { const rc = svg.getBoundingClientRect(); return (cx - rc.left) / rc.width * W; };
+    return { svg, W, H, m, y, top, tip, zone, place, show, toX, hide: () => { tip.hidden = true; } };
   }
 
   // A line that grows over time (one series), with a crosshair that snaps to the nearest day.
@@ -254,18 +307,15 @@
     const cross = el('line', { y1: m.t, y2: y(0), stroke: '#B5B5B8', 'stroke-width': 1, visibility: 'hidden' }, svg);
     const dot = el('circle', { r: 4, fill: accent, stroke: '#fff', 'stroke-width': 2, visibility: 'hidden' }, svg);
     let at = last;
-    const pointAt = i => {
+    const pointAt = (i, touch) => {
       at = Math.max(0, Math.min(last, i));
       cross.setAttribute('x1', x(at)); cross.setAttribute('x2', x(at)); dot.setAttribute('cx', x(at)); dot.setAttribute('cy', y(points[at].v));
       cross.setAttribute('visibility', 'visible'); dot.setAttribute('visibility', 'visible');
-      f.show(x(at), y(points[at].v), (opts.fmt || String)(points[at].v), opts.date(points[at].t, true));
+      f.show(x(at), y(points[at].v), (opts.fmt || String)(points[at].v), opts.date(points[at].t, true), touch);
+      return at;
     };
     const off = () => { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); f.hide(); };
-    const hit = el('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' }, svg); svg.style.touchAction = 'pan-y';
-    const scrub = e => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * W; pointAt(Math.round((px - m.l) / (W - m.l - m.r) * last)); };
-    hit.addEventListener('pointerdown', scrub); hit.addEventListener('pointermove', scrub);
-    hit.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(); });
-    document.addEventListener('pointerdown', e => { if (!host.contains(e.target)) off(); }, { passive: true });
+    scrub(host, f.zone, (cx, cy, touch) => pointAt(Math.round((f.toX(cx) - m.l) / (W - m.l - m.r) * last), touch), off);
     host.tabIndex = 0;
     host.onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); pointAt(at + (e.key === 'ArrowRight' ? 1 : -1)); } };
     host.onfocus = () => pointAt(at); host.onblur = off;
@@ -290,21 +340,26 @@
     el('feFlood', { style: 'flood-color:var(--an-glow)' }, fl); el('feComposite', { in2: 'b', operator: 'in', result: 'c' }, fl);
     const mg = el('feMerge', {}, fl); el('feMergeNode', { in: 'c' }, mg); el('feMergeNode', { in: 'SourceGraphic' }, mg);
     const lit = (g, on) => { const c = g.querySelector('.col'); if (!c) return; c.setAttribute('fill', `url(#${id}${on ? 'p' : 'd'})`); if (on) c.setAttribute('filter', `url(#${id}g)`); else c.removeAttribute('filter'); };
-    const gs = [];
+    const gs = [], tops = [];
+    // The chosen bar takes the light from the busiest one; -1 gives it back.
+    let bright = peak;
+    const choose = (i, touch) => {
+      const n = i < 0 ? peak : i;
+      if (n !== bright) { if (bars[bright].v) lit(gs[bright], false); gs[bright].classList.remove('on'); if (bars[n].v) lit(gs[n], true); bright = n; }
+      gs[n].classList.toggle('on', i >= 0);
+      if (i < 0) f.hide(); else f.show(tops[i][0], tops[i][1], (opts.fmt || String)(bars[i].v), bars[i].title || bars[i].label, touch);
+      return i;
+    };
     bars.forEach((b, i) => {
       const cx = m.l + band * i + band / 2, x0 = cx - bw / 2, y0 = y(0), y1 = Math.min(y(b.v), y0 - bw);
       const g = el('g', { tabindex: 0, role: 'img', 'aria-label': `${b.title || b.label}: ${(opts.fmt || String)(b.v)}` }, svg); gs.push(g);
       el('rect', { x: x0, y: y1, width: bw, height: y0 - y1, rx: bw / 2, class: 'col' + (b.v ? '' : ' zero'), ...(b.v ? {} : { style: 'fill:var(--an-dot)' }) }, g);
       if (b.v) lit(g, i === peak);
-      el('rect', { x: m.l + band * i, y: 0, width: band, height: H, fill: 'transparent' }, g);
-      const on = () => { gs.forEach((x, k) => bars[k].v && lit(x, k === i)); g.classList.add('on'); f.show(cx, y1, (opts.fmt || String)(b.v), b.title || b.label); };
-      const off = () => { gs.forEach((x, k) => bars[k].v && lit(x, k === peak)); g.classList.remove('on'); f.hide(); };
-      g.addEventListener('pointerenter', on); g.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(); }); g.addEventListener('pointerdown', on); g.addEventListener('focus', on); g.addEventListener('blur', off);
+      tops.push([cx, y1]); g.addEventListener('focus', () => choose(i)); g.addEventListener('blur', () => choose(-1));
       if (i % every === 0 || i === bars.length - 1 && bars.length <= 12) txt(svg, cx, H - 6, b.label, { 'text-anchor': 'middle' });
       if (i === peak && b.v > 0) txt(svg, cx, y1 - 8, (opts.fmt || String)(b.v), { 'text-anchor': 'middle', style: 'fill:var(--an-fg)', 'font-weight': 700, class: 'peak' });
     });
-    svg.style.touchAction = 'pan-y';
-    document.addEventListener('pointerdown', e => { if (!host.contains(e.target)) { gs.forEach((x, k) => bars[k].v && lit(x, k === peak)); f.hide(); } }, { passive: true });
+    scrub(host, f.zone, (cx, cy, touch) => choose(Math.max(0, Math.min(bars.length - 1, Math.floor((f.toX(cx) - m.l) / band))), touch), () => choose(-1));
     // opts.avg: a dashed line at the average, with its value in a small dark tag.
     if (opts.avg) {
       const vals = bars.map(b => b.v), avg = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length), ya = y(avg);
@@ -424,12 +479,13 @@
     const dot = el('circle', { r: 5.5, style: 'fill:var(--an-card);stroke:var(--an-lo)', 'stroke-width': 2.6, filter: `url(#${id}g)`, visibility: 'hidden' }, svg);
     { const fl = el('filter', { id: id + 'g', x: '-100%', y: '-100%', width: '300%', height: '300%' }, defs); el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: 3, result: 'b' }, fl); el('feFlood', { style: 'flood-color:var(--an-glow)' }, fl); el('feComposite', { in2: 'b', operator: 'in', result: 'c' }, fl); const mg = el('feMerge', {}, fl); el('feMergeNode', { in: 'c' }, mg); el('feMergeNode', { in: 'SourceGraphic' }, mg); }
     let at = last;
-    const pointAt = i => {
+    [cross, dot, ghost].forEach(n => n.classList.add('an-mark'));
+    const pointAt = (i, touch) => {
       at = Math.max(0, Math.min(last, i));
       const now = cur[at].v, was = prev && prev[at] ? prev[at].v : null;
-      for (const [n, a, b] of [[cross, 'x1', x(at)], [cross, 'x2', x(at)], [dot, 'cx', x(at)], [dot, 'cy', y(now)]]) n.setAttribute(a, b);
+      cross.style.transform = `translate(${x(at)}px,0)`; dot.style.transform = `translate(${x(at)}px,${y(now)}px)`;
       cross.setAttribute('visibility', 'visible'); dot.setAttribute('visibility', 'visible');
-      if (was != null) { ghost.setAttribute('cx', x(at)); ghost.setAttribute('cy', y(was)); ghost.setAttribute('visibility', 'visible'); }
+      if (was != null) { ghost.style.transform = `translate(${x(at)}px,${y(was)}px)`; ghost.setAttribute('visibility', 'visible'); }
       const tip = f.tip; tip.replaceChildren(); tip.classList.add('card');
       const head = document.createElement('span'); head.className = 'tt-h'; head.textContent = opts.date(cur[at].t, true); tip.append(head);
       const row = (cls, label, v) => { const r = document.createElement('span'); r.className = 'tt-r ' + cls; const l = document.createElement('i'); l.textContent = label; const b = document.createElement('b'); b.textContent = fmt(v); r.append(l, b); tip.append(r); };
@@ -438,16 +494,11 @@
         row('was', (opts.labels || {}).before || '', was);
         if (was) { const c = document.createElement('span'); const d = Math.round((now - was) / was * 100); c.className = 'tt-c ' + (d >= 0 ? 'up' : 'down'); c.textContent = (d >= 0 ? '+' : '') + d + '%'; head.append(c); }
       }
-      tip.hidden = false;
-      const left = Math.min(Math.max(x(at) / W * host.clientWidth, 90), host.clientWidth - 90);
-      tip.style.left = left + 'px'; tip.style.top = Math.max(0, y(Math.max(now, was || 0)) - 96) + 'px';
+      f.place(x(at), y(Math.max(now, was || 0)), touch);
+      return at;
     };
     const off = () => { [cross, dot, ghost].forEach(n => n.setAttribute('visibility', 'hidden')); f.hide(); };
-    const hit = el('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' }, svg); svg.style.touchAction = 'pan-y';
-    const scrub = e => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * W; pointAt(Math.round((px - m.l) / (W - m.l - m.r) * last)); };
-    hit.addEventListener('pointerdown', scrub); hit.addEventListener('pointermove', scrub);
-    hit.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(); });
-    document.addEventListener('pointerdown', e => { if (!host.contains(e.target)) off(); }, { passive: true });
+    scrub(host, f.zone, (cx, cy, touch) => pointAt(Math.round((f.toX(cx) - m.l) / (W - m.l - m.r) * last), touch), off);
     host.tabIndex = 0;
     host.onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); pointAt(at + (e.key === 'ArrowRight' ? 1 : -1)); } };
     host.onfocus = () => pointAt(at); host.onblur = off;
@@ -458,7 +509,9 @@
   // Touching a chart must not select its text or open the iPhone's Copy / Look Up menu.
   if (!document.getElementById('chart-touch-css')) {
     const st = document.createElement('style'); st.id = 'chart-touch-css';
-    st.textContent = '.chart,.chart *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}';
+    st.textContent = '.chart,.chart *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}'
+      + '.chart-zone{position:absolute;inset:-10px -16px -12px;z-index:1;touch-action:pan-y}'
+      + '.chart-tip,.an-mark{transition:transform .12s cubic-bezier(.23,1,.32,1)}@media (prefers-reduced-motion:reduce){.chart-tip,.an-mark{transition:none}}';
     document.head.appendChild(st);
   }
 
@@ -495,20 +548,19 @@
     // One touch area for the whole map: the nearest day under the finger, so the dot doesn't have to be hit exactly.
     let on = -1;
     const off = () => { tip.hidden = true; if (on >= 0 && dots[on]) dots[on].removeAttribute('stroke'); on = -1; };
-    const at = e => {
-      const rc = svg.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * W, y = (e.clientY - rc.top) / rc.height * H;
+    const at = (px, py) => {
+      const rc = svg.getBoundingClientRect(), x = (px - rc.left) / rc.width * W, y = (py - rc.top) / rc.height * H;
       const b = Math.max(0, Math.min(bands - 1, Math.floor(y / (bandH + gap)))), w = Math.max(0, Math.min(per - 1, Math.floor((x - left) / colW)));
       const wd = Math.max(0, Math.min(6, Math.floor((y - (bandH + gap) * b - top) / cell))), i = (b * per + w) * 7 + wd;
-      if (i >= days.length || days[i].v == null) return;
-      if (i === on) return;
+      if (i >= days.length || days[i].v == null) return null;
+      if (i === on) return i;
       off(); on = i; const d = days[i], { cx, cy } = pos(i);
       tip.replaceChildren(); const bb = document.createElement('b'); bb.textContent = (opts.fmt || String)(d.v); const sp = document.createElement('span'); sp.textContent = opts.date ? opts.date(d.t, true) : ''; tip.append(bb, sp); tip.hidden = false;
       tip.style.left = Math.min(Math.max(cx / W * host.clientWidth, 60), host.clientWidth - 60) + 'px'; tip.style.top = (cy / H * rc.height - 58) + 'px';
       dots[i].setAttribute('stroke', 'var(--ink, #0B0B0C)'); dots[i].setAttribute('stroke-width', 1.5);
+      return i;
     };
-    svg.addEventListener('pointerdown', at); svg.addEventListener('pointermove', at);
-    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(); });
-    document.addEventListener('pointerdown', e => { if (!host.contains(e.target)) off(); }, { passive: true });
+    scrub(host, svg, at, off);
     if (opts.less) {
       const k = document.createElement('div'); k.className = 'heat-key';
       k.innerHTML = `<span></span>${op.map((o, i) => `<i style="background:${i ? accent : '#E6E8F1'};opacity:${i ? o : 1}"></i>`).join('')}<span></span>`;
@@ -532,6 +584,7 @@
 .wk-n{font-size:40px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
 .wk-of{font-size:13px;color:var(--an-mu)}
 .wk-plot{position:relative;height:96px;margin-top:18px;touch-action:pan-y;cursor:pointer}
+.wk-plot::after{content:"";position:absolute;inset:-14px -18px -26px}
 .wk-bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:3px}
 .wk-b{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;border:0;padding:0;background:none;outline:none;cursor:pointer;min-width:0}
 .wk-b i{display:block;width:100%;max-width:16px;height:max(var(--w,6px),calc(var(--h) * 100%));border-radius:99px;background:linear-gradient(180deg,var(--an-dim-hi),var(--an-dim-lo));transition:height .7s cubic-bezier(.23,1,.32,1),background .2s ease,box-shadow .2s ease}
@@ -539,7 +592,7 @@
 .wk-b.on i,.wk-d.wk-top i{background:linear-gradient(180deg,var(--an-hi),var(--an-lo));box-shadow:0 0 14px 2px var(--an-glow)}
 .wk-b:focus-visible i{outline:2px solid var(--an-fg);outline-offset:2px}
 .wk.pre .wk-b i,.wk.pre .wk-d i{height:var(--w,6px)!important;background:var(--an-dot)!important;box-shadow:none!important}
-.wk-mo{position:relative;height:14px;margin-top:8px;font-size:11px;color:var(--an-mu)}
+.wk-mo{pointer-events:none;position:relative;height:14px;margin-top:8px;font-size:11px;color:var(--an-mu)}
 .wk-mo span{position:absolute;top:0;white-space:nowrap}
 .wk-days{display:flex;gap:8px;height:112px;margin-top:22px}
 .wk-d{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
@@ -638,11 +691,7 @@
       }));
     };
     // Slide a finger (or the mouse) across the bars: the nearest week opens. Vertical moves still scroll the page.
-    let down = false;
-    const at = e => { const rc = bars.getBoundingClientRect(); pick(Math.floor((e.clientX - rc.left) / rc.width * W.length)); };
-    plot.addEventListener('pointerdown', e => { down = true; at(e); });
-    plot.addEventListener('pointermove', e => { if (down || e.pointerType === 'mouse') at(e); });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => plot.addEventListener(ev, () => { down = false; }));
+    scrub(host, plot, cx => { const rc = bars.getBoundingClientRect(), i = Math.max(0, Math.min(W.length - 1, Math.floor((cx - rc.left) / rc.width * W.length))); pick(i); return i; });
     bars.addEventListener('keydown', e => {
       const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k) return;
       e.preventDefault(); pick(cur + k); btns[cur].focus();
@@ -694,5 +743,5 @@
     });
   }
 
-  window.ANALYTICS = { compute, locations, byLocation, sample, line, columns, area, heat, weeks, wave, reveal, funnel, spark, countUp, roll, DAY };
+  window.ANALYTICS = { compute, locations, byLocation, sample, line, columns, area, heat, weeks, wave, reveal, funnel, spark, countUp, roll, DAY, busy: () => scrubbing > 0 };
 })();
