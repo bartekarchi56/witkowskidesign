@@ -204,3 +204,21 @@ body.an-dark .ob{--wash:#1C1C1E}
 body.an-dark .ob-link,body.an-dark .ob-hint a,body.an-dark .ob-fine a,body.an-dark .ob-opt[aria-checked="true"],body.an-dark .ob-show{color:var(--pop-on)}
 /* one card, no picker: nothing in the bar, so the title moves up into it */
 .solo .who{margin-top:-32px}
+
+/* Profile: the person at the top of More, and the screen it opens */
+.me{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--pop);color:#fff;font-size:20px;font-weight:600;letter-spacing:.01em}
+.me-row{padding:12px 14px}
+.me-row .lr{min-width:0;gap:13px}
+.me-row .lr > span:last-child{min-width:0}
+.me-row b{display:block;font-size:19px;font-weight:600;line-height:1.25}
+.me-row small{display:block;margin-top:1px;font-size:15px;color:var(--muted)}
+.me-row b,.me-row small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me-top{display:grid;justify-items:center;gap:10px;margin:6px 0 24px;text-align:center}
+.me-top .me{width:84px;height:84px;font-size:32px}
+.me-top b{font-size:22px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.kv{cursor:default;gap:16px}
+.kv > span:first-child{flex:none}
+.linkrow.kv .r{flex:0 1 auto;min-width:0;display:block;white-space:normal;overflow-wrap:anywhere;text-align:right;line-height:1.25;color:var(--muted);user-select:text;-webkit-user-select:text}
+.kv:active{background:none}
+@media (max-width:374px){.linkrow > .r{flex:0 1 auto;white-space:normal;text-align:right;line-height:1.2}}
+.list li:has(.kv)::before{left:14px!important}
