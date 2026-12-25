@@ -84,6 +84,13 @@ try {
   const staff = await phone(); await staff.goto(SITE + 'owner/index.html?lang=en');
   await staff.evaluate(k => Remote.linkDevice(k, 'Marta'), link); await staff.reload(); await staff.waitForSelector('.staff-foot'); await shot(staff, 'staff');
   assert.equal(await staff.textContent('#hd-name'), 'Bar Prova'); assert.equal(await staff.isVisible('.tabs'), false); ok('a staff phone sees only the till');
+  // Profile: the account's details, log out and delete account (only there)
+  await p.tap('.tabs [data-v=more]'); assert.match(await p.textContent('.me-row'), /Test Owner/); assert.equal(await p.isVisible('#m-delete'), false);
+  await p.tap('[data-sub=profile]'); await p.waitForTimeout(450); assert.equal(await p.textContent('#hd-name'), 'Profile'); assert.ok((await p.textContent('[data-page=profile]')).includes(email)); await shot(p, 'profile'); ok('the profile shows who is logged in');
+  await p.tap('#m-delete'); await p.waitForSelector('#del-go'); await p.waitForTimeout(450); await shot(p, 'delete'); await p.tap('#sheet [data-close2]'); await p.waitForTimeout(400);
+  assert.equal((await pool.query('select 1 from timbro.cards where id = $1', [cardId])).rowCount, 1); ok('closing the question deletes nothing');
+  await p.tap('#m-delete'); await p.waitForSelector('#del-go'); await p.waitForTimeout(450); await p.tap('#del-go'); await p.waitForSelector('.welcome');
+  assert.equal((await pool.query('select 1 from timbro.cards where id = $1', [cardId])).rowCount, 0); ok('delete account removes the business and goes back to the start');
   for (const x of [p, join, staff]) assert.deepEqual(x.errors, [], 'no page errors');
   ok('no page errors');
 } catch (e) { console.error('  ✗', e.message.split('\n').slice(0, 6).join('\n')); console.error(p.errors); await shot(p, 'fail'); process.exitCode = 1; }
