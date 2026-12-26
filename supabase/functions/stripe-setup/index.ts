@@ -15,7 +15,10 @@ const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json' } });
 const SAAS_BUSINESS = 'txcd_10103001';   // Stripe tax code: software as a service, business use
 
-type Plan = { id: string; name: string; month: number; yearMonths?: number; tiers?: [number | null, number, number?][] };
+type Tiers = [number | null, number, number?][];
+type Plan = { id: string; name: string; month: number; yearMonths?: number; tiers?: Tiers; pln?: { month: number; tiers?: Tiers } };
+// A tier is [up to, price each, flat price]: €29 for up to 3 locations, then €9 each.
+const toTiers = (tiers: Tiers | undefined, times: number) => tiers?.map(([upTo, each, flat]) => ({ up_to: upTo ?? 'inf' as const, unit_amount: Math.round(each * times * 100), ...(flat ? { flat_amount: Math.round(flat * times * 100) } : {}) }));
 
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
@@ -42,20 +45,27 @@ Deno.serve(async req => {
         const times = interval === 'year' ? (plan.yearMonths ?? 10) : 1;
         const amount = Math.round(plan.month * times * 100);
         // Per-location plans (Pro): one graduated price, the quantity is the number of locations.
-        // A tier is [up to, price each, flat price]: €29 for up to 3 locations, then €9 each.
-        const tiers = plan.tiers?.map(([upTo, each, flat]) => ({ up_to: upTo ?? 'inf' as const, unit_amount: Math.round(each * times * 100), ...(flat ? { flat_amount: Math.round(flat * times * 100) } : {}) }));
+        const tiers = toTiers(plan.tiers, times);
+        // Its own złoty amount on the same price, for checkouts in PLN; what it is stays in the price's metadata.
+        const plnTiers = toTiers(plan.pln?.tiers, times), plnAmount = Math.round((plan.pln?.month ?? 0) * times * 100);
+        const plnSig = !plan.pln ? '' : plnTiers ? JSON.stringify(plnTiers) : String(plnAmount);
+        const pln = plan.pln ? { currency_options: { pln: { tax_behavior: 'exclusive' as const, ...(plnTiers ? { tiers: plnTiers } : { unit_amount: plnAmount }) } }, metadata: { pln: plnSig } } : {};
         const sig = tiers ? JSON.stringify(tiers) : String(amount);
         const key = `timbro_${plan.id}_${interval}`;
         const [current] = (await stripe.prices.list({ lookup_keys: [key], active: true, limit: 1, expand: ['data.tiers'] })).data;
         const same = current && current.product === product.id && (tiers
           ? current.billing_scheme === 'tiered' && JSON.stringify(current.tiers?.map(t => ({ up_to: t.up_to ?? 'inf', unit_amount: t.unit_amount, ...(t.flat_amount ? { flat_amount: t.flat_amount } : {}) }))) === sig
           : current.unit_amount === amount);
-        if (same) { priceIds.push(current.id); continue; }
+        if (same) {
+          // Złoty amounts can change on the same price; whoever already pays in złoty keeps theirs.
+          if (plnSig && current.metadata?.pln !== plnSig) { await stripe.prices.update(current.id, pln); done.push(`${key}: PLN`); }
+          priceIds.push(current.id); continue;
+        }
         // Prices can't be edited in Stripe: make a new one and move the lookup key to it.
         const price = await stripe.prices.create({
           product: product.id, currency: 'eur', recurring: { interval },
           ...(tiers ? { billing_scheme: 'tiered', tiers_mode: 'graduated', tiers } : { unit_amount: amount }),
-          tax_behavior: 'exclusive', lookup_key: key, transfer_lookup_key: true
+          tax_behavior: 'exclusive', lookup_key: key, transfer_lookup_key: true, ...pln
         });
         // Whoever already pays the old price keeps it (stripe-webhook knows the plan by its product).
         if (current) retired.push(current.id);

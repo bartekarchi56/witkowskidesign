@@ -98,7 +98,7 @@ th{font:600 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;c
   </section>
 </main>
 
-<script src="../assets/js/config.js?v=20261226"></script>
+<script src="../assets/js/config.js?v=20261226b"></script>
 <script src="../assets/js/i18n.js"></script>
 <script>
 I18N.add({
@@ -109,7 +109,7 @@ I18N.add({
     'pr.thLoc': 'Locations', 'pr.thMonth': 'Per month', 'pr.thYear': 'Per year', 'pr.qT': 'Questions',
     'pr.q1': '<b>Do my customers need an app?</b> No. The card opens in Apple Wallet or Google Wallet, already on their phone.',
     'pr.q2': '<b>Can I switch plans?</b> Yes, from your dashboard, whenever you like.',
-    'pr.mo': '/ month', 'pr.yr': 'or €{p} a year', 'pr.pop': 'Most popular', 'pr.talk': "Let's talk" },
+    'pr.mo': '/ month', 'pr.yr': 'or {p} a year', 'pr.pop': 'Most popular', 'pr.talk': "Let's talk" },
   it: { 'pr.start': 'Prova gratis', 'pr.home': 'Scopri come funziona', 'pr.label': 'Prezzi', 'pr.title': 'Prezzi semplici, nessuna sorpresa',
     'pr.lede': 'Una carta fedeltà a timbri nel Wallet Apple o Google dei tuoi clienti. Nessuna app da scaricare. Paghi al mese, oppure all\'anno con 2 mesi gratis.',
     'pr.f1': 'Clienti e timbri illimitati', 'pr.f2': 'Carta in italiano, inglese e polacco', 'pr.f3': 'Nessun costo di attivazione', 'pr.f4': 'Nessun vincolo, disdici quando vuoi', 'pr.f5': '30 giorni di prova gratis', 'pr.f6': 'Prezzi IVA esclusa',
@@ -117,23 +117,25 @@ I18N.add({
     'pr.thLoc': 'Sedi', 'pr.thMonth': 'Al mese', 'pr.thYear': 'All\'anno', 'pr.qT': 'Domande',
     'pr.q1': '<b>I clienti devono scaricare un\'app?</b> No. La carta si apre nel Wallet Apple o Google, già sul telefono.',
     'pr.q2': '<b>Posso cambiare piano?</b> Sì, dalla dashboard, quando vuoi.',
-    'pr.mo': '/ mese', 'pr.yr': 'oppure €{p} all\'anno', 'pr.pop': 'Il più scelto', 'pr.talk': 'Parliamone' },
+    'pr.mo': '/ mese', 'pr.yr': 'oppure {p} all\'anno', 'pr.pop': 'Il più scelto', 'pr.talk': 'Parliamone' },
   pl: { 'pr.start': 'Wypróbuj za darmo', 'pr.home': 'Zobacz, jak to działa', 'pr.label': 'Cennik', 'pr.title': 'Proste ceny, bez niespodzianek',
     'pr.lede': 'Karta lojalnościowa z pieczątkami w Apple Wallet lub Google Wallet Twoich klientów. Bez aplikacji. Płacisz miesięcznie albo rocznie i masz 2 miesiące gratis.',
     'pr.f1': 'Bez limitu klientów i pieczątek', 'pr.f2': 'Karta po polsku, angielsku i włosku', 'pr.f3': 'Bez opłaty za wdrożenie', 'pr.f4': 'Bez umowy, rezygnujesz kiedy chcesz', 'pr.f5': '30 dni za darmo', 'pr.f6': 'Ceny netto (bez VAT)',
-    'pr.locT': 'Pro dla wielu lokali', 'pr.locP': '€29 miesięcznie za maksymalnie 3 lokale. Każdy kolejny kosztuje €9. Do 10 lokali online; od 11 jest plan Sieci.',
+    'pr.locT': 'Pro dla wielu lokali', 'pr.locP': '125 zł miesięcznie za maksymalnie 3 lokale. Każdy kolejny kosztuje 39 zł. Do 10 lokali online; od 11 jest plan Sieci.',
     'pr.thLoc': 'Lokale', 'pr.thMonth': 'Miesięcznie', 'pr.thYear': 'Rocznie', 'pr.qT': 'Pytania',
     'pr.q1': '<b>Czy klienci potrzebują aplikacji?</b> Nie. Karta otwiera się w Apple Wallet lub Google Wallet, które mają już w telefonie.',
     'pr.q2': '<b>Czy mogę zmienić plan?</b> Tak, w panelu, kiedy chcesz.',
-    'pr.mo': '/ miesiąc', 'pr.yr': 'lub €{p} rocznie', 'pr.pop': 'Najczęściej wybierany', 'pr.talk': 'Porozmawiajmy' }
+    'pr.mo': '/ miesiąc', 'pr.yr': 'lub {p} rocznie', 'pr.pop': 'Najczęściej wybierany', 'pr.talk': 'Porozmawiajmy' }
 });
 document.querySelectorAll('[data-i18n^="pr.q"]').forEach(el => { if (el.dataset.i18n !== 'pr.qT') { el.dataset.i18nHtml = el.dataset.i18n; delete el.dataset.i18n; } });
 function plans() {
   document.getElementById('plans').innerHTML = CONFIG.plans.filter(p => !p.hidden).map(p => {
     const t = I18N.pick(p), price = p.contact ? `<p class="price">${I18N.t('pr.talk')}</p>`
-      : `<p class="price">€${p.month} <small>${I18N.t('pr.mo')}</small></p><div class="yr">${I18N.t('pr.yr', { p: p.month * 10 })}</div>`;
+      : `<p class="price">${CONFIG.money(CONFIG.planPrice(p))} <small>${I18N.t('pr.mo')}</small></p><div class="yr">${I18N.t('pr.yr', { p: CONFIG.money(CONFIG.planPrice(p) * CONFIG.yearlyMonths) })}</div>`;
     return `<div class="plan${p.popular ? ' pop' : ''}">${p.popular ? `<span class="tag">${I18N.t('pr.pop')}</span>` : ''}<h2>${t.name}</h2><div class="for">${t.for}</div>${price}<ul>${t.extras.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
   }).join('');
+  const pro = CONFIG.plans.find(p => p.id === 'pro');
+  document.querySelectorAll('tbody tr').forEach((tr, i) => { const m = CONFIG.planPrice(pro, i + 3); tr.cells[1].textContent = CONFIG.money(m); tr.cells[2].textContent = CONFIG.money(m * CONFIG.yearlyMonths); });
 }
 I18N.switchers(); I18N.apply(); plans();
 document.addEventListener('langchange', plans);

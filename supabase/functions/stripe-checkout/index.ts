@@ -27,7 +27,7 @@ Deno.serve(async req => {
     const jwt = (req.headers.get('authorization') ?? '').replace(/^Bearer /, '');
     const { data: { user } } = await db.auth.getUser(jwt);
     if (!user) return reply({ error: 'Please log in again.' }, 401);
-    const { plan, interval, locations } = await req.json().catch(() => ({}));
+    const { plan, interval, locations, currency } = await req.json().catch(() => ({}));
     // Pro is priced per location (a graduated Stripe price, quantity = locations, 1 to 10).
     const qty = plan === 'pro' ? Math.min(10, Math.max(1, Math.floor(Number(locations) || 1))) : 1;
     if (!PLANS.includes(plan) || !INTERVALS.includes(interval)) return reply({ error: 'Choose a plan.' }, 400);
@@ -52,6 +52,8 @@ Deno.serve(async req => {
 
     const prices = await stripe.prices.list({ lookup_keys: [`timbro_${plan}_${interval}`], active: true, limit: 1 });
     if (!prices.data.length) return reply({ error: 'This plan is not available yet.' }, 400);
+    // The Polish pages show złoty and ask for it: the price has its own PLN amount (stripe-setup). Otherwise Stripe decides.
+    const pln = currency === 'pln' && !!prices.data[0].metadata?.pln;
 
     let promo = '';
     if (Date.now() < PROMO.until && PROMO.coupon) {
@@ -66,6 +68,7 @@ Deno.serve(async req => {
 
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
+      ...(pln ? { currency: 'pln' } : {}),
       customer: biz.customer,
       client_reference_id: biz.id,
       line_items: [{ price: prices.data[0].id, quantity: qty }],

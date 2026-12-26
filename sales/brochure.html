@@ -249,7 +249,7 @@ const COPY = {
     const o = Object.fromEntries(new FormData(form));
     try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
     const lang = COPY[o.lang] ? o.lang : 'it', L = COPY[lang], cafe = o.cafe.trim();
-    const fmt = n => new Intl.NumberFormat(lang === 'en' ? 'en-IE' : I18N.locale(lang), { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+    const fmt = p => CONFIG.money(CONFIG.planPrice(p, 1, lang), 0, lang);
     const card = cardFor(cafe, lang);
     // ?plan=pro highlights the plan recommended for this café instead of the most popular one.
     const pick = CONFIG.plans.some(p => p.id === q.get('plan') && !p.contact) ? q.get('plan') : '';
@@ -298,12 +298,12 @@ const COPY = {
       <div class="plans">${CONFIG.plans.filter(p => !p.hidden).map(p => { const tx = p[lang]; return p.contact ? `
         <div class="plan">
           <div><b>${esc(tx.name)}</b><div style="color:var(--ink-2)">${esc(tx.for)}</div></div>
-          <div class="pp"><small>${esc(L.from)}</small> ${fmt(p.month)} <small>${esc(L.perLoc)}</small></div>
+          <div class="pp"><small>${esc(L.from)}</small> ${fmt(p)} <small>${esc(L.perLoc)}</small></div>
           <div class="lim">${esc(L.chainLim)}</div>
         </div>` : `
         <div class="plan${(pick ? p.id === pick : p.popular) ? ' pop-plan' : ''}">
           <div><b>${esc(tx.name)}</b>${(pick ? p.id === pick : p.popular) ? `<span class="tag">${esc(pick ? L.forYou : L.popular)}</span>` : ''}<div style="color:var(--ink-2)">${esc(tx.for)}</div></div>
-          <div class="pp">${fmt(p.month)} <small>${esc(L.month)}</small></div>
+          <div class="pp">${fmt(p)} <small>${esc(L.month)}</small></div>
           <div class="lim">${lim(p.included || p.locations, L.loc1, L.loc)} · ${lim(p.cards, L.cards1, L.cards)} · ${lim(p.staff, L.staff, L.staff)} · ${esc(tx.extras[p.id === 'start' ? 0 : 1])}</div>
         </div>`; }).join('')}</div>
       <p class="note">${esc(L.note.replace('{d}', CONFIG.trialDays))}</p>

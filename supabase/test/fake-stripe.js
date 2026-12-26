@@ -47,10 +47,10 @@ export function fakeStripe(port = 12111) {
         return send(list(Object.values(db.prices).filter(x => x.active && (!keys.length || keys.includes(x.lookup_key)))));
       }
       if (kind === 'prices' && post) {
-        if (oid) { Object.assign(db.prices[oid], { active: body.active !== 'false' }); return send(db.prices[oid]); }
+        if (oid) { Object.assign(db.prices[oid], body.active ? { active: body.active !== 'false' } : body); return send(db.prices[oid]); }
         if (body.transfer_lookup_key) for (const x of Object.values(db.prices)) if (x.lookup_key === body.lookup_key) x.lookup_key = null;
         const pr = { id: id('price'), object: 'price', active: true, product: body.product, unit_amount: Number(body.unit_amount), currency: body.currency,
-          recurring: body.recurring, lookup_key: body.lookup_key, tax_behavior: body.tax_behavior,
+          recurring: body.recurring, lookup_key: body.lookup_key, tax_behavior: body.tax_behavior, metadata: body.metadata || {}, currency_options: body.currency_options,
           ...(body.tiers ? { billing_scheme: 'tiered', tiers_mode: body.tiers_mode, unit_amount: null, tiers: body.tiers.map(t => ({ up_to: t.up_to === 'inf' ? null : Number(t.up_to), unit_amount: Number(t.unit_amount), flat_amount: t.flat_amount ? Number(t.flat_amount) : null })) } : { billing_scheme: 'per_unit' }) };
         db.prices[pr.id] = pr; return send(pr);
       }

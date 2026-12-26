@@ -121,15 +121,15 @@ window.WAIT_READY = true;
     <div class="plans">
       <div class="plan hl"><h3>${esc(I18N.pick(plan('pro')).name)} <span class="tag">Polecany dla Was</span></h3>
         <p>Projektuję Waszą kartę i wysyłam wydrukowany zestaw: plakat przy kasie, naklejkę na witrynę i karteczki na stoliki.</p>
-        <div class="pr">${plan('pro').month} €<small>miesięcznie</small></div></div>
+        <div class="pr">${CONFIG.money(CONFIG.planPrice(plan('pro'), 1, 'pl'), 0, 'pl')}<small>miesięcznie</small></div></div>
       <div class="plan"><h3>${esc(I18N.pick(plan('start')).name)}</h3>
         <p>Sami ustawiacie logo, kolory i pieczątkę; plakat i kod QR do wydruku.</p>
-        <div class="pr">${plan('start').month} €<small>miesięcznie</small></div></div>
+        <div class="pr">${CONFIG.money(CONFIG.planPrice(plan('start'), 1, 'pl'), 0, 'pl')}<small>miesięcznie</small></div></div>
     </div>
     <ul class="ticks">
       <li>Pierwsze ${CONFIG.trialDays} dni za darmo.</li>
       <li>Rezygnujecie, kiedy chcecie. Rocznie: 2 miesiące gratis.</li>
-      <li>Ceny netto (bez VAT), w euro: 29 € to ok. 125 zł, 15 € to ok. 65 zł. Bez limitu klientów i pieczątek.</li>
+      <li>Ceny netto (bez VAT). Bez limitu klientów i pieczątek.</li>
     </ul>
     <p class="kicker" style="margin-top:8mm">Jak zaczynamy</p>
     <div class="steps" style="margin-top:0">

@@ -469,7 +469,7 @@ body.an-dark ::selection{background:rgba(76,84,255,.5)}
 
 <script src="../assets/vendor/qrcode.js"></script>
 <script src="../assets/vendor/supabase.js"></script>
-<script src="../assets/js/config.js?v=20261226"></script>
+<script src="../assets/js/config.js?v=20261226b"></script>
 <script src="../assets/js/i18n.js"></script>
 <script src="../assets/js/store.js"></script>
 <script src="../assets/js/stamps.js"></script>
@@ -1285,7 +1285,7 @@ I18N.add({
     if (!current) { v.innerHTML = ''; return; }
     const msgs = UI.messagesOf(current), news = UI.newsOf(current);
     const b = billing || {}, live = LIVE.includes(b.status);
-    const money = n => new Intl.NumberFormat(I18N.lang === 'en' ? 'en-IE' : I18N.locale(), { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+    const money = n => CONFIG.money(n);
     const planName = I18N.pick(planOf(live ? { plan: b.plan } : current)).name;
     const wa = (CONFIG.contact.phone || '').replace(/\D/g, '');
     const on = AUTO.filter(([k]) => msgs[k].on).length, go = (id, icon, text, r) => `<li><button type="button" class="linkrow" data-sub="${id}">${row(icon, text)}<span class="r">${r}${ICON.chev}</span></button></li>`;

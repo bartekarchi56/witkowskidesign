@@ -101,14 +101,14 @@ window.WAIT_READY = true;
     <div style="margin-top:8mm">
       <div class="plan hl" style="color:var(--ink)"><h3>${esc(I18N.pick(plan('start')).name)} <span class="tag">Polecany na start</span></h3>
         <p>Sami ustawiacie logo, kolory i pieczątkę w panelu. Plakat i kod QR do wydruku. Pierwszy miesiąc za darmo.</p>
-        <div class="pr">${plan('start').month} €<small>miesięcznie</small></div></div>
+        <div class="pr">${CONFIG.money(CONFIG.planPrice(plan('start'), 1, 'pl'), 0, 'pl')}<small>miesięcznie</small></div></div>
       <div class="plan" style="color:var(--ink)"><h3>${esc(I18N.pick(plan('pro')).name)}</h3>
         <p>Wszystko z Start. Kartę projektujemy my, a wydrukowane materiały wysyłamy do Was. Nowe posty co miesiąc.</p>
-        <div class="pr">${plan('pro').month} €<small>miesięcznie</small></div></div>
+        <div class="pr">${CONFIG.money(CONFIG.planPrice(plan('pro'), 1, 'pl'), 0, 'pl')}<small>miesięcznie</small></div></div>
     </div>
     <ul class="ticks" style="margin-top:4mm">
       <li>Bez limitu gości i pieczątek. Rezygnujecie, kiedy chcecie.</li>
-      <li>Ceny netto, bez VAT. 15 € to ok. 65 zł miesięcznie.</li>
+      <li>Ceny netto, bez VAT.</li>
       <li>Nie zmieniacie nic w kasie ani w Embargo: karta działa obok.</li>
     </ul>
     <div class="contact" style="color:var(--ink)">

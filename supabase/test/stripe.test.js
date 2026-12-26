@@ -40,7 +40,7 @@ const tag = Date.now().toString(36);
 const owner = await signup(`pay-${tag}@test.local`), designer = await signup(`boss-${tag}@test.local`);
 await pool.query(`insert into timbro.admins (user_id) select id from auth.users where email = $1`, [`boss-${tag}@test.local`]);
 await rpc(owner, 'owner_save_card', { p_card: { id: 'bar-' + tag, business: 'Bar Pagato', title: 'Carta', reward: 'un caffè', stampsNeeded: 8 } });
-const plans = [{ id: 'start', name: 'Start', month: 15 }, { id: 'plus', name: 'Plus', month: 35 }, { id: 'pro', name: 'Pro', month: 29, tiers: [[3, 0, 29], [null, 9, 0]] }];
+const plans = [{ id: 'start', name: 'Start', month: 15, pln: { month: 60 } }, { id: 'plus', name: 'Plus', month: 35 }, { id: 'pro', name: 'Pro', month: 29, tiers: [[3, 0, 29], [null, 9, 0]], pln: { month: 125, tiers: [[3, 0, 125], [null, 39, 0]] } }];
 
 // ---- setup: only the designer creates the catalogue ----
 await withFunction('stripe-setup', async post => {
@@ -54,6 +54,17 @@ const prices = Object.values(stripe.db.prices).filter(p => p.active);
 assert.equal(prices.length, 6);
 assert.equal(prices.find(p => p.lookup_key === 'timbro_plus_year').unit_amount, 39000);
 assert.deepEqual(prices.find(p => p.lookup_key === 'timbro_pro_year').tiers, [{ up_to: 3, unit_amount: 0, flat_amount: 29000 }, { up_to: null, unit_amount: 9000, flat_amount: null }]);   // up to 3 locations €29, then €9 each
+// złoty: its own amount on the same price; changing it keeps the price
+await withFunction('stripe-setup', async post => {
+  const before = prices.map(p => p.id).join();
+  plans[0].pln.month = 65; plans[1].month = 39;
+  assert.deepEqual((await (await post({ plans }, designer)).json()).changed, ['timbro_start_month: PLN', 'timbro_start_year: PLN']);
+  assert.equal(Object.values(stripe.db.prices).filter(p => p.active).map(p => p.id).join(), before);
+  assert.equal((await (await post({ plans }, designer)).json()).changed.length, 0);
+});
+assert.equal(prices.find(p => p.lookup_key === 'timbro_start_year').currency_options.pln.unit_amount, '65000');
+assert.deepEqual(prices.find(p => p.lookup_key === 'timbro_pro_month').currency_options.pln.tiers, [{ up_to: '3', unit_amount: '0', flat_amount: '12500' }, { up_to: 'inf', unit_amount: '3900' }]);
+ok('złoty amounts sit on the same prices and can change without replacing them');
 assert.ok(prices.every(p => p.tax_behavior === 'exclusive' && p.currency === 'eur'));
 assert.equal(Object.values(stripe.db.configs).length, 1);
 ok('the designer creates 3 products × monthly/yearly prices and the portal; a price change replaces the old price');
@@ -67,6 +78,9 @@ await withFunction('stripe-checkout', async post => {
   const r = await (await post({ plan: 'start', interval: 'month' }, owner)).json();
   assert.match(r.url, /checkout\.stripe\.test/);
   session = stripe.db.sessions.at(-1);
+  assert.equal(session.currency, undefined);
+  await post({ plan: 'start', interval: 'month', currency: 'pln' }, owner);
+  assert.equal(stripe.db.sessions.at(-1).currency, 'pln');   // the Polish pages: charged in złoty
 });
 assert.equal(session.mode, 'subscription'); assert.equal(session.subscription_data.trial_period_days, undefined);
 assert.ok(Math.abs(session.subscription_data.trial_end - Date.now() / 1000 - 30 * 86400) < 120);   // pays when the free days end

@@ -8,7 +8,7 @@
 <style>
 /* A short proposal for Bromberg Kaffee (Bydgoszcz), in Polish: their card on an old postcard of
    Danziger Straße, Plus with the first month free. Copied from velvet.html; was: Velvet, black and white with their
-   violet; prices in złoty (billed in euro, see page 3). print/make-pdfs.js saves
+   violet; prices in złoty. print/make-pdfs.js saves
    print/kit-velvet/propozycja-velvet.pdf. The cards come from print/velvet-look.js; the panel
    pictures in img/ are screenshots of the demo dashboard. */
 @page{size:A4;margin:0}
@@ -73,8 +73,6 @@ window.WAIT_READY = true;
   const esc = UI.esc, c = CONFIG.contact;
   const plan = id => CONFIG.plans.find(p => p.id === id);
   const site = CONFIG.siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
-  // Prices in złoty: the euro price at about 4.25 zł, rounded to 5 zł (billing stays in euro).
-  const zl = eur => Math.round(eur * 4.25 / 5) * 5;
   const foot = n => `<div class="foot"><span>Timbro · Witkowski Design</span><span>Bromberg Kaffee · ${n} / 3</span></div>`;
   const A = '../assets/demo/bromberg/';
   const CARD = { id: 'bromberg-pokaz', business: 'Bromberg Kaffee', title: 'Karta kawowa', reward: 'kawa gratis', stampsNeeded: 8, lang: 'pl',
@@ -129,15 +127,15 @@ window.WAIT_READY = true;
     <div class="plans">
       <div class="plan hl"><h3>${esc(I18N.pick(plan('pro')).name)} <span class="tag">Polecany dla Was</span></h3>
         <p>Zajmuję się wszystkim: dopracowuję kartę z pocztówką i przygotowuję grafiki do druku w stylu Waszej karty: plakat przy kasie i karteczki na stoliki. Do 3 lokali.</p>
-        <div class="pr">${zl(plan('pro').month)} zł<small>miesięcznie</small></div></div>
+        <div class="pr">${CONFIG.money(CONFIG.planPrice(plan('pro'), 1, 'pl'), 0, 'pl')}<small>miesięcznie</small></div></div>
       <div class="plan"><h3>${esc(I18N.pick(plan('start')).name)}</h3>
         <p>Ta sama karta, gotowa od razu. Logo, kolory i pieczątkę zmieniacie sami; plakat i kod QR drukujecie z panelu.</p>
-        <div class="pr">${zl(plan('start').month)} zł<small>miesięcznie</small></div></div>
+        <div class="pr">${CONFIG.money(CONFIG.planPrice(plan('start'), 1, 'pl'), 0, 'pl')}<small>miesięcznie</small></div></div>
     </div>
     <ul class="ticks">
       <li><b>Pierwszy miesiąc gratis:</b> sprawdzacie, jak działa z Waszymi klientami, i dopiero wtedy decydujecie, czy zostajecie.</li>
       <li>Rezygnujecie, kiedy chcecie. Rocznie: 2 miesiące gratis.</li>
-      <li>Ceny netto (bez VAT). Płatność w euro (${plan('pro').month} € i ${plan('start').month} €), więc kwota w złotych zależy od kursu. Bez limitu klientów i pieczątek.</li>
+      <li>Ceny netto (bez VAT). Bez limitu klientów i pieczątek.</li>
     </ul>
     <p class="kicker" style="margin-top:8mm">Jak zaczynamy</p>
     <div class="steps" style="margin-top:0">

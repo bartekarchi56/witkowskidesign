@@ -123,15 +123,15 @@ window.WAIT_READY = true;
     <div class="plans">
       <div class="plan hl"><h3>${esc(I18N.pick(plan('pro')).name)}, 10 kawiarni <span class="tag">Polecany dla Was</span></h3>
         <p>Do 10 kawiarni: projektuję kartę, statystyki dla każdej kawiarni, eksport klientów do Excela, wsparcie na WhatsAppie. Wydrukowany zestaw dla każdej kawiarni.</p>
-        <div class="pr">${CONFIG.planPrice(plan('pro'), 10)} €<small>miesięcznie</small></div></div>
+        <div class="pr">${CONFIG.money(CONFIG.planPrice(plan('pro'), 10, 'pl'), 0, 'pl')}<small>miesięcznie</small></div></div>
       <div class="plan"><h3>${esc(I18N.pick(plan('pro')).name)}, do 3 kawiarni</h3>
         <p>Na pilotaż w 3 kawiarniach: projektuję kartę i wysyłam wydrukowany zestaw.</p>
-        <div class="pr">${plan('pro').month} €<small>miesięcznie</small></div></div>
+        <div class="pr">${CONFIG.money(CONFIG.planPrice(plan('pro'), 1, 'pl'), 0, 'pl')}<small>miesięcznie</small></div></div>
     </div>
     <ul class="ticks">
       <li>Pierwsze ${CONFIG.trialDays} dni za darmo.</li>
       <li>Rezygnujecie, kiedy chcecie. Rocznie: 2 miesiące gratis.</li>
-      <li>Ceny netto (bez VAT), w euro: 92 € to ok. 390 zł, 29 € to ok. 125 zł. Bez limitu gości i pieczątek.</li>
+      <li>Ceny netto (bez VAT). Bez limitu gości i pieczątek.</li>
     </ul>
     <p class="kicker" style="margin-top:8mm">Jak zaczynamy</p>
     <div class="steps" style="margin-top:0">
