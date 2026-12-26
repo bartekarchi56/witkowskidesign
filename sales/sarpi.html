@@ -76,27 +76,27 @@ const SARPI = {
     a: ['latte', 'Tè al latte'], b: ['taro', 'Taro'],
     lede: 'Ogni bubble tea un timbro, con un bicchiere con le perle come timbro. Al decimo, il prossimo lo offrite voi. Per chi passa da voi ogni settimana.',
     ticks: ['Le grandi catene di bubble tea hanno la loro app. Con Timbro avete lo stesso, senza app da scaricare.'] },
-  slab: { name: "S'Lab", address: 'Via Paolo Sarpi 1', plan: 'plus',
+  slab: { name: "S'Lab", address: 'Via Paolo Sarpi 1', plan: 'pro',
     colors: { main: '#262422', accent: '#B0645A', cream: '#F2ECE3', cream2: '#F9F6F0', bg: '#DCD3C7', text: '#262422' },
     a: ['sesame', 'Sesamo nero'], b: ['azuki', 'Azuki'],
     lede: 'Nei colori del sesamo nero e dell\'azuki, con un canelé come timbro. Per chi torna ogni settimana per i vostri dolci, anche nei pomeriggi più tranquilli.',
-    ticks: ['Più sedi, una sola carta: fino a 3 negozi con il piano Plus.'] },
+    ticks: ['Più sedi, una sola carta: fino a 3 negozi con il piano Pro.'] },
   coracao: { name: 'Coraçao do Brasil', address: 'Via Paolo Sarpi 6', plan: 'start',
     colors: { main: '#17473A', accent: '#E0B12A', cream: '#F1EBDC', cream2: '#F8F4EA', bg: '#D8D3C2', text: '#1F2E28' },
     a: ['green', 'Verde Brasile'], b: ['kraft', 'Kraft'],
     lede: 'Per chi prende il caffè da voi ogni mattina. Come timbro, un cuore con un chicco di caffè: il coração del vostro nome. Al decimo caffè, il prossimo è offerto.',
     ticks: ['Anche per il caffè in grani: una seconda carta, un timbro per ogni sacchetto.'] },
-  oops: { name: 'O:ops Cafè', address: 'Via Paolo Sarpi', plan: 'plus',
+  oops: { name: 'O:ops Cafè', address: 'Via Paolo Sarpi', plan: 'pro',
     colors: { main: '#3B2626', accent: '#E2604A', cream: '#FBEDE8', cream2: '#FDF6F3', bg: '#EBD3CC', text: '#3B2626' },
     a: ['pink', 'Rosa'], b: ['dalgona', 'Dalgona'],
     lede: 'Colorata come il vostro locale, con una faccina stupita come timbro: O:ops! Per chi torna per il brunch, il bubble tea e il dalgona.',
     ticks: ['Un post pronto per Instagram per lanciare la carta.'] },
-  matchatelier: { name: 'Matchatelier', address: 'Via Paolo Sarpi 50', plan: 'plus',
+  matchatelier: { name: 'Matchatelier', address: 'Via Paolo Sarpi 50', plan: 'pro',
     colors: { main: '#2C4426', accent: '#A9C18F', cream: '#EEF2E6', cream2: '#F7F9F2', bg: '#D3DCC6', text: '#22301E' },
     a: ['sage', 'Salvia'], b: ['matcha', 'Matcha'],
     lede: 'Nel vostro verde salvia, con il vostro bicchiere di bubble tea come timbro, oppure un choux al matcha. Per chi torna per il matcha, il taro e la vostra pasticceria.',
     ticks: ['Un messaggio a tutti i clienti quando esce un nuovo gusto o un nuovo choux.'] },
-  otto: { name: 'oTTo', address: 'Via Paolo Sarpi 8', plan: 'plus',
+  otto: { name: 'oTTo', address: 'Via Paolo Sarpi 8', plan: 'pro',
     colors: { main: '#2D4A3B', accent: '#8DB07A', cream: '#EEF0E6', cream2: '#F7F8F2', bg: '#D2D8C8', text: '#22302A' },
     a: ['green', 'Verde'], b: ['cream', 'Crema'],
     lede: 'Otto timbri, come il vostro nome e il vostro civico, con un 8 come timbro e le foglie della vostra parete verde. Per chi lavora da voi tutto il giorno e per chi torna per il brunch.',
@@ -113,12 +113,12 @@ const SARPI = {
   document.title = 'Timbro per ' + P.name;
   const esc = UI.esc, c = CONFIG.contact;
   const plan = pid => CONFIG.plans.find(p => p.id === pid);
-  const other = P.plan === 'plus' ? 'start' : 'plus';
+  const other = P.plan === 'pro' ? 'start' : 'pro';
   const site = CONFIG.siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
   const foot = n => `<div class="foot"><span>Timbro · Witkowski Design</span><span>${esc(P.name)} · ${n} / 3</span></div>`;
   const pass = (card, platform, cap) => `<div>${UI.renderPass(card, { id: 'K7M2QX', name: 'Giulia R.', stamps: 4 }, { stamps: 4, platform, compact: true })}<p class="cap">${cap}</p></div>`;
   const PLAN_TEXT = {
-    plus: 'Disegno io la vostra carta e vi spedisco il kit stampato: poster per la cassa, adesivo per la vetrina, cartoncini per i tavoli.',
+    pro: 'Disegno io la vostra carta e vi spedisco il kit stampato: poster per la cassa, adesivo per la vetrina, cartoncini per i tavoli.',
     start: 'Impostate voi logo, colori e timbro; poster e QR da stampare.'
   };
   const planBox = (pid, hl) => `<div class="plan${hl ? ' hl' : ''}"><h3>${esc(I18N.pick(plan(pid)).name)}${hl ? ' <span class="tag">Consigliato per voi</span>' : ''}</h3>

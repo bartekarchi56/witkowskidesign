@@ -94,7 +94,7 @@ window.WAIT_READY = true;
       <div class="big">ok. ${zl(year)}</div>
       <p><b>dodatkowego utargu w pierwszym roku</b> w przykładowej kawiarni: ${regulars} stałych klientów, ${Math.round(join * 100)}% bierze kartę (${members} osób), każda przychodzi o ${extra} raz w miesiącu częściej, średni paragon ${ticket} zł. Oszczędność na papierze to dodatek; główny zysk to klienci, którzy wracają.</p>
     </div>
-    <p class="note" style="margin-top:2mm">Szacunek, nie gwarancja. Koszt nagród nie jest odjęty. Kalkulator z suwakami: ${site}, sekcja „Liczby”. Timbro kosztuje od ${plan('start').month} € miesięcznie netto (plan Start).</p>
+    <p class="note" style="margin-top:2mm">Szacunek, nie gwarancja. Koszt nagród nie jest odjęty. Kalkulator z suwakami: ${site}, sekcja „Liczby”. Timbro kosztuje od ${CONFIG.money(CONFIG.planPrice(plan('start'), 1, 'pl'), 0, 'pl')} miesięcznie netto (plan Start).</p>
     ${foot(1)}
   </section>
 
