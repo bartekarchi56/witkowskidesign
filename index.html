@@ -662,7 +662,7 @@ addEventListener('DOMContentLoaded', () => {
 </footer>
 
 <script src="assets/vendor/qrcode.js"></script>
-<script src="assets/js/config.js?v=20261120b"></script>
+<script src="assets/js/config.js?v=20261226"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/store.js"></script>
 <script src="assets/js/stamps.js"></script>
@@ -726,7 +726,7 @@ I18N.add({
     'p.month': '/ mese', 'p.year': '/ anno', 'p.billedM': 'Pagamento mensile', 'p.billedY': 'Pari a {x} al mese',
     'p.loc': 'sedi', 'p.loc1': 'sede', 'p.cards': 'modelli di carta', 'p.cards1': 'modello di carta', 'p.staff': 'baristi',
     'p.popular': 'Il più scelto', 'p.cta': 'Prova 30 giorni gratis',
-    'p.forN': ({ n }) => +n === 1 ? 'Prezzo per 1 sede' : `Prezzo per ${n} sedi`, 'p.from': 'da', 'p.perLoc': '/ sede al mese', 'p.chainBilled': 'Prima una prova in alcune sedi', 'p.contact': 'Parliamone',
+    'p.forN': ({ n }) => +n <= 3 ? 'Fino a 3 sedi' : `Prezzo per ${n} sedi`, 'p.from': 'da', 'p.perLoc': '/ sede al mese', 'p.chainBilled': 'Prima una prova in alcune sedi', 'p.contact': 'Parliamone',
     'p.waText': 'Ciao! Vorrei sapere di più sul piano Catene di Timbro.',
     'p.all': 'Tutti i piani: clienti illimitati, timbri illimitati, carta in italiano, inglese e polacco. Prezzi IVA esclusa.',
     'f.title': 'Le domande che ci fanno al bancone',
@@ -794,7 +794,7 @@ I18N.add({
     'p.month': '/ month', 'p.year': '/ year', 'p.billedM': 'Billed monthly', 'p.billedY': 'Works out at {x} a month',
     'p.loc': 'locations', 'p.loc1': 'location', 'p.cards': 'card designs', 'p.cards1': 'card design', 'p.staff': 'staff',
     'p.popular': 'Most popular', 'p.cta': 'Try 30 days free',
-    'p.forN': ({ n }) => +n === 1 ? 'Price for 1 location' : `Price for ${n} locations`, 'p.from': 'from', 'p.perLoc': '/ location a month', 'p.chainBilled': 'A pilot in a few locations first', 'p.contact': 'Let\'s talk',
+    'p.forN': ({ n }) => +n <= 3 ? 'Up to 3 locations' : `Price for ${n} locations`, 'p.from': 'from', 'p.perLoc': '/ location a month', 'p.chainBilled': 'A pilot in a few locations first', 'p.contact': 'Let\'s talk',
     'p.waText': 'Hi! I\'d like to know more about the Timbro Chains plan.',
     'p.all': 'All plans: unlimited customers, unlimited stamps, card in English, Italian and Polish. Prices exclude VAT.',
     'f.title': 'Questions we get asked at the counter',
@@ -865,7 +865,7 @@ I18N.add({
     'p.cards': ({ n }) => I18N.plural(+n || 5, ['wzór karty', 'wzory kart', 'wzorów kart']), 'p.cards1': 'wzór karty',
     'p.staff': ({ n }) => I18N.plural(+n || 5, ['osoba z obsługi', 'osoby z obsługi', 'osób z obsługi']),
     'p.popular': 'Najczęściej wybierany', 'p.cta': 'Wypróbuj 30 dni za darmo',
-    'p.forN': ({ n }) => `Cena za ${n} ${I18N.plural(+n, ['lokal', 'lokale', 'lokali'])}`, 'p.from': 'od', 'p.perLoc': '/ lokal miesięcznie', 'p.chainBilled': 'Najpierw pilotaż w kilku lokalach', 'p.contact': 'Porozmawiajmy',
+    'p.forN': ({ n }) => +n <= 3 ? 'Do 3 lokali' : `Cena za ${n} ${I18N.plural(+n, ['lokal', 'lokale', 'lokali'])}`, 'p.from': 'od', 'p.perLoc': '/ lokal miesięcznie', 'p.chainBilled': 'Najpierw pilotaż w kilku lokalach', 'p.contact': 'Porozmawiajmy',
     'p.waText': 'Dzień dobry! Chcę dowiedzieć się więcej o planie Sieci w Timbro.',
     'p.all': 'W każdym planie: bez limitu klientów i pieczątek, karta po polsku, włosku i angielsku. Ceny netto (bez VAT).',
     'f.title': 'Pytania, które słyszymy przy ladzie',
@@ -1006,7 +1006,7 @@ I18N.add({
         <ul>${tx.extras.map(x => `<li>${x}</li>`).join('')}</ul>
         <a class="btn line block" href="${wa ? `https://wa.me/${wa}?text=${encodeURIComponent(I18N.t('p.waText'))}` : '#contact'}">${I18N.t('p.contact')}</a>
       </article>`;
-      const k = p.tiers ? Math.min(n, p.locations) : 1, m = CONFIG.planPrice(p, k), yearly = m * CONFIG.yearlyMonths;
+      const k = p.tiers ? Math.max(p.included || 1, Math.min(n, p.locations)) : 1, m = CONFIG.planPrice(p, k), yearly = m * CONFIG.yearlyMonths;
       const price = p.tiers ? odo(bill === 'year' ? yearly : m) : bill === 'year' ? fmt(yearly) : fmt(m);
       const billed = bill === 'year' ? I18N.t('p.billedY', { x: fmt(yearly / 12, 2) }) : I18N.t('p.billedM');
       const lim = (v, one, many) => !v ? `<div><b>∞</b><span>${I18N.t(many, { n: 5 })}</span></div>` : `<div><b>${v}</b><span>${I18N.t(v === 1 ? one : many, { n: v })}</span></div>`;   // 0 = unlimited

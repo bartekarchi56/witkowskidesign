@@ -172,7 +172,7 @@ I18N.add({
     'x.printPoster': 'Stampa il poster', 'x.pdfIt': 'Brochure PDF (IT)', 'x.pdfEn': 'Brochure PDF (EN)',
     'x.l3': 'Su Instagram', 'x.h3': 'Il post di lancio', 'x.p3': 'Formato 4:5 per il feed, con la didascalia già scritta.', 'x.copy': 'Copia la didascalia',
     'x.l4': 'La prima settimana', 'x.h4': 'Il piano di lancio',
-    'x.l5': 'Il piano consigliato', 'x.h5': 'Plus: ci pensiamo noi.', 'x.p5': 'Per un locale come The Coffee consigliamo Plus: la carta la disegniamo noi e il kit arriva stampato.',
+    'x.l5': 'Il piano consigliato', 'x.h5': 'Pro: ci pensiamo noi.', 'x.p5': 'Per un locale come The Coffee consigliamo Pro: la carta la disegniamo noi e il kit arriva stampato.',
     'x.month': 'al mese, IVA esclusa', 'x.openDash': 'Apri l\'area di The Coffee',
     'x.fine': 'Esempio preparato da Timbro per presentare il servizio a The Coffee, Milano. Nome usato solo a scopo dimostrativo.'
   },
@@ -189,7 +189,7 @@ I18N.add({
     'x.printPoster': 'Print the poster', 'x.pdfIt': 'Brochure PDF (IT)', 'x.pdfEn': 'Brochure PDF (EN)',
     'x.l3': 'On Instagram', 'x.h3': 'The launch post', 'x.p3': '4:5 for the feed, with the caption already written.', 'x.copy': 'Copy the caption',
     'x.l4': 'The first week', 'x.h4': 'The launch plan',
-    'x.l5': 'Recommended plan', 'x.h5': 'Plus: we handle it.', 'x.p5': 'For a café like The Coffee we recommend Plus: we design the card and the kit arrives printed.',
+    'x.l5': 'Recommended plan', 'x.h5': 'Pro: we handle it.', 'x.p5': 'For a café like The Coffee we recommend Pro: we design the card and the kit arrives printed.',
     'x.month': 'a month, excluding VAT', 'x.openDash': 'Open The Coffee\'s dashboard',
     'x.fine': 'Example prepared by Timbro to present the service to The Coffee, Milan. Name used for demonstration only.'
   }
@@ -214,9 +214,9 @@ I18N.add({
     $('poster').innerHTML = MARKETING.poster(card);
     $('caption').textContent = MARKETING.copy(card, I18N.lang)[0].text;
     $('week').innerHTML = MARKETING.plan(I18N.lang).map(([d, t]) => `<li><b>${UI.esc(d)}</b>${UI.esc(t)}</li>`).join('');
-    const plus = CONFIG.plans.find(p => p.id === 'plus');
-    $('offer-price').textContent = new Intl.NumberFormat(I18N.lang === 'it' ? 'it-IT' : 'en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(plus.month);
-    $('offer-list').innerHTML = I18N.pick(plus).extras.map(x => `<li>${UI.esc(x)}</li>`).join('');
+    const pro = CONFIG.plans.find(p => p.id === 'pro');
+    $('offer-price').textContent = new Intl.NumberFormat(I18N.lang === 'it' ? 'it-IT' : 'en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(pro.month);
+    $('offer-list').innerHTML = I18N.pick(pro).extras.map(x => `<li>${UI.esc(x)}</li>`).join('');
     const cv = await MARKETING.instagram(card, I18N.lang);
     $('insta').src = cv.toDataURL('image/png');
     $('insta').alt = I18N.t('x.h3');

@@ -17,7 +17,7 @@ const RESEND = Deno.env.get('RESEND_API') || 'https://api.resend.com';   // test
 type Data = { business?: string; contact?: string; email?: string; phone?: string; city?: string; address?: string; instagram?: string;
   type?: string; plan?: string; interval?: string; periodEnd?: string; cards?: string[];
   card?: string; request?: boolean; note?: string; images?: number; cardName?: string; lang?: string; reply?: string };   // design: the card, a change asked in words, its note
-const PRICE: Record<string, number> = { start: 19, plus: 39, pro: 39 };
+const PRICE: Record<string, number> = { start: 15, plus: 39, pro: 29 };
 const planText = (d: Data) => d.plan ? `${d.plan[0].toUpperCase()}${d.plan.slice(1)}${PRICE[d.plan] ? `, €${PRICE[d.plan]} a month` : ''}${d.interval === 'year' ? ' (paid yearly)' : ''}` : 'no plan';
 const day = (t?: string) => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 

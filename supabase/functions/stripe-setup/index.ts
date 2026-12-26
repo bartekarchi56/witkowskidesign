@@ -15,7 +15,7 @@ const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json' } });
 const SAAS_BUSINESS = 'txcd_10103001';   // Stripe tax code: software as a service, business use
 
-type Plan = { id: string; name: string; month: number; yearMonths?: number; tiers?: [number | null, number][] };
+type Plan = { id: string; name: string; month: number; yearMonths?: number; tiers?: [number | null, number, number?][] };
 
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
@@ -30,7 +30,7 @@ Deno.serve(async req => {
       return reply({ error: 'Plans look wrong.' }, 400);
     }
     const products = (await stripe.products.list({ active: true, limit: 100 })).data;
-    const done: string[] = [], portalProducts: { product: string; prices: string[] }[] = [];
+    const done: string[] = [], retired: string[] = [], portalProducts: { product: string; prices: string[] }[] = [];
 
     for (const plan of plans) {
       let product = products.find(p => p.metadata?.timbro_plan === plan.id);
@@ -42,12 +42,13 @@ Deno.serve(async req => {
         const times = interval === 'year' ? (plan.yearMonths ?? 10) : 1;
         const amount = Math.round(plan.month * times * 100);
         // Per-location plans (Pro): one graduated price, the quantity is the number of locations.
-        const tiers = plan.tiers?.map(([upTo, each]) => ({ up_to: upTo ?? 'inf' as const, unit_amount: Math.round(each * times * 100) }));
+        // A tier is [up to, price each, flat price]: €29 for up to 3 locations, then €9 each.
+        const tiers = plan.tiers?.map(([upTo, each, flat]) => ({ up_to: upTo ?? 'inf' as const, unit_amount: Math.round(each * times * 100), ...(flat ? { flat_amount: Math.round(flat * times * 100) } : {}) }));
         const sig = tiers ? JSON.stringify(tiers) : String(amount);
         const key = `timbro_${plan.id}_${interval}`;
         const [current] = (await stripe.prices.list({ lookup_keys: [key], active: true, limit: 1, expand: ['data.tiers'] })).data;
         const same = current && current.product === product.id && (tiers
-          ? current.billing_scheme === 'tiered' && JSON.stringify(current.tiers?.map(t => ({ up_to: t.up_to ?? 'inf', unit_amount: t.unit_amount }))) === sig
+          ? current.billing_scheme === 'tiered' && JSON.stringify(current.tiers?.map(t => ({ up_to: t.up_to ?? 'inf', unit_amount: t.unit_amount, ...(t.flat_amount ? { flat_amount: t.flat_amount } : {}) }))) === sig
           : current.unit_amount === amount);
         if (same) { priceIds.push(current.id); continue; }
         // Prices can't be edited in Stripe: make a new one and move the lookup key to it.
@@ -56,9 +57,10 @@ Deno.serve(async req => {
           ...(tiers ? { billing_scheme: 'tiered', tiers_mode: 'graduated', tiers } : { unit_amount: amount }),
           tax_behavior: 'exclusive', lookup_key: key, transfer_lookup_key: true
         });
-        if (current) await stripe.prices.update(current.id, { active: false });
+        // Whoever already pays the old price keeps it (stripe-webhook knows the plan by its product).
+        if (current) retired.push(current.id);
         priceIds.push(price.id);
-        done.push(tiers ? `${key}: tiers ${tiers.map(t => '€' + t.unit_amount / 100).join(' / ')}` : `${key}: €${amount / 100}`);
+        done.push(tiers ? `${key}: tiers ${tiers.map(t => '€' + ((t.flat_amount ?? 0) + t.unit_amount) / 100).join(' / ')}` : `${key}: €${amount / 100}`);
       }
       portalProducts.push({ product: product.id, prices: priceIds });
     }
@@ -78,6 +80,8 @@ Deno.serve(async req => {
     else await stripe.billingPortal.configurations.create({
       features, business_profile, metadata: { app: 'timbro' }, default_return_url: SITE + 'app/dashboard.html#plan'
     });
+    // The old prices go last: the portal can't point at a retired one.
+    for (const id of retired) await stripe.prices.update(id, { active: false });
     return reply({ ok: true, changed: done });
   } catch (e) {
     console.error('setup failed', (e as Error).message);

@@ -27,7 +27,13 @@ async function sync(customer: string) {
   const sub = subs.data.find(s => LIVE.includes(s.status)) ?? subs.data[0];
   const item = sub?.items.data[0];
   // Prices are found by lookup key, e.g. timbro_plus_month → plus, month.
-  const [, plan = '', interval = ''] = (item?.price.lookup_key ?? '').match(/^timbro_(start|plus|pro)_(month|year)$/) ?? [];
+  let [, plan = '', interval = ''] = (item?.price.lookup_key ?? '').match(/^timbro_(start|plus|pro)_(month|year)$/) ?? [];
+  // A price that was replaced has lost its key: whoever still pays it keeps their plan, read from the product.
+  if (item && !plan) {
+    const product = await stripe.products.retrieve(typeof item.price.product === 'string' ? item.price.product : item.price.product.id);
+    plan = ('metadata' in product && product.metadata?.timbro_plan) || '';
+    interval = item.price.recurring?.interval ?? '';
+  }
   const { error } = await db.rpc('stripe_sync', {
     p_customer: customer, p_subscription: sub?.id ?? null, p_status: sub?.status ?? null,
     p_plan: plan, p_interval: interval, p_period_end: item?.current_period_end ?? null,
