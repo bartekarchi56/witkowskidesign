@@ -64,8 +64,8 @@ const db1 = await pool.query('select c.business, c.plan, c.type, b.contact_name,
 assert.deepEqual({ ...db1.rows[0] }, { business: 'Bar Prova', plan: 'start', type: 'pasticceria', contact_name: 'Mario Rossi', phone: '+39 333 123 4567', instagram: 'barprova', city: 'Milano' });
 ok('owner signs up with their café details; the first card is made from them and saved');
 
-// the sections open once a plan is chosen: put the café on its free trial, as Stripe's webhook would
-await pool.query(`update timbro.businesses b set billing_status = 'trialing', billing_plan = 'start', billing_period_end = now() + interval '30 days' from auth.users u where u.id = b.owner_id and u.email = $1`, [`owner-${stamp}@test.local`]);
+// the sections are open from the start: the 30 free days begin with the first card (update 41)
+await o.waitForSelector('.lockbox', { state: 'detached' });
 await o.reload(); await o.waitForSelector('#card-form input[name=business]');
 
 // ---- link the till phone ----
@@ -192,10 +192,13 @@ ok('the poster shows the café\'s own card; The Coffee\'s brochure QR still open
 // ---- subscription: the Plan tab sends the owner to Stripe Checkout ----
 let asked = null;
 await owner.route('**/functions/v1/stripe-checkout', async route => { asked = route.request().postDataJSON(); route.fulfill({ json: { url: SITE + 'app/dashboard.html?billing=success#plan' } }); });
-await pool.query(`update timbro.businesses b set billing_status = '', billing_plan = '', billing_period_end = null from auth.users u where u.id = b.owner_id and u.email = $1`, [`owner-${stamp}@test.local`]);
-await o.reload(); await o.waitForSelector('#card-form input[name=business]', { state: 'attached' }); await o.waitForTimeout(800);
-await o.click('#t-plan');
-assert.match(await o.textContent('#bill-status'), /30 giorni sono gratis/);
+// the free days are over: the card waits for a plan; while they run, the plans are already on offer
+const trialUntil = async t => { await pool.query(`update timbro.businesses b set billing_status = '', billing_plan = '', billing_period_end = null, trial_until = now() + $2::interval from auth.users u where u.id = b.owner_id and u.email = $1`, [`owner-${stamp}@test.local`, t]);
+  await o.reload(); await o.waitForSelector('#card-form input[name=business]', { state: 'attached' }); await o.waitForTimeout(800); await o.click('#t-plan'); };
+await trialUntil('-1 hour');
+assert.match(await o.textContent('#bill-status'), /prova gratuita è finita/); assert.match(await o.textContent('#tab-print .lockbox'), /in pausa/);
+await trialUntil('30 days');
+assert.match(await o.textContent('#bill-status'), /Prova gratuita fino al .* senza carta di credito/); assert.equal(await o.$('.lockbox'), null);
 await o.click('#bill-interval button[data-i=year]');
 assert.match(await o.textContent('#bill-plans'), /390/);   // Pro yearly = 10 months
 await o.click('#bill-plans [data-buy=pro]');

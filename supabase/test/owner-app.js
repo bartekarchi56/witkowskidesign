@@ -32,8 +32,7 @@ try {
   await p.evaluate(async ([e, w]) => { await Remote.signUp(e, w, { name: 'Test Owner', business: 'Bar Prova' }); }, [email, password]);
   await p.evaluate(async () => { const d = await Remote.ownerData(); Store.attachRemote(d); await Remote.saveCard({ id: 'app-' + Date.now().toString(36), business: 'Bar Prova', title: 'Coffee card', reward: 'a free coffee', stampsNeeded: 5, lang: 'en', type: 'cafe' }); });
   const cardId = (await pool.query('select c.id from timbro.cards c join timbro.businesses b on b.id = c.business_id join auth.users u on u.id = b.owner_id where u.email = $1', [email])).rows[0].id;
-  // cards work once a plan is chosen: put the café on its free trial, as Stripe's webhook would
-  await pool.query("update timbro.businesses b set billing_status = 'trialing', billing_plan = 'start', billing_period_end = now() + interval '30 days' from auth.users u where u.id = b.owner_id and u.email = $1", [email]);
+  // the 30 free days begin with the first card, without choosing a plan (update 41)
   await p.reload(); await p.waitForSelector('#v-today .hero2'); await shot(p, 'today');
   assert.equal(await p.textContent('#hd-name'), 'Today'); assert.equal(await p.textContent('#hd-sub'), 'Bar Prova');
   assert.equal(await p.isHidden('#demo-tag'), true);

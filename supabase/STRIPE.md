@@ -52,7 +52,9 @@ Supabase → **Edge Functions → Secrets** → add:
 | `STRIPE_SECRET_KEY` | the `rk_test_...` key from step 2 |
 | `STRIPE_WEBHOOK_SECRET` | from step 5 (`whsec_...`) |
 
-Optional: `TRIAL_DAYS` (default `30`), `SITE_URL` (default `https://timbro.witkowskidesign.com/`), `AUTOMATIC_TAX` (see Tax below).
+The 30 free days start by themselves with a café's first card, without payment details (`businesses.trial_until`, update 41). Whoever chooses a plan before they end pays when they end; afterwards the card is paused until a plan is chosen.
+
+Optional: `TRIAL_DAYS` (default `30`, only for accounts without `trial_until`), `SITE_URL` (default `https://timbro.witkowskidesign.com/`), `AUTOMATIC_TAX` (see Tax below).
 `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided by Supabase automatically.
 
 ## 5. The webhook in Stripe

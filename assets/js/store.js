@@ -181,9 +181,10 @@
   }
 
   // Connected mode: send a change to the database in the background.
-  function sync(call) {
+  function sync(call, done) {
     if (!remoteDb) return;
     call().then(r => {
+      if (done) document.dispatchEvent(new CustomEvent(done, { detail: r }));
       if (r && r.id && remoteDb.cards[r.id]) Object.assign(remoteDb.cards[r.id], r);
     }).catch(err => document.dispatchEvent(new CustomEvent('storeerror', { detail: err.message })));
   }
@@ -223,7 +224,7 @@
       db.cards[card.id] = { ...db.cards[card.id], ...card };
       save(db);
       const saved = db.cards[card.id];
-      sync(() => Remote.saveCard({ ...saved, design: isNew ? this.designOf(saved) : undefined }));
+      sync(() => Remote.saveCard({ ...saved, design: isNew ? this.designOf(saved) : undefined }), isNew ? 'cardmade' : '');
       return saved;
     },
 

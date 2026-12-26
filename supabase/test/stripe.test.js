@@ -60,19 +60,21 @@ ok('the designer creates 3 products × monthly/yearly prices and the portal; a p
 // ---- checkout ----
 let session;
 await withFunction('stripe-checkout', async post => {
-  assert.equal((await post({ plan: 'plus', interval: 'month' })).status, 401);
+  assert.equal((await post({ plan: 'start', interval: 'month' })).status, 401);
   assert.equal((await post({ plan: 'gold', interval: 'month' }, owner)).status, 400);
-  const r = await (await post({ plan: 'plus', interval: 'month' }, owner)).json();
+  assert.equal((await post({ plan: 'plus', interval: 'month' }, owner)).status, 400);   // no longer sold
+  const r = await (await post({ plan: 'start', interval: 'month' }, owner)).json();
   assert.match(r.url, /checkout\.stripe\.test/);
   session = stripe.db.sessions.at(-1);
 });
-assert.equal(session.mode, 'subscription'); assert.equal(session.subscription_data.trial_period_days, '30');
+assert.equal(session.mode, 'subscription'); assert.equal(session.subscription_data.trial_period_days, undefined);
+assert.ok(Math.abs(session.subscription_data.trial_end - Date.now() / 1000 - 30 * 86400) < 120);   // pays when the free days end
 assert.equal(session.payment_method_types, undefined); assert.equal(session.tax_id_collection.enabled, 'true');
 assert.equal(session.automatic_tax.enabled, 'false'); assert.ok(session.integration_identifier);
-assert.equal(session.line_items[0].price, prices.find(p => p.lookup_key === 'timbro_plus_month').id);
+assert.equal(session.line_items[0].price, prices.find(p => p.lookup_key === 'timbro_start_month').id);
 const { rows: [biz] } = await pool.query(`select b.* from timbro.businesses b join auth.users u on u.id = b.owner_id where u.email = $1`, [`pay-${tag}@test.local`]);
 assert.equal(biz.stripe_customer, session.customer);
-ok('the owner gets a Checkout link: 30-day trial, VAT number collected, no hard-coded payment methods');
+ok('the owner gets a Checkout link: the first payment when the free days end, VAT number collected, no hard-coded payment methods');
 
 // ---- webhook ----
 const event = (type, object) => JSON.stringify({ id: 'evt_' + type, object: 'event', type, data: { object } });
@@ -116,8 +118,15 @@ await withFunction('stripe-webhook', async post => {
 });
 data = await rpc(owner, 'owner_data', {});
 assert.equal(data.billing.status, 'canceled');
-await withFunction('stripe-checkout', async post => { await post({ plan: 'start', interval: 'year' }, owner); });
-assert.equal(stripe.db.sessions.at(-1).subscription_data.trial_period_days, undefined);
+const later = async until => {
+  await pool.query('update timbro.businesses set trial_until = $2 where id = $1', [biz.id, until]);
+  await withFunction('stripe-checkout', async post => { assert.equal((await post({ plan: 'pro', interval: 'year' }, owner)).status, 200); });
+  return stripe.db.sessions.at(-1).subscription_data;
+};
+let sd = await later(new Date(Date.now() + 36e5));   // an hour left: Stripe wants 48
+assert.ok(sd.trial_end * 1000 - Date.now() > 48 * 36e5);
+sd = await later(new Date(Date.now() - 36e5));
+assert.equal(sd.trial_end, undefined); assert.equal(sd.trial_period_days, undefined);
 ok('after cancelling, the status updates and a new checkout has no second free trial');
 
 console.log(`\nAll ${step} steps passed.`);

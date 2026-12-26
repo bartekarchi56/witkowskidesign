@@ -30,7 +30,18 @@ ok('another owner cannot overwrite it');
 // ---- a customer joins ----
 assert.equal((await call(anon, 'get_card', { p_card_id: id })).title, 'Carta caffè');
 const who = { p_card_id: id, p_name: 'Giulia  Rossi', p_email: 'Giulia@Example.com', p_phone: '+39 333 123 4567', p_birth: '1995-04-12', p_marketing: true };
-// ---- no plan yet: the card can be designed, but nobody can join and the till can't be linked ----
+// ---- the 30 free days start by themselves with the first card ----
+{
+  const b = (await call(users.ownerA, 'owner_data')).billing;
+  assert.equal(b.live, true); assert.equal(b.trial, true); assert.equal(b.status, 'trialing'); assert.equal(b.plan, 'start'); assert.equal(b.customer, false);
+  assert.ok(Math.abs(b.periodEnd - Date.now() - 30 * 864e5) < 6e4);
+  await call(users.ownerA, 'owner_link_code');
+  await pool.query(`update timbro.businesses set trial_until = now() - interval '1 minute' where owner_id = $1`, [users.ownerA.sub]);
+  const over = (await call(users.ownerA, 'owner_data')).billing;
+  assert.equal(over.status, ''); assert.equal(over.trial, false); assert.equal(over.trialUsed, true);
+  ok('a new café has 30 free days without choosing a plan; then the card waits for one');
+}
+// ---- no plan: the card can be designed, but nobody can join and the till can't be linked ----
 await rejects(call(anon, 'join_card', who), /PLAN_REQUIRED/);
 await rejects(call(users.ownerA, 'owner_link_code'), /PLAN_REQUIRED/);
 assert.equal((await call(users.ownerA, 'owner_data')).billing.live, false);
