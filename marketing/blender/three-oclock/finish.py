@@ -104,8 +104,8 @@ if __name__ == '__main__':
     if '--still' in A: i = A.index('--still'); t = round(float(A[i + 1]) * FPS) / FPS; words(picture(t, A[i + 3] if len(A) > i + 3 else None), t).save(A[i + 2], quality=94); sys.exit()
     if '--cover' in A:                                                          # scene.py cover_full cover_empty --pct 100 --samples 24 --at 0 out : packed on the right, empty and grey on the left
         a, b = [Image.open(f'out/cover_{k}-0.00.jpg').convert('RGB').resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 50, 2)) for k in ('empty', 'full')]
-        g = np.asarray(a, np.float32) @ np.array([.36, .52, .12], np.float32); g = Image.fromarray(np.clip(g[..., None] * np.array([1., .975, .94]) * .98, 0, 255).astype(np.uint8)); x = np.arange(1080)[None, :] + (np.arange(1920)[:, None] - 1100) * .10; k = Image.fromarray((np.clip((x - 540) / 2 + .5, 0, 1) * 255).astype(np.uint8)); im = Image.composite(b, g, k)
-        for i, (w, c) in enumerate((('Packed at 8.', INK), ('Empty at 3?', BLUE))): q, _ = glyph(w, 136, c); im.paste(q, (540 - q.width // 2, 250 + i * 146), q)
+        g = np.asarray(a, np.float32) @ np.array([.36, .52, .12], np.float32); g = Image.fromarray(np.clip(g[..., None] * np.array([1., .975, .94]) * .98, 0, 255).astype(np.uint8)); x = np.arange(1080)[None, :] + (np.arange(1920)[:, None] - 1100) * .10; k = Image.fromarray((np.clip((x - 560) / 2 + .5, 0, 1) * 255).astype(np.uint8)); im = Image.composite(b, g, k)
+        for i, (w, c) in enumerate((('Packed at 8.', INK), ('Empty at 3?', BLUE))): q, _ = glyph(w, 122, c); im.paste(q, (540 - q.width // 2, 228 + i * 130), q)
         im.save(A[A.index('--cover') + 1]); sys.exit()
     mix()
     if '--audio' in A: sys.exit()
