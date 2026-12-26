@@ -70,7 +70,7 @@ How it works:
 - The card in Wallet updates by itself after every stamp, and reminds customers when they are one stamp away or haven't been in for a while.
 - You see how many people join, who comes back and when.
 
-For Orsonero I'd suggest the Plus plan: I design the card with your real logo and colours, and send you the printed kit (till poster, window sticker, table cards). It's free for the first 30 days, then €39 a month plus VAT, and you can cancel anytime.
+For Orsonero I'd suggest the Pro plan: I design the card with your real logo and colours, and send you the printed kit (till poster, window sticker, table cards). It's free for the first 30 days, then €29 a month plus VAT, and you can cancel anytime.
 
 I've attached the proposal as a PDF. Could I drop by one morning this week to show it on a phone? Ten minutes is enough.
 
@@ -100,7 +100,7 @@ Come funziona:
 - La carta nel Wallet si aggiorna da sola a ogni timbro, e ricorda ai clienti quando manca un solo timbro o quando non passano da un po'.
 - Vedete quanti clienti si iscrivono, chi torna e quando.
 
-Per Orsonero consiglio il piano Plus: disegno io la carta con il vostro logo e i vostri colori, e vi mando il kit stampato (poster per la cassa, adesivo per la vetrina, segnatavoli). I primi 30 giorni sono gratis, poi 39 € al mese più IVA, e si disdice quando volete.
+Per Orsonero consiglio il piano Pro: disegno io la carta con il vostro logo e i vostri colori, e vi mando il kit stampato (poster per la cassa, adesivo per la vetrina, segnatavoli). I primi 30 giorni sono gratis, poi 29 € al mese più IVA, e si disdice quando volete.
 
 Vi allego la proposta in PDF. Posso passare una mattina questa settimana per farvela vedere sul telefono? Bastano dieci minuti.
 
@@ -143,7 +143,7 @@ Questo è quello che vedono i clienti sul telefono, e quello che vedreste voi do
 > It's a stamp card, but on the phone. *(Show the card in your iPhone Wallet.)* The customer scans this poster at the till, and the card goes into their Wallet. No app.
 > Your staff scan it to add a stamp. At eight bears, the coffee is on you.
 > And you can see who comes back. *(Show Results.)* The card updates itself after every stamp, and reminds people when they are one stamp away or haven't been in for three weeks. *(Show Notifications.)*
-> The first 30 days are free. If you like it, I put your real logo on it and send you the printed poster and stickers. After that it's €39 a month, cancel anytime.
+> The first 30 days are free. If you like it, I put your real logo on it and send you the printed poster and stickers. After that it's €29 a month, cancel anytime.
 > I'll leave you this brochure. Can I send you the link on WhatsApp?
 
 ## Questions they might ask

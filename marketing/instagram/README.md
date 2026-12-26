@@ -43,7 +43,7 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `carousel-launch-1…6.png` | Carousel 4:5 | The first week, day by day: the 7-day launch plan from the dashboard |
 | `carousel-numbers-1…5.png` | Carousel 4:5 | 3 dashboard numbers to check every Monday (example numbers) |
 | `carousel-styles-1…7.png` | Carousel 4:5 | The 5 card styles, each on the real card |
-| `carousel-plans-1…6.png` | Carousel 4:5 | Start, Plus, Pro and Chains, one slide each, with what's included |
+| `carousel-plans-1…5.png` | Carousel 4:5 | Start, Pro and Chains, one slide each, with what's included |
 | `post-friend.png` | Feed 4:5 | New: Bring a friend (the invite message, the inviter's +1 and the friend's double first stamp) |
 | `post-double.png` | Feed 4:5 | New: double-stamp hours to fill a quiet afternoon (visits by hour, example shape) |
 | `post-birthday.png` | Feed 4:5 | New: the birthday gift and the Google review request, as lock-screen notices |
@@ -114,14 +114,14 @@ Use it as the pinned post, for paid promotion, and as a story with a link sticke
 **IT**
 > La carta fedeltà del tuo bar, sul telefono ☕
 > Niente app: il cliente inquadra un QR alla cassa. Il barista timbra con il telefono che ha già. Tu vedi chi torna. La carta la disegniamo con il logo e i colori del tuo locale.
-> 30 giorni gratis, poi da 19 € al mese. Link in bio.
+> 30 giorni gratis, poi da 15 € al mese. Link in bio.
 >
 > #cartafedeltà #barmilano #caffè #piccoleimprese #milano
 
 **EN**
 > Your café's loyalty card, on the phone ☕
 > No app: customers scan a QR at the till. Staff stamp with the phone they already have. You see who comes back. We design the card with your logo and colours.
-> 30 days free, then from €19 a month. Link in bio.
+> 30 days free, then from €15 a month. Link in bio.
 >
 > #loyaltycard #coffeeshopowner #smallbusiness #cafe #milan
 
@@ -223,14 +223,14 @@ Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9
 
 ### post-prices
 **IT**
-> Prezzi chiari: Start 19 €, Plus 39 €, Pro 79 € al mese, IVA esclusa.
+> Prezzi chiari: Start 15 €, Pro 29 € al mese fino a 3 sedi, IVA esclusa.
 > Con Plus la carta la disegniamo noi e il kit stampato arriva a casa tua. I primi 30 giorni sono gratis e disdici quando vuoi. Con l'annuale paghi 10 mesi e ne hai 12.
 > Link in bio.
 >
 > #cartafedeltà #barmilano #piccoleimprese #ristorazione #milano
 
 **EN**
-> Simple prices: Start €19, Plus €39, Pro €79 a month, excluding VAT.
+> Simple prices: Start €15, Pro €29 a month for up to 3 locations, excluding VAT.
 > On Plus we design the card for you and send the printed kit. The first 30 days are free and you can cancel anytime. Yearly: pay for 10 months, get 12.
 > Link in bio.
 >
@@ -510,14 +510,14 @@ Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9
 ### carousel-plans
 **IT**
 > Quale piano fa per il tuo locale? 💶
-> Start, 19 € al mese: la carta la personalizzi tu. Plus, 39 €: la disegniamo noi e ti mandiamo il kit stampato. Pro, 79 €: più sedi e statistiche per sede. Catene, da 8 € a sede.
+> Start, 15 € al mese: la carta la personalizzi tu. Pro, 29 €: la disegniamo noi, fino a 3 sedi, con le statistiche per sede. Catene, da 8 € a sede.
 > 30 giorni gratis, disdici quando vuoi. Prezzi IVA esclusa.
 >
 > #cartafedeltà #barmilano #piccoleimprese #baristi #milano
 
 **EN**
 > Which plan fits your café? 💶
-> Start, €19 a month: you customise the card. Plus, €39: we design it and send you the printed kit. Pro, €79: several locations and stats for each. Chains, from €8 per location.
+> Start, €15 a month: you customise the card. Pro, €29: we design it, for up to 3 locations, with stats for each. Chains, from €8 per location.
 > 30 days free, cancel anytime. Prices exclude VAT.
 >
 > #loyaltycard #coffeeshopowner #smallbusiness #cafe #pricing
@@ -1192,7 +1192,7 @@ Business cards in Apple Wallet and Google Wallet (abit.), with voice-over. No Ti
 >
 > Comment TIMBRO and we'll build your restaurant a loyalty card for free. Know a restaurant owner? Send them this.
 >
-> From €19 a month, 30 days free. timbro.witkowskidesign.com
+> From €15 a month, 30 days free. timbro.witkowskidesign.com
 >
 > #milano #ristorantimilano #restaurantowner #restaurantmarketing #loyaltycard #applewallet
 
@@ -1210,7 +1210,7 @@ The same reel in Italian (voice: Vittorio, ElevenLabs). The caption is in Italia
 >
 > Commenta TIMBRO e creiamo gratis la tessera fedeltà del tuo ristorante. Conosci un ristoratore? Mandagli questo video.
 >
-> Da €19 al mese, 30 giorni gratis. timbro.witkowskidesign.com
+> Da €15 al mese, 30 giorni gratis. timbro.witkowskidesign.com
 >
 > #milano #ristorantimilano #ristoratori #marketingristorante #tesserafedelta #applewallet
 

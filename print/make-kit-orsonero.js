@@ -45,7 +45,7 @@ server.listen(0, async () => {
   // What the café sees after a few weeks (example data) and the notifications.
   const q = await page('app/dashboard.html?card=orsonero&lang=en#results');
   await q.waitForTimeout(1000);
-  await q.locator('.res-top').screenshot({ path: out('orsonero-results.png') });
+  await q.locator('.res-top').first().screenshot({ path: out('orsonero-results.png') });
   await q.goto(base + 'app/dashboard.html?card=orsonero&lang=en#notify'); await q.waitForTimeout(1500);
   await q.locator('#nt-lock').screenshot({ path: out('orsonero-notifications.png') });
 

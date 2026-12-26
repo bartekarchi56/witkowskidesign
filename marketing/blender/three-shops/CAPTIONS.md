@@ -12,7 +12,7 @@ Timbro is a digital loyalty card for barbers. He scans one QR code and the card 
 
 Then he goes quiet. Three weeks later his phone lights up: just 1 stamp to go for a free haircut.
 
-30 days free, then from €19 a month.
+30 days free, then from €15 a month.
 
 \#barbershop #barber #barberbusiness #loyaltycard
 
@@ -26,7 +26,7 @@ Timbro is a digital loyalty card for hair salons. She scans one QR code and your
 
 Three weeks later her phone lights up: just 2 stamps to go for a free blow-dry.
 
-30 days free, then from €19 a month.
+30 days free, then from €15 a month.
 
 \#hairsalon #salonowner #hairstylist #loyaltycard
 
@@ -40,6 +40,6 @@ Timbro is a digital loyalty card for coffee shops. One scan at the counter and i
 
 And when there's one stamp left, the phone says so.
 
-30 days free, then from €19 a month.
+30 days free, then from €15 a month.
 
 \#coffeeshop #cafeowner #barista #loyaltycard

@@ -92,7 +92,7 @@ window.WAIT_READY = true;
       how: 'Come funziona', howH: 'Tre passi, dieci secondi alla cassa.',
       steps: [['Inquadra il QR', 'Il cliente salva la carta nel Wallet, su iPhone e Android.'], ['Timbrate', 'Con il telefono che avete già, un tocco.'], ['Premio', 'Carta piena: il premio è pronto e si riparte.']],
       prices: 'Prezzi', month: 'al mese', from: 'da', perLoc: 'per sede al mese', rec: 'Il più scelto',
-      plans: { start: 'Impostate voi logo, colori e timbro.', plus: 'Disegno io la carta e vi spedisco il kit stampato.', pro: 'Fino a 10 sedi, statistiche per ogni sede.', chain: 'Oltre 10 sedi, prezzo per sede e fattura.' },
+      plans: { start: 'Impostate voi logo, colori e timbro.', pro: 'Disegno io la carta. Fino a 3 sedi, poi 9 € per ogni sede in più.', chain: 'Oltre 10 sedi, prezzo per sede e fattura.' },
       trial: n => `Primi ${n} giorni gratis. Disdite quando volete. Prezzi IVA esclusa.`,
       try: 'Inquadrate e provate una carta', also: 'anche WhatsApp'
     },
@@ -105,7 +105,7 @@ window.WAIT_READY = true;
       how: 'How it works', howH: 'Three steps, ten seconds at the till.',
       steps: [['Scan the QR', 'The customer saves the card in Wallet, on iPhone and Android.'], ['Stamp it', 'With the phone you already have, one tap.'], ['Reward', 'Card full: the reward is ready and it starts again.']],
       prices: 'Prices', month: 'a month', from: 'from', perLoc: 'per location a month', rec: 'Most popular',
-      plans: { start: 'You set the logo, colours and stamp.', plus: 'I design the card and send you a printed kit.', pro: 'Up to 10 locations, stats for each one.', chain: 'Over 10 locations, price per location, invoiced.' },
+      plans: { start: 'You set the logo, colours and stamp.', pro: 'I design the card. Up to 3 locations, then 9 € for each extra one.', chain: 'Over 10 locations, price per location, invoiced.' },
       trial: n => `First ${n} days free. Cancel anytime. Prices exclude VAT.`,
       try: 'Scan and try a card', also: 'also WhatsApp'
     }
@@ -144,7 +144,7 @@ window.WAIT_READY = true;
     <h2>${T.howH}</h2>
     <div class="steps">${T.steps.map(([h, s], i) => `<div class="step"><b>${i + 1}</b><h3>${h}</h3><p>${s}</p></div>`).join('')}</div>
     <p class="kicker">${T.prices}</p>
-    <div class="plans">${['start', 'plus', 'pro', 'chain'].map(planRow).join('')}</div>
+    <div class="plans">${['start', 'pro', 'chain'].map(planRow).join('')}</div>
     <p class="small">${T.trial(CONFIG.trialDays)}</p>
     ${lang === 'it' ? '<p class="kicker" style="margin-top:4.5mm">Il vostro pannello</p><img class="panel" src="img/it-panel-kpi.png" alt="">' : ''}
     <div class="contact">

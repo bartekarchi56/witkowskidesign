@@ -8,7 +8,7 @@ Their logo is MATCHATELIER in dark bold capitals on a sage green circle.
 |---|---|
 | `card-matchatelier-sage-iphone.png` / `-android.png` | Sage green like their logo: dark green stamps with a bubble tea cup |
 | `card-matchatelier-matcha-iphone.png` / `-android.png` | Matcha green: sage stamps with a matcha choux |
-| `proposta-matchatelier.pdf` | 3 A4 pages in Italian, Plus recommended (source `sales/sarpi.html?p=matchatelier`) |
+| `proposta-matchatelier.pdf` | 3 A4 pages in Italian, Pro recommended (source `sales/sarpi.html?p=matchatelier`) |
 
 Rebuild: `node print/make-example-cards.js matchatelier`, then `node print/make-pdfs.js matchatelier`.
 

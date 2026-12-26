@@ -63,6 +63,6 @@ A restaurant doesn't make money per meal. It makes money per client.
 
 Comment TIMBRO and we'll build your restaurant a loyalty card for free. Know a restaurant owner? Send them this.
 
-From €19 a month, 30 days free. timbro.witkowskidesign.com
+From €15 a month, 30 days free. timbro.witkowskidesign.com
 
 #milano #ristorantimilano #restaurantowner #restaurantmarketing #loyaltycard #applewallet

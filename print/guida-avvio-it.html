@@ -106,7 +106,7 @@ window.WAIT_READY = true;
         </ol>
         <div class="plans">
           <div class="plan"><h3>Start</h3><div class="p">${price(start)} <small>al mese</small></div><p class="f">1 sede</p><ul>${feats(start)}</ul></div>
-          <div class="plan pop"><h3>Pro</h3><div class="p">${price(pro)} <small>al mese</small></div><p class="f">per 1 sede · ogni sede in più: +€25 (dalla 2ª alla 5ª), +€10 (dalla 6ª)</p><ul>${feats(pro).replace(/<li>[^<]*più:<\/li>/, '')}</ul></div>
+          <div class="plan pop"><h3>Pro</h3><div class="p">${price(pro)} <small>al mese</small></div><p class="f">fino a 3 sedi · ogni sede in più: +€9</p><ul>${feats(pro).replace(/<li>[^<]*più:<\/li>/, '')}</ul></div>
           <div class="plan"><h3>Catene</h3><div class="p" style="font-size:13pt">Parliamone</div><p class="f">${chain.it.for}</p><ul>${feats(chain).replace(/<li>[^<]*più:<\/li>/, '')}</ul></div>
         </div>
         <p class="fine">Prezzi IVA esclusa. Con il piano annuale paghi ${CONFIG.yearlyMonths} mesi e ne usi 12. Nell'app per iPhone il piano non si sceglie: usa il sito.</p>

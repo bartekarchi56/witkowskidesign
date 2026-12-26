@@ -347,7 +347,7 @@ ASSETS['post-paper-vs-phone'] = { size: 'feed', build() {
 ASSETS['post-prices'] = { size: 'feed', build() {
   el(`<div class="abs lbl" style="left:36px;top:40px">${L('Prezzi', 'Pricing')}</div>`);
   el(`<h1 class="abs disp" style="left:36px;right:36px;top:62px;font-size:40px">${esc(L('Prezzi chiari, niente sorprese.', 'Simple prices, no surprises.'))}</h1>`);
-  const rows = ['start', 'plus', 'pro'].map(id => {
+  const rows = ['start', 'pro'].map(id => {
     const p = plan(id), t = I18N.pick(p);
     return `<div class="plan${p.popular ? ' hl' : ''}"><div class="p-n">${esc(t.name)}${p.popular ? `<span class="tag">${L('Consigliato', 'Recommended')}</span>` : ''}</div>
       <div class="p-f">${esc(t.for)}</div><div class="p-p">${money(p.month)}<small>${L('al mese', 'a month')}</small></div></div>`;
@@ -1183,23 +1183,23 @@ ASSETS['carousel-styles'] = { size: 'feed', slides: 7, build(s) {
   SWIPE();
 } };
 
-ASSETS['carousel-plans'] = { size: 'feed', slides: 6, build(s) {
+ASSETS['carousel-plans'] = { size: 'feed', slides: 5, build(s) {
   if (s === 1) {
     const h = cover(L('Prezzi', 'Pricing'), L('Quale piano fa per il tuo locale?', 'Which plan fits your café?'), 52);
-    el(`<div class="abs" style="left:36px;right:36px;top:${70 + h.offsetHeight + 40}px;display:grid;gap:10px">${['start', 'plus', 'pro', 'chain'].map(id => {
+    el(`<div class="abs" style="left:36px;right:36px;top:${70 + h.offsetHeight + 40}px;display:grid;gap:10px">${['start', 'pro', 'chain'].map(id => {
       const p = plan(id), t = I18N.pick(p);
       return `<div class="plan${p.popular ? ' hl' : ''}" style="padding:12px 18px"><div class="p-n" style="font-size:22px">${esc(t.name)}</div><div class="p-f">${esc(t.for)}</div>
         <div class="p-p" style="font-size:30px">${p.contact ? `<small>${L('da', 'from')}</small>` : ''}${money(p.month)}</div></div>`; }).join('')}</div>`);
     return SWIPE();
   }
-  if (s === 6) return ctaSlide(L(`Tutti partono con ${CONFIG.trialDays} giorni gratis.`, `Every plan starts with ${CONFIG.trialDays} days free.`), YOUR, 3);
-  const p = plan(['start', 'plus', 'pro', 'chain'][s - 2]), t = I18N.pick(p);
-  el(`<div class="abs lbl" style="right:36px;top:40px">${s} / 6</div>`);
+  if (s === 5) return ctaSlide(L(`Tutti partono con ${CONFIG.trialDays} giorni gratis.`, `Every plan starts with ${CONFIG.trialDays} days free.`), YOUR, 3);
+  const p = plan(['start', 'pro', 'chain'][s - 2]), t = I18N.pick(p);
+  el(`<div class="abs lbl" style="right:36px;top:40px">${s} / 5</div>`);
   el(`<div class="abs lbl blue" style="left:36px;top:40px">${esc(t.for)}</div>`);
   el(`<h2 class="abs disp" style="left:36px;top:70px;font-size:64px">${esc(t.name)}${p.popular ? ` <span class="tag" style="vertical-align:middle;font-size:13px">${L('Consigliato', 'Recommended')}</span>` : ''}</h2>`);
   el(`<div class="abs" style="left:36px;top:150px;display:flex;align-items:baseline;gap:10px">${p.contact ? `<span class="lbl">${L('da', 'from')}</span>` : ''}<span class="num" style="font-size:84px;color:var(--ink)">${money(p.month)}</span>
     <span class="lbl">${p.contact ? L('a sede al mese', 'per location a month') : L('al mese', 'a month')}</span></div>`);
-  el(`<div class="abs ticks" style="left:36px;right:36px;top:276px;gap:20px">${t.extras.map(x => `<div style="font-size:20px;align-items:flex-start"><b style="width:24px;height:24px;flex-basis:24px;font-size:13px">✓</b>${esc(x)}</div>`).join('')}</div>`);
+  el(`<div class="abs ticks" style="left:36px;right:36px;top:262px;gap:${t.extras.length > 6 ? 9 : 20}px">${t.extras.map(x => `<div style="font-size:${t.extras.length > 6 ? 16.5 : 20}px;align-items:flex-start"><b style="width:24px;height:24px;flex-basis:24px;font-size:13px">✓</b>${esc(x)}</div>`).join('')}</div>`);
   el(`<p class="abs body" style="left:36px;right:36px;bottom:74px;font-size:14px;color:var(--muted)">${esc(p.contact
     ? L('Su preventivo, con fattura. Si parte con un pilota in alcune sedi.', 'Quoted per chain and invoiced. We start with a pilot in a few locations.')
     : L(`Prezzi IVA esclusa. Annuale: paghi ${CONFIG.yearlyMonths} mesi, ne hai 12.`, `Prices exclude VAT. Yearly: pay for ${CONFIG.yearlyMonths} months, get 12.`))}</p>`);

@@ -9,7 +9,7 @@ No café app found; the online shop has its own points programme.
 |---|---|
 | `card-coffeedesk-indigo-iphone.png` / `-android.png` | Indigo: faint curls of steam behind the stamps, every stamp is their cup |
 | `card-coffeedesk-pink-iphone.png` / `-android.png` | Pink: indigo stamps with their cup |
-| `propozycja-coffeedesk.pdf` | 3 A4 pages in Polish: the two cards, one card for six cafés, the panel with results per café, Pro (79 €) or a Plus pilot in 3 cafés (source `sales/coffeedesk.html`) |
+| `propozycja-coffeedesk.pdf` | 3 A4 pages in Polish: the two cards, one card for six cafés, the panel with results per café, Pro for 10 cafés (92 €) or a pilot in up to 3 (29 €) (source `sales/coffeedesk.html`) |
 
 The cup is redrawn from their Instagram picture (`print/coffeedesk-look.js`), not their original file.
 Rebuild: `node print/make-example-cards.js coffeedesk`, then `node print/make-pdfs.js coffeedesk`.

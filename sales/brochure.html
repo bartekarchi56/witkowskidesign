@@ -295,7 +295,7 @@ const COPY = {
       ${top(L.priceLbl)}
       <p class="lbl">${esc(L.priceLbl)}</p>
       <h2 class="h">${esc(L.priceH)}</h2>
-      <div class="plans">${CONFIG.plans.map(p => { const tx = p[lang]; return p.contact ? `
+      <div class="plans">${CONFIG.plans.filter(p => !p.hidden).map(p => { const tx = p[lang]; return p.contact ? `
         <div class="plan">
           <div><b>${esc(tx.name)}</b><div style="color:var(--ink-2)">${esc(tx.for)}</div></div>
           <div class="pp"><small>${esc(L.from)}</small> ${fmt(p.month)} <small>${esc(L.perLoc)}</small></div>
@@ -304,7 +304,7 @@ const COPY = {
         <div class="plan${(pick ? p.id === pick : p.popular) ? ' pop-plan' : ''}">
           <div><b>${esc(tx.name)}</b>${(pick ? p.id === pick : p.popular) ? `<span class="tag">${esc(pick ? L.forYou : L.popular)}</span>` : ''}<div style="color:var(--ink-2)">${esc(tx.for)}</div></div>
           <div class="pp">${fmt(p.month)} <small>${esc(L.month)}</small></div>
-          <div class="lim">${lim(p.locations, L.loc1, L.loc)} · ${lim(p.cards, L.cards1, L.cards)} · ${lim(p.staff, L.staff, L.staff)} · ${esc(tx.extras[p.id === 'start' ? 0 : 1])}</div>
+          <div class="lim">${lim(p.included || p.locations, L.loc1, L.loc)} · ${lim(p.cards, L.cards1, L.cards)} · ${lim(p.staff, L.staff, L.staff)} · ${esc(tx.extras[p.id === 'start' ? 0 : 1])}</div>
         </div>`; }).join('')}</div>
       <p class="note">${esc(L.note.replace('{d}', CONFIG.trialDays))}</p>
       <p class="lbl" style="margin-top:7mm">${esc(L.startLbl)}</p>
