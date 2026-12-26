@@ -1,4 +1,4 @@
-# Frames + words + end card + sound -> out/dominoes-LANG.mp4.   python3 finish.py en [--still 3.2 OUT.png]
+# Frames + words + end card + sound -> out/dominoes-LANG.mp4.   python3 finish.py en [--still 3.2 OUT.png [FRAME.jpg]]   (cover: scene.py LANG --fstop 8 --pct 100 --at 3.62 out/cover-LANG-%.2f.jpg)
 # The sound is all made here: every domino plays the next note of a scale on a marimba.
 import sys, os, subprocess, math
 import numpy as np; from PIL import Image, ImageDraw, ImageFilter, ImageChops
@@ -15,11 +15,13 @@ def disc(im, x, y, r, c, ring=0.):
     S = 2; b = Image.new('L', (1080 * S, 1920 * S), 0); d = ImageDraw.Draw(b); d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=255); im.paste(c, (0, 0), b.resize((1080, 1920), Image.LANCZOS))
     if ring > 0: b = Image.new('L', b.size, 0); q = r * .68; ImageDraw.Draw(b).ellipse([(x - q) * S, (y - q) * S, (x + q) * S, (y + q) * S], outline=int(230 * ring), width=int(r * .075 * S)); im.paste((255, 255, 255), (0, 0), b.resize((1080, 1920), Image.LANCZOS))
 W0 = END3D - .45                                                    # the blue stamp covers the picture, then shrinks into the logo
-def picture(t):
+def picture(t, src=None):
     if t < END3D:
-        im = Image.open(f'frames/{L}/{min(round(t * FPS), round(END3D * FPS) - 1):04d}.jpg').convert('RGB').resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.4, 50, 2))
-        v = 1 - io((t - 4.75) / .2); put(im, 'a1', 56, 190, eo((t - .3) / .4), v); put(im, 'a2', 56, 292, eo((t - HIT[0]) / .4), v)
-        put(im, 'b1', 56, 190, eo((t - LAND - .1) / .4)); put(im, 'b2', 56, 292, eo((t - REWARD - .1) / .4))
+        im = Image.open(src or f'frames/{L}/{min(round(t * FPS), round(END3D * FPS) - 1):04d}.jpg').convert('RGB').resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.4, 50, 2))
+        k = round(95 * (1 - io((t - 3.1) / 1.5)))                          # early on the phone stands high: lower the picture so the words stay clear of it
+        if k: top = im.crop((0, 0, 1080, 40)).resize((1080, 40 + k), Image.BICUBIC); low = im.crop((0, 40, 1080, 1920 - k)); im.paste(top, (0, 0)); im.paste(low, (0, 40 + k))
+        v = 1 - io((t - 4.75) / .2); put(im, 'a1', 56, 175, 1, v); put(im, 'a2', 56, 277, eo((t - HIT[0]) / .4), v)
+        put(im, 'b1', 56, 175, eo((t - LAND - .1) / .4)); put(im, 'b2', 56, 277, eo((t - REWARD - .1) / .4))
         if t > W0: disc(im, 400, 1030, 1500 * io((t - W0) / .42), BLUE)
         return im
     im = Image.new('RGB', (1080, 1920), INK); u = eo((t - END3D) / .6); disc(im, 540, 1000 + (650 - 1000) * u, 1500 + (112 - 1500) * u, BLUE, cl((t - END3D - .3) / .25))
@@ -52,7 +54,7 @@ def sound():
     for d, a in ((.031, .22), (.047, .18), (.071, .13), (.113, .09)): i = int(d * SR); wet[i:] += out[:-i, ::-1] * a
     x = (out + wet)[:n]; fade = int(.35 * SR); x[-fade:] *= np.linspace(1, 0, fade)[:, None]; p = f'out/{L}.wav'
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(SR), p], input=(x * .5).astype(np.float32).tobytes(), check=True); return p
-if '--still' in sys.argv: i = sys.argv.index('--still'); picture(float(sys.argv[i + 1])).save(sys.argv[i + 2]); sys.exit()
+if '--still' in sys.argv: i = sys.argv.index('--still'); picture(float(sys.argv[i + 1]), sys.argv[i + 3] if len(sys.argv) > i + 3 else None).save(sys.argv[i + 2]); sys.exit()
 a = sound()
 if '--audio' in sys.argv: sys.exit()
 ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', a, '-t', str(END), '-vf', 'noise=alls=3:allf=t', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', '4.0', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', f'out/dominoes-{L}.mp4'], stdin=subprocess.PIPE)

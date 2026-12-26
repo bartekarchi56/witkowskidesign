@@ -1,5 +1,5 @@
 # One coffee leads to the next: eight dominoes, eight stamps. One continuous shot, Cycles.
-#   /opt/bpy5/bin/python scene.py en [--at 3.2 OUT.jpg] [--pct 60] [--samples 12] [--from 0 --to 58]
+#   /opt/bpy5/bin/python scene.py en [--at 3.2 OUT.jpg] [--pct 60] [--samples 12] [--fstop 8] [--from 0 --to 58]
 import sys, os, math; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'three-shops'))
 from PIL import Image, ImageDraw
 from kit import *
@@ -72,7 +72,7 @@ def pose(t, D, c, c2, cam):
 if __name__ == '__main__':
     import time, hashlib
     parts = build(); parts[3].animation_data_clear(); parts[3].data.animation_data_clear(); setup('CYCLES', opt('pct', 60), opt('samples', 12), exposure=.22); sc = bpy.context.scene; sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 97
-    parts[3].data.dof.aperture_fstop = .55
+    parts[3].data.dof.aperture_fstop = opt('fstop', .55)
     def frame(t, p):
         pose(t, *parts)
         for node, fn in LIVE:
