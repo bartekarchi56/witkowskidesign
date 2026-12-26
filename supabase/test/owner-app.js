@@ -19,6 +19,7 @@ async function phone() {
     const res = await route.fetch();
     route.fulfill({ response: res, body: (await res.text()) + `\nCONFIG.supabase = { url: '${SUPABASE}', anonKey: 'test-anon-key' }; CONFIG.walletApi = '';` });
   });
+  await ctx.addInitScript(() => localStorage.setItem('timbro:owner:tour', '1'));   // the first tour has its own test (tour.js)
   const p = await ctx.newPage(); p.setDefaultTimeout(6000); p.errors = [];
   p.on('pageerror', e => p.errors.push(e.message)); p.on('dialog', d => d.accept());
   return p;
@@ -84,6 +85,9 @@ try {
   const staff = await phone(); await staff.goto(SITE + 'owner/index.html?lang=en');
   await staff.evaluate(k => Remote.linkDevice(k, 'Marta'), link); await staff.reload(); await staff.waitForSelector('.staff-foot'); await shot(staff, 'staff');
   assert.equal(await staff.textContent('#hd-name'), 'Bar Prova'); assert.equal(await staff.isVisible('.tabs'), false); ok('a staff phone sees only the till');
+  // the first look around, on a real account (the rest of it: tour.js)
+  await p.tap('.tabs [data-v=more]'); await p.tap('#m-tour'); await p.waitForSelector('.tour-b.on'); for (let i = 0; i < 5; i++) { await p.waitForTimeout(450); await p.tap('.tour-b .go'); }
+  await p.waitForTimeout(400); assert.equal(await p.$('.tour'), null); assert.equal(await p.textContent('#hd-name'), 'Today'); ok('the tour runs on a real account');
   // Profile: the account's details, log out and delete account (only there)
   await p.tap('.tabs [data-v=more]'); assert.match(await p.textContent('.me-row'), /Test Owner/); assert.equal(await p.isVisible('#m-delete'), false);
   await p.tap('[data-sub=profile]'); await p.waitForTimeout(450); assert.equal(await p.textContent('#hd-name'), 'Profile'); assert.ok((await p.textContent('[data-page=profile]')).includes(email)); await shot(p, 'profile'); ok('the profile shows who is logged in');

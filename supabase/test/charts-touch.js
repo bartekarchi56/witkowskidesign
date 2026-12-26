@@ -10,6 +10,7 @@ let step = 0; const ok = m => console.log(`  ✓ ${++step}. ${m}`);
 const browser = await chromium.launch();
 async function open(url) {
   const ctx = await browser.newContext({ locale: 'en-GB', viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, deviceScaleFactor: process.env.OUT ? 2 : 1 });
+  await ctx.addInitScript(() => localStorage.setItem('timbro:owner:tour', '1'));   // the first tour has its own test (tour.js)
   const p = await ctx.newPage(); p.setDefaultTimeout(6000); p.errors = []; p.on('pageerror', e => p.errors.push(e.message));
   await p.goto(SITE + url); const cdp = await ctx.newCDPSession(p);
   const send = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
