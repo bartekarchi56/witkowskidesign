@@ -299,22 +299,23 @@ Timbro создаёт Witkowski Design. На русском, английско�
 
 ## App Review: notes for Apple
 
-Create a test account first (with a card, a few example customers and a plan that doesn't run out). Type its email and password only in App Store Connect, never in this public repository.
+The test account exists (an invented bar with 12 invented customers; its trial runs until June 2028). Type its email and password only in App Store Connect, never in this public repository.
 
 ```text
 Timbro is the business side of a loyalty card service. Shop owners and their staff use it to scan customers' cards and add stamps. Customers don't use this app: their card is in Apple Wallet.
 
 How to try it:
 1. Log in with the test account.
-2. Open Till and type the customer code below, or scan the customer's QR code.
-3. Tap "Add a stamp".
-4. Open Today to see the results. Slide a finger along the chart.
+2. The first time, a short tour shows the app. Tap Skip or Next.
+3. Open Till, tap "Link this phone", then type the customer code below.
+4. Tap "Add a stamp".
+5. Open Today to see the results. Slide a finger along the chart.
 
-Customer code: (add the code of an example customer)
+Customer code: X27HNE
 
 The camera is used only to read the QR code. The location is asked only when the owner sets the place for the "nearby" message.
 Accounts are deleted in the app: More, then the profile at the top, then Delete account.
-There is nothing to buy in the app. Businesses arrange the service with us outside the app.
+New accounts work for 30 days with no payment. There is nothing to buy in the app.
 ```
 
 ## App privacy: the answers
