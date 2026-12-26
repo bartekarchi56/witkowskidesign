@@ -110,7 +110,7 @@
     // Deletes the owner's business, cards, customers and login. { error: 'subscription' } while a plan still renews.
     deleteAccount: () => rpc('owner_delete_account'),
     // Subscriptions (Stripe): each returns { url } to open.
-    checkout: (plan, interval, locations = 1) => edge('stripe-checkout', { plan, interval, locations }),
+    checkout: (plan, interval, locations = 1) => edge('stripe-checkout', { plan, interval, locations, currency: CONFIG.currency().toLowerCase() }),
     billingPortal: () => edge('stripe-portal'),
     saveCard: card => rpc('owner_save_card', { p_card: card }),
     // A card with two colour versions: make the other one the main design (update 37a).

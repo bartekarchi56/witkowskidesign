@@ -682,7 +682,7 @@ td code{font:500 13px var(--mono);background:var(--wash);padding:3px 7px;border-
 
 <script src="../assets/vendor/qrcode.js"></script>
 <script src="../assets/vendor/supabase.js"></script>
-<script src="../assets/js/config.js?v=20261226"></script>
+<script src="../assets/js/config.js?v=20261226b"></script>
 <script src="../assets/js/i18n.js"></script>
 <script src="../owner/icons.js"></script>
 <script src="../assets/js/native.js"></script>
@@ -1920,7 +1920,7 @@ I18N.add({
     $('bill-interval').hidden = live;
     $('bill-interval').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.i === interval)));
     const wa = (CONFIG.contact.phone || '').replace(/\D/g, '');
-    const money = n => new Intl.NumberFormat(I18N.lang === 'en' ? 'en-IE' : I18N.locale(), { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+    const money = n => CONFIG.money(n);
     $('bill-plans').innerHTML = CONFIG.plans.filter(p => !p.hidden || (live && b.plan === p.id)).map(p => {
       const L = I18N.pick(p), mine = (live && b.plan === p.id) || (chain && p.contact);
       // Chains: invoiced, from a price per location; agreed on WhatsApp.

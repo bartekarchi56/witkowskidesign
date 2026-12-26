@@ -203,7 +203,7 @@ await o.click('#bill-interval button[data-i=year]');
 assert.match(await o.textContent('#bill-plans'), /290/);   // Pro yearly = 10 months
 await o.click('#bill-plans [data-buy=pro]');
 await o.waitForURL(/billing=success|#plan/); await o.waitForSelector('#toast, .toast', { state: 'attached' }).catch(() => {});
-assert.deepEqual(asked, { plan: 'pro', interval: 'year', locations: 1 });
+assert.deepEqual(asked, { plan: 'pro', interval: 'year', locations: 1, currency: 'eur' });
 await pool.query(`update timbro.businesses b set stripe_customer = 'cus_e2e_' || $2, billing_status = 'trialing', billing_plan = 'pro', billing_interval = 'year',
   billing_period_end = now() + interval '30 days' from auth.users u where u.id = b.owner_id and u.email = $1`, [`owner-${stamp}@test.local`, stamp]);
 await o.reload(); await o.waitForSelector('#card-form input[name=business]', { state: 'attached' }); await o.waitForTimeout(800);

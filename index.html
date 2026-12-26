@@ -662,7 +662,7 @@ addEventListener('DOMContentLoaded', () => {
 </footer>
 
 <script src="assets/vendor/qrcode.js"></script>
-<script src="assets/js/config.js?v=20261226"></script>
+<script src="assets/js/config.js?v=20261226b"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/store.js"></script>
 <script src="assets/js/stamps.js"></script>
@@ -718,7 +718,7 @@ I18N.add({
     'h.kitCap': 'Il kit stampato per The Coffee, Milano: poster A5 per la cassa e adesivo per la vetrina.',
     'n.label': 'I numeri', 'n.title': 'Quanto può valere per il tuo locale.', 'n.lede': 'Muovi i cursori con i tuoi numeri: vedi quanto rende una carta che fa tornare i clienti.',
     'n.regulars': 'Clienti abituali', 'n.join': 'Quanti prendono la carta', 'n.extra': 'Visite in più al mese, per chi ha la carta', 'n.ticket': 'Scontrino medio',
-    'n.perMonth': 'incasso in più al mese', 'n.members': 'clienti con la carta', 'n.visits': 'visite in più al mese', 'n.perYear': 'in più al primo anno', 'n.payback': 'scontrini al mese ripagano il piano Plus',
+    'n.perMonth': 'incasso in più al mese', 'n.members': 'clienti con la carta', 'n.visits': 'visite in più al mese', 'n.perYear': 'in più al primo anno', 'n.payback': 'scontrini al mese ripagano il piano Start',
     'n.chart': 'Incasso in più accumulato nel primo anno', 'n.month': 'mese {n}', 'n.total': '{v} in totale',
     'n.fine': 'Stime con i numeri che scegli, non risultati garantiti. Ipotesi: i clienti si iscrivono nei primi 3 mesi; il costo dei premi (circa una consumazione ogni 8-10 visite) non è sottratto. Dopo l\'avvio, i numeri veri li vedi nella pagina Risultati.', 'n.see': 'Guarda un esempio dei Risultati',
     'p.label': 'Prezzi', 'p.title': 'Un abbonamento. Tutto incluso.', 'p.lede': 'I piani cambiano solo per quante sedi hai e quanto aiuto vuoi da noi.',
@@ -786,7 +786,7 @@ I18N.add({
     'h.kitCap': 'The printed kit for The Coffee, Milan: A5 poster for the till and a window sticker.',
     'n.label': 'The numbers', 'n.title': 'What it can be worth for your café.', 'n.lede': 'Move the sliders with your own numbers: see what a card that brings customers back adds up to.',
     'n.regulars': 'Regular customers', 'n.join': 'How many take the card', 'n.extra': 'Extra visits a month, per card holder', 'n.ticket': 'Average ticket',
-    'n.perMonth': 'extra takings a month', 'n.members': 'customers with the card', 'n.visits': 'extra visits a month', 'n.perYear': 'extra in the first year', 'n.payback': 'tickets a month pay for the Plus plan',
+    'n.perMonth': 'extra takings a month', 'n.members': 'customers with the card', 'n.visits': 'extra visits a month', 'n.perYear': 'extra in the first year', 'n.payback': 'tickets a month pay for the Start plan',
     'n.chart': 'Extra takings added up over the first year', 'n.month': 'month {n}', 'n.total': '{v} in total',
     'n.fine': 'Estimates with the numbers you pick, not guaranteed results. Assumptions: customers join over the first 3 months; the cost of rewards (about one drink every 8 to 10 visits) is not subtracted. Once you start, the real numbers are on your Results page.', 'n.see': 'See an example of the Results page',
     'p.label': 'Pricing', 'p.title': 'One subscription. Everything included.', 'p.lede': 'Plans only differ in how many locations you have and how much help you want from us.',
@@ -855,7 +855,7 @@ I18N.add({
     'h.kitCap': 'Materiały drukowane dla The Coffee w Mediolanie: plakat A5 przy kasie i naklejka na witrynę.',
     'n.label': 'Liczby', 'n.title': 'Ile może to być warte dla Twojego lokalu?', 'n.lede': 'Ustaw suwaki według swoich liczb i zobacz, ile możesz zyskać, gdy klienci wracają częściej.',
     'n.regulars': 'Stali klienci', 'n.join': 'Ilu z nich weźmie kartę', 'n.extra': 'Dodatkowe wizyty miesięcznie na osobę z kartą', 'n.ticket': 'Średni paragon',
-    'n.perMonth': 'dodatkowego utargu miesięcznie', 'n.members': 'klienci z kartą', 'n.visits': 'dodatkowe wizyty miesięcznie', 'n.perYear': 'dodatkowo w pierwszym roku', 'n.payback': 'tyle paragonów w miesiącu pokrywa koszt planu Plus',
+    'n.perMonth': 'dodatkowego utargu miesięcznie', 'n.members': 'klienci z kartą', 'n.visits': 'dodatkowe wizyty miesięcznie', 'n.perYear': 'dodatkowo w pierwszym roku', 'n.payback': 'tyle paragonów w miesiącu pokrywa koszt planu Start',
     'n.chart': 'Dodatkowy utarg narastająco w pierwszym roku', 'n.month': 'miesiąc {n}', 'n.total': '{v} łącznie',
     'n.fine': 'To szacunki na podstawie wybranych liczb, a nie gwarantowane wyniki. Założenia: klienci dołączają przez pierwsze 3 miesiące; koszt nagród (mniej więcej jeden napój na 8 do 10 wizyt) nie został odjęty. Po starcie prawdziwe liczby zobaczysz w zakładce Wyniki.', 'n.see': 'Zobacz przykładowe Wyniki',
     'p.label': 'Cennik', 'p.title': 'Jedna subskrypcja. Wszystko w cenie.', 'p.lede': 'Plany różnią się tylko liczbą lokali i zakresem naszej pomocy.',
@@ -883,7 +883,7 @@ I18N.add({
 
 (() => {
   const L = () => I18N.lang;
-  const fmt = (n, dec = 0) => new Intl.NumberFormat(L() === 'en' ? 'en-IE' : I18N.locale(), { style: 'currency', currency: 'EUR', minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n);
+  const fmt = (n, dec = 0) => CONFIG.money(n, dec);
 
 
 
@@ -1050,7 +1050,10 @@ I18N.add({
   const calc = document.getElementById('calc');
   function numbers() {
     const loc = L() === 'en' ? 'en-IE' : I18N.locale();
-    const eur = (n, d = 0) => new Intl.NumberFormat(loc, { style: 'currency', currency: 'EUR', maximumFractionDigits: d, minimumFractionDigits: d }).format(n);
+    const eur = (n, d = 0) => CONFIG.money(n, d);
+    // The average receipt in złoty on the Polish page: its own range, starting at 15 zł.
+    const cur = CONFIG.currency(), tk = calc.elements.ticket;
+    if (tk.dataset.cur !== cur) { const [min, max, step, val] = cur === 'PLN' ? [5, 60, 1, 15] : [1.5, 15, .5, 3.5]; Object.assign(tk, { min, max, step }); tk.value = val; tk.dataset.cur = cur; }
     const v = Object.fromEntries([...new FormData(calc)].map(([k, x]) => [k, Number(x)]));
     document.getElementById('o-regulars').textContent = v.regulars.toLocaleString(loc);
     document.getElementById('o-join').textContent = v.join + '%';
@@ -1059,11 +1062,11 @@ I18N.add({
     const members = Math.round(v.regulars * v.join / 100), visits = members * v.extra, month = visits * v.ticket;
     // Customers join over the first three months, then the card runs at full speed.
     const ramp = [0.35, 0.7, 1], months = Array.from({ length: 12 }, (_, i) => month * (ramp[i] ?? 1));
-    const year = months.reduce((a, b) => a + b, 0), plus = CONFIG.plans.find(p => p.id === 'start').month;
+    const year = months.reduce((a, b) => a + b, 0), start = CONFIG.planPrice(CONFIG.plans.find(p => p.id === 'start'));
     const set = (k, n, f) => ANALYTICS.roll(document.querySelector(`[data-c="${k}"]`), n, f);
     set('month', month, n => eur(n)); set('members', members, n => Math.round(n).toLocaleString(loc));
     set('visits', visits, n => Math.round(n).toLocaleString(loc)); set('year', year, n => eur(n));
-    set('payback', Math.ceil(plus / v.ticket), n => Math.round(n).toLocaleString(loc));
+    set('payback', Math.ceil(start / v.ticket), n => Math.round(n).toLocaleString(loc));
     let acc = 0;
     ANALYTICS.line(document.getElementById('calc-chart'), months.map((m, i) => ({ t: i + 1, v: Math.round(acc += m) })),
       { label: I18N.t('n.chart'), fmt: n => eur(n), date: (t, long) => long ? I18N.t('n.month', { n: t }) : I18N.t('n.month', { n: t }), height: 200 });

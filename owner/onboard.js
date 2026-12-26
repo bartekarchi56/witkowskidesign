@@ -68,7 +68,7 @@ I18N.add({
     'w.step': 'Krok {n} z {of}', 'w.back': 'Wstecz', 'w.next': 'Dalej', 'w.make': 'Stwórz moją kartę', 'w.makeAcc': 'Załóż konto',
     'w.s1t': 'Gdzie jesteś i w jakim języku?', 'w.s1p': 'Jeden język dla konta: Twoja aplikacja, kasa obsługi i to, co klienci czytają na kartach.',
     'w.lang': 'Język', 'w.langHint': 'Klienci widzą go na kartach w Wallet i w e-mailach. Możesz go później zmienić.',
-    'w.country': 'Kraj', 'w.countryHint': 'Jak zapisujemy daty i numery telefonów.', 'w.currency': 'Waluta', 'w.currencyV': 'Euro (EUR)', 'w.currencyHint': 'Za Timbro płacisz w euro.',
+    'w.country': 'Kraj', 'w.countryHint': 'Jak zapisujemy daty i numery telefonów.', 'w.currency': 'Waluta', 'w.currencyV': 'Złoty (PLN)', 'w.currencyHint': 'Za Timbro płacisz w złotych.',
     'w.tz': 'Strefa czasowa', 'w.tzHint': 'Pobrana z Twojego urządzenia.', 'w.other': 'Inny',
     'w.s2t': 'Jaki to lokal?', 'w.s2p': 'Zaczynamy od pasującej nagrody. Wszystko możesz później zmienić.',
     'w.reward': 'Nagroda', 'w.rewardHint': 'Co klienci dostają, gdy karta jest pełna.', 'w.stamps': 'Pieczątki do nagrody',
