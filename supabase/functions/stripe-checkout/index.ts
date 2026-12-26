@@ -13,7 +13,7 @@ const serverKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || (() => { try { re
 const db = createClient(Deno.env.get('SUPABASE_URL')!, serverKey, { db: { schema: 'timbro' } });
 const SITE = (Deno.env.get('SITE_URL') ?? 'https://timbro.witkowskidesign.com/').replace(/\/?$/, '/');
 const TRIAL = Number(Deno.env.get('TRIAL_DAYS') ?? 30);
-const PLANS = ['start', 'pro']   // plus is no longer sold (existing subscribers keep it), INTERVALS = ['month', 'year'];
+const PLANS = ['start', 'pro'], INTERVALS = ['month', 'year'];   // plus is no longer sold (existing subscribers keep it)
 // Black Friday 2026: whoever subscribes by 30 November gets the coupon (50% off, forever) without a
 // code. After the end date, or if the coupon is missing in Stripe, checkout works as before.
 const PROMO = { coupon: Deno.env.get('PROMO_COUPON') ?? 'TIMBRO_BF_2026', until: Date.parse('2026-11-30T23:59:59+01:00') };
@@ -58,12 +58,18 @@ Deno.serve(async req => {
       try { const c = await stripe.coupons.retrieve(PROMO.coupon); if (c.valid) promo = c.id; } catch { /* no coupon: no discount */ }
     }
 
+    // The free days start by themselves with the first card (update 41): whoever subscribes before they end
+    // pays when they end (Stripe wants at least 48 hours). Accounts without them get TRIAL_DAYS here.
+    const now = Date.now(), until = Number(biz.trialUntil) || 0;
+    const trial = until > now ? { trial_end: Math.ceil(Math.max(until, now + 49 * 36e5) / 1000) }
+      : until || biz.trialUsed || !TRIAL ? {} : { trial_period_days: TRIAL };
+
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       customer: biz.customer,
       client_reference_id: biz.id,
       line_items: [{ price: prices.data[0].id, quantity: qty }],
-      subscription_data: { metadata: { business_id: biz.id }, ...(biz.trialUsed || !TRIAL ? {} : { trial_period_days: TRIAL }) },
+      subscription_data: { metadata: { business_id: biz.id }, ...trial },
       // Cafés are businesses: their VAT number goes on the invoice (reverse charge in the EU).
       tax_id_collection: { enabled: true },
       billing_address_collection: 'required',

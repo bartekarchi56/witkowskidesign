@@ -17,7 +17,7 @@ const RESEND = Deno.env.get('RESEND_API') || 'https://api.resend.com';   // test
 type Data = { business?: string; contact?: string; email?: string; phone?: string; city?: string; address?: string; instagram?: string;
   type?: string; plan?: string; interval?: string; periodEnd?: string; cards?: string[];
   card?: string; request?: boolean; note?: string; images?: number; cardName?: string; lang?: string; reply?: string };   // design: the card, a change asked in words, its note
-const PRICE: Record<string, number> = { start: 19, plus: 39, pro: 79 };
+const PRICE: Record<string, number> = { start: 19, plus: 39, pro: 39 };
 const planText = (d: Data) => d.plan ? `${d.plan[0].toUpperCase()}${d.plan.slice(1)}${PRICE[d.plan] ? `, €${PRICE[d.plan]} a month` : ''}${d.interval === 'year' ? ' (paid yearly)' : ''}` : 'no plan';
 const day = (t?: string) => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 
@@ -29,7 +29,7 @@ function headline(kind: string, d: Data): [string, string] {
     case 'design': return d.request
       ? [`Change requested: ${name}`, `${name} asked for a change to their card's design.`]
       : [`Design to approve: ${name}`, `${name} sent a new design for their card. Customers see it after you approve it in the Studio.`];
-    case 'trial': return [`Trial started: ${name} · ${planText(d)}`, `${name} started the 30-day free trial of ${planText(d)}.`];
+    case 'trial': return [`Plan chosen: ${name} · ${planText(d)}`, `${name} chose ${planText(d)}. The first payment is when the free trial ends${d.periodEnd ? `, on ${day(d.periodEnd)}` : ''}.`];
     case 'paying': return [`Paying: ${name} · ${planText(d)}`, `${name} paid: ${planText(d)}.`];
     case 'failed': return [`Payment failed: ${name}`, `${name}'s payment didn't go through (${planText(d)}). Stripe will retry; a call may help.`];
     case 'canceling': return [`Cancelled: ${name}`, `${name} cancelled ${planText(d)}. It stays active until ${day(d.periodEnd) || 'the end of the period'}.`];

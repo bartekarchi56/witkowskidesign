@@ -87,9 +87,10 @@ language plpgsql security definer set search_path = timbro
 as $$
 declare p jsonb := _profile(); v uuid;
 begin
-  insert into businesses (owner_id, name, contact_name, phone, city, address, instagram, kind)
+  -- the 30 free days start here, with the first card: no payment details (update 41)
+  insert into businesses (owner_id, name, contact_name, phone, city, address, instagram, kind, trial_until)
   values (auth.uid(), coalesce(p->>'business', ''), coalesce(p->>'name', ''), coalesce(p->>'phone', ''), coalesce(p->>'city', ''),
-          coalesce(p->>'address', ''), coalesce(p->>'instagram', ''), coalesce(p->>'type', ''))
+          coalesce(p->>'address', ''), coalesce(p->>'instagram', ''), coalesce(p->>'type', ''), now() + interval '30 days')
   on conflict (owner_id) do update set owner_id = excluded.owner_id
   returning id into v;
   return v;
