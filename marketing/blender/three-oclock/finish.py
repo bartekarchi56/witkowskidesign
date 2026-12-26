@@ -72,7 +72,7 @@ def picture(t, src=None):
         a = np.asarray(im, np.float32); g = (a @ np.array([.36, .52, .12], np.float32))[..., None]; g = g * np.array([1.0, .975, .94], np.float32) * .96 + a * .05; k = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((1080, 1920), Image.BICUBIC), np.float32)[..., None] / 255
         im = Image.fromarray(np.clip(a * k + g * (1 - k), 0, 255).astype(np.uint8))
     for h in [STAMP2, LOGO]:                                                    # the stamps make the picture jump a little
-        if h <= t < h + .25: j = 14 * math.exp(-14 * (t - h)) * math.cos(60 * (t - h)); im = ImageChops.offset(im.resize((1112, 1977), Image.BICUBIC).crop((16, 28, 1096, 1948)), 0, 0) if False else im.transform(im.size, Image.AFFINE, (1, 0, 0, 0, 1, j), Image.BICUBIC) if j < 0 else im.transform(im.size, Image.AFFINE, (1, 0, 0, 0, (1920 - j) / 1920, 0), Image.BICUBIC)
+        if h <= t < h + .5: q = math.exp(-11 * (t - h)); k = 1 - .036 * q; im = im.transform(im.size, Image.AFFINE, (k, 0, 540 * (1 - k), 0, k, 960 * (1 - k) + 13 * q * math.cos(55 * (t - h))), Image.BICUBIC)
     return im
 # --- sound -------------------------------------------------------------------------------------------------------------------------
 db = lambda x: 10 ** (x / 20)

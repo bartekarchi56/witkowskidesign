@@ -194,7 +194,7 @@ if __name__ == '__main__':
     for n in names or CUT:
         reset(); UPD.clear(); SHOTS[n](); t0 = time.time(); sc = bpy.context.scene; c = sc.camera; c.animation_data_clear(); c.data.animation_data_clear(); c.rotation_mode = 'QUATERNION'
         setup('CYCLES', int(opt.get('pct', 55)), int(opt.get('samples', 10))); sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.look = 'None'; sc.view_settings.exposure = EXPO; sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 97
-        d = opt.get('out') or os.path.join(HERE_, 'frames', n); os.makedirs(d, exist_ok=True); ts = [round(float(x) * FPS) for x in opt['at']] if 'at' in opt else range(count(n)); last = None; seen = {}; done = 0
+        d = opt.get('out') or os.path.join(HERE_, 'frames', n); os.makedirs(d, exist_ok=True); ts = [round(float(x) * FPS) for x in opt['at']] if 'at' in opt else range(count(n))[::-1 if 'rev' in opt else 1]; last = None; seen = {}; done = 0
         for i in ts:
             p = os.path.join(d, f'{n}-{i / FPS:.2f}.jpg' if 'at' in opt else f'{i:04d}.jpg')
             for f in UPD: f(i / FPS)
