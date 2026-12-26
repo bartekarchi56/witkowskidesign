@@ -200,7 +200,7 @@ assert.match(await o.textContent('#bill-status'), /prova gratuita è finita/); a
 await trialUntil('30 days');
 assert.match(await o.textContent('#bill-status'), /Prova gratuita fino al .* senza carta di credito/); assert.equal(await o.$('.lockbox'), null);
 await o.click('#bill-interval button[data-i=year]');
-assert.match(await o.textContent('#bill-plans'), /390/);   // Pro yearly = 10 months
+assert.match(await o.textContent('#bill-plans'), /290/);   // Pro yearly = 10 months
 await o.click('#bill-plans [data-buy=pro]');
 await o.waitForURL(/billing=success|#plan/); await o.waitForSelector('#toast, .toast', { state: 'attached' }).catch(() => {});
 assert.deepEqual(asked, { plan: 'pro', interval: 'year', locations: 1 });
@@ -212,7 +212,7 @@ assert.match(await o.textContent('#bill-status'), /Prova gratuita di Pro \(annua
 assert.match(await o.textContent('#bill-status'), /Pro \(annuale\)/);
 assert.equal(await o.isVisible('#bill-manage'), true); assert.equal(await o.locator('[data-buy]').count(), 0);
 assert.equal(await o.isVisible('#bill-interval'), false);   // no monthly/yearly switch once subscribed
-assert.match(await o.textContent('#bill-plans'), /390/);    // prices shown for their own (yearly) period
+assert.match(await o.textContent('#bill-plans'), /290/);    // prices shown for their own (yearly) period
 ok('the Plan tab opens Stripe Checkout for the chosen plan and shows the trial afterwards');
 
 // ---- unlinking the till phone ----

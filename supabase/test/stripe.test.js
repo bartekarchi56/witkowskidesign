@@ -40,7 +40,7 @@ const tag = Date.now().toString(36);
 const owner = await signup(`pay-${tag}@test.local`), designer = await signup(`boss-${tag}@test.local`);
 await pool.query(`insert into timbro.admins (user_id) select id from auth.users where email = $1`, [`boss-${tag}@test.local`]);
 await rpc(owner, 'owner_save_card', { p_card: { id: 'bar-' + tag, business: 'Bar Pagato', title: 'Carta', reward: 'un caffè', stampsNeeded: 8 } });
-const plans = [{ id: 'start', name: 'Start', month: 19 }, { id: 'plus', name: 'Plus', month: 35 }, { id: 'pro', name: 'Pro', month: 69 }];
+const plans = [{ id: 'start', name: 'Start', month: 15 }, { id: 'plus', name: 'Plus', month: 35 }, { id: 'pro', name: 'Pro', month: 29, tiers: [[3, 0, 29], [null, 9, 0]] }];
 
 // ---- setup: only the designer creates the catalogue ----
 await withFunction('stripe-setup', async post => {
@@ -53,6 +53,7 @@ await withFunction('stripe-setup', async post => {
 const prices = Object.values(stripe.db.prices).filter(p => p.active);
 assert.equal(prices.length, 6);
 assert.equal(prices.find(p => p.lookup_key === 'timbro_plus_year').unit_amount, 39000);
+assert.deepEqual(prices.find(p => p.lookup_key === 'timbro_pro_year').tiers, [{ up_to: 3, unit_amount: 0, flat_amount: 29000 }, { up_to: null, unit_amount: 9000, flat_amount: null }]);   // up to 3 locations €29, then €9 each
 assert.ok(prices.every(p => p.tax_behavior === 'exclusive' && p.currency === 'eur'));
 assert.equal(Object.values(stripe.db.configs).length, 1);
 ok('the designer creates 3 products × monthly/yearly prices and the portal; a price change replaces the old price');
@@ -89,6 +90,17 @@ let data = await rpc(owner, 'owner_data', {});
 assert.equal(data.billing.status, 'trialing'); assert.equal(data.billing.plan, 'plus'); assert.equal(data.billing.interval, 'month');
 assert.ok(data.cards.every(c => c.plan === 'plus'));
 ok('a signed webhook switches the café to Plus (trial); a forged one is rejected');
+
+// ---- the price changes later: the café keeps its price and its plan ----
+await withFunction('stripe-setup', async post => { assert.equal((await (await post({ plans: plans.map(p => p.id === 'plus' ? { ...p, month: 45 } : p) }, designer)).json()).changed.length, 2); });
+assert.equal(sub.items.data[0].price.lookup_key, null);
+await withFunction('stripe-webhook', async post => {
+  const payload = event('customer.subscription.updated', sub);
+  assert.equal((await post(payload, null, await signed(payload))).status, 200);
+});
+data = await rpc(owner, 'owner_data', {});
+assert.equal(data.billing.plan, 'plus'); assert.equal(data.billing.interval, 'month');
+ok('a price change leaves whoever pays the old price on their plan');
 
 // ---- already subscribed: portal instead of a second subscription ----
 await withFunction('stripe-checkout', async post => {

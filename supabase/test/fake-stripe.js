@@ -35,6 +35,7 @@ export function fakeStripe(port = 12111) {
       const [, kind, oid] = m;
 
       if (kind === 'customers' && post) { const c = { id: id('cus'), object: 'customer', ...body }; db.customers[c.id] = c; return send(c); }
+      if (kind === 'products' && !post && oid) return send(db.products[oid]);
       if (kind === 'products' && !post) return send(list(Object.values(db.products).filter(x => x.active)));
       if (kind === 'products' && post) {
         const prod = oid ? Object.assign(db.products[oid], body) : (db.products[id('prod')] = { object: 'product', active: true, metadata: {}, ...body });
@@ -49,7 +50,8 @@ export function fakeStripe(port = 12111) {
         if (oid) { Object.assign(db.prices[oid], { active: body.active !== 'false' }); return send(db.prices[oid]); }
         if (body.transfer_lookup_key) for (const x of Object.values(db.prices)) if (x.lookup_key === body.lookup_key) x.lookup_key = null;
         const pr = { id: id('price'), object: 'price', active: true, product: body.product, unit_amount: Number(body.unit_amount), currency: body.currency,
-          recurring: body.recurring, lookup_key: body.lookup_key, tax_behavior: body.tax_behavior };
+          recurring: body.recurring, lookup_key: body.lookup_key, tax_behavior: body.tax_behavior,
+          ...(body.tiers ? { billing_scheme: 'tiered', tiers_mode: body.tiers_mode, unit_amount: null, tiers: body.tiers.map(t => ({ up_to: t.up_to === 'inf' ? null : Number(t.up_to), unit_amount: Number(t.unit_amount), flat_amount: t.flat_amount ? Number(t.flat_amount) : null })) } : { billing_scheme: 'per_unit' }) };
         db.prices[pr.id] = pr; return send(pr);
       }
       if (kind === 'checkout/sessions' && post) { const s = { id: id('cs'), object: 'checkout.session', url: 'https://checkout.stripe.test/' + n, ...body }; db.sessions.push(s); return send(s); }
