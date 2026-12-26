@@ -51,6 +51,7 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `post-white-ink`, `post-poster-colors`, `post-pizzeria`, `post-beauty`, `post-stamper` | Feed 4:5 | White ink; the poster in the card's colours; the pizzeria and beauty salon cards; stamping in two seconds |
 | `reel-friend`, `reel-double`, `reel-birthday`, `reel-review`, `reel-white-ink` | Reel 9:16, 10.6-11.6 s | The extras and white ink, each with the end card and music |
 | `reel-three-cafes.mp4` | Reel 9:16, 15.4 s | One café, two, three: the price stays €29; one card for all three; a fourth is €9 more. Sounds on the picture (`hits`) |
+| `reel-dominoes.mp4` | Reel 9:16, 12 s | 3D: a coffee nudges the first of eight dominoes; each fall adds a stamp on the phone, then the free coffee. Made in `marketing/blender/dominoes/` |
 | `reel-*-cover.png` | 9:16 | Cover image for each reel |
 | `brand/profile.png` | 1:1 | Profile picture (the Timbro stamp) |
 | `brand/highlight-*.png` | 9:16 | Highlight covers: how, prices, examples, faq, contact |
@@ -522,6 +523,23 @@ Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9
 > 30 days free, cancel anytime. Prices exclude VAT.
 >
 > #loyaltycard #coffeeshopowner #smallbusiness #cafe #pricing
+
+### reel-dominoes
+**IT**
+> Un caffè tira l’altro ☕
+> Otto visite, otto timbri, un caffè gratis. La carta fedeltà sta in Apple Wallet o Google Wallet: niente carta da stampare e niente app da scaricare per i tuoi clienti.
+> Quanti dei clienti di oggi torneranno domani?
+> 30 giorni gratis, disdici quando vuoi.
+>
+> #cartafedeltà #barmilano #piccoleimprese #baristi #ristorazione
+
+**EN**
+> One coffee leads to the next ☕
+> Eight visits, eight stamps, one free coffee. The loyalty card lives in Apple Wallet or Google Wallet: nothing to print, and no app for your customers to download.
+> How many of today's customers will be back tomorrow?
+> 30 days free, cancel anytime.
+>
+> #loyaltycard #coffeeshopowner #smallbusiness #cafe #coffeebusiness
 
 ### reel-three-cafes
 **IT**
