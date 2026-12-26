@@ -476,6 +476,7 @@ body.an-dark ::selection{background:rgba(76,84,255,.5)}
 <script src="../assets/js/ui.js"></script>
 <script src="../assets/js/remote.js"></script>
 <script src="../assets/js/analytics.js"></script>
+<script src="tour.js"></script>
 <script src="../assets/js/examples.js"></script>
 <script src="icons.js"></script>
 <script src="onboard.js"></script>
@@ -517,6 +518,7 @@ I18N.add({
     'o.staffT': 'Till phones', 'o.staffP': 'Staff scan cards with their own phone. Link one with this code.', 'o.addPhone': 'Link a staff phone', 'o.codeValid': 'Valid for 15 minutes. On their phone: open the Timbro app, tap Link this phone to the till and type the code. Or scan the QR.', 'o.remove': 'Remove', 'o.removeQ': 'Remove {name}? It won\'t add stamps any more.', 'o.noPhones': 'No phones linked yet.', 'o.lastUsed': 'used {ago}', 'o.notUsed': 'not used yet', 'o.thisPhone': 'this phone',
     'o.giftT': 'Gift cards', 'o.giftOn': 'On sale', 'o.giftOff': 'Not on sale', 'o.giftSold': '{n} sold', 'o.giftSet': 'Set up gift cards',
     'o.theme': 'Appearance', 'o.th_auto': 'Auto', 'o.th_light': 'Light', 'o.th_dark': 'Dark', 'o.otherT': 'Other', 'o.dash': 'Full dashboard on the computer', 'o.lang': 'Language', 'o.install': 'Add to home screen', 'o.installP': 'In Safari: Share, then Add to Home Screen. In Chrome: menu, then Install app.', 'o.help': 'Help on WhatsApp', 'o.logout': 'Log out', 'o.logoutQ': 'Log out of Timbro on this phone?',
+    'g.skip': 'Skip', 'g.next': 'Next', 'g.done': 'Done', 'g.again': 'Show me around', 'g.1t': 'Your results', 'g.1p': 'Slide your finger along the chart to see every day. Try it now.', 'g.2t': 'Your customers', 'g.2p': 'Everyone with your card is here. Tap Customers.', 'g.3t': 'Give a stamp', 'g.3p': 'This is the button you will use most: scan the customer\'s card and add the stamp. Tap Till.', 'g.4t': 'Your card', 'g.4p': 'Change the reward, the texts and the number of stamps. Tap Card.', 'g.5t': 'Messages and settings', 'g.5p': 'Write to all your customers, link the phones at the till, and find your profile. Tap More.',
     'o.planWeb': 'Your plan is managed on the website: timbro.witkowskidesign.com', 'o.accT': 'Account', 'o.profT': 'Profile', 'o.pBiz': 'Business', 'o.pCity': 'City', 'o.pPhone': 'Phone', 'o.pMail': 'Email', 'o.delT': 'Delete account', 'o.delP': 'This deletes your business, your cards, your customers and their stamps, your till phones and your login. It cannot be undone, and your customers\' cards stop working.', 'o.delGo': 'Delete everything', 'o.delSub': 'Your plan still renews: cancel it on the website first (Plan, Manage payment), then delete the account.', 'o.deleted': 'Your account has been deleted.',
     'o.newCard': 'New card', 'o.close2': 'Close'
   },
@@ -556,6 +558,7 @@ I18N.add({
     'o.staffT': 'Telefoni della cassa', 'o.staffP': 'Lo staff inquadra le carte con il proprio telefono. Collegalo con questo codice.', 'o.addPhone': 'Collega un telefono dello staff', 'o.codeValid': 'Valido 15 minuti. Sul suo telefono: apri l\'app Timbro, tocca Collega questo telefono alla cassa e scrivi il codice. Oppure inquadra il QR.', 'o.remove': 'Togli', 'o.removeQ': 'Togliere {name}? Non potrà più mettere timbri.', 'o.noPhones': 'Nessun telefono collegato.', 'o.lastUsed': 'usato {ago}', 'o.notUsed': 'mai usato', 'o.thisPhone': 'questo telefono',
     'o.giftT': 'Carte regalo', 'o.giftOn': 'In vendita', 'o.giftOff': 'Non in vendita', 'o.giftSold': '{n} vendute', 'o.giftSet': 'Imposta le carte regalo',
     'o.theme': 'Aspetto', 'o.th_auto': 'Auto', 'o.th_light': 'Chiaro', 'o.th_dark': 'Scuro', 'o.otherT': 'Altro', 'o.dash': 'Pannello completo sul computer', 'o.lang': 'Lingua', 'o.install': 'Aggiungi alla schermata Home', 'o.installP': 'In Safari: Condividi, poi Aggiungi alla schermata Home. In Chrome: menu, poi Installa app.', 'o.help': 'Aiuto su WhatsApp', 'o.logout': 'Esci', 'o.logoutQ': 'Uscire da Timbro su questo telefono?',
+    'g.skip': 'Salta', 'g.next': 'Avanti', 'g.done': 'Fatto', 'g.again': 'Mostrami l\'app', 'g.1t': 'I tuoi risultati', 'g.1p': 'Fai scorrere il dito sul grafico per vedere ogni giorno. Prova adesso.', 'g.2t': 'I tuoi clienti', 'g.2p': 'Qui trovi tutti quelli che hanno la tua carta. Tocca Clienti.', 'g.3t': 'Dai un timbro', 'g.3p': 'È il pulsante che userai di più: scansiona la carta del cliente e aggiungi il timbro. Tocca Cassa.', 'g.4t': 'La tua carta', 'g.4p': 'Cambia il premio, i testi e il numero di timbri. Tocca Carta.', 'g.5t': 'Messaggi e impostazioni', 'g.5p': 'Scrivi a tutti i clienti, collega i telefoni della cassa e trova il tuo profilo. Tocca Altro.',
     'o.planWeb': 'Il piano si gestisce sul sito: timbro.witkowskidesign.com', 'o.accT': 'Account', 'o.profT': 'Profilo', 'o.pBiz': 'Locale', 'o.pCity': 'Città', 'o.pPhone': 'Telefono', 'o.pMail': 'Email', 'o.delT': 'Elimina l\'account', 'o.delP': 'Elimina il locale, le carte, i clienti e i loro timbri, i telefoni della cassa e l\'accesso. Non si può annullare, e le carte dei clienti smettono di funzionare.', 'o.delGo': 'Elimina tutto', 'o.delSub': 'Il piano si rinnova ancora: prima annullalo sul sito (Piano, Gestisci il pagamento), poi elimina l\'account.', 'o.deleted': 'Il tuo account è stato eliminato.',
     'o.newCard': 'Nuova carta', 'o.close2': 'Chiudi'
   },
@@ -595,6 +598,7 @@ I18N.add({
     'o.staffT': 'Telefony przy kasie', 'o.staffP': 'Obsługa skanuje karty własnym telefonem. Połącz go tym kodem.', 'o.addPhone': 'Połącz telefon obsługi', 'o.codeValid': 'Ważny 15 minut. Na jego telefonie: otwórz aplikację Timbro, dotknij Połącz ten telefon z kasą i wpisz kod. Albo zeskanuj QR.', 'o.remove': 'Usuń', 'o.removeQ': 'Usunąć {name}? Nie będzie już dodawać pieczątek.', 'o.noPhones': 'Brak połączonych telefonów.', 'o.lastUsed': 'używany {ago}', 'o.notUsed': 'jeszcze nieużywany', 'o.thisPhone': 'ten telefon',
     'o.giftT': 'Karty podarunkowe', 'o.giftOn': 'W sprzedaży', 'o.giftOff': 'Nie w sprzedaży', 'o.giftSold': 'Sprzedane: {n}', 'o.giftSet': 'Ustaw karty podarunkowe',
     'o.theme': 'Wygląd', 'o.th_auto': 'Auto', 'o.th_light': 'Jasny', 'o.th_dark': 'Ciemny', 'o.otherT': 'Inne', 'o.dash': 'Pełny panel na komputerze', 'o.lang': 'Język', 'o.install': 'Dodaj do ekranu głównego', 'o.installP': 'W Safari: Udostępnij, potem Do ekranu początkowego. W Chrome: menu, potem Zainstaluj aplikację.', 'o.help': 'Pomoc na WhatsAppie', 'o.logout': 'Wyloguj się', 'o.logoutQ': 'Wylogować się z Timbro na tym telefonie?',
+    'g.skip': 'Pomiń', 'g.next': 'Dalej', 'g.done': 'Gotowe', 'g.again': 'Pokaż mi aplikację', 'g.1t': 'Twoje wyniki', 'g.1p': 'Przesuń palcem po wykresie, żeby zobaczyć każdy dzień. Spróbuj teraz.', 'g.2t': 'Twoi klienci', 'g.2p': 'Tu są wszyscy, którzy mają Twoją kartę. Dotknij Klienci.', 'g.3t': 'Daj pieczątkę', 'g.3p': 'Tego przycisku użyjesz najczęściej: zeskanuj kartę klienta i dodaj pieczątkę. Dotknij Kasa.', 'g.4t': 'Twoja karta', 'g.4p': 'Zmień nagrodę, teksty i liczbę pieczątek. Dotknij Karta.', 'g.5t': 'Wiadomości i ustawienia', 'g.5p': 'Napisz do wszystkich klientów, połącz telefony przy kasie i znajdź swój profil. Dotknij Więcej.',
     'o.planWeb': 'Planem zarządzasz na stronie: timbro.witkowskidesign.com', 'o.accT': 'Konto', 'o.profT': 'Profil', 'o.pBiz': 'Lokal', 'o.pCity': 'Miasto', 'o.pPhone': 'Telefon', 'o.pMail': 'E-mail', 'o.delT': 'Usuń konto', 'o.delP': 'Usuwa lokal, karty, klientów i ich pieczątki, telefony przy kasie i logowanie. Tego nie można cofnąć, a karty klientów przestaną działać.', 'o.delGo': 'Usuń wszystko', 'o.delSub': 'Plan nadal się odnawia: najpierw anuluj go na stronie (Plan, Zarządzaj płatnością), potem usuń konto.', 'o.deleted': 'Twoje konto zostało usunięte.',
     'o.newCard': 'Nowa karta', 'o.close2': 'Zamknij'
   },
@@ -634,6 +638,7 @@ I18N.add({
     'o.staffT': 'Móviles de la caja', 'o.staffP': 'El personal escanea las tarjetas con su propio móvil. Vincúlalo con este código.', 'o.addPhone': 'Vincular un móvil del personal', 'o.codeValid': 'Válido 15 minutos. En su móvil: abre la app Timbro, toca Vincular este móvil a la caja y escribe el código. O escanea el QR.', 'o.remove': 'Quitar', 'o.removeQ': '¿Quitar {name}? Ya no podrá poner sellos.', 'o.noPhones': 'Aún no hay móviles vinculados.', 'o.lastUsed': 'usado {ago}', 'o.notUsed': 'aún sin usar', 'o.thisPhone': 'este móvil',
     'o.giftT': 'Tarjetas regalo', 'o.giftOn': 'A la venta', 'o.giftOff': 'No están a la venta', 'o.giftSold': '{n} vendidas', 'o.giftSet': 'Configurar tarjetas regalo',
     'o.theme': 'Apariencia', 'o.th_auto': 'Auto', 'o.th_light': 'Claro', 'o.th_dark': 'Oscuro', 'o.otherT': 'Otros', 'o.dash': 'Panel completo en el ordenador', 'o.lang': 'Idioma', 'o.install': 'Añadir a la pantalla de inicio', 'o.installP': 'En Safari: Compartir y luego Añadir a pantalla de inicio. En Chrome: menú y luego Instalar app.', 'o.help': 'Ayuda por WhatsApp', 'o.logout': 'Cerrar sesión', 'o.logoutQ': '¿Cerrar sesión de Timbro en este móvil?',
+    'g.skip': 'Saltar', 'g.next': 'Siguiente', 'g.done': 'Listo', 'g.again': 'Enséñame la app', 'g.1t': 'Tus resultados', 'g.1p': 'Desliza el dedo por el gráfico para ver cada día. Pruébalo ahora.', 'g.2t': 'Tus clientes', 'g.2p': 'Aquí están todos los que tienen tu tarjeta. Toca Clientes.', 'g.3t': 'Da un sello', 'g.3p': 'Es el botón que más usarás: escanea la tarjeta del cliente y añade el sello. Toca Caja.', 'g.4t': 'Tu tarjeta', 'g.4p': 'Cambia el premio, los textos y el número de sellos. Toca Tarjeta.', 'g.5t': 'Mensajes y ajustes', 'g.5p': 'Escribe a todos tus clientes, vincula los móviles de la caja y encuentra tu perfil. Toca Más.',
     'o.planWeb': 'Tu plan se gestiona en la web: timbro.witkowskidesign.com', 'o.accT': 'Cuenta', 'o.profT': 'Perfil', 'o.pBiz': 'Negocio', 'o.pCity': 'Ciudad', 'o.pPhone': 'Teléfono', 'o.pMail': 'Correo', 'o.delT': 'Eliminar la cuenta', 'o.delP': 'Esto elimina tu negocio, tus tarjetas, tus clientes y sus sellos, los móviles de la caja y tu acceso. No se puede deshacer, y las tarjetas de tus clientes dejan de funcionar.', 'o.delGo': 'Eliminar todo', 'o.delSub': 'Tu plan aún se renueva: cancélalo primero en la web (Plan, Gestionar el pago) y luego elimina la cuenta.', 'o.deleted': 'Tu cuenta ha sido eliminada.',
     'o.newCard': 'Nueva tarjeta', 'o.close2': 'Cerrar'
   },
@@ -673,6 +678,7 @@ I18N.add({
     'o.staffT': 'Телефоны кассы', 'o.staffP': 'Сотрудники сканируют карты своим телефоном. Привяжите его этим кодом.', 'o.addPhone': 'Привязать телефон сотрудника', 'o.codeValid': 'Действует 15 минут. На его телефоне: откройте приложение Timbro, нажмите «Привязать этот телефон к кассе» и введите код. Или отсканируйте QR.', 'o.remove': 'Убрать', 'o.removeQ': 'Убрать {name}? Он больше не сможет ставить штампы.', 'o.noPhones': 'Телефоны пока не привязаны.', 'o.lastUsed': 'использован {ago}', 'o.notUsed': 'ещё не использован', 'o.thisPhone': 'этот телефон',
     'o.giftT': 'Подарочные карты', 'o.giftOn': 'В продаже', 'o.giftOff': 'Не продаются', 'o.giftSold': 'Продано: {n}', 'o.giftSet': 'Настроить подарочные карты',
     'o.theme': 'Оформление', 'o.th_auto': 'Авто', 'o.th_light': 'Светлое', 'o.th_dark': 'Тёмное', 'o.otherT': 'Другое', 'o.dash': 'Полная панель на компьютере', 'o.lang': 'Язык', 'o.install': 'На экран «Домой»', 'o.installP': 'В Safari: Поделиться, затем На экран «Домой». В Chrome: меню, затем Установить приложение.', 'o.help': 'Помощь в WhatsApp', 'o.logout': 'Выйти', 'o.logoutQ': 'Выйти из Timbro на этом телефоне?',
+    'g.skip': 'Пропустить', 'g.next': 'Далее', 'g.done': 'Готово', 'g.again': 'Показать приложение', 'g.1t': 'Ваши результаты', 'g.1p': 'Проведите пальцем по графику, чтобы увидеть каждый день. Попробуйте сейчас.', 'g.2t': 'Ваши клиенты', 'g.2p': 'Здесь все, у кого есть ваша карта. Нажмите «Клиенты».', 'g.3t': 'Поставьте штамп', 'g.3p': 'Эта кнопка нужна чаще всего: отсканируйте карту клиента и добавьте штамп. Нажмите «Касса».', 'g.4t': 'Ваша карта', 'g.4p': 'Измените награду, тексты и число штампов. Нажмите «Карта».', 'g.5t': 'Сообщения и настройки', 'g.5p': 'Напишите всем клиентам, подключите телефоны кассы и найдите свой профиль. Нажмите «Ещё».',
     'o.planWeb': 'Тарифом можно управлять на сайте: timbro.witkowskidesign.com', 'o.accT': 'Аккаунт', 'o.profT': 'Профиль', 'o.pBiz': 'Заведение', 'o.pCity': 'Город', 'o.pPhone': 'Телефон', 'o.pMail': 'Почта', 'o.delT': 'Удалить аккаунт', 'o.delP': 'Будут удалены ваше заведение, карты, клиенты и их штампы, телефоны кассы и вход. Это нельзя отменить, и карты ваших клиентов перестанут работать.', 'o.delGo': 'Удалить всё', 'o.delSub': 'Ваш тариф ещё продлевается: сначала отмените его на сайте (Тариф, Управлять оплатой), затем удалите аккаунт.', 'o.deleted': 'Ваш аккаунт удалён.',
     'o.newCard': 'Новая карта', 'o.close2': 'Закрыть'
   }
@@ -691,7 +697,7 @@ I18N.add({
   const t = (k, v) => I18N.t(k, v);
   const esc = UI.esc;
   const DAY = 864e5;
-  const KEY_CARD = 'timbro:owner:card', KEY_VIEW = 'timbro:owner:view';
+  const KEY_CARD = 'timbro:owner:card', KEY_VIEW = 'timbro:owner:view', KEY_TOUR = 'timbro:owner:tour';
   const store = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const ICON = {
@@ -1297,6 +1303,7 @@ I18N.add({
         <li><div class="linkrow thm-row" style="cursor:default">${row('theme', t('o.theme'))}<div class="seg" id="m-theme" role="group" aria-label="${esc(t('o.theme'))}">${['auto', 'light', 'dark'].map(k => `<button type="button" data-th="${k}" aria-pressed="${themeOf() === k}">${t('o.th_' + k)}</button>`).join('')}</div></div></li>
         ${NATIVE ? '' : `<li><button class="linkrow" type="button" id="m-install">${row('install', t('o.install'))}${ICON.chev}</button></li>`}
         <li><a class="linkrow" href="../app/dashboard.html${connected() ? '' : '?demo'}">${row('dash', t('o.dash'))}${ICON.chev}</a></li>
+        <li><button class="linkrow" type="button" id="m-tour">${row('tour', t('g.again'))}${ICON.chev}</button></li>
         ${wa ? `<li><a class="linkrow" href="https://wa.me/${wa}" target="_blank" rel="noopener">${row('help', t('o.help'))}${ICON.chev}</a></li>` : ''}
       </ul>
       <p class="note" style="text-align:center;margin-top:22px">Timbro · Witkowski Design</p>
@@ -1386,6 +1393,7 @@ I18N.add({
     if (connected()) Remote.gifts().then(g => { const el = $('m-gift'); if (el && g) el.textContent = (g.gift && g.gift.on ? t('o.giftOn') : t('o.giftOff')) + ((g.sold || []).length ? ' · ' + t('o.giftSold', { n: g.sold.length }) : ''); }).catch(() => {});
     // other
     I18N.switchers();
+    $('m-tour').addEventListener('click', tour);
     const del = $('m-delete');
     if (del) del.addEventListener('click', () => {
       openSheet(`<h3 id="sheet-t">${t('o.delT')}</h3><p class="sub">${t('o.delP')}</p><p class="err" id="del-err" role="alert"></p>
@@ -1519,7 +1527,7 @@ I18N.add({
         $('v-' + view).innerHTML = `<div class="empty"><h3>${esc(t('o.loadErr', { msg: err.message }))}</h3><button class="btn pop" type="button" onclick="location.reload()">${t('o.retry')}</button></div>`;
         return;
       }
-      if (!ticking) { ticking = true; setInterval(async () => { if (document.visibilityState !== 'visible' || $('sheet').classList.contains('on') || !current || ANALYTICS.busy()) return; await refresh(); if (ANALYTICS.busy()) return; if (view === 'today') renderToday(); if (view === 'people') renderPeople(true); }, 60000); }
+      if (!ticking) { ticking = true; setInterval(async () => { if (document.visibilityState !== 'visible' || $('sheet').classList.contains('on') || !current || ANALYTICS.busy() || TOUR.on()) return; await refresh(); if (ANALYTICS.busy()) return; if (view === 'today') renderToday(); if (view === 'people') renderPeople(true); }, 60000); }
       if (!Store.listCards().length) {
         // The answers from sign-up: this phone's draft, or the ones saved with the account.
         let d = null;
@@ -1541,6 +1549,19 @@ I18N.add({
     if (!connected()) seedDemo(current);
     header();
     show(made ? 'card' : view);
+    if (!store(KEY_TOUR)) setTimeout(tour, made ? 1800 : 900);
+  }
+  // The first time in the app (and again from More): the screen goes dark, one button at a time stays bright (tour.js).
+  function tour() {
+    if (STAFF || !current || TOUR.on() || $('sheet').classList.contains('on')) return;
+    const tab = (v, n) => ({ sel: '#t-' + v, tap: true, pad: 2, r: 14, title: t(`g.${n}t`), text: t(`g.${n}p`) });
+    TOUR.start({
+      steps: [
+        { sel: innerHeight < 700 ? '#ch-visits' : '#v-today .sec', pad: 6, r: 20, title: t('g.1t'), text: t('g.1p'), before: () => { show('today'); const c = $('ch-visits'); if (c) scrollTo({ top: scrollY + c.getBoundingClientRect().top - (innerHeight < 700 ? 84 : innerHeight / 2 - 95), behavior: 'instant' }); } },
+        tab('people', 2), tab('till', 3), tab('card', 4), tab('more', 5)
+      ],
+      onEnd: done => { keep(KEY_TOUR, '1'); if (done) show('today'); }
+    });
   }
   document.addEventListener('langchange', () => { if (STAFF) { staffHeader(); show('till', { keep: true }); return; } if (!current) return; header(); show(view, { keep: true }); });
   document.addEventListener('storeerror', e => UI.toast((e.detail && e.detail.message) || 'Error'));
