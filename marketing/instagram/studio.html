@@ -1509,8 +1509,73 @@ ASSETS['reel-white-ink'] = { size: 'story', duration: 10.6, cover: 6.2, build() 
   };
 } };
 
+// "One café. Two cafés. Three. Same price.": the Pro price holds while shops open, one card for all, the fourth adds €9.
+ASSETS['reel-three-cafes'] = { size: 'story', duration: 15.4, cover: 5.7,
+  hits: [[2.12, 'pop'], [2.75, 'thud'], [4.12, 'pop'], [4.75, 'thud'], [8.1, 'stamp'], [8.65, 'stamp'], [9.2, 'stamp'], [10.87, 'pop'], [11.35, 'pop']], build() {
+  const pro = plan('pro'), price = pro.month, extra = pro.tiers[1][1], T = [0, 1.8, 3.8, 6.6, 10.4];
+  const hook = el(`<h1 class="hook" style="font-size:50px"></h1>`);
+  // the shops: same awning, same sign, because it is the same café
+  const G = 160, shop = () => `<svg class="abs" width="${G}" height="${G}" viewBox="0 0 160 160" style="left:0;top:0;transform-origin:0 0;overflow:visible">
+    <rect x="14" y="40" width="132" height="118" rx="5" fill="#fff" stroke="#0B0B0C" stroke-width="3"/>
+    <rect x="26" y="84" width="62" height="50" rx="4" fill="#E9EAFF" stroke="#0B0B0C" stroke-width="3"/><path d="M36 122 L58 92 M50 126 L72 96" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <rect x="100" y="84" width="34" height="74" rx="4" fill="#0B0B0C"/><circle cx="126" cy="123" r="2.6" fill="#fff"/>
+    ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${8 + i * 24} 40h24v22a12 12 0 0 1-24 0z" fill="${i % 2 ? '#fff' : '#2B32FF'}" stroke="#0B0B0C" stroke-width="3" stroke-linejoin="round"/>`).join('')}
+    <circle cx="80" cy="18" r="19" fill="#2B32FF" stroke="#0B0B0C" stroke-width="3"/><circle cx="80" cy="18" r="10" fill="none" stroke="#fff" stroke-width="3"/></svg>`;
+  const ground = el(`<div class="abs" style="left:0;right:0;top:0;height:3px;background:#0B0B0C"></div>`);
+  const shops = [0, 1, 2, 3].map(() => el(shop()));
+  // [centre x of each shop, scale] while 1, 2, 3 and 4 are open
+  const LAY = [[[270], 1.6], [[146, 394], 1.4], [[97, 270, 443], 1.04], [[72, 204, 336, 468], .8]];
+  const OPEN = [-1, T[1], T[2], T[4] + .15];
+  // the price: a second row (what you would expect to pay) pushes up and gets knocked back
+  const box = el(`<div class="abs" style="left:0;right:0;top:596px;text-align:center"><div style="height:132px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 16%,#000 84%,transparent)"><div class="disp" style="font-size:124px;line-height:132px"><div></div><div style="color:#B9B9BE"></div></div></div>
+    <div style="font-size:22px;font-weight:600;margin-top:10px">${esc(L('al mese, fino a 3 sedi', 'a month, up to 3 locations'))}</div><div class="lbl" style="margin-top:10px;font-size:13px">${esc(L('Piano Pro · IVA esclusa', 'Pro plan · excl. VAT'))}</div></div>`);
+  const strip = box.firstElementChild.firstElementChild, [now, want] = strip.children; now.textContent = money(price);
+  const c = solo({ ...YOUR, stampsNeeded: 10 }, 400, 'left:70px;top:0;transform-origin:center', { compact: true });
+  const fly = [0, 1, 2].map(() => el(`<div class="abs" style="left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:#2B32FF;box-shadow:inset 0 0 0 5px #2B32FF,inset 0 0 0 7px #fff"></div>`));
+  const plus = el(`<span class="abs pill" style="left:0;top:0;font-size:24px;padding:9px 16px">+${esc(money(extra))}</span>`);
+  const HIT = [8.1, 8.65, 9.2], BASE = 4;
+  const end = endCard(12.8, L(`Una carta per tutti i tuoi locali. ${money(price)} al mese fino a 3 sedi.`, `One card for all your cafés. ${money(price)} a month for up to 3.`));
+  return t => {
+    crossText(hook, [L('Un bar.', 'One café.'), L('Due bar.', 'Two cafés.'), L('Tre bar.<br><span class="blue">Stesso prezzo.</span>', 'Three cafés.<br><span class="blue">Same price.</span>'),
+      L('Una carta<br>per tutti e tre.', 'One card<br>for all three.'), L(`Il quarto?<br>Solo ${esc(money(extra))} in più.`, `A fourth?<br>Just ${esc(money(extra))} more.`)], [-1, ...T.slice(1)], t);
+    // where the shops stand: slide from one layout to the next
+    let k = 0; while (k < 3 && t >= OPEN[k + 1]) k++;
+    const m = k ? eInOut(seg(t, OPEN[k], OPEN[k] + .5)) : 1, a = LAY[Math.max(0, k - 1)], b = LAY[k];
+    const s = a[1] + (b[1] - a[1]) * m, up = eInOut(seg(t, T[3] - .1, T[3] + .6)), y = 548 - 108 * up;
+    ground.style.transform = `translateY(${(y - 2).toFixed(1)}px)`;
+    const at = i => (a[0][i] ?? b[0][i]) + (b[0][i] - (a[0][i] ?? b[0][i])) * m;
+    shops.forEach((n, i) => {
+      const p = i ? seg(t, OPEN[i] + .3, OPEN[i] + .7) : 1, hit = HIT[i] ? seg(t, HIT[i] - .5, HIT[i] - .2) : 0;
+      const g = i ? Math.max(0, eBack(p)) : 1, q = 1 + .07 * Math.sin(hit * Math.PI);   // grows out of the pavement; squashes when it sends its stamp
+      n.style.visibility = p > 0 && i <= k ? 'visible' : 'hidden';
+      if (i <= k) n.style.transform = `translate(${(at(i) - G * s / 2 * q).toFixed(2)}px,${(y - 158 * s * g / q).toFixed(2)}px) scale(${(s * q).toFixed(4)},${(s * g / q).toFixed(4)})`;
+    });
+    // the price holds
+    let push = 0, knock = 0;
+    for (const [i, x] of [[2, T[1] + .5], [3, T[2] + .5]]) if (t >= x - .1 && t < x + 1.2) {
+      want.textContent = money(price * i);
+      const r = t - x; push = r < .4 ? .62 * eOut(clamp(r / .4)) : .62 * (1 - eOut(clamp((r - .4) / .12))); knock = r > .5 ? Math.exp(-9 * (r - .5)) * Math.sin((r - .5) * 42) * 9 : 0;
+    }
+    strip.style.transform = `translateY(${(-132 * push + knock).toFixed(2)}px)`;
+    const gone = seg(t, T[3] - .2, T[3] + .15); box.style.opacity = 1 - gone; box.style.transform = `translateY(${(gone * 40).toFixed(1)}px)`;
+    // one card, a stamp from each shop
+    const ca = eOut(seg(t, T[3] + .15, T[3] + .85)), down = eInOut(seg(t, T[4], T[4] + .5));
+    c.el.style.transform = `translateY(${(500 + (1 - ca) * 520 + 26 * down).toFixed(2)}px)`; c.el.style.visibility = ca > 0 ? 'visible' : 'hidden';
+    const [n, age] = stampsAt(t, HIT, BASE); c.card.set(n, age);
+    fly.forEach((f, i) => {
+      const p = seg(t, HIT[i] - .42, HIT[i]), on = p > 0 && p < 1; f.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
+      const dot = c.el.querySelectorAll('.wp-dot')[BASE + i], o = stage.getBoundingClientRect(), r = dot.getBoundingClientRect();
+      const x0 = at(i), y0 = y - 142 * s, x1 = r.left + r.width / 2 - o.left, y1 = r.top + r.height / 2 - o.top, e = p * p * (3 - 2 * p);
+      f.style.transform = `translate(${(x0 + (x1 - x0) * e).toFixed(2)}px,${(y0 + (y1 - y0) * e - 70 * Math.sin(Math.PI * p)).toFixed(2)}px) scale(${(1 + .5 * Math.sin(Math.PI * p)).toFixed(3)})`;
+    });
+    const pp = seg(t, T[4] + .9, T[4] + 1.25); plus.style.visibility = pp > 0 ? 'visible' : 'hidden';
+    plus.style.transform = `translate(${(468 - plus.offsetWidth / 2 - 8).toFixed(1)}px,${(y - 158 * .8 - 60).toFixed(1)}px) scale(${Math.max(0, .9 + .1 * eBack(pp)).toFixed(3)}) rotate(5deg)`; plus.style.opacity = Math.min(1, pp * 3);
+    end(t);
+  };
+} };
+
 // ---------- run ----------
-window.ASSETS = Object.fromEntries(Object.entries(ASSETS).map(([k, v]) => [k, { size: v.size, slides: v.slides || 0, duration: v.duration || 0, cover: v.cover || 0 }]));
+window.ASSETS = Object.fromEntries(Object.entries(ASSETS).map(([k, v]) => [k, { size: v.size, slides: v.slides || 0, duration: v.duration || 0, cover: v.cover || 0, hits: v.hits || null }]));
 const id = Q.get('id');
 const FONTS = ['800 40px Archivo', '400 17px Archivo', '500 12px "Spline Sans Mono"', 'italic 500 20px "EB Garamond"', '700 20px "Noto Serif JP"'];
 Promise.all(FONTS.map(f => document.fonts.load(f, 'Aa珈€'))).then(run);

@@ -44,7 +44,7 @@ server.listen(0, async () => {
   const browser = await chromium.launch();
   const errors = [];
   const list = await (async () => { const p = await browser.newPage(); await p.goto(base + 'marketing/instagram/studio.html'); const a = await p.evaluate(() => window.ASSETS); await p.close(); return a; })();
-  for (const lang of ['it', 'en']) {
+  for (const lang of (process.env.ONLY_LANG || 'it,en').split(',')) {   // ONLY_LANG=en: one language
     for (const [id, a] of Object.entries(list)) {
       if (only && !id.includes(only)) continue;
       if (SHARED(id) && lang === 'en') continue;
@@ -63,7 +63,7 @@ server.listen(0, async () => {
           await video.write(await stage.screenshot({ type: 'jpeg', quality: 94 }));
         }
         await video.end();
-        addMusic(out);
+        addMusic(out, a.hits);
         await page.evaluate(t => window.seek(t), a.cover);
         await stage.screenshot({ path: path.join(dir, `${id}-cover.png`) });
         console.log('✓', path.relative(__dirname, out), `${a.duration}s`);

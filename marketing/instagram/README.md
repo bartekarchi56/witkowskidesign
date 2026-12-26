@@ -50,6 +50,7 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `carousel-places-1…6`, `carousel-till-1…6`, `carousel-rewards-1…6`, `carousel-setup-1…6`, `carousel-customer-faq-1…6` | Carousel 4:5 | 7 kinds of place; 4 things to say at the till; rewards better than 10% off; set up in 10 minutes; what customers ask |
 | `post-white-ink`, `post-poster-colors`, `post-pizzeria`, `post-beauty`, `post-stamper` | Feed 4:5 | White ink; the poster in the card's colours; the pizzeria and beauty salon cards; stamping in two seconds |
 | `reel-friend`, `reel-double`, `reel-birthday`, `reel-review`, `reel-white-ink` | Reel 9:16, 10.6-11.6 s | The extras and white ink, each with the end card and music |
+| `reel-three-cafes.mp4` | Reel 9:16, 15.4 s | One café, two, three: the price stays €29; one card for all three; a fourth is €9 more. Sounds on the picture (`hits`) |
 | `reel-*-cover.png` | 9:16 | Cover image for each reel |
 | `brand/profile.png` | 1:1 | Profile picture (the Timbro stamp) |
 | `brand/highlight-*.png` | 9:16 | Highlight covers: how, prices, examples, faq, contact |
@@ -521,6 +522,23 @@ Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9
 > 30 days free, cancel anytime. Prices exclude VAT.
 >
 > #loyaltycard #coffeeshopowner #smallbusiness #cafe #pricing
+
+### reel-three-cafes
+**IT**
+> Tre bar, un prezzo solo ☕☕☕
+> Con il piano Pro la carta fedeltà dei tuoi locali costa 29 € al mese, fino a 3 sedi. I clienti usano la stessa carta ovunque e tu vedi quante visite fa ogni sede.
+> Dalla quarta sono 9 € in più per ogni sede. Hai un solo bar? Start costa 15 €.
+> 30 giorni gratis, disdici quando vuoi. Prezzi IVA esclusa.
+>
+> #cartafedeltà #barmilano #piccoleimprese #baristi #ristorazione
+
+**EN**
+> Three cafés, one price ☕☕☕
+> On the Pro plan, a loyalty card for your cafés costs €29 a month for up to 3 locations. Customers use the same card in all of them, and you see the visits in each one.
+> From the fourth, it's €9 more per location. Just the one café? Start is €15.
+> 30 days free, cancel anytime. Prices exclude VAT.
+>
+> #loyaltycard #coffeeshopowner #smallbusiness #cafe #coffeebusiness
 
 ### post-friend
 Post only after the extras are live (supabase/updates/14a-c run, site deployed).

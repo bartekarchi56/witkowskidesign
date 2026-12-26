@@ -14,7 +14,8 @@ const VARIANTS = [{ bpm: 84, key: 0 }, { bpm: 90, key: 2 }, { bpm: 78, key: -3 }
 const probe = file => spawnSync(FFMPEG, ['-hide_banner', '-i', file], { encoding: 'utf8' }).stderr;
 
 // Adds the music to `file` (an .mp4) unless it already has sound. Returns true when it added it.
-function addMusic(file) {
+// `hits` ([[seconds, 'pop' | 'thud' | 'stamp'], ...]) puts small synthesised sounds on the picture.
+function addMusic(file, hits) {
   const info = probe(file);
   if (/Audio:/.test(info)) return false;
   const m = info.match(/Duration: (\d+):(\d+):([\d.]+)/);
@@ -24,12 +25,26 @@ function addMusic(file) {
   const variant = VARIANTS[[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % VARIANTS.length];
   const wav = file + '.music.wav', tmp = file + '.music.mp4';
   write(wav, 'bed', { duration, ...variant });
+  if (hits) withHits(wav, hits);
   const r = spawnSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', file, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
     '-af', 'loudnorm=I=-17:TP=-1.5:LRA=11', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', tmp], { encoding: 'utf8' });
   fs.unlinkSync(wav);
   if (r.status) { fs.rmSync(tmp, { force: true }); throw new Error('ffmpeg failed: ' + file + '\n' + r.stderr); }
   fs.renameSync(tmp, file);
   return true;
+}
+
+const SFX = {
+  pop: "0.35*sin(2*PI*(380+900*t)*t)*exp(-26*t)",
+  thud: "0.8*sin(2*PI*(62*t+5*(1-exp(-30*t))))*exp(-13*t)",
+  stamp: "0.55*sin(2*PI*(120*t+4*(1-exp(-45*t))))*exp(-20*t)+0.16*(random(0)*2-1)*exp(-70*t)"
+};
+function withHits(wav, hits) {
+  const out = wav + '.hits.wav', src = hits.flatMap(([, k]) => ['-f', 'lavfi', '-i', `aevalsrc='${SFX[k]}':d=0.5:s=44100`]);
+  const f = hits.map(([t], i) => `[${i + 1}]adelay=${Math.round(t * 1000)}:all=1[h${i}]`).join(';') + `;[0]volume=0.6[m];[m]${hits.map((_, i) => `[h${i}]`).join('')}amix=inputs=${hits.length + 1}:duration=first:normalize=0`;
+  const r = spawnSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', wav, ...src, '-filter_complex', f, out], { encoding: 'utf8' });
+  if (r.status) throw new Error('ffmpeg failed: hits\n' + r.stderr);
+  fs.renameSync(out, wav);
 }
 
 module.exports = { addMusic };
