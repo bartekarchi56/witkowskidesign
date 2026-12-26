@@ -52,6 +52,7 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `reel-friend`, `reel-double`, `reel-birthday`, `reel-review`, `reel-white-ink` | Reel 9:16, 10.6-11.6 s | The extras and white ink, each with the end card and music |
 | `reel-three-cafes.mp4` | Reel 9:16, 15.4 s | One café, two, three: the price stays €29; one card for all three; a fourth is €9 more. Sounds on the picture (`hits`) |
 | `reel-dominoes.mp4` | Reel 9:16, 12 s | 3D: a coffee nudges the first of eight dominoes; each fall adds a stamp on the phone, then the free coffee. Made in `marketing/blender/dominoes/` |
+| `reel-three-oclock.mp4` | Reel 9:16, 33.6 s, English voice | 3D: a bar packed at 8 and empty at 3 turns grey, then double stamps and the reminder fill it again. Made in `marketing/blender/three-oclock/` |
 | `reel-*-cover.png` | 9:16 | Cover image for each reel |
 | `brand/profile.png` | 1:1 | Profile picture (the Timbro stamp) |
 | `brand/highlight-*.png` | 9:16 | Highlight covers: how, prices, examples, faq, contact |
@@ -523,6 +524,25 @@ Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9
 > 30 days free, cancel anytime. Prices exclude VAT.
 >
 > #loyaltycard #coffeeshopowner #smallbusiness #cafe #pricing
+
+### reel-three-oclock
+**IT**
+> Alle 8 non c’è uno sgabello libero. Alle 3 senti il frigorifero ☕
+> Stesso caffè, stesso barista. Manca solo un motivo per venire alle 3.
+> Con Timbro la carta fedeltà sta in Apple Wallet o Google Wallet: una scansione, niente app. Nelle ore tranquille i timbri valgono doppio, li scegli tu. E a chi manca da tre settimane la carta manda un promemoria da sola.
+> A che ora si svuota il tuo bar?
+> 30 giorni gratis, disdici quando vuoi.
+>
+> #cartafedeltà #barista #baritaliani #piccoleimprese #ristorazione
+
+**EN**
+> 8 a.m.: not one free stool. 3 p.m.: you can hear the fridge ☕
+> Same coffee, same barista. People just need a reason to come at three.
+> With Timbro the stamp card lives in Apple Wallet or Google Wallet: one scan, no app. In the quiet hours you choose, stamps count double. And if someone hasn't been in for three weeks, the card reminds them by itself.
+> What time does your café go quiet?
+> 30 days free, cancel anytime.
+>
+> #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #coffeebusiness
 
 ### reel-dominoes
 **IT**
