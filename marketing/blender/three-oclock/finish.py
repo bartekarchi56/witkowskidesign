@@ -13,7 +13,7 @@ WORDS_ON = [
  ph('alone', 230, 116, 'Same@Same coffee.@coffee.', 'Same@barista. barista.@barista.', end=at('[sighs]') + .1), ph('alone', 230, 122, 'Just...@Just...', 'nobody@nobody there.@there.'),
  ph('reason', 170, 124, 'Give@give them@them', 'a@a reason@reason', 'to@to come@come at@at *3.@three.'),
  ph('scan', 230, 108, 'Your@your stamp@stamp card@card', 'in@in their@their phone.@phone.', end=at('One', s0['scan']) - .06), ph('scan', 230, 138, 'One@One scan.@scan.', 'No@No app.@app.'),
- ph('double', 210, 104, 'Quiet@quiet hours@hours', 'count@count double.@double.', end=at('One', s0['double']) - .06), ph('double', 210, 124, 'One@One coffee.@coffee,', 'Two@two stamps.@stamps.'),
+ ph('double', 190, 124, 'Then@Then make@make', 'quiet@quiet hours@hours', 'count@count double.@double.', end=at('One', s0['double']) - .06), ph('double', 210, 124, 'One@One coffee.@coffee,', 'Two@two stamps.@stamps.'),
  ph('remind', 230, 122, 'Gone@Gone for@for', 'three@three weeks?@weeks?', end=at('The') - .06), ph('remind', 200, 116, 'The@The card@card', 'reminds@reminds them,@them,', 'by@by itself.@itself.'),
  ph('refill', 190, 112, 'Suddenly,@suddenly, *3_p.m.@three', 'looks@looks a@a lot@lot like@like *8.@eight.')]
 WORDS_ON[4][3][1][0] = ('Same', at('barista.') - .24, False)
