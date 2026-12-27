@@ -1,0 +1,59 @@
+# The one style: "The crew"
+
+Every reel from now on is an episode with the same little crew in yellow hats. One look, one cover, one rhythm.
+Research read on 27 December 2026; sources at the end. Nothing here guarantees a viral reel: it removes the things that hold one back.
+
+## What the research says
+
+| Finding | How sure | What we do |
+|---|---|---|
+| Watch time, likes and sends count most; sends matter a little more for people who don't follow you | Instagram's head, January 2025. No official weights exist: "sends are worth 5 likes" is not confirmed | One reason to send it to another café owner in every film |
+| Under 3 minutes, length hardly changes views | Two studies that compare each account with itself (7,200 and 991 reels). A 9.8 million reel brand study sees the best results at 45 to 60 s, but doesn't compare like with like | 25 to 45 s by default; one in four at 45 to 60 s, as a test |
+| Over 3 minutes a reel is not recommended to new people | Instagram's Help Center | Never |
+| Handmade, toy and clay looks were the ad style of 2026 (Apple, Levi's, e.l.f., Geico) | Trade press, opinions and examples, no reach numbers | Toy world, real materials, small imperfections. Never claim it is handmade or real stop motion |
+| Micro stories with a twist, loops, and "real but impossible" spread in 3D | A 3D studio's opinion | One joke, one giant thing, an end that meets the start |
+| Making-of clips can beat the ad itself | Creative directors' experience | One making-of per film |
+| Original posts are favoured over reposts | Instagram's head | Only our own pictures, no other app's watermark |
+
+We found no study that compares animation styles with each other. The choice of the toy crew is our judgement.
+
+## The film
+
+1. **The cast.** The crew: yellow hat, cream shirt, orange overalls, the Timbro mark on the chest. Same people every time. Customers wear plain clothes, no hat.
+2. **The idea.** One café owner's problem, one joke, one giant thing (a stamp, a clock, a cake).
+3. **The first second.** Something is already moving and the question is on screen. No logo, no intro.
+4. **A change every 2 to 3 seconds:** new shot, new action or a new surprise.
+5. **The pay-off at two thirds,** with a sound that lands on the same frame.
+6. **The end:** logo, "30 days free", "Comment TIMBRO", 4 seconds at most.
+7. **Movement:** quick start, soft stop, a small squash on landing. Next film: test 12 pictures a second for the people (a stop-motion feel, half the rendering).
+8. **Words:** Archivo wide, two lines at most, 3 to 6 words, one word in the accent colour, each word when it is said. It must work with the sound off.
+9. **Safe area:** no words in the top 269 px, the bottom 672 px, or 65 px from the sides (Meta's rule for ads; `reel.py` keeps the top by itself).
+10. **Sound:** one warm voice, one tune, real little noises. Around -14.5 LUFS.
+
+## The cover
+
+- One flat colour, the crew, **one giant thing**. Nothing else.
+- Two short lines, always the same size and place (Archivo wide 116 px, from 315 px down). Too long? Fewer words, never smaller letters: `title.py` refuses it.
+- Colours in turn: **blue, mint, lilac**. The profile shows three posts a row, so each column keeps one colour while only reels in this order are posted. A photo or carousel in between shifts the columns; post three together to keep them.
+- The grid cuts 240 px at the top and bottom: title, faces and the giant thing stay inside.
+
+Make one: add a line to `marketing/blender/covers/grounds.py` and a scene to `scene.py`, then
+
+    cd marketing/blender/covers
+    /opt/bpy5/bin/python scene.py NAME --at 0 out/final --pct 100 --samples 48
+    python3 title.py
+
+`out/grid.jpg` shows the profile grid. Finished covers live in `marketing/instagram/covers/` (nine so far, English).
+`node make.js` redraws the old flat covers in `en/` and `it/`: the crew covers are the ones in `covers/`.
+
+## Is it working?
+
+After 7 days write down for each reel: average watch time, sends, saves, reach among people who don't follow. Compare each with our own last ten reels, not with other accounts. Keep what beats the middle one twice.
+
+## Sources
+
+- Ranking: https://buffer.com/resources/instagram-algorithms/
+- Length: https://www.sociable.how/blog/best-length-for-instagram-reels-engagement , https://instapect.com/blog/instagram-reel-length , https://www.socialinsider.io/blog/instagram-reels-length/
+- Handmade look: https://www.marketingbrew.com/stories/why-2026-was-the-year-of-the-handmade-ad
+- 3D formats: https://www.anka3danimation.com/en/3d-animation-social-media-trends/
+- Safe area and crop: https://zeroshotstudio.com/journal/instagram-reels-safe-zones-and-export-settings/

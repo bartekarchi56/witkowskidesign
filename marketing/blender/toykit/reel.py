@@ -26,8 +26,10 @@ def glyph(s, sz, c, n='archivo-800-wide'):
         for a, b in zip(s, s[1:] + ' '): d.text((x, sz * 1.1), a, font=f, fill=c + (255,), anchor='ls'); x += (f.getlength(a + b) - f.getlength(b) if b != ' ' else f.getlength(a)) + tr
         _G[(s, sz, c, n)] = (im, w)
     return _G[(s, sz, c, n)]
+TOP = 272                                                                      # Instagram's own buttons cover the first 269 px (marketing/instagram/STYLE.md)
 def words(C, im, t):
     for shot, y, sz, lines, end in C['words']:
+        y = max(y, TOP)
         ink, hotc = C['ink'].get(shot, C['ink'][None])
         a = lines[0][0][1]; b = end or CUT[shot][1]
         if not s0[shot] <= t < min(b, CUT[shot][1]) or t < a - .07: continue

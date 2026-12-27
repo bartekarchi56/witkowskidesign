@@ -56,6 +56,7 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `reel-inside-phone.mp4` | Reel 9:16, 28.2 s, English voice | 3D: tiny workers inside the phone build the card, stamp it and send the reminder. Made in `marketing/blender/inside-phone/` |
 | `reel-street.mp4` | Reel 9:16, 26.8 s, English voice | 3D: a street at dusk, everybody on their phone; one lock screen lights up by the café and the door gets busy. Made in `marketing/blender/street/` |
 | `reel-*-cover.png` | 9:16 | Cover image for each reel |
+| `covers/reel-*-cover.png` | 9:16 | The new covers, one style for all (see `STYLE.md`); `covers/grid.jpg` is the profile grid with them |
 | `brand/profile.png` | 1:1 | Profile picture (the Timbro stamp) |
 | `brand/highlight-*.png` | 9:16 | Highlight covers: how, prices, examples, faq, contact |
 

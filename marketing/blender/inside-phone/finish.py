@@ -8,8 +8,8 @@ W = [
  ph('build', 150, 122, 'They@They build@build', 'your@your *card.@card.', end=at('Your') - .05), ph('build', 170, 134, 'Your@Your *colours.@colours.', end=at('Your', at('colours.')) - .05), ph('build', 170, 140, 'Your@Your *logo.@logo.'),
  ph('stamp', 170, 134, 'Every@Every *coffee?@coffee?', end=at('One') - .05), ph('stamp', 150, 128, 'One@One very@very', '*big@big *stamp.@stamp.'),
  ph('count', 150, 118, 'And@And they@they count@count', 'every@every *single@single *one.@one.'),
- ph('note', 130, 118, 'Been@Been away@away', 'too@too long?@long?', end=at('They', s0['note']) - .05), ph('note', 130, 118, 'They@They send@send', 'a@a *little@little *note.@note.'),
- ph('free', 130, 118, 'And@And at@at', 'number@number eight...@eight...', end=at('free') - .05), ph('free', 130, 150, '*Free@free', '*coffee!@coffee!'),
+ ph('note', 130, 118, 'Been@Been away@away too@too long?@long?', end=at('They', s0['note']) - .05), ph('note', 130, 118, 'They@They send@send a@a *little@little *note.@note.'),
+ ph('free', 130, 118, 'And@And at@at number@number eight...@eight...', end=at('free') - .05), ph('free', 130, 150, '*Free@free *coffee!@coffee!'),
  ph('outside', 230, 128, 'All@All you@you see@see,', 'is@is *this.@this.')]
 W[0][3][0][0] = ('What', -.2, False)                                          # there from the first frame
 BIG = at('stamp.') + .06; T = [at('they', s0['count']) - .06, at('count') + .05, at('every', s0['count']) + .05, at('single') + .02, at('one.') + .02, at('one.') + .36]; E = at('eight...') + .02; CUPT = at('free') + .3; J = at('little') - .05; R0 = at('They')

@@ -1,0 +1,74 @@
+# Reel covers, all in one style (marketing/instagram/STYLE.md): the crew in yellow hats, one giant thing, one flat colour.
+#   /opt/bpy5/bin/python scene.py NAME ... --at 0 out [--pct 100] [--samples 24]      then: python3 title.py
+import sys, os; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..', 'toykit')]
+from stage import *; import random
+ui.stand('cafe'); from grounds import GROUND
+HAT, LOGO = '#FFBE12', '#2B2FFF'
+CREW = [(0, '#3A2416', 'crop', True, CREAM), (2, '#15100E', 'bun', False, '#FFF4DF'), (1, '#1C1512', 'crop', False, '#FFF4DF'), (3, '#B5562B', 'long', False, '#FFF4DF'), (2, '#15100E', 'crop', True, '#FFF4DF')]
+def worker(i, x, y, z=0, face=0, s=.8):
+    """always the same clothes: yellow hat, cream shirt, orange overalls, the Timbro mark on the chest"""
+    t, h, k, ta, c = CREW[i % 5]; p = Person(c, t, h, k, hat=HAT, apron=ORANGE, trousers=ORANGE, tache=ta, scale=s)
+    for o in (cyl(.62, .14, (0, -1.62, 4.0), mat(LOGO, .35, coat=.4), .04, (pi / 2, 0, 0)), torus(.36, .07, (0, -1.71, 4.0), mat(CREAM, .4), (pi / 2, 0, 0))): o.parent = p.body
+    p.at(x, y, z, face); return p
+def studio(name):
+    """floor and wall in one piece of one colour, soft light from the left"""
+    m = mat(GROUND[name][0], .8); vs, fs = [], []; prof = [(-60, 0), (9, 0)] + [(9 + 7 * math.sin(R(q)), 7 - 7 * math.cos(R(q))) for q in range(9, 91, 9)] + [(16, 70)]
+    for y, z in prof: vs += [(-60, y, z), (60, y, z)]
+    for i in range(len(prof) - 1): fs.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
+    me = bpy.data.meshes.new('cyc'); me.from_pydata(vs, [], fs); o = bpy.data.objects.new('cyc', me); bpy.context.collection.objects.link(o); add(o, m)
+    area((-15, -26, 28), (0, 0, 6), 13, 5200, '#FFF1DC'); area((18, -20, 14), (0, 0, 7), 12, 1300, '#E4E9FF'); area((0, 8, 30), (0, 2, 8), 10, 1500, '#FFFFFF'); world('#FFFFFF', .5)
+    camera(0, 0, 60, fstop=11, keys=[(0, (0, -48.5, 13), (0, 0, 9.5), (0, -1, 6))])
+def cover(name):
+    def deco(f):
+        def g(): studio(name); f()
+        SHOTS[name] = g; return g
+    return deco
+def star(r, m, loc, d=.9):
+    pts = [(math.cos(R(90 + 36 * k)) * r * (1 if k % 2 == 0 else .5), math.sin(R(90 + 36 * k)) * r * (1 if k % 2 == 0 else .5)) for k in range(10)]; vs = [(x, y, z) for y in (-d / 2, d / 2) for x, z in pts]; me = bpy.data.meshes.new('star'); me.from_pydata(vs, [], [tuple(range(10)), tuple(range(19, 9, -1))] + [(k, k + 10, (k + 1) % 10 + 10, (k + 1) % 10) for k in range(10)]); me.update(); import bmesh
+    b = bmesh.new(); b.from_mesh(me); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(me); b.free(); o = bpy.data.objects.new('star', me); bpy.context.collection.objects.link(o); add(o, m, bevel=.22, seg=5); o.location = loc; return o
+
+@cover('inside-phone')
+def _():
+    group(phone(S.scan('cafe', 99, 0), 1.0), (0, .4, 5.9), (R(-3), 0, R(-5)), 6.6)
+    a = worker(0, .1, 2.6, 7.3, 0, .8); a.cheer(140, 140); a.head(nod=-4)
+    b = worker(1, -5.5, -.8, 0, 28); b.arms(-80, -80, 14); b.head(turn=8, nod=-10); c = worker(2, 5.4, -.8, 0, -28); c.cheer(20, 152); c.head(turn=-6, nod=-8)
+@cover('street')
+def _():
+    p = Person('#FF8FA0', 3, '#B5562B', 'long', trousers='#2B3350', phone=True, scale=1.28); p.at(1.9, 0, 0, 48); p.walk(1.2, 32); p.head(nod=24)
+    w = worker(4, -4.9, -.6, 1.1, 22, .78); w.cheer(148, 148); w.head(nod=-8, turn=10)
+    g = group([box((5.6, .3, 2.5), (0, 0, 0), mat(CREAM, .5), .12), quad(5.3, 2.2, (0, -.17, 0), pic(label('hey', ['HEY!'], 230, HAT, INK, 900, 374), paper=True))], (-4.9, -.9, 9.6), (0, R(-6), 0))
+@cover('three-oclock')
+def _():
+    g, at_ = clock((0, 2, 6.3), 5.9); at_(3)
+    a = worker(0, -4.7, -2.6, 0, 8, .82); a.head(nod=26, tilt=-14); a.arms(-6, -6)
+    b = worker(1, 4.9, -2.8, 0, -8, .82); b.arms(-6, -6); b.head(nod=20, tilt=12, turn=10)
+@cover('dominoes')
+def _():
+    for i in range(4):
+        q = group([box((4.6, 1.0, 8.6), (0, 0, 4.3), mat(ORANGE if i == 3 else BLUE, .35, coat=.5), .3)] + [group([cup_disc(1.5, bg=ORANGE if i == 3 else BLUE)], (0, -.55, 5.8))], (-1.5 + 2.2 * i, -1.5 + 1.7 * i, 0), (R(0), R(14 - 3 * i), R(-32)))
+    w = worker(2, -6.2, -2.6, 0, 62, .84); w.arms(-86, -86, 6); w.body.rotation_euler[0] = R(14); w.head(nod=-6, turn=-22)
+@cover('double')
+def _():
+    for x, z, r in ((-3.8, 10.4, -10), (3.8, 10.4, 10)): d = cup_disc(3.6, bg=LOGO if GROUND['double'][0] != '#2B47F0' else ORANGE); d.location = (x, .4, z); d.rotation_euler = (0, R(r), 0)
+    for i, x in ((1, -3.7), (4, 3.7)): w = worker(i, x, -.4, 0, 0, .78); w.cheer(158, 158); w.head(nod=-14)
+@cover('birthday')
+def _():
+    c = [lathe([(0, 0), (5.2, 0), (5.3, .3), (5.3, 3.2), (5.0, 3.5), (0, 3.5)], (0, 1.5, 0), mat('#FFB3C1', .5), sub=1), lathe([(0, 3.4), (3.4, 3.4), (3.5, 3.7), (3.5, 6.2), (3.2, 6.5), (0, 6.5)], (0, 1.5, 0), mat(CREAM, .5), sub=1), cyl(.42, 3.2, (0, 1.5, 8.0), mat(LOGO, .4, coat=.4), .06), lathe([(0, 0), (.42, .3), (.5, .7), (.25, 1.3), (0, 1.8)], (0, 1.5, 9.8), mat('#FFB52E', .3, emit=2.2), sub=1)]
+    for k in range(20): a = k * 2 * pi / 20; ball(.46, (5.2 * math.cos(a), 1.5 + 5.2 * math.sin(a), 3.45), mat(CREAM, .5)); ball(.34, (3.4 * math.cos(a), 1.5 + 3.4 * math.sin(a), 6.45), mat('#FF8FA0', .5))
+    a = worker(3, -5.0, -4.4, 0, 22, .74); a.cheer(160, 24); a.head(nod=-10); b = worker(2, 5.0, -4.4, 0, -22, .74); b.cheer(24, 160); b.head(nod=-10); d = worker(0, 2.1, .2, 6.5, -10, .5); d.cheer(120, 120)
+@cover('friend')
+def _():
+    c = pic(lambda t: ui.card('cafe', 6), paper=True, rough=.35); g = group([box((7.7, .5, 9.7), (0, .3, 0), mat(CREAM, .4, coat=.3), .3), rquad(7.2, 9.15, .4, (0, 0, 0), c)], (0, .8, 6.3), (R(-4), R(-5), 0))
+    a = worker(0, -4.7, -1.8, 0, 26, .84); a.cheer(24, 128); a.head(turn=14, nod=-4); b = Person('#FF8FA0', 1, '#1C1512', 'bun', trousers='#2B3350', scale=.84); b.at(4.8, -1.8, 0, -26); b.cheer(128, 24); b.head(turn=-14, nod=-4)
+@cover('review')
+def _():
+    s = star(6.4, mat('#FFC21F', .3, coat=.6), (0, 1.2, 8.0), 1.9); s.rotation_euler = (0, R(-7), R(-4))
+    a = worker(1, -4.6, -2.0, 0, 26, .82); a.arms(-100, -100, 10); a.head(nod=-14); b = worker(4, 4.7, -2.0, 0, -26, .82); b.cheer(140, 30); b.head(nod=-14)
+@cover('three-cafes')
+def _():
+    for x, c, y in ((-5.2, ORANGE, 1.2), (0, BLUE if GROUND['three-cafes'][0] != '#2B47F0' else MINT, 2.0), (5.2, '#FF8FA0', 1.2)):
+        box((4.9, 3.4, 9.4), (x, y, 4.7), mat(c, .6), .14); box((1.6, .2, 4.4), (x + 1.2, y - 1.75, 2.2), mat(INK, .4), .05); box((1.9, .2, 2.6), (x - 1.0, y - 1.75, 3.2), mat('#FFD08A', .4, emit=.9), .05)
+        for k in range(6): box((.86, 1.8, .28), (x - 2.15 + .86 * k, y - 2.3, 6.0), mat(INK if k % 2 == 0 else CREAM, .5), .05, (R(24), 0, 0))
+        d = cup_disc(1.4, bg=LOGO); d.location = (x, y - 2.0, 8.0)
+    for i, x in ((0, -5.2), (3, 0), (2, 5.2)): w = worker(i, x * .98, -4.6, 0, -x * 3, .46); w.cheer(150 if i == 3 else 20, 150 if i != 0 else 20); w.head(nod=-8)
+if __name__ == '__main__': main()
