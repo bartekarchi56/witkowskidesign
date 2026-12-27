@@ -75,10 +75,11 @@ function callToAction() {
   return (schedule.captions || ['it']).map(l => c[l]).filter(Boolean).join('\n\n').trim();
 }
 
-// The public files for one post (the website serves this folder).
+// The public files for one post. The website leaves marketing/instagram out (_config.yml: too big for
+// Pages), so the files of the posts to come are copied to marketing/now, same paths, which it does serve.
 function filesFor(item) {
   const lang = item.lang || schedule.lang || 'it';
-  const url = rel => `${SITE}/marketing/instagram/${rel}`;
+  const url = rel => `${SITE}/marketing/${fs.existsSync(path.join(DIR, '../now', rel)) ? 'now' : 'instagram'}/${rel}`;
   const local = rel => { const f = path.join(DIR, rel); if (!fs.existsSync(f)) throw new Error(`Missing file ${rel}`); return url(rel); };
   if (item.type === 'image' || item.type === 'story') return { image: local(`jpg/${lang}/${item.post}.jpg`) };
   if (item.type === 'reel') return { video: local(`${lang}/${item.post}.mp4`), cover: fs.existsSync(path.join(DIR, `jpg/${lang}/${item.post}-cover.jpg`)) ? url(`jpg/${lang}/${item.post}-cover.jpg`) : '' };
