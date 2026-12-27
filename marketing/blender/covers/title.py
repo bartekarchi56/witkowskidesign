@@ -2,14 +2,14 @@
 #   python3 title.py [RENDER_DIR] [OUT_DIR]     (OUT_DIR ../../instagram/en writes the real covers)
 import sys, os; H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H)
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-from grounds import GROUND, BLUE
+from grounds import GROUND
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'out/final'; OUT = sys.argv[2] if len(sys.argv) > 2 else 'out/covers'; os.makedirs(OUT, exist_ok=True)
 F = '../toykit/fonts/archivo-800-wide.ttf'; TOP, SIZE, WIDE = 315, 116, 965       # Instagram's grid cuts 240 px at the top and at the bottom
 GRID = ['inside-phone', 'street', 'three-oclock', 'friend', 'double', 'dominoes', 'birthday', 'review', 'three-cafes']
 def line(s, sz):
     f = ImageFont.truetype(F, sz); tr = -.035 * sz; return f, tr, sum(f.getlength(c) + tr for c in s) - tr
 def title(im, name):
-    g, a, b = GROUND[name]; cols = ('#FFFFFF', '#FFD65C') if g == BLUE else ('#16151C', '#2B2FFF'); d = ImageDraw.Draw(im); y = TOP
+    g, a, b = GROUND[name]; cols = ('#16151C', '#2B2FFF'); d = ImageDraw.Draw(im); y = TOP
     sz = SIZE
     for q in (a, b): assert line(q, sz)[2] <= WIDE, (name, q, 'is too long: shorten the words, never the letters')
     for s, c in zip((a, b), cols):

@@ -1,15 +1,9 @@
-# Reel covers, all in one style (marketing/instagram/STYLE.md): the crew in yellow hats, one giant thing, one flat colour.
+# Reel covers, all in one style (marketing/instagram/STYLE.md): the crew in blue and white, one giant thing, one flat colour.
 #   /opt/bpy5/bin/python scene.py NAME ... --at 0 out [--pct 100] [--samples 24]      then: python3 title.py
 import sys, os; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..', 'toykit')]
 from stage import *; import random
 ui.stand('cafe'); from grounds import GROUND
-HAT, LOGO = '#FFBE12', '#2B2FFF'
-CREW = [(0, '#3A2416', 'crop', True, CREAM), (2, '#15100E', 'bun', False, '#FFF4DF'), (1, '#1C1512', 'crop', False, '#FFF4DF'), (3, '#B5562B', 'long', False, '#FFF4DF'), (2, '#15100E', 'crop', True, '#FFF4DF')]
-def worker(i, x, y, z=0, face=0, s=.8):
-    """always the same clothes: yellow hat, cream shirt, orange overalls, the Timbro mark on the chest"""
-    t, h, k, ta, c = CREW[i % 5]; p = Person(c, t, h, k, hat=HAT, apron=ORANGE, trousers=ORANGE, tache=ta, scale=s)
-    for o in (cyl(.62, .14, (0, -1.62, 4.0), mat(LOGO, .35, coat=.4), .04, (pi / 2, 0, 0)), torus(.36, .07, (0, -1.71, 4.0), mat(CREAM, .4), (pi / 2, 0, 0))): o.parent = p.body
-    p.at(x, y, z, face); return p
+from crew import *; HAT = '#FFC93C'
 def studio(name):
     """floor and wall in one piece of one colour, soft light from the left"""
     m = mat(GROUND[name][0], .8); vs, fs = [], []; prof = [(-60, 0), (9, 0)] + [(9 + 7 * math.sin(R(q)), 7 - 7 * math.cos(R(q))) for q in range(9, 91, 9)] + [(16, 70)]
@@ -49,7 +43,7 @@ def _():
     w = worker(2, -6.2, -2.6, 0, 62, .84); w.arms(-86, -86, 6); w.body.rotation_euler[0] = R(14); w.head(nod=-6, turn=-22)
 @cover('double')
 def _():
-    for x, z, r in ((-3.8, 10.4, -10), (3.8, 10.4, 10)): d = cup_disc(3.6, bg=LOGO if GROUND['double'][0] != '#2B47F0' else ORANGE); d.location = (x, .4, z); d.rotation_euler = (0, R(r), 0)
+    for x, z, r in ((-3.8, 10.4, -10), (3.8, 10.4, 10)): d = cup_disc(3.6, bg=LOGO); d.location = (x, .4, z); d.rotation_euler = (0, R(r), 0)
     for i, x in ((1, -3.7), (4, 3.7)): w = worker(i, x, -.4, 0, 0, .78); w.cheer(158, 158); w.head(nod=-14)
 @cover('birthday')
 def _():
@@ -66,7 +60,7 @@ def _():
     a = worker(1, -4.6, -2.0, 0, 26, .82); a.arms(-100, -100, 10); a.head(nod=-14); b = worker(4, 4.7, -2.0, 0, -26, .82); b.cheer(140, 30); b.head(nod=-14)
 @cover('three-cafes')
 def _():
-    for x, c, y in ((-5.2, ORANGE, 1.2), (0, BLUE if GROUND['three-cafes'][0] != '#2B47F0' else MINT, 2.0), (5.2, '#FF8FA0', 1.2)):
+    for x, c, y in ((-5.2, ORANGE, 1.2), (0, MINT, 2.0), (5.2, '#FF8FA0', 1.2)):
         box((4.9, 3.4, 9.4), (x, y, 4.7), mat(c, .6), .14); box((1.6, .2, 4.4), (x + 1.2, y - 1.75, 2.2), mat(INK, .4), .05); box((1.9, .2, 2.6), (x - 1.0, y - 1.75, 3.2), mat('#FFD08A', .4, emit=.9), .05)
         for k in range(6): box((.86, 1.8, .28), (x - 2.15 + .86 * k, y - 2.3, 6.0), mat(INK if k % 2 == 0 else CREAM, .5), .05, (R(24), 0, 0))
         d = cup_disc(1.4, bg=LOGO); d.location = (x, y - 2.0, 8.0)

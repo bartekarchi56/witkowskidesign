@@ -1,6 +1,6 @@
 # The one style: "The crew"
 
-Every reel from now on is an episode with the same little crew in yellow hats. One look, one cover, one rhythm.
+Every reel from now on is an episode with the same little crew in blue and white. One look, one cover, one rhythm.
 Research read on 27 December 2026; sources at the end. Nothing here guarantees a viral reel: it removes the things that hold one back.
 
 ## What the research says
@@ -19,7 +19,7 @@ We found no study that compares animation styles with each other. The choice of 
 
 ## The film
 
-1. **The cast.** The crew: yellow hat, cream shirt, orange overalls, the Timbro mark on the chest. Same people every time. Customers wear plain clothes, no hat.
+1. **The cast.** The crew: blue cap with the Timbro logo, white shirt with a blue collar, blue apron with the logo, navy trousers. Neat and professional, faces always visible under the cap. Same five people every time (`from crew import worker`, `marketing/blender/toykit/crew.py`). Customers wear plain warm colours, never blue, no cap.
 2. **The idea.** One café owner's problem, one joke, one giant thing (a stamp, a clock, a cake).
 3. **The first second.** Something is already moving and the question is on screen. No logo, no intro.
 4. **A change every 2 to 3 seconds:** new shot, new action or a new surprise.
@@ -34,7 +34,7 @@ We found no study that compares animation styles with each other. The choice of 
 
 - One flat colour, the crew, **one giant thing**. Nothing else.
 - Two short lines, always the same size and place (Archivo wide 116 px, from 315 px down). Too long? Fewer words, never smaller letters: `title.py` refuses it.
-- Colours in turn: **blue, mint, lilac**. The profile shows three posts a row, so each column keeps one colour while only reels in this order are posted. A photo or carousel in between shifts the columns; post three together to keep them.
+- Colours in turn: **yellow, mint, lilac** (never blue: the crew wears it). The profile shows three posts a row, so each column keeps one colour while only reels in this order are posted. A photo or carousel in between shifts the columns; post three together to keep them.
 - The grid cuts 240 px at the top and bottom: title, faces and the giant thing stay inside.
 
 Make one: add a line to `marketing/blender/covers/grounds.py` and a scene to `scene.py`, then
@@ -43,7 +43,7 @@ Make one: add a line to `marketing/blender/covers/grounds.py` and a scene to `sc
     /opt/bpy5/bin/python scene.py NAME --at 0 out/final --pct 100 --samples 48
     python3 title.py
 
-`out/grid.jpg` shows the profile grid. Finished covers live in `marketing/instagram/covers/` (nine so far, English).
+`out/grid.jpg` shows the profile grid. Finished covers live in `marketing/instagram/covers/` (nine so far, English). The phone film of 28 December 2026 keeps its own cover, a picture from the film (`en/reel-inside-phone-cover.png`), and its first crew in yellow hats.
 `node make.js` redraws the old flat covers in `en/` and `it/`: the crew covers are the ones in `covers/`.
 
 ## Is it working?
