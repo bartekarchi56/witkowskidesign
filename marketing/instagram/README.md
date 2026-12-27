@@ -53,6 +53,8 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `reel-three-cafes.mp4` | Reel 9:16, 15.4 s | One café, two, three: the price stays €29; one card for all three; a fourth is €9 more. Sounds on the picture (`hits`) |
 | `reel-dominoes.mp4` | Reel 9:16, 12 s | 3D: a coffee nudges the first of eight dominoes; each fall adds a stamp on the phone, then the free coffee. Made in `marketing/blender/dominoes/` |
 | `reel-three-oclock.mp4` | Reel 9:16, 33.6 s, English voice | 3D: a bar packed at 8 and empty at 3 turns grey, then double stamps and the reminder fill it again. Made in `marketing/blender/three-oclock/` |
+| `reel-inside-phone.mp4` | Reel 9:16, 28.2 s, English voice | 3D: tiny workers inside the phone build the card, stamp it and send the reminder. Made in `marketing/blender/inside-phone/` |
+| `reel-street.mp4` | Reel 9:16, 26.8 s, English voice | 3D: a street at dusk, everybody on their phone; one lock screen lights up by the café and the door gets busy. Made in `marketing/blender/street/` |
 | `reel-*-cover.png` | 9:16 | Cover image for each reel |
 | `brand/profile.png` | 1:1 | Profile picture (the Timbro stamp) |
 | `brand/highlight-*.png` | 9:16 | Highlight covers: how, prices, examples, faq, contact |
@@ -524,6 +526,44 @@ Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9
 > 30 days free, cancel anytime. Prices exclude VAT.
 >
 > #loyaltycard #coffeeshopowner #smallbusiness #cafe #pricing
+
+### reel-inside-phone
+**IT**
+> Cosa succede davvero quando inquadri il QR? 👷
+> Dentro il telefono parte il turno di notte: montano la tua carta, con i tuoi colori e il tuo logo. A ogni caffè, un timbro enorme. E se un cliente manca da tre settimane, gli mandano un promemoria.
+> Tu vedi solo questo: una carta fedeltà in Apple Wallet o Google Wallet. Niente app da scaricare.
+> Quale di loro assumeresti nel tuo bar?
+> 30 giorni gratis, disdici quando vuoi.
+>
+> #cartafedeltà #barista #baritaliani #piccoleimprese #animazione3d
+
+**EN**
+> What really happens when you scan the QR? 👷
+> Inside the phone, the night shift wakes up. They build your card, in your colours, with your logo. Every coffee gets one very big stamp. And if a customer has been away for three weeks, they send a little note.
+> All you see is this: a loyalty card in Apple Wallet or Google Wallet. No app to download.
+> Which one would you hire for your café?
+> 30 days free, cancel anytime.
+>
+> #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #3danimation
+
+### reel-street
+**IT**
+> Ogni sera ti passano davanti. Testa bassa, occhi sul telefono 📱
+> Allora smetti di gridare dalla vetrina: fatti trovare sul telefono. Con Timbro la carta fedeltà sta nel Wallet, e quando un cliente passa vicino al tuo bar può comparire sulla schermata di blocco: "2 timbri al caffè gratis".
+> Il promemoria di vicinanza funziona su iPhone e lo attivi tu. La carta va su Apple Wallet e Google Wallet, senza app.
+> Quante persone passano davanti alla tua porta ogni sera?
+> 30 giorni gratis, disdici quando vuoi.
+>
+> #cartafedeltà #barista #baritaliani #piccoleimprese #ristorazione
+
+**EN**
+> Every evening they walk right past you. Heads down, eyes on their phones 📱
+> So stop shouting from the window. Be on the phone. With Timbro your loyalty card lives in the Wallet, and when a customer comes near your café it can show up on the lock screen: "2 stamps to go for a free coffee".
+> The nearby reminder works on iPhone, and you switch it on. The card itself works in Apple Wallet and Google Wallet, no app.
+> How many people walk past your door every evening?
+> 30 days free, cancel anytime.
+>
+> #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #coffeebusiness
 
 ### reel-three-oclock
 **IT**
