@@ -24,13 +24,13 @@ Temat: Przygotowałem karty stałego klienta dla Podwałka i Burger Strefy
 >
 > Jak to może wyglądać u Państwa:
 >
-> • Gość kupuje kołacza, skanuje kod QR przy kasie i ma kartę w telefonie. Po 8 pieczątkach kolejny kołacz jest gratis.
+> • Klient kupuje kołacza, skanuje kod QR przy kasie i ma kartę w telefonie. Po 8 pieczątkach kolejny kołacz jest gratis.
 > • Wtorek jest pusty? Między 14 a 17 każda wizyta daje dwie pieczątki.
-> • Nowy burger w menu? Wysyłają Państwo jedną wiadomość i widzą ją wszyscy goście z kartą.
-> • Gość nie był od trzech tygodni? Sam dostaje przypomnienie, na przykład „Jeszcze 2 pieczątki i burger gratis”.
-> • Gość ma urodziny? Karta sama składa życzenia i zaprasza po prezent.
+> • Nowy burger w menu? Wysyłają Państwo jedną wiadomość i widzą ją wszyscy klienci z kartą.
+> • Klient nie był od trzech tygodni? Sam dostaje przypomnienie, na przykład „Jeszcze 2 pieczątki i burger gratis”.
+> • Klient ma urodziny? Karta sama składa życzenia i zaprasza po prezent.
 >
-> Obsługa dodaje pieczątki zwykłym telefonem, a w panelu widać osobno każdy lokal: ilu gości wraca i kiedy jest ruch.
+> Obsługa dodaje pieczątki zwykłym telefonem, a w panelu widać osobno każdy lokal: ilu klientów wraca i kiedy jest ruch.
 >
 > Pierwsze 30 dni jest za darmo, bez podawania karty płatniczej. Potem 125 zł netto miesięcznie za 3 lokale razem i 39 zł za każdy kolejny.
 >
