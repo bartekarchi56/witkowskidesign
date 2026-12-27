@@ -125,6 +125,25 @@ Use it as the pinned post, for paid promotion, and as a story with a link sticke
 >
 > #loyaltycard #coffeeshopowner #smallbusiness #cafe #milan
 
+### reel-inside-phone
+**IT**
+> Cosa succede davvero quando inquadri il QR? 👷
+> Dentro il telefono parte il turno di notte: montano la tua carta, con i tuoi colori e il tuo logo. A ogni caffè, un timbro enorme. E se un cliente manca da tre settimane, gli mandano un promemoria.
+> Tu vedi solo questo: una carta fedeltà in Apple Wallet o Google Wallet. Niente app da scaricare.
+> Quale di loro assumeresti nel tuo bar?
+> 30 giorni gratis, disdici quando vuoi.
+>
+> #cartafedeltà #barista #baritaliani #piccoleimprese #animazione3d
+
+**EN**
+> What really happens when you scan the QR? 👷
+> Inside the phone, the night shift wakes up. They build your card, in your colours, with your logo. Every coffee gets one very big stamp. And if a customer has been away for three weeks, they send a little note.
+> All you see is this: a loyalty card in Apple Wallet or Google Wallet. No app to download.
+> Which one would you hire for your café?
+> 30 days free, cancel anytime.
+>
+> #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #3danimation
+
 ### reel-showcase, reel-showcase-voice
 Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9.9, 12.4 and 14.8 seconds.
 
