@@ -68,22 +68,30 @@ body{background:var(--wash)}
 .do span{color:var(--ink-2);font-size:8.5pt;line-height:1.35;display:block;margin-top:.5mm}
 .mini-poster{width:44mm;margin:0 auto;transform:rotate(-2.5deg)}
 .mini-poster .poster{box-shadow:0 0 0 .3mm #D5D5D3,0 3mm 6mm -3mm rgba(0,0,0,.35)}
-.start{margin:3.5mm 0 4mm;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;counter-reset:st}
-.start div{counter-increment:st;border-top:.4mm solid var(--ink);padding-top:2.5mm;font-size:8.5pt;line-height:1.35}
-.start div::before{content:counter(st);display:block;font:500 7pt/1 var(--mono);color:var(--pop);margin-bottom:1.5mm}
 .kitline{margin-top:auto;display:flex;gap:4mm;align-items:center;border:.4mm solid var(--ink);border-radius:3mm;padding:3mm 4mm}
 .kitline i{flex:0 0 7mm;height:7mm;border-radius:50%;background:var(--pop)}
 .kitline b{font-size:10pt}
 
 /* pricing + contact */
-.plans{margin-top:3.5mm;border-top:.4mm solid var(--ink)}
-.plan{display:grid;grid-template-columns:1fr auto;gap:1mm 4mm;padding:1.8mm 0;border-bottom:.3mm solid var(--line)}
-.plan b{font-size:12pt;font-weight:800;font-stretch:112%}
-.plan .pp{text-align:right;font-size:15pt;font-weight:800;font-stretch:110%;letter-spacing:-.02em}
-.plan .pp small{font-size:7.5pt;font-weight:500;color:var(--muted);font-stretch:100%;letter-spacing:0}
-.plan .lim{grid-column:1/-1;color:var(--ink-2);font-size:8.5pt}
-.plan.pop-plan b{color:var(--pop)}
-.plan .tag{display:inline-block;margin-left:2mm;font:500 6.5pt/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--pop);color:#fff;border-radius:99px;padding:1mm 2mm;vertical-align:2px}
+.cmp{width:100%;border-collapse:collapse;margin-top:4mm;table-layout:fixed;font-size:8.5pt;line-height:1.3}
+.cmp thead td{width:33mm}
+.cmp th{text-align:left;font-weight:500;vertical-align:bottom}
+.cmp thead th{padding:0 0 2.2mm 3mm;position:relative}
+.cmp thead b{display:block;font-size:12pt;font-weight:800;font-stretch:112%}
+.cmp thead .on b{color:var(--pop)}
+.cmp .pp{display:block;font-size:15pt;line-height:1.15;font-weight:800;font-stretch:110%;letter-spacing:-.02em}
+.cmp .pp small{font-size:7.5pt;font-weight:500;color:var(--muted);font-stretch:100%;letter-spacing:0}
+.cmp .who-for{display:block;color:var(--ink-2)}
+.cmp .tag{display:inline-block;margin-bottom:1.2mm;font:500 6.2pt/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;background:var(--pop);color:#fff;border-radius:99px;padding:1mm 2mm}
+.cmp tbody th{color:var(--ink-2);padding:1.35mm 0}
+.cmp tbody td{padding:1.35mm 0 1.35mm 3mm}
+.cmp tbody tr{border-top:.3mm solid var(--line)}
+.cmp tbody tr:first-child{border-top:.4mm solid var(--ink)}
+.cmp tbody .on{font-weight:700;background:#F1F2FF}
+.both{font-size:8.2pt;line-height:1.4;color:var(--ink-2);border-top:.3mm solid var(--line);padding-top:2mm}
+.both b{color:var(--ink)}
+.chain{display:flex;justify-content:space-between;align-items:center;gap:5mm;margin-top:2.5mm;padding:2mm 0;border:solid var(--line);border-width:.3mm 0;font-size:8.2pt;line-height:1.35;color:var(--ink-2)}
+.chain b{font-size:10pt;font-weight:800;font-stretch:110%;color:var(--ink);white-space:nowrap}
 .note{font-size:8pt;color:var(--muted);margin-top:2.5mm}
 .contact{margin-top:auto;background:var(--ink);color:#fff;border-radius:3mm;padding:4mm;display:grid;grid-template-columns:25mm 1fr;gap:5mm;align-items:center}
 .contact .qr{background:#fff;border-radius:2mm;padding:2mm}
@@ -165,12 +173,13 @@ const COPY = {
     exLbl: 'La vostra carta', exH: 'Ecco la carta di {cafe}.', exHGeneric: 'Un esempio: The Coffee, Milano.',
     exCap: 'Nel Wallet del cliente',
     doLbl: 'Cosa facciamo noi',
-    do: [['La disegniamo con voi', 'Logo, colori, premio.'], ['Il kit stampato', 'Poster per la cassa, adesivo vetrina, cartellini.'], ['Post e messaggi pronti', 'Instagram, WhatsApp, Google.'], ['Piano di lancio di 7 giorni', 'Cosa fare ogni giorno.'], ['Parla inglese ai turisti', 'Utile a Milano.']],
-    kit: 'Il kit stampato arriva pronto da appendere.', posterCap: 'Il poster A5 per la cassa',
-    startLbl: 'Per iniziare', start: ['Ci sentiamo 10 minuti, anche al bancone.', 'Prepariamo la carta e il kit stampato.', 'Appendi il poster. Il primo timbro è oggi.'],
-    priceLbl: 'Prezzi', priceH: 'Un abbonamento. Tutto incluso.',
+    do: [['La disegniamo con voi', 'Logo, colori, premio.'], ['Il kit per il locale', 'Poster per la cassa, adesivo vetrina, cartellini.'], ['Post e messaggi pronti', 'Instagram, WhatsApp, Google.'], ['Piano di lancio di 7 giorni', 'Cosa fare ogni giorno.'], ['Parla inglese ai turisti', 'Utile a Milano.']],
+    kit: 'Con Pro annuale il kit arriva stampato, pronto da appendere.', posterCap: 'Il poster A5 per la cassa',
+    priceLbl: 'Prezzi', priceH: 'Start o Pro?',
     month: '/ mese', loc: 'sedi', loc1: 'sede', cards: 'modelli di carta', cards1: 'modello di carta', staff: 'baristi', popular: 'Il più scelto', forYou: 'Consigliato per voi',
-    from: 'da', perLoc: '/ sede al mese', chainLim: '11+ sedi · prezzo per sede, prima una prova',
+    talk: 'Parliamone', chainLim: 'Prima una prova in alcune sedi, poi un prezzo per tutta l\'organizzazione.',
+    cmp: [['Sedi', '1', '3, poi +{x} l\'una'], ['Modelli di carta', '1', 'Illimitati'], ['Grafica della carta', 'La imposti tu', 'La disegniamo noi'], ['Telefoni dello staff', '3', '10 a sede'], ['Statistiche', 'Di base', 'Per ogni sede'], ['Clienti in Excel', 'No', 'Sì'], ['Poster e QR', 'Da stampare', 'Kit stampato e spedito*'], ['Assistenza', 'Email', 'WhatsApp, prioritaria']],
+    bothH: 'In entrambi i piani:', both: 'Apple Wallet e Google Wallet, clienti illimitati, carte regalo, messaggi anche automatici, regalo di compleanno, promemoria quando passano vicino (iPhone).', star: '* Con il piano annuale.',
     stampText: 'TIMBRO · MILANO · TIMBRO · MILANO · ',
     note: 'I primi {d} giorni sono gratis. Annuale: 2 mesi in regalo. Prezzi IVA esclusa.',
     scan: 'Inquadra e guarda la carta del tuo locale.'
@@ -189,12 +198,13 @@ const COPY = {
     exLbl: 'Your card', exH: 'Here\'s the card for {cafe}.', exHGeneric: 'An example: The Coffee, Milan.',
     exCap: 'In your customer\'s Wallet',
     doLbl: 'What we do for you',
-    do: [['We design it with you', 'Logo, colours, reward.'], ['The printed kit', 'Till poster, window sticker, table cards.'], ['Ready-made posts', 'Instagram, WhatsApp, Google.'], ['A 7-day launch plan', 'What to do each day.'], ['Italian and English', 'For locals and tourists.']],
-    kit: 'The printed kit arrives ready to put up.', posterCap: 'The A5 poster for your till',
-    startLbl: 'To get started', start: ['We talk for 10 minutes, even at your counter.', 'We make your card and the printed kit.', 'Put up the poster. The first stamp is today.'],
-    priceLbl: 'Pricing', priceH: 'One subscription. Everything included.',
+    do: [['We design it with you', 'Logo, colours, reward.'], ['The kit for your place', 'Till poster, window sticker, table cards.'], ['Ready-made posts', 'Instagram, WhatsApp, Google.'], ['A 7-day launch plan', 'What to do each day.'], ['Italian and English', 'For locals and tourists.']],
+    kit: 'On yearly Pro, the kit arrives printed and ready to put up.', posterCap: 'The A5 poster for your till',
+    priceLbl: 'Pricing', priceH: 'Start or Pro?',
     month: '/ month', loc: 'locations', loc1: 'location', cards: 'card designs', cards1: 'card design', staff: 'staff', popular: 'Most popular', forYou: 'Recommended for you',
-    from: 'from', perLoc: '/ location a month', chainLim: '11+ locations · price per location, pilot first',
+    talk: 'Let\'s talk', chainLim: 'A pilot in a few locations first, then one price for the whole organisation.',
+    cmp: [['Locations', '1', '3, then +{x} each'], ['Card designs', '1', 'Unlimited'], ['Card artwork', 'You set it up', 'We design it'], ['Staff phones', '3', '10 per location'], ['Stats', 'Basic', 'For each location'], ['Customers in Excel', 'No', 'Yes'], ['Poster and QR', 'You print them', 'Printed kit, sent to you*'], ['Support', 'Email', 'WhatsApp, priority']],
+    bothH: 'In both plans:', both: 'Apple Wallet and Google Wallet, unlimited customers, gift cards, messages (automatic ones too), birthday gift, reminders when they walk past (iPhone).', star: '* With the yearly plan.',
     stampText: 'TIMBRO · MILAN · TIMBRO · MILAN · ',
     note: 'The first {d} days are free. Yearly: 2 months free. Prices exclude VAT.',
     scan: 'Scan to see the card for your place.'
@@ -213,12 +223,13 @@ const COPY = {
     exLbl: 'Twoja karta', exH: '{cafe}: tak może wyglądać Twoja karta.', exHGeneric: 'Przykład: The Coffee, Mediolan.',
     exCap: 'W Portfelu klienta',
     doLbl: 'Co robimy dla Ciebie',
-    do: [['Projektujemy ją z Tobą', 'Logo, kolory, nagroda.'], ['Materiały drukowane', 'Plakat przy kasie, naklejka na witrynę, karteczki.'], ['Gotowe posty i wiadomości', 'Instagram, WhatsApp, Google.'], ['7-dniowy plan startu', 'Co robić każdego dnia.'], ['Po polsku i po angielsku', 'Dla stałych klientów i turystów.']],
-    kit: 'Materiały drukowane dostajesz gotowe do powieszenia.', posterCap: 'Plakat A5 przy kasie',
-    startLbl: 'Na początek', start: ['Rozmawiamy 10 minut, na wideo albo na miejscu.', 'Przygotowujemy kartę i wydrukowany zestaw.', 'Wieszasz plakat i jeszcze tego samego dnia przybijasz pierwszą pieczątkę.'],
-    priceLbl: 'Cennik', priceH: 'Jedna subskrypcja. Wszystko w cenie.',
+    do: [['Projektujemy ją z Tobą', 'Logo, kolory, nagroda.'], ['Materiały do lokalu', 'Plakat przy kasie, naklejka na witrynę, karteczki.'], ['Gotowe posty i wiadomości', 'Instagram, WhatsApp, Google.'], ['7-dniowy plan startu', 'Co robić każdego dnia.'], ['Po polsku i po angielsku', 'Dla stałych klientów i turystów.']],
+    kit: 'W rocznym planie Pro drukujemy je i wysyłamy.', posterCap: 'Plakat A5 przy kasie',
+    priceLbl: 'Cennik', priceH: 'Start czy Pro?',
     month: '/ miesiąc', loc: ['lokal', 'lokale', 'lokali'], loc1: 'lokal', cards: ['wzór karty', 'wzory kart', 'wzorów kart'], cards1: 'wzór karty', staff: ['osoba z obsługi', 'osoby z obsługi', 'osób z obsługi'], popular: 'Najczęściej wybierany', forYou: 'Polecany dla Was',
-    from: 'od', perLoc: '/ lokal miesięcznie', chainLim: '11+ lokali · cena za lokal, najpierw pilotaż',
+    talk: 'Porozmawiajmy', chainLim: 'Najpierw pilotaż w kilku lokalach, potem jedna cena dla całej organizacji.',
+    cmp: [['Lokale', '1', '3, potem +{x} za kolejny'], ['Wzory kart', '1', 'Bez limitu'], ['Wygląd karty', 'Ustawiasz sam', 'Projektujemy my'], ['Telefony obsługi', '3', '10 na lokal'], ['Statystyki', 'Podstawowe', 'Dla każdego lokalu'], ['Klienci w Excelu', 'Nie', 'Tak'], ['Plakat i kod QR', 'Do wydruku', 'Drukujemy i wysyłamy*'], ['Wsparcie', 'Mail', 'WhatsApp, priorytet']],
+    bothH: 'W obu planach:', both: 'Apple Wallet i Google Wallet, klienci bez limitu, karty podarunkowe, wiadomości także automatyczne, prezent na urodziny, przypomnienia, gdy klient przechodzi obok (iPhone).', star: '* W planie rocznym.',
     stampText: 'TIMBRO · KARTA LOJALNOŚCIOWA · ',
     note: 'Pierwsze {d} dni za darmo. Rocznie: 2 miesiące gratis. Ceny netto (bez VAT).',
     scan: 'Zeskanuj i zobacz kartę swojego lokalu.'
@@ -290,25 +301,19 @@ const COPY = {
       <span class="pg-num">3</span>
     </section>`;
 
-    const lim = (v, one, many) => !v ? `∞ ${Array.isArray(many) ? I18N.plural(5, many) : many}` : `${v} ${Array.isArray(many) ? I18N.plural(v, many) : v === 1 ? one : many}`;   // 0 = unlimited
+    const two = ['start', 'pro'].map(id => CONFIG.plans.find(p => p.id === id)), chain = CONFIG.plans.find(p => p.contact);
+    const hot = p => pick ? p.id === pick : !!p.popular, extra = CONFIG.money(CONFIG.planPrice(two[1], 4, lang) - CONFIG.planPrice(two[1], 3, lang), 0, lang);
     const p4 = `<section class="page">
       ${top(L.priceLbl)}
       <p class="lbl">${esc(L.priceLbl)}</p>
       <h2 class="h">${esc(L.priceH)}</h2>
-      <div class="plans">${CONFIG.plans.filter(p => !p.hidden).map(p => { const tx = p[lang]; return p.contact ? `
-        <div class="plan">
-          <div><b>${esc(tx.name)}</b><div style="color:var(--ink-2)">${esc(tx.for)}</div></div>
-          <div class="pp"><small>${esc(L.from)}</small> ${fmt(p)} <small>${esc(L.perLoc)}</small></div>
-          <div class="lim">${esc(L.chainLim)}</div>
-        </div>` : `
-        <div class="plan${(pick ? p.id === pick : p.popular) ? ' pop-plan' : ''}">
-          <div><b>${esc(tx.name)}</b>${(pick ? p.id === pick : p.popular) ? `<span class="tag">${esc(pick ? L.forYou : L.popular)}</span>` : ''}<div style="color:var(--ink-2)">${esc(tx.for)}</div></div>
-          <div class="pp">${fmt(p)} <small>${esc(L.month)}</small></div>
-          <div class="lim">${lim(p.included || p.locations, L.loc1, L.loc)} · ${lim(p.cards, L.cards1, L.cards)} · ${lim(p.staff, L.staff, L.staff)} · ${esc(tx.extras[p.id === 'start' ? 0 : 1])}</div>
-        </div>`; }).join('')}</div>
-      <p class="note">${esc(L.note.replace('{d}', CONFIG.trialDays))}</p>
-      <p class="lbl" style="margin-top:7mm">${esc(L.startLbl)}</p>
-      <div class="start">${L.start.map(x => `<div>${esc(x)}</div>`).join('')}</div>
+      <table class="cmp">
+        <thead><tr><td></td>${two.map(p => `<th class="${hot(p) ? 'on' : ''}">${hot(p) ? `<span class="tag">${esc(pick ? L.forYou : L.popular)}</span>` : ''}<b>${esc(p[lang].name)}</b><span class="pp">${fmt(p)} <small>${esc(L.month)}</small></span><span class="who-for">${esc(p[lang].for)}</span></th>`).join('')}</tr></thead>
+        <tbody>${L.cmp.map(row => `<tr>${row.map((c, i) => i ? `<td class="${hot(two[i - 1]) ? 'on' : ''}">${esc(c.replace('{x}', extra))}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+      <p class="both"><b>${esc(L.bothH)}</b> ${esc(L.both)}</p>
+      <div class="chain"><div><b>${esc(chain[lang].name)}</b> <span>${esc(chain[lang].for)}</span><p>${esc(L.chainLim)}</p></div><b>${esc(L.talk)}</b></div>
+      <p class="note">${esc(L.star)} ${esc(L.note.replace('{d}', CONFIG.trialDays))}</p>
       <div class="contact">
         <div class="qr">${UI.qrSvg(site)}</div>
         <div>
