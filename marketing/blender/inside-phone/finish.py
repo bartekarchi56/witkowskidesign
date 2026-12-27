@@ -3,7 +3,7 @@ import sys, os; H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H); sys
 import reel; from reel import ph, INK, WHITE, LOGO, s0; from cut import *
 BLUE, YEL, V = (36, 71, 224), (255, 214, 92), ((44, 22, 92), .62)
 W = [
- ph('dive', 170, 122, 'What@What really@really', 'happens@happens,', 'when_you@when *scan?@scan?'),
+ ph('dive', 170, 122, 'What@What really@really', 'happens@happens,', 'when_you@when *scan?@scan?', end=73 / 24),
  ph('wake', 150, 116, 'Deep@Deep inside@inside', 'the@the phone...@phone...', end=at('the', at('phone...')) - .06), ph('wake', 150, 116, 'the@the *night@night *shift@shift', 'wakes@wakes up.@up.'),
  ph('build', 150, 122, 'They@They build@build', 'your@your *card.@card.', end=at('Your') - .05), ph('build', 170, 134, 'Your@Your *colours.@colours.', end=at('Your', at('colours.')) - .05), ph('build', 170, 140, 'Your@Your *logo.@logo.'),
  ph('stamp', 170, 134, 'Every@Every *coffee?@coffee?', end=at('One') - .05), ph('stamp', 150, 128, 'One@One very@very', '*big@big *stamp.@stamp.'),

@@ -111,7 +111,7 @@ def lights():
 @shot
 def turn():
     """one stops; one turns around"""
-    street(.75, lamps=False); n = dur('turn'); ts, tt = rel('turn', 'stops.') + .05, rel('turn', 'turns') + .02; A, B = someone(2), someone(6); W = [(someone(3), 9.5, -4.0, -2.6), (someone(1), -16, .6, 3.0)]; WM = mat(WARM, .3, emit=5.); A.phone.children[1].data.materials[0] = WM; A.light.data.color = lin(WARM)[:3]; A.light.data.energy *= 2.4; cam(4)
+    street(.75, lamps=False); n = dur('turn'); ts, tt = rel('turn', 'stops.') + .05, rel('turn', 'turns') + .02; A, B = someone(2), someone(6); W = [(someone(3), 22, -4.0, -2.6), (someone(1), -16, .6, 3.0)]; WM = mat(WARM, .3, emit=5.); A.phone.children[1].data.materials[0] = WM; A.light.data.color = lin(WARM)[:3]; A.light.data.energy *= 2.4; cam(4)
     def f(t):
         [stroll(p, x, y, v, t) for p, x, y, v in W]; s = io((t - ts + .1) / .2); d = 3.2 * min(t, ts); stroll(A, -4.7, -2.0, 3.2, min(t, ts))
         if t > ts - .1: A.walk((d * 2 * pi / 3.1) + -4.7 * 2.1, 28 * (1 - s)); A.head(nod=26 - 34 * io((t - ts - .35) / .2), turn=-38 * io((t - ts - .35) / .2)); A.at(-4.7 + d, -2.0, 0, 90 - 38 * io((t - ts - .3) / .25)); A.body.rotation_euler[0] = R(3 - 9 * math.sin(pi * max(0, min(1, (t - ts) / .3))))

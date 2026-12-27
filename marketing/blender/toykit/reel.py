@@ -8,7 +8,15 @@ SR = 48000; INK, WHITE = (22, 21, 28), (255, 255, 255); io = lambda x: (lambda c
 back = lambda x: (lambda c: 1 + 2.4 * (c - 1) ** 3 + 1.4 * (c - 1) ** 2)(max(0., min(1., x)))
 s0 = {k: v[0] for k, v in CUT.items()}; LOGO = s0['end'] + .28
 # words: (from, until, y, size, lines); each word is "text@spoken word", * = blue
-def ph(shot, y, size, *lines, end=None, first=None): return (shot, y, size, [[(w.split('@')[0].replace('_', ' ').lstrip('*'), at(w.split('@')[1], s0[shot] - .01), w[0] == '*') for w in l.split()] for l in lines], end)
+_cur = {}
+def ph(shot, y, size, *lines, end=None):
+    """each word is looked up after the one before it, also across phrases of the same shot (a second "the" is never the first one)"""
+    out = []; q = _cur.get(shot, s0[shot] - .01)
+    for l in lines:
+        row = []
+        for w in l.split(): s, k = w.split('@'); a = at(k, q); q = a + .01; row.append((s.replace('_', ' ').lstrip('*'), a, w[0] == '*'))
+        out.append(row)
+    _cur[shot] = q; return (shot, y, size, out, end)
 _F = {}
 def font(sz, n='archivo-800-wide'): return _F.setdefault((sz, n), ImageFont.truetype(f'{KIT}/fonts/{n}.ttf', sz))
 _G = {}
