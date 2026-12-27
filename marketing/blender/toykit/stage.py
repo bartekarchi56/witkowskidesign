@@ -95,6 +95,30 @@ def label(name, lines, size, bg, fg, w=900, h=400, gap=1.08, border=None):
     if border: d.rounded_rectangle((18, 18, w - 19, h - 19), 30, outline=border, width=10)
     for i, l in enumerate(lines): d.text((w / 2, h / 2 + (i - (len(lines) - 1) / 2) * size * gap), l, font=f, fill=fg, anchor='mm')
     im.save(f'{TEX_}/{name}.png'); return name
+BLUR = globals().get('BLUR', 0)              # cut.py: BLUR = .5 gives real motion blur, the shutter is open for half a picture
+def blurred(t, h):
+    """poses just before and just after t become two linear keys, so Cycles can blur what moves (camera included)"""
+    sc = bpy.context.scene; obs = [o for o in sc.objects if o.type != 'LIGHT']; P = []
+    for q in (t - h, t + h, t):
+        for f in UPD: f(q)
+        P.append({o: (o.location.copy(), (o.rotation_quaternion if o.rotation_mode == 'QUATERNION' else o.rotation_euler).copy(), o.scale.copy()) for o in obs})
+    far = lambda a, b: any(abs(x - y) > 1e-5 for x, y in zip(a, b))
+    for o in obs:
+        A, B, C = (p[o] for p in P); rp = 'rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler'
+        mv = not o.hide_render and any(far(x, y) for x, y in zip(A, B)) and (A[0] - B[0]).length < 6 * max(1, 0 if o.parent is None else 1)
+        if not mv:
+            if o.animation_data and o.animation_data.action: o.animation_data_clear(); o.location, o.scale = C[0], C[2]; setattr(o, rp, C[1])
+            continue
+        if not (o.animation_data and o.animation_data.action):
+            for fr in (0, 2):
+                for dp in ('location', rp, 'scale'): o.keyframe_insert(dp, frame=fr)
+        ac = o.animation_data.action; fcs = ac.fcurves if hasattr(ac, 'fcurves') else ac.layers[0].strips[0].channelbags[0].fcurves
+        for fc in fcs:
+            j = {'location': 0, rp: 1, 'scale': 2}.get(fc.data_path)
+            if j is None: continue
+            for kp, v in zip(fc.keyframe_points, (A[j][fc.array_index], B[j][fc.array_index])): kp.co[1] = v; kp.interpolation = 'LINEAR'
+            fc.update()
+    sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 2.; sc.frame_set(1)
 def main():
     import time, tempfile, hashlib
     A = sys.argv[1:]; opt = {}; names = []
@@ -111,7 +135,9 @@ def main():
         for i in ts:
             p = os.path.join(d, f'{n}-{i / FPS:.2f}.jpg' if 'at' in opt else f'{i:04d}.jpg')
             q_ = i // TWOS * TWOS / FPS if 'at' not in opt else i / FPS       # on twos: every pose stays for two pictures, like stop motion
-            for f in UPD: f(q_)
+            if BLUR: blurred(q_, BLUR / 2 / FPS)
+            else:
+                for f in UPD: f(q_)
             key = ''
             for j, (node, fn) in enumerate(LIVE):
                 im = fn(q_).convert('RGBA'); im = im.resize((720, 1500), 1) if im.size == (1080, 2250) else im; h = hashlib.md5(im.tobytes()).hexdigest(); key += h

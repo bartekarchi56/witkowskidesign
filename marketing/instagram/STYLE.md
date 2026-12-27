@@ -19,16 +19,18 @@ We found no study that compares animation styles with each other. The choice of 
 
 ## The film
 
-1. **The cast.** The crew: blue cap with the Timbro logo, white shirt with a blue collar, blue apron with the logo, navy trousers. Neat and professional, faces always visible under the cap. Same five people every time (`from crew import worker`, `marketing/blender/toykit/crew.py`). Customers wear plain warm colours, never blue, no cap.
+1. **The cast.** The crew: blue cap with the Timbro logo, white shirt with a blue collar, plain blue apron, navy trousers. The logo is on the cap only, never on the tummy. Neat and professional, faces always visible under the cap. Same five people every time (`from crew import worker`, `marketing/blender/toykit/crew.py`). Customers wear plain warm colours, never blue, no cap.
 2. **The idea.** One café owner's problem, one joke, one giant thing (a stamp, a clock, a cake).
 3. **The first second.** Something is already moving and the question is on screen. No logo, no intro.
 4. **A change every 2 to 3 seconds:** new shot, new action or a new surprise.
 5. **The pay-off at two thirds,** with a sound that lands on the same frame.
 6. **The end:** logo, "30 days free", "Comment TIMBRO", 4 seconds at most.
-7. **Movement:** quick start, soft stop, a small squash on landing. From the birthday and friend films on, everything moves at 12 pictures a second (`TWOS = 2` in `cut.py`: a stop-motion feel, half the rendering), in the one-colour studio of the covers (`marketing/blender/toykit/studio.py`).
-8. **Words:** Archivo wide, two lines at most, 3 to 6 words, one word in the accent colour, each word when it is said. It must work with the sound off.
-9. **Safe area:** no words in the top 269 px, the bottom 672 px, or 65 px from the sides (Meta's rule for ads; `reel.py` keeps the top by itself).
-10. **Sound:** one warm voice, one tune, real little noises. Around -14.5 LUFS.
+7. **Movement:** quick start, soft stop, a small squash on landing. From the birthday film on: 30 pictures a second with motion blur (`TWOS = 1`, `BLUR = .5` in `cut.py`), figures with elbows, knees, blinking eyes and talking mouths (`marketing/blender/toykit/actor.py`).
+8. **Sets:** a real place full of things, never an empty one-colour studio (that is for the covers). The tiny crew works on the counter among full-size objects (`marketing/blender/toykit/counter.py`).
+9. **Light tells the story:** lamps, the neon cup, string lights, phone screens, candles and alarms are the light, and something in it changes in every shot, on the spoken word (`rig()`, `flick()` in `counter.py`). Never a flat, even light.
+10. **Words:** Archivo wide, two lines at most, 3 to 6 words, one word in the accent colour, each word when it is said. It must work with the sound off.
+11. **Safe area:** no words in the top 269 px, the bottom 672 px, or 65 px from the sides (Meta's rule for ads; `reel.py` keeps the top by itself).
+12. **Sound:** one warm voice, one tune, real little noises. Around -14.5 LUFS.
 
 ## The cover
 

@@ -1,4 +1,4 @@
-# The Timbro crew (marketing/instagram/STYLE.md): blue cap with the logo, white polo with a blue collar, blue apron, navy trousers.
+# The Timbro crew (marketing/instagram/STYLE.md): blue cap with the logo (nowhere else), white polo with a blue collar, blue apron, navy trousers.
 # The same five people in every new reel and on every cover.   from crew import worker
 from stage import *
 LOGO, NAVY, WHITE = '#2B2FFF', '#1D2466', '#FFFFFF'
@@ -21,5 +21,5 @@ def worker(i, x, y, z=0, face=0, s=.8):
     t, h, k, ta = CREW[i % 5]; p = Person(WHITE, t, h, k, apron=LOGO, trousers=NAVY, tache=ta, scale=s)
     for o in cap(): o.parent = p.hd
     for b in p.brows: b.location.z = .38
-    for o in (torus(.62, .16, (0, 0, 6.5), mat(LOGO, .6), (0, 0, 0)), coin(.55, (0, -1.6, 4.0), (0, 0, 0))): o.parent = p.body
+    torus(.62, .16, (0, 0, 6.5), mat(LOGO, .6), (0, 0, 0)).parent = p.body      # the logo is on the cap only, never on the tummy
     p.at(x, y, z, face); return p
