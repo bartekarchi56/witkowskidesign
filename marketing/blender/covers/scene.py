@@ -34,8 +34,8 @@ def _():
 @cover('three-oclock')
 def _():
     g, at_ = clock((0, 2, 6.3), 5.9); at_(3)
-    a = worker(0, -4.7, -2.6, 0, 8, .82); a.head(nod=26, tilt=-14); a.arms(-6, -6)
-    b = worker(1, 4.9, -2.8, 0, -8, .82); b.arms(-6, -6); b.head(nod=20, tilt=12, turn=10)
+    a = worker(0, -4.7, -2.6, 0, 8, .82); a.head(nod=-8, tilt=-10, turn=26); a.arms(-6, -6)
+    b = worker(1, 4.9, -2.8, 0, -8, .82); b.arms(-6, -6); b.head(nod=-8, tilt=10, turn=-26)
 @cover('dominoes')
 def _():
     for i in range(4):
