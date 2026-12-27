@@ -108,10 +108,10 @@ def chairs():
 @shot
 def end():
     """the logo, the two friends and the crew"""
-    studio(BUTTER_); L = coin(1.95, (0, 0, 0), (0, 0, 0), LOGO, '#FFFFFF'); W = [(worker(1, 0, 0, s=.54), -5.4), (giulia(.62), -1.7), (marco(.62), 1.7), (worker(3, 0, 0, s=.54), 5.4), (worker(0, 0, 0, s=.54), -3.6), (worker(4, 0, 0, s=.54), 3.6)]
+    studio(BUTTER_); L = coin(1.95, (0, 0, 0), (0, 0, 0), LOGO, '#FFFFFF'); W = [(worker(1, 0, 0, s=.54), -5.4), (giulia(.56), -1.7), (marco(.56), 1.7), (worker(3, 0, 0, s=.54), 5.4), (worker(0, 0, 0, s=.54), -3.6), (worker(4, 0, 0, s=.54), 3.6)]
     def f(t):
         s = pop(t, .26); L.scale = (s,) * 3; L.location = (0, 0, 17.2); L.rotation_euler = (0, 0, R(180 * (1 - eo((t - .26) / .5))))
-        for i, (w, x) in enumerate(W): h = .5 + .13 * i + 1.12 * int(max(0, t - .5 - .13 * i) / 1.12); w.stand(); w.at(x, -1 - .9 * (abs(x) > 5) + 1.0 * (abs(x) == 3.6), w.jump(t, h, .9, .34), -4 * x); w.cheer(145, 24) if x < 0 else w.cheer(24, 145); w.head(nod=-8)
+        for i, (w, x) in enumerate(W): h = .5 + .13 * i + 1.12 * int(max(0, t - .5 - .13 * i) / 1.12); w.stand(); w.at(x, -1 - .9 * (abs(x) > 5) + 1.0 * (abs(x) == 3.6), w.jump(t, h, .5, .3), -4 * x); w.cheer(145, 24) if x < 0 else w.cheer(24, 145); w.head(nod=-8)
         push(0, 1)
     UPD.append(f)
 if __name__ == '__main__': main()
