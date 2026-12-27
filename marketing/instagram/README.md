@@ -55,6 +55,8 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `reel-three-oclock.mp4` | Reel 9:16, 33.6 s, English voice | 3D: a bar packed at 8 and empty at 3 turns grey, then double stamps and the reminder fill it again. Made in `marketing/blender/three-oclock/` |
 | `reel-inside-phone.mp4` | Reel 9:16, 28.2 s, English voice | 3D: tiny workers inside the phone build the card, stamp it and send the reminder. Made in `marketing/blender/inside-phone/` |
 | `reel-street.mp4` | Reel 9:16, 26.8 s, English voice | 3D: a street at dusk, everybody on their phone; one lock screen lights up by the café and the door gets busy. Made in `marketing/blender/street/` |
+| `reel-birthday.mp4` | Reel 9:16, 29 s, English voice | 3D: the blue and white crew bakes for Giulia and sends her one little note. Made in `marketing/blender/birthday/` |
+| `reel-friend.mp4` | Reel 9:16, 26.6 s, English voice | 3D: the best customer has a superpower, friends; both cards get a stamp and the café needs more chairs. Made in `marketing/blender/friend/` |
 | `reel-*-cover.png` | 9:16 | Cover image for each reel |
 | `covers/reel-*-cover.png` | 9:16 | The new covers, one style for all (see `STYLE.md`); `covers/grid.jpg` is the profile grid with them |
 | `brand/profile.png` | 1:1 | Profile picture (the Timbro stamp) |
@@ -547,6 +549,44 @@ Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9
 > 30 days free, cancel anytime.
 >
 > #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #3danimation
+
+### reel-birthday
+**IT**
+> Sai a memoria il loro caffè. Ma sai quando compiono gli anni? 🎂
+> La carta fedeltà Timbro sì. Quando arriva il compleanno, il cliente riceve gli auguri sulla sua carta e un regalo da usare entro 7 giorni. Il premio lo decidi tu, e lo consegni tu alla cassa.
+> Lo attivi quando vuoi. Serve solo che il cliente abbia lasciato la data di nascita. La carta sta in Apple Wallet e Google Wallet, senza app.
+> Tu cosa offriresti: un caffè o una fetta di torta?
+> 30 giorni gratis. Scrivi TIMBRO nei commenti.
+>
+> #cartafedeltà #barista #baritaliani #piccoleimprese #ristorazione
+
+**EN**
+> You know their coffee by heart. But do you know their birthday? 🎂
+> Their Timbro loyalty card does. When the day comes, the customer gets a happy birthday on their card and a gift to use within 7 days. You choose the gift, and you hand it over at the till.
+> You switch it on when you like. It only needs the customer's date of birth. The card lives in Apple Wallet and Google Wallet, no app.
+> What would you give: a coffee or a slice of cake?
+> 30 days free. Comment TIMBRO.
+>
+> #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #coffeebusiness
+
+### reel-friend
+**IT**
+> Il tuo miglior cliente ha un superpotere: gli amici 🦸
+> Con Timbro condivide la sua carta fedeltà. Al primo timbro dell'amico, arriva un timbro in più a tutti e due. Poi lui porta un'amica, lei porta un amico... e ti servono altre sedie.
+> "Porta un amico" lo attivi tu, quando vuoi. La carta sta in Apple Wallet e Google Wallet, senza app.
+> Tagga l'amico che porteresti a prendere un caffè.
+> 30 giorni gratis. Scrivi TIMBRO nei commenti.
+>
+> #cartafedeltà #barista #baritaliani #piccoleimprese #ristorazione
+
+**EN**
+> Your best customer has a superpower: friends 🦸
+> With Timbro they share their loyalty card. On the friend's first stamp, both of them get an extra one. Then he brings a friend, she brings a friend... and you need more chairs.
+> You switch "Bring a friend" on when you like. The card lives in Apple Wallet and Google Wallet, no app.
+> Tag the friend you would bring for a coffee.
+> 30 days free. Comment TIMBRO.
+>
+> #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #coffeebusiness
 
 ### reel-street
 **IT**

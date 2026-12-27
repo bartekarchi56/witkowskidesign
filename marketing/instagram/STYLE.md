@@ -25,7 +25,7 @@ We found no study that compares animation styles with each other. The choice of 
 4. **A change every 2 to 3 seconds:** new shot, new action or a new surprise.
 5. **The pay-off at two thirds,** with a sound that lands on the same frame.
 6. **The end:** logo, "30 days free", "Comment TIMBRO", 4 seconds at most.
-7. **Movement:** quick start, soft stop, a small squash on landing. Next film: test 12 pictures a second for the people (a stop-motion feel, half the rendering).
+7. **Movement:** quick start, soft stop, a small squash on landing. From the birthday and friend films on, everything moves at 12 pictures a second (`TWOS = 2` in `cut.py`: a stop-motion feel, half the rendering), in the one-colour studio of the covers (`marketing/blender/toykit/studio.py`).
 8. **Words:** Archivo wide, two lines at most, 3 to 6 words, one word in the accent colour, each word when it is said. It must work with the sound off.
 9. **Safe area:** no words in the top 269 px, the bottom 672 px, or 65 px from the sides (Meta's rule for ads; `reel.py` keeps the top by itself).
 10. **Sound:** one warm voice, one tune, real little noises. Around -14.5 LUFS.

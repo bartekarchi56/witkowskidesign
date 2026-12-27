@@ -6,6 +6,7 @@ TEX_ = os.path.join(HERE_, 'out', 'tex'); os.makedirs(TEX_, exist_ok=True); ui.O
 from kit import *
 import kit, screens as S; kit.TEX = S.OUT = TEX_
 from cut import *
+TWOS = globals().get('TWOS', 1)
 BUTTER, BLUE, CREAM, ORANGE, INK, MINT = '#FFD65C', '#2447E0', '#FFF4DF', '#FF5F33', '#1B1A22', '#1F9E77'
 eo = lambda x, p=3: 1 - (1 - max(0., min(1., x))) ** p; io = lambda x: (lambda c: c * c * (3 - 2 * c))(max(0., min(1., x)))
 UPD = []; SHOTS = {}; STATE = {}                # STATE: anything else that changes the picture (glow strengths), so equal frames are recognised
@@ -109,10 +110,11 @@ def main():
         d = opt.get('out') or os.path.join(HERE_, 'frames', n); os.makedirs(d, exist_ok=True); ts = [round(float(x) * FPS) for x in opt['at']] if 'at' in opt else range(int(opt.get('from', 0)), min(count(n), int(opt.get('to', 9999)))); last = None; seen = {}; done = 0
         for i in ts:
             p = os.path.join(d, f'{n}-{i / FPS:.2f}.jpg' if 'at' in opt else f'{i:04d}.jpg')
-            for f in UPD: f(i / FPS)
+            q_ = i // TWOS * TWOS / FPS if 'at' not in opt else i / FPS       # on twos: every pose stays for two pictures, like stop motion
+            for f in UPD: f(q_)
             key = ''
             for j, (node, fn) in enumerate(LIVE):
-                im = fn(i / FPS).convert('RGBA'); im = im.resize((720, 1500), 1) if im.size == (1080, 2250) else im; h = hashlib.md5(im.tobytes()).hexdigest(); key += h
+                im = fn(q_).convert('RGBA'); im = im.resize((720, 1500), 1) if im.size == (1080, 2250) else im; h = hashlib.md5(im.tobytes()).hexdigest(); key += h
                 if seen.get(j) != h:
                     q = os.path.join(tmp, h + '.png'); im.save(q, compress_level=1); old = node.image; node.image = bpy.data.images.load(q); seen[j] = h
                     if old: bpy.data.images.remove(old)
