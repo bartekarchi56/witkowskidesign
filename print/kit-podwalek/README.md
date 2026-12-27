@@ -30,7 +30,7 @@ Temat: Przygotowałem karty stałego klienta dla Podwałka i Burger Strefy
 > • Klient nie był od trzech tygodni? Sam dostaje przypomnienie, na przykład „Jeszcze 2 pieczątki i burger gratis”.
 > • Klient ma urodziny? Karta sama składa życzenia i zaprasza po prezent.
 >
-> Obsługa dodaje pieczątki zwykłym telefonem, a w panelu widać osobno każdy lokal: ilu klientów wraca i kiedy jest ruch.
+> Obsługa dodaje pieczątki zwykłym telefonem lub tabletem, a w panelu widać osobno każdy lokal: ilu klientów wraca i kiedy jest ruch.
 >
 > Pierwsze 30 dni jest za darmo, bez podawania karty płatniczej. Potem 125 zł netto miesięcznie za 3 lokale razem i 39 zł za każdy kolejny.
 >
