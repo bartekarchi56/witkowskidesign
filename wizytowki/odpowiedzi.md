@@ -3,7 +3,7 @@
 Linki do płatności (Stripe, wielokrotnego użytku):
 - Pojedyncza, 49 zł: https://buy.stripe.com/14A8wO1QRazddYrelmgEg00
 - Zespół (do 10 osób), 249 zł: https://buy.stripe.com/4gMbJ0brr7n11bF1yAgEg01
-- Firma (od 11 osób, 19 zł za osobę, klient sam wpisuje liczbę osób): https://buy.stripe.com/3cIeVcfHHqXB8E72CEgEg02
+- Firma (od 11 osób, 19 zł za osobę, klient sam wpisuje liczbę osób): https://buy.stripe.com/3cIeVcfHHgXB8E72CEgEg02
 
 Kolejność: zapytanie z formularza → projekt i podgląd → akceptacja → link do płatności → po płatności link i kod QR.
 
