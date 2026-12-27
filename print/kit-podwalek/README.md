@@ -24,7 +24,7 @@ Temat: Przygotowałem karty stałego klienta dla Podwałka i Burger Strefy
 >
 > Jak to może wyglądać u Państwa:
 >
-> • Gość kupuje kołacz, skanuje kod QR przy kasie i ma kartę w telefonie. Po 8 pieczątkach kolejny kołacz jest gratis.
+> • Gość kupuje kołacza, skanuje kod QR przy kasie i ma kartę w telefonie. Po 8 pieczątkach kolejny kołacz jest gratis.
 > • Wtorek jest pusty? Między 14 a 17 każda wizyta daje dwie pieczątki.
 > • Nowy burger w menu? Wysyłają Państwo jedną wiadomość i widzą ją wszyscy goście z kartą.
 > • Gość nie był od trzech tygodni? Sam dostaje przypomnienie, na przykład „Jeszcze 2 pieczątki i burger gratis”.
