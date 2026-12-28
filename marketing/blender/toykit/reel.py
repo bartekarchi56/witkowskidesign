@@ -53,9 +53,9 @@ def endcard(C, im, t):
         u = (t - t0) / .35
         if u > 0: k = .8 + .2 * back(u); q = g if u >= 1 else g.resize((int(g.width * k), int(g.height * k)), Image.BICUBIC); im.paste(q, (540 - q.width // 2, int(y + g.height / 2 - q.height / 2)), q)
     put(glyph('Timbro', 168, ink)[0], 560, at('Timbro.') + .12)
-    for i, (s, w) in enumerate(C['tag']): put(glyph(s, 66, ink, 'archivo-800')[0], 770 + i * 74, at(w, s0['end']))
-    g, w = glyph('30 days free', 56, WHITE, 'archivo-800'); p = Image.new('RGBA', (int(w + 110) * 2, 240), (0, 0, 0, 0)); ImageDraw.Draw(p).rounded_rectangle((0, 0, p.width - 1, 239), 120, fill=(43, 47, 255, 255)); p = p.resize((p.width // 2, 120), Image.LANCZOS); p.alpha_composite(g, (35, 20)); put(p, 960, at(last) + .3)
-    put(glyph('Comment TIMBRO', 50, ink, 'archivo-800')[0], 1100, at(last) + .55)
+    for i, (s, w) in enumerate(C['tag']): put(glyph(s, 66, ink, 'archivo-800')[0], 770 + i * 74 - C.get('up', 0) * 2 // 5, at(w, s0['end']))
+    g, w = glyph('30 days free', 56, WHITE, 'archivo-800'); p = Image.new('RGBA', (int(w + 110) * 2, 240), (0, 0, 0, 0)); ImageDraw.Draw(p).rounded_rectangle((0, 0, p.width - 1, 239), 120, fill=(43, 47, 255, 255)); p = p.resize((p.width // 2, 120), Image.LANCZOS); p.alpha_composite(g, (35, 20)); put(p, 960 - C.get('up', 0) * 2 // 3, at(last) + .3)
+    put(glyph('Comment TIMBRO', 50, ink, 'archivo-800')[0], 1100 - C.get('up', 0), at(last) + .55)
 def picture(C, t, src=None):
     n = next(k for k, (a, b) in CUT.items() if a <= t + 1e-6 < b); i = round((t - s0[n]) * FPS)
     im = Image.open(src or f'frames/{n}/{i:04d}.jpg').convert('RGB').resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.5, 60, 2))

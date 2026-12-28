@@ -55,7 +55,7 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `reel-three-oclock.mp4` | Reel 9:16, 33.6 s, English voice | 3D: a bar packed at 8 and empty at 3 turns grey, then double stamps and the reminder fill it again. Made in `marketing/blender/three-oclock/` |
 | `reel-inside-phone.mp4` | Reel 9:16, 28.2 s, English voice | 3D: tiny workers inside the phone build the card, stamp it and send the reminder. Made in `marketing/blender/inside-phone/` |
 | `reel-street.mp4` | Reel 9:16, 26.8 s, English voice | 3D: a street at dusk, everybody on their phone; one lock screen lights up by the café and the door gets busy. Made in `marketing/blender/street/` |
-| `reel-crew-birthday.mp4` | Reel 9:16, 29 s, English voice | 3D: the blue and white crew bakes for Giulia and sends her one little note. Made in `marketing/blender/birthday/` |
+| `reel-crew-birthday.mp4` | Reel 9:16, 28 s, English voice | 3D: the blue and white crew bakes for Giulia and sends her one little note. Made in `marketing/blender/birthday/` |
 | `reel-crew-friend.mp4` | Reel 9:16, 26.6 s, English voice | 3D: the best customer has a superpower, friends; both cards get a stamp and the café needs more chairs. Made in `marketing/blender/friend/` |
 | `reel-*-cover.png` | 9:16 | Cover image for each reel |
 | `covers/reel-*-cover.png` | 9:16 | The new covers, one style for all (see `STYLE.md`); `covers/grid.jpg` is the profile grid with them |
