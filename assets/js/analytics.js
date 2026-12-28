@@ -528,7 +528,7 @@
     svg.style.touchAction = 'pan-y';
     const vals = days.filter(d => d.v).map(d => d.v).sort((a, b) => a - b);
     const q = k => vals.length ? vals[Math.min(vals.length - 1, Math.floor(vals.length * k))] : 1;
-    const cuts = [q(.25), q(.5), q(.75)], accent = css('--pop-fill') || css('--pop') || '#2B32FF';
+    const cuts = [q(.25), q(.5), q(.75)], zero = css('--an-zero') || '#E6E8F1', accent = css('--pop-fill') || css('--pop') || '#2B32FF';
     const level = v => !v ? 0 : v <= cuts[0] ? 1 : v <= cuts[1] ? 2 : v <= cuts[2] ? 3 : 4;
     const op = [0, .22, .45, .72, 1];
     const tip = document.createElement('div'); tip.className = 'chart-tip'; tip.hidden = true; host.appendChild(tip);
@@ -543,7 +543,7 @@
       }
       if (d.v == null) return null;
       const lv = level(d.v);
-      return el('circle', { cx, cy, r, fill: lv ? accent : '#E6E8F1', 'fill-opacity': lv ? op[lv] : 1 }, svg);
+      return el('circle', { cx, cy, r, fill: lv ? accent : zero, 'fill-opacity': lv ? op[lv] : 1 }, svg);
     });
     // One touch area for the whole map: the nearest day under the finger, so the dot doesn't have to be hit exactly.
     let on = -1;
@@ -563,7 +563,7 @@
     scrub(host, svg, at, off);
     if (opts.less) {
       const k = document.createElement('div'); k.className = 'heat-key';
-      k.innerHTML = `<span></span>${op.map((o, i) => `<i style="background:${i ? accent : '#E6E8F1'};opacity:${i ? o : 1}"></i>`).join('')}<span></span>`;
+      k.innerHTML = `<span></span>${op.map((o, i) => `<i style="background:${i ? accent : zero};opacity:${i ? o : 1}"></i>`).join('')}<span></span>`;
       k.firstChild.textContent = opts.less; k.lastChild.textContent = opts.more; host.appendChild(k);
     }
   }
@@ -717,7 +717,7 @@
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', height: H, role: 'img', 'aria-label': opts.label || '' }, host);
     const max = Math.max(1, steps[0].v), mid = top + (H - top - bot) / 2, full = H - top - bot, colW = W / n, accent = css('--pop-fill') || css('--pop') || '#2B32FF';
     const half = v => Math.max(6, full * v / max / 2);
-    for (let i = 0; i < n; i++) el('line', { x1: colW * i, x2: colW * i, y1: top, y2: H - bot + 6, stroke: '#ECEDF3', 'stroke-width': 1 }, svg);
+    for (let i = 0; i < n; i++) el('line', { x1: colW * i, x2: colW * i, y1: top, y2: H - bot + 6, stroke: css('--an-line') || '#ECEDF3', 'stroke-width': 1 }, svg);
     const xs = steps.map((_, i) => colW * i + colW / 2);
     let d = `M0,${mid - half(steps[0].v)}`;
     steps.forEach((s, i) => { const x0 = i ? (xs[i - 1] + xs[i]) / 2 : 0; d += i ? `C${x0},${mid - half(steps[i - 1].v)} ${x0},${mid - half(s.v)} ${xs[i]},${mid - half(s.v)}` : `L${xs[0]},${mid - half(s.v)}`; });
@@ -736,7 +736,7 @@
     el('path', { d: c + `L0,${mid + core(steps[0])}Z`, fill: accent, 'fill-opacity': .85 }, svg);
     steps.forEach((s, i) => {
       const lab = (opts.fmt || String)(s.v), w = Math.max(40, lab.length * 8 + 18);
-      el('rect', { x: xs[i] - w / 2, y: mid - 12, width: w, height: 24, rx: 12, fill: '#fff' }, svg);
+      el('rect', { x: xs[i] - w / 2, y: mid - 12, width: w, height: 24, rx: 12, fill: css('--an-pill') || '#fff' }, svg);
       txt(svg, xs[i], mid + 4.5, lab, { 'text-anchor': 'middle', style: 'fill:var(--an-fg)', 'font-weight': 700 });
       txt(svg, xs[i], H - bot + 24, s.label, { 'text-anchor': 'middle', style: `fill:var(--an-fg);font-size:${Math.min(12, colW / Math.max(...steps.map(x => x.label.length)) * 1.75).toFixed(1)}px`, 'font-weight': 600 });
       txt(svg, xs[i], H - bot + 40, Math.round(s.v / max * 100) + '%', { 'text-anchor': 'middle' });

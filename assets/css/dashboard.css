@@ -1,13 +1,13 @@
 /* The dashboard as a Mac app: a sidebar and one page at a time. On a phone the sidebar slides in from the left. */
 :root{--side:248px}
-.side-nav{position:fixed;z-index:40;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;gap:14px;padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px));background:#E9E9EF;border-right:.5px solid var(--line);overflow-y:auto}
+.side-nav{position:fixed;z-index:40;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;gap:14px;padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px));background:var(--side-bg);border-right:.5px solid var(--line);overflow-y:auto}
 .side-nav .brand{padding:4px 8px}
 .card-pick{flex-direction:column;align-items:stretch;gap:2px}
-.card-pick select{min-width:0;width:100%;background-color:#fff;font-size:15px;font-weight:600;text-overflow:ellipsis;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.card-pick select{min-width:0;width:100%;background-color:var(--field);font-size:15px;font-weight:600;text-overflow:ellipsis;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 #new-card{justify-content:flex-start;background:none;padding:9px 10px;font-weight:500}
 .tabs{flex-direction:column;gap:1px;margin:0;border:0;overflow:visible}
 .tabs button{display:flex;align-items:center;gap:10px;min-height:36px;margin:0;padding:6px 10px;border:0;border-radius:8px;font:400 15px/1.2 var(--font);color:var(--ink);text-align:left}
-.tabs button .ti{width:21px;height:21px;flex:none;--ac:var(--pop)}
+.tabs button .ti{width:21px;height:21px;flex:none;--ac:var(--pop-on)}
 .tabs button[aria-selected="true"]{background:var(--pop);color:#fff;font-weight:500}
 .tabs button[aria-selected="true"] .ti{--ac:currentColor}
 .tabs .gap{margin-top:16px}
@@ -18,7 +18,7 @@
 .side-foot .lang{display:flex}.side-foot .lang button{flex:1}
 #logout{background:none;color:var(--ink-2);font-weight:400}
 .scrim{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .25s}
-.menu-b{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;margin-left:-10px;color:var(--pop);border-radius:10px}
+.menu-b{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;margin-left:-10px;color:var(--pop-on);border-radius:10px}
 .menu-b svg{width:24px;height:24px}
 .menu-b:focus-visible{outline:3px solid var(--pop)}
 .appbar{justify-content:flex-start;gap:6px}
@@ -44,14 +44,14 @@ main{max-width:1100px;padding:34px 32px 72px}
 
 /* card */
 .looks button{border:0;background:var(--fill);font-family:var(--font)}
-.looks button[aria-pressed=true]{background:#fff}
+.looks button[aria-pressed=true]{background:var(--thumb)}
 details.en{border:0;background:var(--fill);border-radius:10px}
-details.en input{background:#fff}
+details.en input{background:var(--field)}
 .templates{border-bottom:.5px solid var(--line)}
 h3.group{border-top:.5px solid var(--line)}
 .dhead h2.sec{margin:0}
 .preview{top:28px}
-.insp-add{border:0;background:var(--fill);color:var(--pop)}.insp-add span:first-child{color:var(--pop)}
+.insp-add{border:0;background:var(--fill);color:var(--pop-on)}.insp-add span:first-child{color:var(--pop-on)}
 .by-us{border:0;background:var(--fill)}
 .plan-pick select{min-height:36px;padding-right:28px}
 
@@ -60,7 +60,7 @@ h3.group{border-top:.5px solid var(--line)}
 .where{padding:0 16px}
 .where li{border-bottom:.5px solid var(--line);padding:12px 0 12px 22px;font-size:15px}.where li:last-child{border:0}
 .where li::before{width:8px;height:8px;top:18px}
-.linkrow input{background:#fff;font:400 14px var(--font);text-overflow:ellipsis}
+.linkrow input{background:var(--field);font:400 14px var(--font);text-overflow:ellipsis}
 .msgs{gap:0}.msg{border:0;border-radius:0;padding:14px 16px}.msg + .msg{border-top:.5px solid var(--line)}
 .msg h3{font-weight:600}.msg p{font-size:14px;line-height:1.45}
 .plan-list li{border-bottom:.5px solid var(--line);padding:0 16px}.plan-list li:last-child{border:0}
@@ -78,7 +78,7 @@ th{font:500 13px/1 var(--font);letter-spacing:0;text-transform:none}
 th,td{border-bottom:.5px solid var(--line)}
 td code{font-family:var(--font);letter-spacing:.04em;background:var(--fill)}
 .bar i{background:var(--fill)}
-.tag-ok{font-family:var(--font);background:#E3F5E9;color:#1B6B39}
+.tag-ok{font-family:var(--font);background:var(--ok);color:var(--ok-ink)}
 
 /* results */
 #tab-results{--panel:transparent;--card-line:transparent}
@@ -86,18 +86,18 @@ td code{font-family:var(--font);letter-spacing:.04em;background:var(--fill)}
 .kpi,.card-box{border:0;box-shadow:none;border-radius:var(--radius)}
 .card-box h3{font-weight:600}
 .kpi .val{letter-spacing:-.022em}
-.chip{font-family:var(--font);font-weight:600;font-variant-numeric:tabular-nums;background:#E3F5E9;color:#1B6B39}
+.chip{font-family:var(--font);font-weight:600;font-variant-numeric:tabular-nums;background:var(--ok);color:var(--ok-ink)}
 .locs li button,.on-src li{border-bottom:.5px solid var(--line)}
 .online{border-top:.5px solid var(--line)}
 .on-empty,.on-imp{background:var(--group);border:0;border-radius:var(--radius)}
 .money input{background-color:var(--fill)}
 .money .out b{font-stretch:normal;font-weight:700}
-.res-loc select{background-color:#fff}
+.res-loc select{background-color:var(--field)}
 
 /* notifications: one group, a row per message */
 .news{background:var(--group);border:0;border-radius:var(--radius);max-width:none}
 .news textarea{background:var(--fill)}
-.vars button{border:0;border-radius:999px;background:var(--fill);color:var(--pop);font:500 13px/1.2 var(--font);padding:7px 11px}
+.vars button{border:0;border-radius:999px;background:var(--fill);color:var(--pop-on);font:500 13px/1.2 var(--font);padding:7px 11px}
 .nt-rules{gap:0;background:var(--group);border-radius:var(--radius);overflow:hidden}
 .nt-rules > .nt-lang{border-radius:0;margin:0}
 .rule{border:0;border-radius:0;padding:16px 18px}
@@ -125,9 +125,9 @@ td code{font-family:var(--font);letter-spacing:.04em;background:var(--fill)}
 #tab-gift h3{font-size:17px;font-weight:600}
 #tab-gift thead th{font:400 13px/1 var(--font);text-transform:none;letter-spacing:0}
 #tab-gift tbody tr{background:var(--wash)}
-#tab-gift input[name=a],#tab-gift input[name=b]{border:0;background:#fff}
+#tab-gift input[name=a],#tab-gift input[name=b]{border:0;background:var(--field)}
 #tab-gift select{border:0;padding-right:30px}
-#tab-gift .g-drop{border:0;background:var(--fill)}#tab-gift .g-drop span{font-weight:500;color:var(--pop)}
+#tab-gift .g-drop{border:0;background:var(--fill)}#tab-gift .g-drop span{font-weight:500;color:var(--pop-on)}
 #tab-gift input[type=color]{border:0;background:var(--fill);padding:4px}
 .bill-plans{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:18px}
 .bill-plan{border:0;background:var(--group);border-radius:var(--radius)}
@@ -150,5 +150,7 @@ td code{font-family:var(--font);letter-spacing:.04em;background:var(--fill)}
 .appbar:not(.stuck){background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 #tab-gift thead th{padding:8px 8px 2px;border:0}
 /* The change in a chart bubble: green up, red down */
-.chart-tip.card .tt-c.up{background:#E3F5E8;color:#1B7A3D}
-.chart-tip.card .tt-c.down{background:#FDEAEA;color:#B42318}
+.chart-tip.card .tt-c.up{background:var(--ok);color:var(--ok-ink)}
+.chart-tip.card .tt-c.down{background:var(--bad);color:var(--bad-ink)}
+html.dark #tab-gift tbody tr{background:var(--fill)}
+html.dark .side-nav{border-color:rgba(84,84,88,.4)}
