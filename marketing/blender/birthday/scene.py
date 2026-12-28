@@ -156,7 +156,7 @@ def note():
     rg = cafe(True, 1.2); bm = spot((0, -20, 32), (2, -2, 4), 6200, '#FFD9A0', 40, .6, 1.2); n = dur('note'); th = rel('note', 'note.') + .02; rubble(); K = Cake(loc=(-13, 11, 0)); pw = mat('#FFFFFF', .7, bump=.05); pb = mat('#DCE0FF', .7)
     def tri(*q): m = pb if q[0][2] < 0 else pw; o = merge(list(q), [tuple(range(len(q)))], m); s = o.modifiers.new('t', 'SOLIDIFY'); s.thickness = .05; return o
     pl = [tri((-6, 0, 0), (6.5, .12, .1), (-6, 4.6, 1.2)), tri((6.5, -.12, .1), (-6, 0, 0), (-6, -4.6, 1.2)), tri((-6, 0, -1.8), (6.5, 0, .05), (-6, 0, .05))]; pt = quad(4.3, 1.08, (-3.3, -2.0, .62), pic(label('giu', ['For Giulia'], 150, '#FFFFFF', LOGO, 1000, 250), paper=True), (R(-90 + 14.6), 0, 0)); st = [tube([(-5.8, s * .6, .2), (0, s * .28, .2), (6, s * .03, .12)], .03, pb) for s in (-1, 1)]; P = group(pl + [pt] + st); W = [crew(i, .44) for i in (1, 4, 2)]; pil = crew(3, .44)
-    def px(t): return -10 + 11.5 * min(t, th) ** 1.5 / max(.1, th) ** .5 if t < th else -10 + 11.5 * th + 20 * (t - th) + 8 * (t - th) ** 2
+    def px(t): return -10 + 11.5 * max(0., min(t, th)) ** 1.5 / max(.1, th) ** .5 if t < th else -10 + 11.5 * th + 20 * (t - th) + 8 * (t - th) ** 2
     pz = lambda t: 4.5 + .15 * math.sin(t * 25) * (t < th) + (9 * (t - th) + 12 * (t - th) ** 2 if t > th else 0); pit = lambda t: -14 - 14 * io((t - th) / .25)
     for i, w in enumerate(W):
         dx, dy = [(-7.2, -2.6), (2.2, -1.6), (-3.4, 3.0)][i]
