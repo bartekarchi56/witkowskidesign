@@ -6,11 +6,13 @@
 <title>Timbro · Wizytówki w Apple i Google Wallet</title>
 <meta name="description" content="Wizytówka w telefonie: Apple Wallet i Google Wallet, z logo i kolorami Twojej firmy. Jednorazowa opłata, bez abonamentu.">
 <link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<script src="../assets/js/theme.js"></script>
 <style>
 /* "For businesses": business cards in Apple and Google Wallet (served by wallet/bizcard.js), sold once.
    Pictures: put files in wizytowki/img/ with the names in data-img (e.g. hero.jpg); until then the
    page shows a dashed box saying what to make. The order form opens an e-mail (or WhatsApp). */
-.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--ink)}
+.nav{position:sticky;top:0;z-index:30;background:var(--glass);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:.5px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
 .nav .right{display:flex;align-items:center;gap:10px}
 section{padding:96px 0}
@@ -19,10 +21,10 @@ section{padding:96px 0}
 .head p{font-size:19px;color:var(--ink-2);margin-top:18px}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:72px 0 88px}
 .hero h1{font-size:clamp(40px,6vw,80px);line-height:.98;margin:14px 0 0}
-.hero h1 em{font-style:normal;color:var(--pop)}
+.hero h1 em{font-style:normal;color:var(--pop-on)}
 .hero .lede{font-size:20px;color:var(--ink-2);margin:26px 0 32px;max-width:30em}
 .hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
-.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:36px 0 0;padding:24px 0 0;list-style:none;border-top:1.5px solid var(--ink);font-weight:600;font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:36px 0 0;padding:24px 0 0;list-style:none;border-top:1px solid var(--line);font-weight:600;font-size:15px}
 .facts li{display:flex;align-items:center;gap:8px}
 .facts li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pop)}
 /* phones with the business card, drawn like the real Wallet pass */
@@ -30,6 +32,7 @@ section{padding:96px 0}
 .ph{width:250px;border-radius:44px;padding:9px;background:#2A2A2C;box-shadow:0 0 0 1.5px #8E8E93 inset,0 40px 70px -34px rgba(11,11,12,.55)}
 .ph:nth-child(2){margin-top:46px}
 .ph .scr{border-radius:36px;background:#F2F2F7;overflow:hidden;padding:46px 10px 18px;position:relative;min-height:470px}
+html.dark .ph .scr{background:#000}
 .ph .isl{position:absolute;top:10px;left:50%;width:76px;height:22px;margin-left:-38px;border-radius:12px;background:#000}
 .bc{border-radius:14px;padding:16px 16px 18px;color:#FAFAF8;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .bc .lg{font:800 22px/1 var(--font);letter-spacing:-.03em;margin-bottom:26px;display:flex;align-items:center;gap:7px}
@@ -42,17 +45,17 @@ section{padding:96px 0}
 .bc .qr svg{width:100%;height:100%;display:block}
 /* how it works */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{border:1.5px solid var(--ink);border-radius:20px;padding:26px 24px;background:#fff}
+.steps li{border-radius:20px;padding:26px 24px;background:var(--card)}
 .steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pop);color:#fff;font-weight:800;margin-bottom:16px}
 .steps h3{margin:0 0 8px;font-size:21px}
 .steps p{margin:0;color:var(--ink-2)}
 /* why */
 .why{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.why div{background:var(--pop-wash);border-radius:20px;padding:24px}
+.why div{background:var(--card);border-radius:20px;padding:24px}
 .why h3{margin:0 0 8px;font-size:19px}
 .why p{margin:0;color:var(--ink-2)}
 /* pictures: an AI image goes here (wizytowki/img/<name>) */
-.pic{border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#fff}
+.pic{border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:var(--card)}
 .pic.wide{aspect-ratio:2/1}
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
 .why-grid .pic{aspect-ratio:auto;min-height:100%}
@@ -60,18 +63,18 @@ section{padding:96px 0}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .pic.empty{border:2px dashed #B9B9C3;display:grid;place-items:center;text-align:center;padding:22px;color:var(--muted);font-size:14px;line-height:1.45}
 .pic.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
-.pic.empty code{font:500 12px var(--mono);color:var(--pop)}
+.pic.empty code{font:500 12px var(--mono);color:var(--pop-on)}
 /* prices */
 .prices{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.price{border:1.5px solid var(--ink);border-radius:20px;padding:24px;background:#fff;display:flex;flex-direction:column}
-.price.hl{background:var(--ink);color:#fff}
+.price{border-radius:20px;padding:24px;background:var(--card);display:flex;flex-direction:column}
+.price.hl{background:#2B32FF;color:#fff}
 .price h3{margin:0 0 6px;font-size:20px}
 .price .amt{font:800 40px/1 var(--font);letter-spacing:-.03em;margin:14px 0 4px}
 .price .per{font-size:14px;opacity:.7}
 .price p{margin:14px 0 0;font-size:15px;opacity:.85}
 .price .buy{margin-top:auto;padding-top:18px}
 .price .buy a{display:block;text-align:center;padding:13px;border-radius:999px;background:var(--pop);color:#fff;font-weight:700;text-decoration:none}
-.price.hl .buy a{background:#fff;color:var(--ink)}
+.price.hl .buy a{background:#fff;color:#2B32FF}
 .price .buy small{display:block;text-align:center;font-size:12px;opacity:.7;margin-top:8px}
 /* real client: LA MARE Houseboats */
 .client{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -82,12 +85,12 @@ section{padding:96px 0}
 .once{margin-top:18px;color:var(--ink-2)}
 /* order form */
 .order{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
-.order form{border:1.5px solid var(--ink);border-radius:24px;padding:28px;background:#fff;display:grid;gap:14px}
+.order form{border-radius:24px;padding:28px;background:var(--card);display:grid;gap:14px}
 .order label{display:grid;gap:6px;font-weight:600;font-size:15px;min-width:0}
 .order .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .order .alt{margin-top:14px;font-size:15px;color:var(--ink-2)}
-.order .alt a{color:var(--pop);font-weight:600}
-footer{background:var(--ink);color:#fff;padding:40px 0}
+.order .alt a{color:var(--pop-on);font-weight:600}
+footer{--ink:#fff;--thumb:#636366;--fill:rgba(118,118,128,.35);background:#000;border-top:1px solid var(--line);color:#fff;padding:40px 0}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer a{color:#fff}
 @media (max-width:960px){
@@ -99,6 +102,7 @@ footer a{color:#fff}
   .why-grid .pic{aspect-ratio:16/10;min-height:0}
 }
 @media (max-width:560px){
+  .nav .wrap{padding:0 14px;gap:8px}.nav .right{gap:6px}.nav .btn{padding:10px 13px}
   section{padding:68px 0}
   .prices,.order .two{grid-template-columns:1fr}
   .ph{width:min(250px,72vw)}.ph:nth-child(2){display:none}

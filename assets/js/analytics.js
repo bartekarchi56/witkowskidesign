@@ -294,7 +294,7 @@
     if (!points.length) return;
     const max = Math.max(...points.map(p => p.v));
     const f = frame(host, max, { ...opts, right: 44 });
-    const { svg, W, H, m, y } = f, accent = css('--pop') || '#2B32FF';
+    const { svg, W, H, m, y } = f, accent = css('--pop-fill') || css('--pop') || '#2B32FF';
     const x = i => m.l + (W - m.l - m.r) * (points.length === 1 ? 0.5 : i / (points.length - 1));
     const d = points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
     el('path', { d: `${d}L${x(points.length - 1)},${y(0)}L${x(0)},${y(0)}Z`, fill: accent, 'fill-opacity': 0.1 }, svg);
@@ -446,7 +446,7 @@
     const W = opts.w || 92, H = opts.h || 34, v = values.length > 1 ? values : [values[0] || 0, values[0] || 0];
     const lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;
     const P = v.map((x, i) => [2 + (W - 4) * i / (v.length - 1), 3 + (H - 6) * (1 - (x - lo) / span)]);
-    const id = 'sp' + (++gid), c = opts.color || css('--pop') || '#2B32FF';
+    const id = 'sp' + (++gid), c = opts.color || css('--pop-fill') || css('--pop') || '#2B32FF';
     const line = smooth(P, H - 3), last = P[P.length - 1];
     return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>`
       + `<path d="${line}L${last[0].toFixed(1)},${H}L${P[0][0].toFixed(1)},${H}Z" fill="url(#${id})"/><path d="${line}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.6" fill="${c}"/></svg>`;
@@ -458,7 +458,7 @@
     if (!cur.length) return;
     const max = Math.max(1, ...cur.map(p => p.v), ...(prev || []).map(p => p.v));
     const f = frame(host, max, { ...opts, right: 12, height: opts.height || 240 });
-    const { svg, W, H, m, y } = f, accent = css('--pop') || '#2B32FF', fmt = opts.fmt || String, last = cur.length - 1;
+    const { svg, W, H, m, y } = f, accent = css('--pop-fill') || css('--pop') || '#2B32FF', fmt = opts.fmt || String, last = cur.length - 1;
     host.classList.add('area');
     const x = i => m.l + (W - m.l - m.r) * (last ? i / last : 0.5);
     const id = 'ar' + (++gid);
@@ -528,7 +528,7 @@
     svg.style.touchAction = 'pan-y';
     const vals = days.filter(d => d.v).map(d => d.v).sort((a, b) => a - b);
     const q = k => vals.length ? vals[Math.min(vals.length - 1, Math.floor(vals.length * k))] : 1;
-    const cuts = [q(.25), q(.5), q(.75)], accent = css('--pop') || '#2B32FF';
+    const cuts = [q(.25), q(.5), q(.75)], accent = css('--pop-fill') || css('--pop') || '#2B32FF';
     const level = v => !v ? 0 : v <= cuts[0] ? 1 : v <= cuts[1] ? 2 : v <= cuts[2] ? 3 : 4;
     const op = [0, .22, .45, .72, 1];
     const tip = document.createElement('div'); tip.className = 'chart-tip'; tip.hidden = true; host.appendChild(tip);
@@ -715,7 +715,7 @@
     host.innerHTML = ''; host.classList.add('chart', 'funnel');
     const W = Math.max(260, host.clientWidth || 360), H = opts.height || 190, top = 10, bot = 44, n = steps.length;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', height: H, role: 'img', 'aria-label': opts.label || '' }, host);
-    const max = Math.max(1, steps[0].v), mid = top + (H - top - bot) / 2, full = H - top - bot, colW = W / n, accent = css('--pop') || '#2B32FF';
+    const max = Math.max(1, steps[0].v), mid = top + (H - top - bot) / 2, full = H - top - bot, colW = W / n, accent = css('--pop-fill') || css('--pop') || '#2B32FF';
     const half = v => Math.max(6, full * v / max / 2);
     for (let i = 0; i < n; i++) el('line', { x1: colW * i, x2: colW * i, y1: top, y2: H - bot + 6, stroke: '#ECEDF3', 'stroke-width': 1 }, svg);
     const xs = steps.map((_, i) => colW * i + colW / 2);
