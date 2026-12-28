@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timbro · La carta fedeltà digitale per il tuo bar</title>
 <meta name="description" content="Carte fedeltà a timbri sul telefono dei tuoi clienti. Senza app. Ti aiutiamo a disegnarla, stamparla e farla conoscere.">
+<link rel="alternate" hreflang="it" href="https://timbro.witkowskidesign.com/?lang=it">
+<link rel="alternate" hreflang="en" href="https://timbro.witkowskidesign.com/?lang=en">
+<link rel="alternate" hreflang="pl" href="https://timbro.witkowskidesign.com/?lang=pl">
+<link rel="alternate" hreflang="x-default" href="https://timbro.witkowskidesign.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://timbro.witkowskidesign.com/">
 <meta property="og:title" content="Timbro · La carta fedeltà digitale per il tuo bar">
@@ -15,651 +19,480 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/poster.css">
-<style>
-/* ---------- nav ---------- */
-.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1.5px solid var(--ink)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
-.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:600}
-.nav ul a{text-decoration:none}
-.nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
-.nav .right{display:flex;align-items:center;gap:10px}
-
-section{padding:104px 0}
-.head{max-width:720px;margin-bottom:48px}
-.head h2{font-size:clamp(32px,4.4vw,56px);margin-top:14px}
-.head p{font-size:19px;color:var(--ink-2);margin-top:18px;max-width:36em}
-
-/* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;padding-block:72px 96px}
-.hero h1{font-size:clamp(42px,6.4vw,88px);line-height:.96}
-.hero h1 .last{white-space:nowrap;position:relative}
-.hero > *,.bgrid > *{min-width:0}
-body{overflow-x:clip}
-.ink-stamp{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;margin-left:.12em;color:var(--pop);transform:rotate(-14deg)}
-.ink-stamp.go{animation:inkin .5s cubic-bezier(.2,1.4,.5,1) .25s both}
-@keyframes spin{from{transform:rotate(-14deg)}to{transform:rotate(346deg)}}
-@keyframes inkin{0%{transform:scale(2.2) rotate(-40deg);opacity:0}55%{opacity:1}100%{transform:scale(1) rotate(-14deg)}}
-.hero .lede{font-size:20px;color:var(--ink-2);max-width:31em;margin:28px 0 34px}
-.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
-.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:40px 0 0;padding:28px 0 0;list-style:none;border-top:1.5px solid var(--ink);font-weight:600;font-size:15px}
-.facts li{display:flex;align-items:center;gap:8px}
-.facts li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pop)}
-.try{display:grid;justify-items:center;gap:16px}
-.try .phone-screen{min-height:0;padding-bottom:30px}
-.pview .phone-screen{min-height:440px}
-.try-actions{display:flex;gap:8px}
-.try-hint{font-size:15px;color:var(--muted);text-align:center;min-height:1.5em}
-
-/* ---------- steps ---------- */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);counter-reset:s}
-.step{padding:32px 32px 8px 0;counter-increment:s}
-.step + .step{padding-left:32px;border-left:1.5px solid var(--line)}
-.step::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);font:500 16px/1 var(--mono);margin-bottom:28px}
-.step h3{font-size:24px;font-stretch:112%;font-weight:800}
-.step p{color:var(--ink-2);margin-top:10px}
-.step .who{display:inline-block;margin-top:18px;font:500 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-/* step videos: tap to play (assets/video/how-<n>.mp4) */
-.vid{position:relative;margin:22px 0 6px;border-radius:22px;overflow:hidden;background:#0a0f33;aspect-ratio:9/16;max-width:300px;cursor:pointer}
-.vid video{width:100%;height:100%;object-fit:cover;display:block}
-.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;border:0;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.vid .play::before{content:'';margin-left:6px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent var(--pop)}
-.vid.on .play{display:none}
-/* reward types */
-.types{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
-.type{border:1.5px solid var(--ink);border-radius:20px;padding:24px;background:#fff;position:relative}
-.type h3{font-size:21px;font-weight:800;margin:0 0 8px}
-.type p{color:var(--ink-2);margin:0;font-size:15px}
-.type .soon{position:absolute;top:14px;right:14px;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--pop);color:#fff;padding:6px 9px;border-radius:999px}
-.type .ico{font-size:30px;margin-bottom:12px}
-/* locations slider */
-.loc{display:flex;align-items:center;gap:18px;max-width:640px;margin:0 auto 28px;background:#EFEFF2;border-radius:999px;padding:10px 22px}
-.loc label{font-weight:600;font-size:15px;white-space:nowrap;color:var(--ink-2)}
-.loc .track{position:relative;flex:1;height:34px}
-.loc .ticks{position:absolute;left:10px;right:10px;top:50%;height:16px;margin-top:-8px;display:flex;justify-content:space-between;pointer-events:none}
-.loc .ticks i{width:2px;height:16px;border-radius:2px;background:#C9C9D1;transition:background .2s,height .2s}
-.loc .ticks i.on{background:var(--ink);height:20px;margin-top:-2px}
-.loc input{position:absolute;inset:0;width:100%;margin:0;opacity:0;cursor:grab}
-.loc .knob{position:absolute;top:50%;width:6px;height:30px;margin:-15px 0 0 -3px;border-radius:4px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);pointer-events:none;transition:left .15s}
-.loc .n{font-weight:700;font-size:15px;white-space:nowrap;min-width:92px;text-align:right}
-/* rolling digits on the Pro price */
-.roll{display:inline-flex;overflow:hidden;height:1em;line-height:1em;vertical-align:top}
-.plan .price .roll,.plan .price .roll span{font:inherit;color:inherit;letter-spacing:inherit;margin:0}
-.roll > span{display:block;height:1em;line-height:1em}
-.roll .col{display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
-.roll .col span{display:block;height:1em;line-height:1em}
-@media (max-width:960px){.types{grid-template-columns:1fr 1fr}.loc{grid-template-columns:1fr}.loc .res{text-align:left}}
-@media (max-width:430px){.nav .brand-word{display:none}}
-@media (max-width:560px){.types{grid-template-columns:1fr}.vid{max-width:none}}
-
-/* ---------- builder (signature) ---------- */
-.builder{background:var(--ink);color:#fff}
-.starter .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.starter .head{margin-bottom:0}
-.ssteps{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px;counter-reset:s}
-.ssteps li{counter-increment:s;display:flex;align-items:center;gap:14px;font-size:17px;color:#E4E4E8}
-.ssteps li::before{content:counter(s);flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 var(--mono);background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
-.sgo{font-size:17px;padding:19px 30px;box-shadow:0 16px 36px -14px rgba(43,50,255,.9)}
-.sgo svg{width:18px;height:18px;transition:transform .25s}
-.sgo:hover svg{transform:translateX(4px)}
-.starter .bnote{margin-top:14px}
-.fan{position:relative;display:block;height:560px;cursor:pointer}
-.fan .fc{position:absolute;left:50%;top:50%;width:300px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.fan .fc > .pass{width:340px;max-width:none;transform:scale(.882);transform-origin:0 0}
-.fan .fc .in{animation:fanfloat 6s ease-in-out infinite}
-.fan .f0{transform:translate(-50%,-50%) translate(-200px,40px) rotate(-12deg)}
-.fan .f1{transform:translate(-50%,-50%) translate(200px,50px) rotate(11deg)}
-.fan .f2{transform:translate(-50%,-50%) translate(-85px,-10px) rotate(-5deg)}
-.fan .f3{transform:translate(-50%,-50%) translate(75px,-4px) rotate(4deg);z-index:2}
-.fan:hover .f0{transform:translate(-50%,-50%) translate(-230px,50px) rotate(-16deg)}
-.fan:hover .f1{transform:translate(-50%,-50%) translate(230px,60px) rotate(15deg)}
-.fan:hover .f2{transform:translate(-50%,-50%) translate(-100px,-20px) rotate(-7deg)}
-.fan:hover .f3{transform:translate(-50%,-50%) translate(80px,-24px) rotate(3deg)}
-@keyframes fanfloat{50%{transform:translateY(-10px)}}
-@media (max-width:900px){.starter .sgrid{grid-template-columns:1fr;gap:10px}.fan{height:440px;margin:0 -16px;overflow:hidden}.fan .fc{width:230px}.fan .fc > .pass{transform:scale(.676)}
-  .fan .f0{transform:translate(-50%,-50%) translate(-105px,24px) rotate(-12deg)}.fan .f1{transform:translate(-50%,-50%) translate(105px,30px) rotate(11deg)}
-  .fan .f2{transform:translate(-50%,-50%) translate(-40px,-8px) rotate(-4deg)}.fan .f3{transform:translate(-50%,-50%) translate(40px,-4px) rotate(4deg)}}
-@media (prefers-reduced-motion:reduce){.fan .fc .in{animation:none}}
-.builder .label{color:#A9A9AE}
-.builder .head p{color:#C9C9CD}
-.bgrid{display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:start}
-.bform .field > span{color:#fff}
-.bform input[type=text]{background:#1A1A1D;border-color:#3A3A3F;color:#fff;font-size:18px}
-.bform input[type=text]:focus{border-color:#fff}
-.bform .chips label{background:transparent;border-color:#3A3A3F;color:#fff}
-.bform .chips label:hover{border-color:#fff}
-.bform .chips input:checked + label{background:#fff;color:var(--ink);border-color:#fff}
-.stepper{display:inline-flex;justify-self:start;align-items:center;border:1.5px solid #3A3A3F;border-radius:999px}
-.stepper button{width:48px;height:48px;border:0;background:transparent;color:#fff;font:600 22px/1 var(--font);cursor:pointer;border-radius:999px}
-.stepper button:hover{background:#1A1A1D}
-.stepper output{min-width:48px;text-align:center;font:500 18px var(--mono)}
-.bform .btn{margin-top:8px}
-.bnote{font-size:14px;color:#A9A9AE;margin-top:14px}
-.ptabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
-.ptabs button{font:600 15px/1 var(--font);padding:11px 16px;border-radius:999px;border:1.5px solid #3A3A3F;background:transparent;color:#fff;cursor:pointer}
-.ptabs button[aria-selected="true"]{background:#fff;color:var(--ink);border-color:#fff}
-.pview{background:#1A1A1D;border-radius:24px;min-height:600px;display:grid;place-items:center;padding:32px}
-.pview[hidden]{display:none}
-.pview .poster{max-width:380px}
-.pview img{width:100%;max-width:400px;border-radius:6px}
-.pcap{font-size:14px;color:#A9A9AE;margin-top:14px;text-align:center}
-.b-platform{color:#fff}
-.b-platform button[aria-pressed="true"]{background:#fff;color:var(--ink)}
-
-/* ---------- custom design gallery ---------- */
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.gallery figure{margin:0;background:#000;border-radius:28px;padding:28px 22px;display:grid;justify-items:center;gap:16px}
-.gallery figure:nth-child(2){background:var(--wash)}
-.gallery figcaption{color:#A9A9AE;font-size:14px;text-align:center}
-.gallery figure:nth-child(2) figcaption{color:var(--muted)}
-@media (max-width:900px){.gallery{grid-template-columns:1fr;max-width:380px;margin:0 auto}}
-
-/* ---------- what we do ---------- */
-.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.dolist{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);counter-reset:do}
-.dolist li{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:22px 0;border-bottom:1.5px solid var(--line);counter-increment:do}
-.dolist li::before{content:counter(do, decimal-leading-zero);font:600 14px/1 var(--mono);color:var(--muted);margin-top:6px}
-.dolist h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
-.dolist p{color:var(--ink-2);margin-top:4px;font-size:16px}
-.kit{margin:0;padding:20px 0 0}
-.kit-art{position:relative;max-width:460px}
-.kit .poster{max-width:300px;transform:rotate(-2deg);box-shadow:0 0 0 1.5px var(--line),0 30px 50px -30px rgba(0,0,0,.4)}
-.sticker{position:absolute;right:0;top:46%;width:180px;height:180px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(10deg);padding:34px;font-weight:800;font-stretch:110%;font-size:16px;line-height:1.1;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
-.sticker small{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#A9A9AE;margin-top:8px;font-stretch:100%}
-.sticker::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.4)}
-.kit-cap{margin-top:32px;font-size:15px;color:var(--muted);max-width:28em}
-
-/* ---------- pricing ---------- */
-.pricing{background:var(--wash)}
-.ptop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.ptop .head{margin-bottom:0}
-.bill{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:#fff}
-.bill button{font:600 15px/1 var(--font);padding:11px 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
-.bill button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.bill em{font-style:normal;font:500 12px/1 var(--mono);margin-left:6px;color:var(--pop)}
-.bill button[aria-pressed="true"] em{color:#fff;opacity:.8}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-/* full comparison table (only what Timbro really does) */
-.cmp{margin-top:56px;overflow-x:auto}
-.cmp table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
-.cmp th{text-align:left;font-weight:700;padding:14px 12px;font-size:16px}
-.cmp th:not(:first-child),.cmp td:not(:first-child){text-align:center;width:20%}
-.cmp tr.grp td{background:#EFEFF2;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:12px;border-radius:0}
-.cmp td{padding:14px 12px;border-bottom:1px solid var(--line)}
-.cmp .y{color:var(--ink);font-weight:700}.cmp .n{color:#B8B8C0}
-.cmp .soon{font:600 11px/1 var(--mono);text-transform:uppercase;background:var(--pop);color:#fff;padding:5px 8px;border-radius:999px}
-@media (max-width:1180px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin:0 auto}}
-.plan{background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;position:relative;min-width:0}
-.plan .price small{color:var(--muted);font-size:15px}
-.plan.chain{background:transparent;border-style:dashed}
-.plan.popular{box-shadow:0 0 0 2px var(--pop);border-color:var(--pop)}
-.plan .badge{position:absolute;top:-13px;left:26px;background:var(--pop);color:#fff;font:600 13px/1 var(--font);padding:7px 12px;border-radius:999px}
-.plan h3{font-size:26px;font-stretch:118%;font-weight:800}
-.plan .for{color:var(--ink-2);margin-top:6px}
-.plan .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:26px}
-.plan .price b{font-size:46px;font-weight:800;font-stretch:112%;letter-spacing:-.04em;line-height:1}
-.plan .price span{color:var(--muted)}
-.plan .price b.long{font-size:34px;line-height:46px}   /* Polish "Porozmawiajmy" fits the Chains box */
-.plan .billed{font-size:14px;color:var(--muted);min-height:1.5em;margin:8px 0 22px}
-.limits{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-radius:12px;margin-bottom:22px}
-.limits div{padding:12px 4px;text-align:center}
-.limits div + div{border-left:1.5px solid var(--line)}
-.limits b{display:block;font-size:22px;font-weight:800}
-.limits span{font-size:13px;color:var(--muted)}
-.plan ul{list-style:none;margin:0 0 28px;padding:0;flex:1}
-.plan li{padding:7px 0 7px 28px;position:relative;font-size:16px}
-.plan li::before{content:"";position:absolute;left:2px;top:12px;width:13px;height:7px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
-.all{margin-top:24px;text-align:center;color:var(--ink-2)}
-
-/* ---------- faq ---------- */
-.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
-details{border-bottom:1.5px solid var(--line)}
-details:first-child{border-top:1.5px solid var(--ink)}
-summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:700;font-size:19px;display:flex;justify-content:space-between;gap:16px;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/10px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 10px no-repeat}
-details[open] summary::after{background:var(--pop) linear-gradient(#fff,#fff) center/10px 1.5px no-repeat;border-color:var(--pop)}
-details p{color:var(--ink-2);padding:0 0 22px;max-width:40em}
-
-/* ---------- visit ---------- */
-/* clients strip: logos sliding right to left (assets/clients/) */
-.clients{padding:28px 0 36px;overflow:hidden}
-.photo-band{margin:0 auto 64px}
-.photo-band img{width:100%;height:auto;display:block;border-radius:28px;aspect-ratio:2000/1116;object-fit:cover}
-@media (max-width:560px){.photo-band img{border-radius:18px;aspect-ratio:4/3}}
-.clients p{text-align:center;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0 0 18px}
-.clients .track{display:flex;width:max-content;animation:clients 28s linear infinite}
-.clients .set{display:flex;align-items:center;gap:80px;padding-right:80px}
-.clients img{height:44px;width:auto;display:block}
-@keyframes clients{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.clients .track{animation:none}}
-/* business cards (wizytowki/): a short section on the home page */
-.bizsec .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.bizsec h2{font-size:clamp(34px,5vw,64px)}
-.bizsec .lede{font-size:19px;color:var(--ink-2);margin:18px 0 0;max-width:30em}
-.bizsec ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:10px}
-.bizsec li{display:flex;gap:10px;align-items:flex-start;font-size:17px}
-.bizsec li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--pop);margin-top:8px}
-.bizsec .price{font-weight:800;font-size:22px;margin:0 0 20px}
-.bizsec .price small{font-weight:500;font-size:15px;color:var(--ink-2);margin-left:6px}
-.bizsec .ctas{display:flex;gap:10px;flex-wrap:wrap}
-.bizsec figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:16/11;background:#eee}
-.bizsec figure img{width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:960px){.bizsec .wrap{grid-template-columns:1fr;gap:32px}.bizsec figure{order:-1}}
-.visit{border-top:1.5px solid var(--ink);padding:88px 0}
-.visit .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
-.visit h2{font-size:clamp(36px,5.4vw,72px)}
-.visit p{font-size:19px;color:var(--ink-2);margin-top:18px;max-width:30em}
-.visit .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.numbers{border-top:1.5px solid var(--ink)}
-.calc{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:28px;align-items:start}
-.calc-in{display:grid;gap:22px;border:1.5px solid var(--line);border-radius:20px;padding:24px}
-.calc-in label{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:baseline;font-size:15px;color:var(--ink-2)}
-.calc-in output{font-weight:800;color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
-.calc-in input{grid-column:1/-1;width:100%;accent-color:var(--pop);min-height:28px}
-.calc-figs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.fig{border:1.5px solid var(--line);border-radius:16px;padding:16px;min-width:0}
-.fig b{display:block;font-size:28px;font-weight:800;font-stretch:112%;letter-spacing:-.03em;line-height:1.1}
-.fig span{font-size:14px;color:var(--ink-2)}
-.fig.top{grid-column:1/-1;background:var(--ink);color:#fff;border-color:var(--ink)}
-.fig.top b{font-size:clamp(44px,6vw,64px)}
-/* rolling digits (ANALYTICS.roll) */
-.fig b{font-variant-numeric:tabular-nums}
-.fig b > span{display:inline-block;height:1.1em;line-height:1.1em;vertical-align:top;font-size:inherit;color:inherit}
-.fig b span{font-size:inherit;color:inherit}
-.odo{display:inline-block;height:1.1em;line-height:1.1em;overflow:hidden;vertical-align:top}
-.odo-s{display:block;transition:transform 1.1s cubic-bezier(.2,.75,.15,1)}
-.odo-s span{display:block;height:1.1em;text-align:center}
-.fig.top span{color:#C9C9CD}
-.calc-chart{border:1.5px solid var(--line);border-radius:16px;padding:16px 16px 6px;margin-top:12px}
-.chart-t{font-weight:700;margin-bottom:4px}
-.chart{position:relative;outline:none}
-.chart svg{display:block;overflow:visible}
-.chart-tip{position:absolute;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;pointer-events:none;white-space:nowrap;font-size:13px;line-height:1.3;z-index:2}
-.chart-tip b{display:block;font-size:15px}
-.chart-tip span{color:#C9C9CD}
-.calc-fine{margin-top:18px;font-size:14px;color:var(--muted);max-width:60em}
-@media (max-width:900px){.calc{grid-template-columns:1fr}.calc-figs{grid-template-columns:1fr 1fr}}
-footer{background:var(--ink);color:#fff;padding:40px 0}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px}
-footer a{color:#fff;text-decoration:none;opacity:.8}
-footer a:hover{opacity:1;text-decoration:underline}
-footer nav{display:flex;gap:20px;flex-wrap:wrap}
-footer .lang{border-color:#fff}
-footer .lang button{color:#fff}
-footer .lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
-
-/* ---------- responsive ---------- */
-@media (max-width:1020px){
-  .nav ul{display:none}
-  .bgrid{grid-template-columns:1fr}
-  .help-grid{grid-template-columns:1fr}
-  .kit{max-width:420px}
-}
-@media (max-width:900px){
-  .hero,.faq,.visit .wrap{grid-template-columns:1fr}
-  .visit .ctas{justify-content:flex-start}
-  .steps{grid-template-columns:1fr}
-  .step,.step + .step{padding:28px 0;border-left:0;border-bottom:1.5px solid var(--line)}
-  .step::before{margin-bottom:18px}
-  .plans{grid-template-columns:1fr;max-width:460px;margin:0 auto}
-}
-@media (max-width:560px){
-  .wrap{padding:0 16px}
-  section{padding:72px 0}
-  .hero{padding-block:40px 64px;gap:40px}
-  .pview .phone-screen{min-height:0;padding-bottom:28px}
-  .hero .lede{font-size:18px}
-  .nav .wrap{height:60px;gap:10px}
-  .nav .btn.small{padding:9px 13px}
-  .nav .right{gap:8px}
-  .pview{padding:16px;min-height:0}
-  .sticker{width:140px;height:140px;font-size:13px;padding:26px;right:8px}
-  .help-grid > *,.bgrid > * > *{min-width:0}
-  h2.display{overflow-wrap:break-word;hyphens:auto}
-  .plan{padding:24px}
-}
-@media (max-width:420px){
-  .nav .wrap{gap:8px}
-  .nav .right{gap:6px;min-width:0}
-  .nav .btn.small{padding:8px 10px;font-size:13px;white-space:nowrap}
-  .nav .brand{flex-shrink:0}
-  .nav .btn .long{display:none}
-}
-@media (min-width:421px){ .nav .btn .short{display:none} }
-@media (max-width:380px){
-  .hero h1{font-size:clamp(32px,11vw,42px)}
-  .nav .brand{font-size:18px;gap:7px}
-  .nav .lang button{padding:6px 7px;font-size:12px}
-}
-</style>
+<link rel="stylesheet" href="assets/css/site.css">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-
-<style>
-/* ---------- Identity pass: printed-ticket type, rubber-stamp marks ----------
-   Headlines: Archivo condensed, upper case (like the date line on a stamp or a ticket).
-   Section labels are ink impressions that land as they scroll into view. Blue = stamp ink only. */
-:root{--ink:#0D0F1F;--ink-2:#3A3D52;--muted:#6C6F82;--line:#DCDEE7;--wash:#F2F3F7}
-.display{font-stretch:68%;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.9}
-.hero h1{font-size:clamp(56px,8.6vw,128px);line-height:.86}
-.head h2{font-size:clamp(42px,6vw,84px);line-height:.88}
-.hero .lede{font-size:19px}
-.ink-stamp{width:.78em;height:.78em;vertical-align:-.04em}
-/* the stamp label */
-.head .label,.bizsec .label,.builder .label{display:inline-block;color:var(--pop);font:600 12px/1 var(--mono);letter-spacing:.14em;padding:8px 11px 7px;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:2px;border-radius:3px;transform:rotate(-3deg);filter:url(#rough);margin:4px 0 6px 4px;opacity:.92}
-.builder .label{color:#8E93FF}
-.js-ink .head .label{opacity:0;transform:rotate(-12deg) scale(1.9)}
-.js-ink .head .label.inked{animation:thunk .38s cubic-bezier(.3,1.5,.5,1) both}
-@keyframes thunk{0%{opacity:0;transform:rotate(-12deg) scale(1.9)}60%{opacity:1}100%{opacity:.92;transform:rotate(-3deg) scale(1)}}
-@media (prefers-reduced-motion:reduce){.js-ink .head .label{opacity:.92;transform:rotate(-3deg)}.js-ink .head .label.inked{animation:none}}
-/* sequence steps: numbers as stamped circles */
-.step::before{border:2px solid var(--pop);color:var(--pop);font-weight:600;filter:url(#rough);transform:rotate(-8deg)}
-.step h3,.type h3{font-stretch:85%;letter-spacing:-.01em}
-/* reward types: stamp glyphs instead of emoji */
-.type{border-radius:14px;border-color:var(--line);background:var(--wash);transition:border-color .15s,transform .15s}
-a.type:hover{border-color:var(--ink);transform:translateY(-2px)}
-.type .ico{width:54px;height:54px;border-radius:50%;border:2px solid var(--pop);color:var(--pop);display:grid;place-items:center;filter:url(#rough);transform:rotate(-10deg);margin-bottom:18px}
-.type .ico span{font:800 19px/1 var(--font);font-stretch:75%}
-/* what we do: not a sequence, so check marks, not numbers */
-.dolist li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--pop) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:2px}
-.dolist li{grid-template-columns:32px 1fr}
-/* quieter frames */
-.nav{border-bottom-color:var(--line)}
-.facts{border-top-color:var(--line)}
-.pricing{background:var(--wash)}
-</style>
-<script>
-document.documentElement.classList.add('js-ink');
-addEventListener('DOMContentLoaded', () => {
-  const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('inked'); io.unobserve(e.target); } }), { threshold: .6 });
-  document.querySelectorAll('.head .label').forEach(l => io ? io.observe(l) : l.classList.add('inked'));
-});
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://timbro.witkowskidesign.com/#org","name":"Witkowski Design","url":"https://witkowskidesign.com/","brand":{"@type":"Brand","name":"Timbro"}},
+ {"@type":"SoftwareApplication","name":"Timbro","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://timbro.witkowskidesign.com/","publisher":{"@id":"https://timbro.witkowskidesign.com/#org"},
+  "description":"Digital stamp cards and gift cards in Apple Wallet and Google Wallet for cafés, bakeries, restaurants and salons.",
+  "offers":[{"@type":"Offer","name":"Start","price":"15","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro","price":"29","priceCurrency":"EUR"}]}]}
 </script>
-</head>
-<body>
-<!-- Black Friday 2026: a strip of text moving right to left, until 30 November; links to the prices. -->
+<script src="assets/js/site.js"></script>
+<script>if((new URLSearchParams(location.search).get('lang')||(()=>{try{return localStorage.getItem('timbro:lang')}catch(e){}})()||navigator.language).slice(0,2)!=='it'){document.documentElement.classList.add('tr');setTimeout(()=>document.documentElement.classList.remove('tr'),2500)}</script>
 <style>
-.bft{display:none;background:#111;color:#fff;overflow:hidden;white-space:nowrap;text-decoration:none;border-bottom:1.5px solid #111}
-.bft.on{display:block}
-.bft .run{display:inline-flex;align-items:center;animation:bft 22s linear infinite;padding:11px 0}
-.bft span{font:800 15px/1 var(--font);letter-spacing:.14em;padding:0 22px;display:block}
-.bft i{font-style:normal;color:#FFD23F;font-size:15px;line-height:1;display:block}
-@keyframes bft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.bft .run{animation:none}}
+/* the Italian text in the page stays unseen until it is in the visitor's language */
+.tr [data-i18n]{color:transparent!important}
+/* hero: the visitor stamps a real card */
+.hero{text-align:center;padding:74px 0 0;overflow:hidden}
+.hero .lede{max-width:33em;margin:20px auto 28px}
+.hero-stage{position:relative;margin-top:50px;display:grid;justify-items:center;padding-bottom:70px;background:radial-gradient(60% 62% at 50% 44%,#DDE0FF 0,rgba(221,224,255,0) 100%)}
+.hero-stage .phone{width:324px}
+.hero-stage .side{position:absolute;top:92px;width:270px;left:50%}
+.hero-stage .s1{transform:translateX(-505px) rotate(-7deg)}
+.hero-stage .s2{transform:translateX(235px) rotate(7deg)}
+.hero-stage .side .bubble{position:absolute;left:-26px;right:-26px;bottom:-34px}
+.hero-stage .platform{margin-bottom:20px;background:rgba(118,118,128,.14)}
+.try-actions{display:flex;gap:10px;margin-top:24px;position:relative;z-index:2}
+.try-hint{margin-top:12px;color:var(--muted);font-size:15px;min-height:1.5em}
+.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;list-style:none;margin:24px 0 0;padding:0;font-size:15px;color:var(--ink-2)}
+.facts li::before{content:"✓";color:var(--pop);font-weight:700;margin-right:7px}
+@media (max-width:1040px){.hero-stage .side{display:none}}
+@media (max-width:560px){.hero{padding-top:48px}.hero-stage{margin-top:34px;padding-bottom:50px}}
+.clients{padding:34px 0 40px;text-align:center;border-top:1px solid var(--line)}
+.clients p{font-size:15px;color:var(--muted);margin-bottom:22px}
+.clients div{display:flex;gap:64px;justify-content:center;align-items:center;flex-wrap:wrap}
+.clients img{height:42px;width:auto}
+
+/* three steps: one stage, and you do every step yourself */
+.demo{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);background:#fff;border-radius:36px;overflow:hidden;min-height:660px}
+.dsteps{padding:38px 14px 38px 38px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.dstep{display:grid;grid-template-columns:34px 1fr;gap:0 15px;width:100%;text-align:left;padding:18px;border:0;border-radius:22px;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;transition:background-color .25s}
+.dstep .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:16px;background:var(--fill);color:var(--muted);transition:background-color .25s,color .25s}
+.dstep b{font-size:23px;line-height:34px;font-weight:650;letter-spacing:-.028em;color:var(--muted);transition:color .25s}
+.dstep .x{grid-column:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.dstep .x > span{overflow:hidden;color:var(--muted);min-height:0}
+.dstep .x > span > span{display:block;padding-top:5px}
+.dstep[aria-selected="true"]{background:var(--wash);cursor:default}
+.dstep[aria-selected="true"] .x{grid-template-rows:1fr}
+.dstep[aria-selected="true"] .n{background:var(--pop);color:#fff}
+.dstep[aria-selected="true"] b{color:var(--ink)}
+.dstep.ok .n{background:#30B561;color:#fff;font-size:0}.dstep.ok .n::after{content:"✓";font-size:16px}
+.stage{position:relative;display:grid;place-items:center;padding:36px 24px;overflow:hidden;background:linear-gradient(160deg,#E4E7FF,#C9CEFF 70%,#BDC3FF)}
+.stage .phone{width:292px;transition:transform .7s var(--ease)}
+.stage .phone-screen{height:548px;overflow:hidden}
+.sc{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transform:scale(.97);transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .4s;padding:30px 20px}
+.sc.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.sc-build{align-content:center;gap:24px}
+.sc-build .pass{width:326px;max-width:100%}
+.tools{width:100%;max-width:390px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:24px;padding:16px 18px;display:grid;gap:13px}
+.tools .r{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:15px;color:var(--ink-2)}
+.tools input[type=text]{flex:0 1 210px;min-width:0;min-height:40px;padding:8px 13px;border:0;border-radius:12px;background:rgba(118,118,128,.14);font-size:16px;font-weight:500;letter-spacing:-.02em}
+.tools input[type=text]:focus{box-shadow:0 0 0 2px var(--pop);outline:none}
+.dots{display:flex;gap:9px}
+.dots button{width:34px;height:34px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--v,#fff);display:grid;place-items:center;transition:transform .16s var(--ease),box-shadow .2s}
+.dots button:active{transform:scale(.9)}
+.dots button[aria-pressed="true"]{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--pop)}
+.dots img{width:25px;height:25px}
+.sc .btn{box-shadow:0 14px 30px -14px rgba(43,50,255,.75)}
+.hand{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:5;white-space:nowrap}
+.sc-scan .post{position:absolute;left:50%;top:44px;width:226px;margin-left:-113px;background:#fff;border-radius:18px;padding:22px 20px 18px;text-align:center;box-shadow:0 26px 50px -26px rgba(20,20,80,.5);transition:transform .8s var(--ease),opacity .5s}
+.sc-scan .post b{display:block;font-size:20px;line-height:1.1;letter-spacing:-.03em;margin-bottom:14px}
+.sc-scan .post svg{width:128px;height:128px;margin:0 auto}
+.sc-scan .phone{transform:translateY(300px)}
+.sc-scan[data-s="1"] .phone{transform:translateY(20px)}
+.sc-scan[data-s="1"] .post{transform:translateY(150px) scale(.68)}
+.sc-scan[data-s="2"] .phone,.sc-scan[data-s="3"] .phone{transform:none}
+.sc-scan[data-s="2"] .post,.sc-scan[data-s="3"] .post{opacity:0;transform:translateY(150px) scale(.6)}
+.cam{position:absolute;inset:0;border-radius:43px;background:rgba(20,20,22,.8);display:grid;place-items:center;transition:opacity .4s}
+.cam u{width:158px;height:158px;border-radius:26px;border:3.5px solid #FFD60A;text-decoration:none}
+.sc-scan[data-s="1"] .cam{background:transparent}
+.sc-scan[data-s="2"] .cam,.sc-scan[data-s="3"] .cam{opacity:0}
+.sc-scan[data-s="1"] .phone-screen{background:rgba(255,255,255,.1)}
+.sc-scan[data-s="1"] .phone{background:rgba(29,29,31,.94);background-clip:padding-box}
+.got{opacity:0;transform:translateY(34px);transition:opacity .5s .15s,transform .6s .15s var(--ease);width:100%}
+.sc-scan[data-s="2"] .got,.sc-scan[data-s="3"] .got{opacity:1;transform:none}
+.sc-scan[data-s="0"] .got,.sc-scan[data-s="1"] .got{visibility:hidden}
+.tick{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px;border-radius:50%;background:#30B561;color:#fff;font-size:44px;display:grid;place-items:center;transform:scale(.6);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.5,1),opacity .2s;z-index:3}
+.sc-scan[data-s="3"] .tick{transform:none;opacity:1}
+.sc-stamp .duo{display:flex;align-items:center;gap:18px}
+.sc-stamp .phone{width:266px}
+.sc-stamp .phone-screen{height:470px;padding-inline:11px}
+.staff{width:172px;background:#1D1D1F;border-radius:30px;color:#fff;padding:20px 15px 15px;text-align:center;box-shadow:0 30px 60px -28px rgba(0,0,0,.6)}
+.staff small{display:block;color:#A1A1A6;font-size:13px}
+.staff strong{display:block;font-size:44px;line-height:1.1;letter-spacing:-.04em;margin:10px 0 16px;font-variant-numeric:tabular-nums}
+.staff .btn{width:100%;padding:17px 6px;border-radius:17px;font-weight:600;font-size:17px;box-shadow:none}
+.note{position:absolute;left:50%;top:26px;width:310px;margin-left:-155px;z-index:4;transform:translateY(-130px);opacity:0;transition:transform .6s var(--ease),opacity .3s}
+.note.on{transform:none;opacity:1}
+@media (max-width:900px){
+  .demo{grid-template-columns:1fr;border-radius:28px}.dsteps{padding:16px 12px}.dstep{padding:13px}
+  .stage{min-height:620px}.dstep b{font-size:20px}
+}
+@media (max-width:480px){
+  .sc{padding:22px 12px}.stage{min-height:600px;padding:0}.tools{padding:13px 14px}
+  .sc-stamp .duo{gap:0}.sc-stamp .phone{width:212px}.sc-stamp .phone-screen{height:430px}
+  .staff{width:134px;margin-left:-20px;padding:17px 8px 9px;z-index:2}.staff .btn{font-size:14.5px;padding:15px 2px}.staff strong{font-size:36px}
+  .sc-stamp .wp-strip{gap:8px;padding:14px 16px}
+}
+
+/* tiles */
+.t-gift{background:linear-gradient(150deg,#191C62,#2B32FF 78%)!important;color:#fff;min-height:430px}
+.t-gift p{color:rgba(255,255,255,.8)}.t-gift .more{color:#fff}
+.gift{width:min(330px,100%);aspect-ratio:1.62;border-radius:20px;background:linear-gradient(140deg,#fff,#E9EAFF);color:#17184A;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 34px 60px -26px rgba(0,0,0,.6);transform:rotate(-3deg);transition:transform .5s var(--ease)}
+.gift.hop{transform:rotate(0) scale(1.03)}
+.gift span{font-size:14px;font-weight:600}.gift strong{font-size:52px;line-height:1;letter-spacing:-.045em}
+.gift small{font-size:13px;opacity:.7}
+.gift .top{display:flex;justify-content:space-between}
+.gift-row{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.amts{display:flex;gap:8px}
+.amts button{font:600 16px/1 var(--font);padding:13px 17px;border-radius:999px;border:0;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;transition:background-color .2s}
+.amts button[aria-pressed="true"]{background:#fff;color:var(--pop)}
+.quiet{display:flex;align-items:flex-end;gap:7px;height:112px}
+.quiet i{flex:1;border-radius:7px 7px 3px 3px;background:#D2D2D7;height:var(--h);transition:height .7s var(--ease),background-color .4s}
+.quiet i.q{background:var(--pop)}
+.quiet.on i.q{height:calc(var(--h) + 38%)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;font-weight:500;margin-top:16px;cursor:pointer}
+.sw input{appearance:none;-webkit-appearance:none;width:51px;height:31px;margin:0;border-radius:31px;background:rgba(118,118,128,.3);position:relative;cursor:pointer;transition:background-color .25s;flex:none}
+.sw input::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
+.sw input:checked{background:#30B561}.sw input:checked::after{transform:translateX(20px)}
+.rew{display:grid;gap:14px}.rew strong{font-size:30px;letter-spacing:-.035em;line-height:1.1;min-height:2.2em;display:flex;align-items:flex-end}
+.rew div{display:flex;flex-wrap:wrap;gap:7px}
+.rew button{font:500 14px/1 var(--font);padding:10px 14px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);cursor:pointer}
+.rew button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* numbers */
+.calc{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;align-items:stretch}
+.calc > *{background:#fff;border-radius:var(--radius);padding:30px;min-width:0}
+.calc-in{display:grid;gap:24px;align-content:center}
+.calc-in label{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:baseline;font-size:16px;color:var(--ink-2)}
+.calc-in output{font-weight:600;color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums}
+.calc-in input{grid-column:1/-1}
+.fig.top b{font-size:clamp(54px,8vw,92px)!important;font-weight:700;letter-spacing:-.05em;color:var(--pop)}
+.calc-figs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fig{min-width:0}.fig b{display:block;font-size:26px;font-weight:650;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
+.fig > span{font-size:14px;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+.fig.top{grid-column:1/-1}.fig.top > span{font-size:19px}
+.fig b > span{display:inline-block;height:1.1em;line-height:1.1em;vertical-align:top}.fig b span{font-size:inherit;color:inherit}
+.odo{display:inline-block;height:1.1em;line-height:1.1em;overflow:hidden;vertical-align:top}
+.odo-s{display:block;transition:transform 1.1s cubic-bezier(.2,.75,.15,1)}.odo-s span{display:block;height:1.1em;text-align:center}
+.calc-chart{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.chart-t{font-weight:600;font-size:15px;margin-bottom:4px}
+.chart{position:relative;outline:none}.chart svg{display:block;overflow:visible}
+.chart-tip{position:absolute;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:6px 11px;pointer-events:none;white-space:nowrap;font-size:13px;line-height:1.3;z-index:2}
+.chart-tip b{display:block;font-size:15px}.chart-tip span{color:#C9C9CD}
+.calc-fine{margin:22px auto 0;font-size:13px;line-height:1.45;color:var(--muted);max-width:62em;text-align:center}
+@media (max-width:900px){.calc{grid-template-columns:1fr}.calc-figs{grid-template-columns:1fr 1fr}.calc > *{padding:24px 22px}}
+
+/* start: the fan of cards */
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.ssteps{list-style:none;padding:0;margin:26px 0 32px;display:grid;gap:12px;color:#D2D2D7}
+.ssteps li::before{content:"✓";color:#8F94FF;font-weight:700;margin-right:11px}
+.bnote{font-size:14px;color:var(--muted);margin-top:15px}
+.fan{position:relative;display:block;height:560px}
+.fan .fc{position:absolute;left:50%;top:50%;width:300px;transition:transform .7s var(--ease)}
+.fan .fc > .in > .pass{width:300px;max-width:none}
+.fan .fc .in{animation:fanfloat 6s ease-in-out infinite}
+.fan .f0{transform:translate(-50%,-50%) translate(-104px,34px) rotate(-10deg)}
+.fan .f1{transform:translate(-50%,-50%) translate(148px,44px) rotate(10deg)}
+.fan .f2{transform:translate(-50%,-50%) translate(-34px,-8px) rotate(-4deg)}
+.fan .f3{transform:translate(-50%,-50%) translate(60px,-4px) rotate(4deg);z-index:2}
+@media (hover:hover){.fan:hover .f0{transform:translate(-50%,-50%) translate(-128px,48px) rotate(-14deg)}.fan:hover .f1{transform:translate(-50%,-50%) translate(180px,56px) rotate(14deg)}.fan:hover .f3{transform:translate(-50%,-50%) translate(66px,-26px) rotate(3deg)}}
+@keyframes fanfloat{50%{transform:translateY(-10px)}}
+@media (max-width:900px){.sgrid{grid-template-columns:1fr;gap:6px}.fan{height:430px;margin:0 -22px;overflow:hidden}.fan .fc{scale:.76}.fan .f0{transform:translate(-65%,-60%) translate(-100px,24px) rotate(-12deg)}.fan .f1{transform:translate(-65%,-60%) translate(130px,34px) rotate(11deg)}.fan .f2{transform:translate(-65%,-60%) translate(-30px,-8px) rotate(-4deg)}.fan .f3{transform:translate(-65%,-60%) translate(56px,-4px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.fan .fc .in{animation:none}}
+
+/* gallery and help */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery figure{margin:0;border-radius:var(--radius);padding:38px 24px 26px;display:grid;justify-items:center;align-content:space-between;gap:24px;background:var(--wash)}
+.gallery figure:nth-child(2){background:#EAE3D6}.gallery figure:nth-child(3){background:#1D1D1F}
+.gallery figcaption{color:var(--muted);font-size:14px}.gallery figure:nth-child(3) figcaption{color:#A1A1A6}
+.gallery .pass{transition:transform .5s var(--ease)}@media (hover:hover){.gallery figure:hover .pass{transform:translateY(-8px)}}
+@media (max-width:900px){.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px;scrollbar-width:none}.gallery figure{flex:0 0 min(330px,84vw);scroll-snap-align:center}}
+.kit{grid-row:span 2;background:linear-gradient(170deg,#fff,#DDE0FF)!important}
+.kit-art{position:relative;margin:auto;padding:26px 0 10px;width:min(300px,100%)}
+.kit .poster{transform:rotate(-3deg);box-shadow:0 34px 60px -30px rgba(0,0,0,.45)}
+
+/* why switch: a short comparison */
+.vs td:not(:first-child),.vs th:not(:first-child){text-align:center}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.links a{background:#fff;border-radius:22px;padding:24px;text-decoration:none;color:var(--ink);transition:transform .3s var(--ease),box-shadow .3s}
+.links b{display:block;font-size:19px;letter-spacing:-.025em;line-height:1.2;font-weight:650}
+.links span{display:block;margin-top:7px;color:var(--muted);font-size:15px;line-height:1.4}
+@media (hover:hover){.links a:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(0,0,0,.35)}}
+@media (max-width:760px){.links{grid-template-columns:1fr;gap:12px}}
+
+/* pricing */
+.ptools{display:flex;justify-content:center;align-items:center;gap:16px 26px;flex-wrap:wrap;margin-bottom:34px}
+.seg em{font-style:normal;color:var(--green);margin-left:7px;font-size:13px;font-weight:600}
+.loc{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--ink-2);width:min(420px,100%)}
+.loc label,.loc .n{white-space:nowrap}.loc .n{font-weight:600;color:var(--ink);min-width:80px;text-align:right}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan{background:var(--wash);border-radius:var(--radius);padding:32px 28px 28px;display:flex;flex-direction:column;position:relative;transition:box-shadow .3s}
+.plan.popular{background:#fff;box-shadow:inset 0 0 0 2px var(--pop),0 34px 60px -40px rgba(43,50,255,.5)}
+.plan .badge{position:absolute;top:32px;right:26px;color:var(--pop);font-size:13px;font-weight:600}
+.plan h3{font-size:26px;font-weight:700;letter-spacing:-.032em}
+.plan .for{color:var(--muted);margin-top:4px}
+.plan .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px;margin-top:22px}
+.plan .price b{font-size:52px;font-weight:700;letter-spacing:-.05em;line-height:1}.plan .price b.long{font-size:34px;line-height:52px}
+.plan .price > span{color:var(--muted)}
+.plan .billed{font-size:14px;color:var(--muted);min-height:1.5em;margin:7px 0 20px}
+.limits{display:none}
+.plan ul{list-style:none;margin:0 0 28px;padding:20px 0 0;flex:1;border-top:1px solid var(--line)}
+.plan li{padding:5px 0 5px 25px;position:relative;font-size:15px;line-height:1.4;color:var(--ink-2)}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--pop);font-weight:700}
+.roll{display:inline-flex;overflow:hidden;height:1em;line-height:1em;vertical-align:top}
+.roll > span{display:block;height:1em;line-height:1em}
+.roll .col{display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}.roll .col span{display:block;height:1em;line-height:1em}
+.all{margin:24px auto 0;text-align:center;color:var(--muted);font-size:14px}
+.cmpbox{margin-top:26px;text-align:center}.cmpbox > summary{list-style:none;cursor:pointer;display:inline-block}.cmpbox > summary::-webkit-details-marker{display:none}
+.cmp{margin-top:24px;overflow-x:auto;text-align:left;background:var(--wash);border-radius:var(--radius);padding:12px 22px}
+.cmp table{width:100%;min-width:620px;border-collapse:collapse;font-size:15px;letter-spacing:-.012em}
+.cmp th,.cmp td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:left}
+.cmp th:not(:first-child),.cmp td:not(:first-child){text-align:center;width:20%}
+.cmp tr.grp td{font-weight:650;font-size:17px;padding-top:30px}
+.cmp .y{color:var(--pop);font-weight:700}.cmp .n{color:#AEAEB2}
+@media (max-width:900px){.plans{grid-template-columns:1fr;max-width:460px;margin:0 auto}}
+
+/* business cards, last word */
+.biz{display:grid;grid-template-columns:1fr 1fr;border-radius:36px;overflow:hidden;background:#fff}
+.biz > div{padding:54px 48px;align-self:center}
+.biz img{width:100%;height:100%;object-fit:cover;min-height:360px}
+.biz .lede{margin:16px 0 20px;font-size:19px}
+.biz .price{font-weight:600;margin-bottom:24px}.biz .price small{font-weight:400;font-size:15px;color:var(--muted);margin-left:6px}
+.biz .ctas{justify-content:flex-start}
+@media (max-width:900px){.biz{grid-template-columns:1fr;border-radius:28px}.biz img{order:-1;min-height:0;aspect-ratio:4/3}.biz > div{padding:32px 24px 36px}}
+.last{text-align:center}.last .lede{max-width:30em;margin:16px auto 28px}
+@media (max-width:640px){.vs{font-size:13px}.vs th,.vs td{padding:12px 7px}.vs thead th{font-size:13px;white-space:normal}.vs td:first-child{padding-left:14px}.fan{height:370px}}
+.sc-stamp .wp-ready{background:#1D1D1F;color:#fff}
+.cam u{transition:transform .8s var(--ease)}.sc-scan[data-s="0"] .cam u{transform:translateY(-112px)}
 </style>
-<header class="nav">
+</head>
+<body id="top">
+<header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Timbro"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">Timbro</span></a>
-    <ul>
-      <li><a href="#come" data-i18n="nav.how"></a></li>
-      <li><a href="#numeri" data-i18n="nav.numbers"></a></li>
-      <li><a href="#prova" data-i18n="nav.try"></a></li>
-      <li><a href="#design" data-i18n="nav.help"></a></li>
-      <li><a href="#prezzi" data-i18n="nav.pricing"></a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#wizytowki" data-i18n="nav.biz"></a></li>
-    </ul>
+    <a class="brand" href="#top" aria-label="Timbro"><span class="brand-mark" aria-hidden="true"></span>Timbro</a>
+    <nav aria-label="Menu">
+      <a href="#come" data-i18n="nav.how">Come funziona</a>
+      <a href="#tipi" data-i18n="nav.more">Funzioni</a>
+      <a href="karty-podarunkowe/" data-i18n="ty.t4">Carte regalo</a>
+      <a href="#prezzi" data-i18n="nav.pricing">Prezzi</a>
+      <a href="#confronto" data-i18n="nav.cmp">Confronto</a>
+      <a href="wizytowki/" data-i18n="nav.biz">Biglietti da visita</a>
+      <a href="#faq">FAQ</a>
+    </nav>
     <div class="right">
       <div class="lang"></div>
-      <a class="btn line small login" href="app/dashboard.html" data-i18n="nav.login"></a>
-      <a class="btn pop small" href="#prova"><span class="long" data-i18n="nav.start"></span><span class="short" data-i18n="nav.startShort"></span></a>
+      <a class="login" href="app/dashboard.html" data-i18n="nav.login">Accedi</a>
+      <a class="btn small" href="#prova" data-i18n="nav.startShort">Prova</a>
+      <button class="burger" type="button" aria-expanded="false" aria-label="Menu"></button>
     </div>
   </div>
 </header>
 
-<main id="top">
-  <!-- HERO -->
-  <div class="wrap hero">
-    <div>
-      <h1 class="display"><span data-i18n="hero.a"></span> <span class="last"><span data-i18n="hero.b"></span><svg class="ink-stamp go" viewBox="0 0 100 100" aria-hidden="true">
-        <defs>
-          <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
-          <path id="ring" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/>
-        </defs>
-        <g filter="url(#rough)" fill="none" stroke="currentColor">
-          <circle cx="50" cy="50" r="47" stroke-width="4"/>
-          <circle cx="50" cy="50" r="29" stroke-width="2"/>
-          <text font-family="Spline Sans Mono, monospace" font-size="9.5" font-weight="500" fill="currentColor" stroke="none"><textPath textLength="226" lengthAdjust="spacing" href="#ring">TIMBRO · MILANO · TIMBRO · MILANO ·</textPath></text>
-          <path transform="translate(35 35) scale(1.25)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5Q13.3 10.7 20.5 12Q13.3 13.3 12 20.5Q10.7 13.3 3.5 12Q10.7 10.7 12 3.5z"/>
-        </g>
-      </svg></span></h1>
-      <p class="lede" data-i18n="hero.lede"></p>
-      <div class="ctas">
-        <a class="btn pop" href="#prova" data-i18n="hero.cta1"></a>
-        <a class="btn line" href="#come" data-i18n="hero.cta2"></a>
-      </div>
-      <ul class="facts">
-        <li data-i18n="hero.f1"></li>
-        <li data-i18n="hero.f2"></li>
-        <li data-i18n="hero.f3"></li>
-      </ul>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="t1"><span data-i18n="hero.a">La carta fedeltà che nessuno</span> <span data-i18n="hero.b">perde.</span></h1>
+      <p class="lede" data-i18n="hero.lede">La carta a timbri nel Wallet dei tuoi clienti, su iPhone e Android. Senza app e senza cartoncini. La crei tu in pochi minuti, o la disegniamo noi.</p>
+      <div class="ctas"><a class="btn" href="#prova" data-i18n="hero.cta1">Crea la tua carta</a><a class="more" href="#come" data-i18n="hero.cta2">Come funziona</a></div>
+      <ul class="facts"><li data-i18n="hero.f1">Pronta in 10 minuti</li><li data-i18n="hero.f2">Nessuna app per i clienti</li><li data-i18n="hero.f3">30 giorni gratis</li></ul>
     </div>
-    <div class="try">
+    <div class="hero-stage">
+      <div class="side s1" id="side1" aria-hidden="true"></div>
       <div class="platform" id="hero-platform"></div>
       <div class="phone"><div class="phone-screen" id="hero-pass"></div></div>
-      <div class="try-actions">
-        <button class="btn pop" type="button" id="hero-stamp"></button>
-        <button class="btn line" type="button" id="hero-reset" data-i18n="hero.reset"></button>
-      </div>
+      <div class="side s2" id="side2" aria-hidden="true"></div>
+      <div class="try-actions"><button class="btn" type="button" id="hero-stamp"></button><button class="btn line" type="button" id="hero-reset" data-i18n="hero.reset">Ricomincia</button></div>
       <p class="try-hint" id="hero-hint" aria-live="polite"></p>
     </div>
-  </div>
-
-  <!-- HOW -->
-  <div class="clients" aria-label="Clients">
-    <p data-i18n="cl.title"></p>
-    <div class="track"><div class="set"><img src="assets/clients/parzymy-tutaj.png" alt="Parzymy Tutaj"><a href="https://lamare.pl/"><img src="assets/clients/lamare.png" alt="La Mare Houseboats"></a><img src="assets/clients/parzymy-tutaj.png" alt="Parzymy Tutaj"><a href="https://lamare.pl/"><img src="assets/clients/lamare.png" alt="La Mare Houseboats"></a><img src="assets/clients/parzymy-tutaj.png" alt="Parzymy Tutaj"><a href="https://lamare.pl/"><img src="assets/clients/lamare.png" alt="La Mare Houseboats"></a></div><div class="set" aria-hidden="true"><img src="assets/clients/parzymy-tutaj.png" alt="Parzymy Tutaj"><a href="https://lamare.pl/"><img src="assets/clients/lamare.png" alt="La Mare Houseboats"></a><img src="assets/clients/parzymy-tutaj.png" alt="Parzymy Tutaj"><a href="https://lamare.pl/"><img src="assets/clients/lamare.png" alt="La Mare Houseboats"></a><img src="assets/clients/parzymy-tutaj.png" alt="Parzymy Tutaj"><a href="https://lamare.pl/"><img src="assets/clients/lamare.png" alt="La Mare Houseboats"></a></div></div>
-  </div>
-
-  <div class="wrap photo-band"><img src="assets/img/karta-w-telefonie.jpg" alt="" loading="lazy"></div>
-
-  <section id="come" style="padding-top:0">
-    <div class="wrap">
-      <div class="head">
-        <span class="label" data-i18n="how.label"></span>
-        <h2 class="display" data-i18n="how.title"></h2>
-      </div>
-      <ol class="steps">
-        <li class="step"><h3 data-i18n="how.s1"></h3><p data-i18n="how.s1p"></p><span class="who" data-i18n="how.s1w"></span><div class="vid"><video src="assets/video/how-1.mp4?v=3" poster="assets/video/how-1.jpg?v=3" muted playsinline loop preload="none"></video><button class="play" type="button" aria-label="Play"></button></div></li>
-        <li class="step"><h3 data-i18n="how.s2"></h3><p data-i18n="how.s2p"></p><span class="who" data-i18n="how.s2w"></span><div class="vid"><video src="assets/video/how-2.mp4?v=3" poster="assets/video/how-2.jpg?v=3" muted playsinline loop preload="none"></video><button class="play" type="button" aria-label="Play"></button></div></li>
-        <li class="step"><h3 data-i18n="how.s3"></h3><p data-i18n="how.s3p"></p><span class="who" data-i18n="how.s3w"></span><div class="vid"><video src="assets/video/how-3.mp4?v=3" poster="assets/video/how-3.jpg?v=3" muted playsinline loop preload="none"></video><button class="play" type="button" aria-label="Play"></button></div></li>
-      </ol>
-    </div>
   </section>
 
-  <!-- Reward types (gift cards: coming soon) -->
-  <section id="tipi" style="padding-top:0">
-    <div class="wrap">
-      <div class="head"><span class="label" data-i18n="ty.label"></span><h2 class="display" data-i18n="ty.title"></h2></div>
-      <div class="types">
-        <div class="type"><div class="ico" aria-hidden="true"><span>10</span></div><h3 data-i18n="ty.t1"></h3><p data-i18n="ty.t1p"></p></div>
-        <div class="type"><div class="ico" aria-hidden="true"><span>%</span></div><h3 data-i18n="ty.t2"></h3><p data-i18n="ty.t2p"></p></div>
-        <div class="type"><div class="ico" aria-hidden="true"><span>✦</span></div><h3 data-i18n="ty.t3"></h3><p data-i18n="ty.t3p"></p></div>
-        <a class="type" href="karty-podarunkowe/" style="text-decoration:none;color:inherit"><span class="soon" data-i18n="ty.soon"></span><div class="ico" aria-hidden="true"><span>€</span></div><h3 data-i18n="ty.t4"></h3><p data-i18n="ty.t4p"></p></a>
-      </div>
-    </div>
-  </section>
+  <div class="clients"><p data-i18n="cl.title">Lo usano già</p><div><img src="assets/clients/parzymy-tutaj.png" alt="Parzymy Tutaj"><a href="https://lamare.pl/"><img src="assets/clients/lamare.png" alt="La Mare Houseboats"></a></div></div>
 
-  <!-- NUMBERS: what the card can be worth, with the café's own estimates -->
-  <section id="numeri" class="numbers">
+  <!-- THREE STEPS: the visitor does each one -->
+  <section id="come" class="band grey">
     <div class="wrap">
-      <div class="head" style="margin-bottom:36px">
-        <span class="label" data-i18n="n.label"></span>
-        <h2 class="display" data-i18n="n.title"></h2>
-        <p data-i18n="n.lede"></p>
-      </div>
-      <div class="calc">
-        <form class="calc-in" id="calc" onsubmit="return false">
-          <label><span data-i18n="n.regulars"></span><output id="o-regulars"></output><input type="range" name="regulars" min="30" max="1000" step="10" value="200"></label>
-          <label><span data-i18n="n.join"></span><output id="o-join"></output><input type="range" name="join" min="10" max="80" step="5" value="40"></label>
-          <label><span data-i18n="n.extra"></span><output id="o-extra"></output><input type="range" name="extra" min="0.5" max="4" step="0.5" value="1"></label>
-          <label><span data-i18n="n.ticket"></span><output id="o-ticket"></output><input type="range" name="ticket" min="1.5" max="15" step="0.5" value="3.5"></label>
-        </form>
-        <div class="calc-out">
-          <div class="calc-figs">
-            <div class="fig top"><b data-c="month"></b><span data-i18n="n.perMonth"></span></div>
-            <div class="fig"><b data-c="members"></b><span data-i18n="n.members"></span></div>
-            <div class="fig"><b data-c="visits"></b><span data-i18n="n.visits"></span></div>
-            <div class="fig"><b data-c="year"></b><span data-i18n="n.perYear"></span></div>
-            <div class="fig"><b data-c="payback"></b><span data-i18n="n.payback"></span></div>
+      <div class="bhead rise"><h2 class="t2" data-i18n="how.title">Tre passi. Provali qui.</h2><p class="lede" data-i18n="how.lede">È una carta vera: la crei tu, la salvi come farebbe un cliente e la timbri come alla cassa.</p></div>
+      <div class="demo rise" id="demo">
+        <div class="dsteps" role="tablist" aria-orientation="vertical">
+          <button class="dstep" type="button" role="tab" data-step="0"><span class="n">1</span><b data-i18n="how.s1">Crei la carta</b><span class="x"><span><span data-i18n="how.s1p">Scegli nome, colori, timbro e premio. Con il piano Pro la disegniamo noi.</span></span></span></button>
+          <button class="dstep" type="button" role="tab" data-step="1"><span class="n">2</span><b data-i18n="how.s2">Il cliente inquadra il QR</b><span class="x"><span><span data-i18n="how.s2p">Il poster sta alla cassa. In pochi secondi la carta è nel suo Wallet, senza scaricare app.</span></span></span></button>
+          <button class="dstep" type="button" role="tab" data-step="2"><span class="n">3</span><b data-i18n="how.s3">Tu timbri dal telefono</b><span class="x"><span><span data-i18n="how.s3p">Un tocco a ogni visita. La carta si aggiorna da sola e, quando è piena, compare il premio.</span></span></span></button>
+        </div>
+        <div class="stage">
+          <div class="sc sc-build" data-sc="0">
+            <div id="d-card"></div>
+            <div class="tools">
+              <label class="r"><span data-i18n="how.name">Nome</span><input type="text" id="d-name" maxlength="18" autocomplete="off"></label>
+              <div class="r"><span data-i18n="how.color">Colore</span><div class="dots" id="d-colors"></div></div>
+              <div class="r"><span data-i18n="how.stamp">Timbro</span><div class="dots" id="d-stamps"></div></div>
+            </div>
+            <button class="btn" type="button" id="d-next" data-i18n="how.go1">Fatto, stampa il poster</button>
           </div>
-          <div class="calc-chart">
-            <p class="chart-t" data-i18n="n.chart"></p>
-            <div id="calc-chart"></div>
+          <div class="sc sc-scan" data-sc="1" data-s="0">
+            <div class="post"><b id="d-post"></b><span id="d-qr"></span></div>
+            <div class="phone"><div class="phone-screen"><div class="got" id="d-got"></div><div class="cam" aria-hidden="true"><u></u></div><div class="tick" aria-hidden="true">✓</div></div></div>
+            <button class="btn hand" type="button" id="d-scan"></button>
+          </div>
+          <div class="sc sc-stamp" data-sc="2">
+            <div class="note" id="d-note" aria-live="polite"></div>
+            <div class="duo">
+              <div class="phone"><div class="phone-screen" id="d-wallet"></div></div>
+              <div class="staff"><small data-i18n="how.staff">Telefono dello staff</small><strong id="d-count"></strong><button class="btn" type="button" id="d-add"></button></div>
+            </div>
           </div>
         </div>
       </div>
-      <p class="calc-fine"><span data-i18n="n.fine"></span> <a class="link" href="app/dashboard.html?card=the-coffee#results" data-i18n="n.see"></a></p>
+    </div>
+  </section>
+
+  <!-- MORE THAN STAMPS -->
+  <section id="tipi" class="band">
+    <div class="wrap">
+      <div class="bhead rise"><h2 class="t2" data-i18n="ty.title">Molto più di dieci timbri.</h2></div>
+      <div class="tiles">
+        <article class="tile w4 t-gift rise">
+          <h3 class="t3" data-i18n="ty.t4">Carte regalo</h3><p data-i18n="gf.p">I clienti le comprano online e le regalano. I soldi arrivano sul tuo conto Stripe e il saldo si scala alla cassa.</p><p><a class="more" href="karty-podarunkowe/" data-i18n="gf.more">Scopri le carte regalo</a></p>
+          <div class="art gift-row">
+            <div class="gift" id="gift"><div class="top"><span>Caffè Aurora</span><span data-i18n="gf.card">Carta regalo</span></div><strong id="gift-v"></strong><small data-i18n="gf.wallet">Nel Wallet, pronta da usare</small></div>
+            <div class="amts" id="amts" role="group" data-i18n-attr="aria-label:gf.amount"></div>
+          </div>
+        </article>
+        <article class="tile rise">
+          <h3 class="t3" data-i18n="rw.t">Il premio lo decidi tu</h3><p data-i18n="rw.p">E puoi cambiarlo quando vuoi.</p>
+          <div class="art rew"><strong id="rew-v"></strong><div id="rew-b"></div></div>
+        </article>
+        <article class="tile rise">
+          <h3 class="t3" data-i18n="qt.t">Riempi le ore vuote</h3><p data-i18n="qt.p">Timbri doppi nei giorni e negli orari che scegli tu.</p>
+          <div class="art"><div class="quiet" id="quiet" aria-hidden="true"></div><label class="sw"><span data-i18n="qt.sw">Doppi dalle 14 alle 17</span><input type="checkbox" id="quiet-sw"></label></div>
+        </article>
+        <article class="tile rise"><h3 class="t3" data-i18n="bd.t">Auguri, in automatico</h3><p data-i18n="bd.p">Il giorno del compleanno il cliente riceve il tuo regalo.</p><div class="art" id="b-bd"></div></article>
+        <article class="tile rise"><h3 class="t3" data-i18n="nr.t">Quando passano vicino</h3><p data-i18n="nr.p">Su iPhone la carta appare sulla schermata di blocco.</p><div class="art" id="b-nr"></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section id="numeri" class="band grey">
+    <div class="wrap">
+      <div class="bhead rise"><h2 class="t2" data-i18n="n.title">Quanto può valere per il tuo locale.</h2><p class="lede" data-i18n="n.lede">Muovi i cursori con i tuoi numeri: vedi quanto rende una carta che fa tornare i clienti.</p></div>
+      <div class="calc rise">
+        <form class="calc-in" id="calc" onsubmit="return false">
+          <label><span data-i18n="n.regulars">Clienti abituali</span><output id="o-regulars"></output><input type="range" name="regulars" min="30" max="1000" step="10" value="200"></label>
+          <label><span data-i18n="n.join">Quanti prendono la carta</span><output id="o-join"></output><input type="range" name="join" min="10" max="80" step="5" value="40"></label>
+          <label><span data-i18n="n.extra">Visite in più al mese, per chi ha la carta</span><output id="o-extra"></output><input type="range" name="extra" min="0.5" max="4" step="0.5" value="1"></label>
+          <label><span data-i18n="n.ticket">Scontrino medio</span><output id="o-ticket"></output><input type="range" name="ticket" min="1.5" max="15" step="0.5" value="3.5"></label>
+        </form>
+        <div class="calc-out">
+          <div class="calc-figs">
+            <div class="fig top"><b data-c="month"></b><span data-i18n="n.perMonth">incasso in più al mese</span></div>
+            <div class="fig"><b data-c="members"></b><span data-i18n="n.members">clienti con la carta</span></div>
+            <div class="fig"><b data-c="visits"></b><span data-i18n="n.visits">visite in più al mese</span></div>
+            <div class="fig"><b data-c="year"></b><span data-i18n="n.perYear">in più al primo anno</span></div>
+            <div class="fig"><b data-c="payback"></b><span data-i18n="n.payback">scontrini al mese ripagano il piano Start</span></div>
+          </div>
+          <div class="calc-chart"><p class="chart-t" data-i18n="n.chart">Incasso in più accumulato nel primo anno</p><div id="calc-chart"></div></div>
+        </div>
+      </div>
+      <p class="calc-fine"><span data-i18n="n.fine">Stime con i numeri che scegli, non risultati garantiti. Ipotesi: i clienti si iscrivono nei primi 3 mesi; il costo dei premi (circa una consumazione ogni 8-10 visite) non è sottratto. Dopo l'avvio, i numeri veri li vedi nella pagina Risultati.</span> <a class="more" href="app/dashboard.html?card=the-coffee#results" data-i18n="n.see">Guarda un esempio dei Risultati</a></p>
     </div>
   </section>
 
   <!-- START: make your card (start/) -->
-  <section id="prova" class="builder starter">
+  <section id="prova" class="band night">
     <div class="wrap sgrid">
-      <div class="head">
-        <span class="label" data-i18n="b.label"></span>
-        <h2 class="display" data-i18n="b.title"></h2>
-        <p data-i18n="b.lede"></p>
-        <ol class="ssteps"><li data-i18n="b.s1"></li><li data-i18n="b.s2"></li><li data-i18n="b.s3"></li></ol>
-        <a class="btn pop sgo" id="b-go" href="start/"><span data-i18n="b.go"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="bnote" data-i18n="b.note"></p>
+      <div>
+        <h2 class="t2" data-i18n="b.title">Sei domande. La tua carta in un minuto.</h2>
+        <p class="lede" style="margin-top:16px" data-i18n="b.lede">Rispondi a qualche domanda sul tuo locale e guarda la carta prendere forma. Alla fine crei l'account e la trovi lì, pronta per i clienti.</p>
+        <ul class="ssteps"><li data-i18n="b.s1">Trova il tuo locale su Google Maps</li><li data-i18n="b.s2">Scegli premio, colori e logo</li><li data-i18n="b.s3">Crea l'account: la carta è già dentro</li></ul>
+        <a class="btn" id="b-go" href="start/" data-i18n="b.go">Crea la carta per il tuo locale</a>
+        <p class="bnote" data-i18n="b.note">30 giorni gratis, senza carta di credito. Il design definitivo lo rifiniamo noi.</p>
       </div>
       <a class="fan" href="start/" id="b-fan" tabindex="-1" aria-hidden="true"></a>
     </div>
   </section>
 
-  <!-- CUSTOM DESIGN -->
-  <section id="design">
+  <!-- DESIGN -->
+  <section id="design" class="band">
     <div class="wrap">
-      <div class="head">
-        <span class="label" data-i18n="ds.label"></span>
-        <h2 class="display" data-i18n="ds.title"></h2>
-        <p data-i18n="ds.lede"></p>
-      </div>
-      <div class="gallery" id="gallery"></div>
-      <ol class="steps" style="margin-top:56px">
-        <li class="step"><h3 data-i18n="ds.s1"></h3><p data-i18n="ds.s1p"></p></li>
-        <li class="step"><h3 data-i18n="ds.s2"></h3><p data-i18n="ds.s2p"></p></li>
-        <li class="step"><h3 data-i18n="ds.s3"></h3><p data-i18n="ds.s3p"></p></li>
-      </ol>
+      <div class="bhead rise"><h2 class="t2" data-i18n="ds.title">Sembra tua, perché lo è.</h2><p class="lede" data-i18n="ds.lede">Con Start imposti tu logo, colori e timbro, e noi controlliamo ogni modifica. Con Pro la carta la disegniamo noi.</p></div>
+      <div class="gallery rise" id="gallery"></div>
     </div>
   </section>
 
-  <!-- WHAT WE DO -->
-  <section id="aiuto">
-    <div class="wrap help-grid">
-      <div>
-        <div class="head" style="margin-bottom:36px">
-          <span class="label" data-i18n="h.label"></span>
-          <h2 class="display" data-i18n="h.title"></h2>
-          <p data-i18n="h.lede"></p>
-        </div>
-        <ul class="dolist">
-          <li><div><h3 data-i18n="h.1"></h3><p data-i18n="h.1p"></p></div></li>
-          <li><div><h3 data-i18n="h.2"></h3><p data-i18n="h.2p"></p></div></li>
-          <li><div><h3 data-i18n="h.3"></h3><p data-i18n="h.3p"></p></div></li>
-          <li><div><h3 data-i18n="h.4"></h3><p data-i18n="h.4p"></p></div></li>
-          <li><div><h3 data-i18n="h.5"></h3><p data-i18n="h.5p"></p></div></li>
-          <li><div><h3 data-i18n="h.6"></h3><p data-i18n="h.6p"></p></div></li>
-        </ul>
+  <!-- HELP -->
+  <section id="aiuto" class="band grey">
+    <div class="wrap">
+      <div class="bhead rise"><h2 class="t2" data-i18n="h.title">Non sei da solo.</h2><p class="lede" data-i18n="h.lede">Ti aiutiamo dall'idea al primo cliente.</p></div>
+      <div class="tiles">
+        <article class="tile kit rise"><h3 class="t3" data-i18n="h.2">Il kit stampato, su carta vera</h3><p data-i18n="h.2p">Poster per la cassa, adesivo per la vetrina e cartellini per i tavoli. Arrivano pronti da appendere, con il piano Pro annuale.</p><div class="kit-art"><div id="kit-poster"></div></div></article>
+        <article class="tile rise"><h3 class="t3" data-i18n="h.1">Disegniamo la carta con te</h3><p data-i18n="h.1p">Con il tuo logo e i tuoi colori, per Apple Wallet e Google Wallet. Scegli tu il premio, al resto pensiamo noi.</p></article>
+        <article class="tile rise"><h3 class="t3" data-i18n="h.3">Post e messaggi già scritti</h3><p data-i18n="h.3p">Instagram, storie, WhatsApp e Google. Copi, incolli, pubblichi.</p></article>
+        <article class="tile rise"><h3 class="t3" data-i18n="h.4">Un piano di lancio di 7 giorni</h3><p data-i18n="h.4p">Cosa fare ogni giorno della prima settimana. L'obiettivo: 30 iscritti.</p></article>
+        <article class="tile rise"><h3 class="t3" data-i18n="h.6">Una persona vera su WhatsApp</h3><p data-i18n="h.6p">Rispondiamo in italiano, inglese e polacco. A Milano passiamo anche di persona.</p></article>
       </div>
-      <figure class="kit">
-        <div class="kit-art">
-          <div id="kit-poster"></div>
-          <div class="sticker" aria-hidden="true"><div><span data-i18n="h.sticker"></span><small data-i18n="h.stickerSub"></small></div></div>
-        </div>
-        <figcaption class="kit-cap" data-i18n="h.kitCap"></figcaption>
-      </figure>
     </div>
   </section>
 
   <!-- PRICING -->
-  <section id="prezzi" class="pricing">
+  <section id="prezzi" class="band">
     <div class="wrap">
-      <div class="ptop">
-        <div class="head">
-          <span class="label" data-i18n="p.label"></span>
-          <h2 class="display" data-i18n="p.title"></h2>
-          <p data-i18n="p.lede"></p>
+      <div class="bhead rise"><h2 class="t2" data-i18n="p.title">Un abbonamento. Tutto incluso.</h2><p class="lede" data-i18n="p.lede">I piani cambiano solo per quante sedi hai e quanto aiuto vuoi da noi.</p></div>
+      <div class="ptools">
+        <div class="seg bill" role="group" data-i18n-attr="aria-label:p.billing">
+          <button type="button" data-bill="month" aria-pressed="true" data-i18n="p.monthly">Mensile</button>
+          <button type="button" data-bill="year" aria-pressed="false"><span data-i18n="p.yearly">Annuale</span><em data-i18n="p.save">2 mesi gratis</em></button>
         </div>
-        <div class="bill" role="group" data-i18n-attr="aria-label:p.billing">
-          <button type="button" data-bill="month" aria-pressed="true" data-i18n="p.monthly"></button>
-          <button type="button" data-bill="year" aria-pressed="false"><span data-i18n="p.yearly"></span><em data-i18n="p.save"></em></button>
-        </div>
+        <div class="loc"><label for="locn" data-i18n="lo.q">Quante sedi?</label><input type="range" id="locn" min="1" max="11" value="1"><div class="n"><span id="locv">1</span> <span id="locu"></span></div></div>
       </div>
-      <!-- Black Friday 2026: shown until 30 November (Stripe coupon TIMBRO_BF_2026, applied by stripe-checkout). -->
-      <div id="bf" hidden style="margin:0 0 26px;padding:22px 26px;border-radius:20px;background:#111;color:#fff;flex-wrap:wrap;gap:6px 18px;align-items:baseline">
-        <b data-i18n="bf.t" style="font-size:22px;letter-spacing:-.01em"></b>
-        <span data-i18n="bf.p" style="flex:1 1 320px;opacity:.9;line-height:1.5"></span>
-        <small data-i18n="bf.low" style="flex-basis:100%;opacity:.6;font-size:12px"></small>
-      </div>
-      <div class="loc"><label for="locn" data-i18n="lo.size"></label><div class="track"><div class="ticks" id="ticks"></div><div class="knob" id="knob"></div><input type="range" id="locn" min="1" max="11" value="1" aria-label="Locations"></div><div class="n"><span id="locv">1</span> <span id="locu"></span></div></div>
       <div class="plans" id="plans"></div>
-      <p class="all" data-i18n="p.all"></p>
-      <div class="cmp" id="cmp"></div>
+      <p class="all" data-i18n="p.all">Tutti i piani: clienti illimitati, timbri illimitati, carta in italiano, inglese e polacco. Prezzi IVA esclusa.</p>
+      <details class="cmpbox"><summary class="more" data-i18n="p.cmp">Confronta i piani nel dettaglio</summary><div class="cmp" id="cmp"></div></details>
     </div>
   </section>
 
-  <!-- Business cards (wizytowki/) -->
-  <section id="wizytowki" class="bizsec">
+  <!-- COMPARISON -->
+  <section id="confronto" class="band grey">
     <div class="wrap">
-      <div>
-        <span class="label" data-i18n="bz.label"></span>
-        <h2 class="display" data-i18n="bz.title"></h2>
-        <p class="lede" data-i18n="bz.lede"></p>
-        <ul><li data-i18n="bz.l1"></li><li data-i18n="bz.l2"></li><li data-i18n="bz.l3"></li></ul>
-        <p class="price"><span data-i18n="bz.price"></span><small data-i18n="bz.once"></small></p>
-        <div class="ctas"><a class="btn pop" href="wizytowki/" data-i18n="bz.cta"></a><a class="btn line" href="wizytowka/" data-i18n="bz.ex"></a></div>
-      </div>
-      <figure><img src="wizytowki/img/scan.jpg" alt="" loading="lazy"></figure>
+      <div class="bhead rise"><h2 class="t2" data-i18n="vs.title">Perché non restare al cartoncino?</h2><p class="lede" data-i18n="vs.lede">Cosa cambia rispetto alla carta di carta e a un'app tutta tua.</p></div>
+      <div class="scroller rise"><table class="grid-table vs"><thead><tr><th></th><th class="us">Timbro</th><th data-i18n="vs.paper">Cartoncino</th><th data-i18n="vs.app">App propria</th></tr></thead><tbody>
+        <tr><td data-i18n="vs.r1">App da scaricare</td><td class="us yes" data-i18n="vs.no">No</td><td data-i18n="vs.no">No</td><td data-i18n="vs.yes">Sì</td></tr>
+        <tr><td data-i18n="vs.r2">Dove sta</td><td class="us yes" data-i18n="vs.a2">Nel telefono</td><td data-i18n="vs.b2">Nel portafoglio, o persa</td><td data-i18n="vs.a2">Nel telefono</td></tr>
+        <tr><td data-i18n="vs.r3">Messaggi ai clienti</td><td class="us yes" data-i18n="vs.yes">Sì</td><td data-i18n="vs.no">No</td><td data-i18n="vs.c3">Se li attivano</td></tr>
+        <tr><td data-i18n="vs.r4">Sai quanto spesso tornano</td><td class="us yes" data-i18n="vs.yes">Sì</td><td data-i18n="vs.no">No</td><td data-i18n="vs.yes">Sì</td></tr>
+        <tr><td data-i18n="vs.r5">Cambiare premio</td><td class="us yes" data-i18n="vs.a5">Quando vuoi</td><td data-i18n="vs.b5">Si ristampa</td><td data-i18n="vs.c5">Dipende dall'app</td></tr>
+      </tbody></table></div>
+      <!--pages:cards--><div class="links" data-only="it"><a href="it/confronto-carte-fedelta-digitali/"><b>Confronto tra servizi</b><span>Prezzi, sedi e funzioni di Timbro, TAPPI, Loopy Loyalty, MIMO, Stampioo e Stamp Me.</span></a><a href="it/timbro-o-tappi/"><b>Timbro e TAPPI</b><span>Due servizi simili. Dove è più forte l'uno e dove l'altro.</span></a><a href="it/alternativa-loopy-loyalty/"><b>Alternativa a Loopy Loyalty</b><span>Prezzi in euro, tre sedi incluse e qualcuno che risponde in italiano.</span></a><a href="it/carta-fedelta-bar/"><b>Per bar e caffetterie</b><span>Dieci caffè, uno gratis.</span></a><a href="it/carta-fedelta-ristorante-pizzeria/"><b>Per ristoranti e pizzerie</b><span>La pizza del giovedì, ogni giovedì.</span></a><a href="it/carta-fedelta-apple-wallet-google-wallet/"><b>Come funziona nel Wallet</b><span>Guida breve ad Apple Wallet e Google Wallet per chi ha un locale.</span></a></div><div class="links" data-only="en"><a href="en/compare-digital-loyalty-cards/"><b>Compare services</b><span>Prices, locations and features of Timbro, TAPPI, Loopy Loyalty, MIMO, Stampioo and Stamp Me.</span></a><a href="en/timbro-vs-tappi/"><b>Timbro vs TAPPI</b><span>Two similar services. Where each one is stronger.</span></a><a href="en/loopy-loyalty-alternative/"><b>Loopy Loyalty alternative</b><span>Euro prices, three locations included and someone to design the card.</span></a><a href="en/loyalty-card-for-cafes/"><b>For cafés</b><span>Ten coffees, one free.</span></a><a href="en/loyalty-card-for-restaurants/"><b>For restaurants</b><span>Thursday pizza, every Thursday.</span></a><a href="en/apple-wallet-google-wallet-loyalty-card/"><b>How Wallet cards work</b><span>A short guide to Apple Wallet and Google Wallet for shop owners.</span></a></div><div class="links" data-only="pl"><a href="pl/porownanie-kart-lojalnosciowych/"><b>Porównanie usług</b><span>Ceny, lokale i funkcje: Timbro, TAPPI, Loopy Loyalty, MIMO, Stampioo i Stamp Me.</span></a><a href="pl/timbro-czy-tappi/"><b>Timbro czy TAPPI?</b><span>Dwie podobne usługi. W czym każda z nich jest mocniejsza.</span></a><a href="pl/alternatywa-dla-loopy-loyalty/"><b>Alternatywa dla Loopy Loyalty</b><span>Ceny w złotych, trzy lokale w cenie i wsparcie po polsku.</span></a><a href="pl/karta-lojalnosciowa-dla-kawiarni/"><b>Dla kawiarni</b><span>Dziesięć kaw, jedna gratis.</span></a><a href="pl/karta-lojalnosciowa-dla-restauracji/"><b>Dla restauracji</b><span>Czwartkowa pizza w każdy czwartek.</span></a><a href="pl/karta-lojalnosciowa-apple-wallet-google-wallet/"><b>Jak działa karta w Wallet</b><span>Krótki przewodnik po Apple Wallet i Google Wallet dla właścicieli lokali.</span></a></div><!--/pages:cards-->
     </div>
+  </section>
+
+  <!-- BUSINESS CARDS -->
+  <section id="wizytowki" class="band">
+    <div class="wrap"><div class="biz rise" style="background:var(--wash)">
+      <div><h2 class="t2" style="font-size:clamp(30px,3.6vw,44px)" data-i18n="bz.title">Il biglietto da visita, nel telefono.</h2><p class="lede" data-i18n="bz.lede">Con la stessa tecnologia della carta fedeltà facciamo biglietti da visita per Apple Wallet e Google Wallet, con il logo e i colori della tua azienda.</p>
+        <p class="price"><span data-i18n="bz.price">Da 12 €</span><small data-i18n="bz.once">una tantum, senza abbonamento</small></p>
+        <div class="ctas"><a class="btn" href="wizytowki/" data-i18n="bz.cta">Scopri i biglietti</a><a class="more" href="wizytowka/" data-i18n="bz.ex">Vedi un esempio</a></div></div>
+      <img src="wizytowki/img/scan.jpg" alt="" data-i18n-attr="alt:bz.alt" loading="lazy">
+    </div></div>
   </section>
 
   <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap faq">
-      <div class="head">
-        <span class="label">FAQ</span>
-        <h2 class="display" data-i18n="f.title"></h2>
-      </div>
-      <div>
-        <details open><summary data-i18n="f.q1"></summary><p data-i18n="f.a1"></p></details>
-        <details><summary data-i18n="f.q2"></summary><p data-i18n="f.a2"></p></details>
-        <details><summary data-i18n="f.q3"></summary><p data-i18n="f.a3"></p></details>
-        <details><summary data-i18n="f.q4"></summary><p data-i18n="f.a4"></p></details>
-        <details><summary data-i18n="f.q5"></summary><p data-i18n="f.a5"></p></details>
-        <details><summary data-i18n="f.q6"></summary><p data-i18n="f.a6"></p></details>
+  <section id="faq" class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="bhead" style="margin-bottom:26px"><h2 class="t2" data-i18n="f.title">Domande frequenti</h2></div>
+      <div class="faqs">
+        <details open><summary data-i18n="f.q1">I miei clienti devono scaricare un'app?</summary><p data-i18n="f.a1">No. Inquadrano il QR e la carta si apre sul telefono. Con un tocco la salvano in Apple Wallet o Google Wallet.</p></details>
+        <details><summary data-i18n="f.q2">Devo comprare qualcosa per la cassa?</summary><p data-i18n="f.a2">No. Basta il telefono o il tablet che hai già. Il barista apre il timbratore e inquadra la carta del cliente.</p></details>
+        <details><summary data-i18n="f.q3">E chi non ha lo smartphone?</summary><p data-i18n="f.a3">Puoi continuare a usare i cartoncini per chi li preferisce. Timbro non ti obbliga a scegliere.</p></details>
+        <details><summary data-i18n="f.q4">Cosa succede quando la carta è piena?</summary><p data-i18n="f.a4">La carta mostra "Premio pronto". Il barista tocca "Dai il premio" e la carta riparte da zero.</p></details>
+        <details><summary data-i18n="f.q5">Posso smettere quando voglio?</summary><p data-i18n="f.a5">Sì. L'abbonamento è mensile: se smetti, non paghi il mese dopo.</p></details>
+        <details><summary data-i18n="f.q6">Funziona anche fuori Milano?</summary><p data-i18n="f.a6">Sì, ovunque. La carta funziona in italiano, inglese e polacco. A Milano possiamo anche passare di persona.</p></details>
       </div>
     </div>
   </section>
 
-  <div class="visit">
-    <div class="wrap">
-      <div>
-        <h2 class="display" data-i18n="v.title"></h2>
-        <p data-i18n="v.lede"></p>
-      </div>
-      <div class="ctas" id="contact"></div>
-    </div>
-  </div>
+  <section class="band night last"><div class="wrap"><h2 class="t2" data-i18n="v.title">Sei a Milano? Passiamo noi.</h2><p class="lede" data-i18n="v.lede">Ti mostriamo Timbro al bancone in 10 minuti, con la carta del tuo locale già pronta.</p><div class="ctas" id="contact"></div></div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <a class="brand" href="#top" style="color:#fff;opacity:1"><span class="brand-mark" aria-hidden="true"></span>Timbro</a>
-    <nav>
-      <a href="app/dashboard.html" data-i18n="ft.dash"></a>
-      <a href="app/stamper.html" data-i18n="ft.stamper"></a>
-      <a href="examples/the-coffee/" data-i18n="ft.example"></a>
-      <a href="wizytowki/" data-i18n="nav.biz"></a>
-      <a href="legal/#termini" data-i18n="ft.terms"></a>
-      <a href="legal/#privacy" data-i18n="ft.privacy"></a>
-      <a href="https://witkowskidesign.com/" data-i18n="ft.by"></a>
-    </nav>
-    <div class="lang"></div>
+<footer class="foot"><div class="wrap">
+  <!--pages:foot--><div class="cols" data-only="it"><div><h4>Timbro</h4><a href="?lang=it#come">Come funziona</a><a href="karty-podarunkowe/">Carte regalo</a><a href="?lang=it#prezzi">Prezzi</a><a href="wizytowki/">Biglietti da visita</a></div><div><h4>Per il tuo locale</h4><a href="it/carta-fedelta-bar/">Per bar e caffetterie</a><a href="it/carta-fedelta-panificio-gelateria/">Per forni e gelaterie</a><a href="it/carta-fedelta-ristorante-pizzeria/">Per ristoranti e pizzerie</a><a href="it/carta-fedelta-parrucchiere-barbiere/">Per parrucchieri e barbieri</a></div><div><h4>Confronti</h4><a href="it/confronto-carte-fedelta-digitali/">Confronto tra servizi</a><a href="it/carta-fedelta-digitale-o-cartacea/">Digitale o cartoncino?</a><a href="it/timbro-o-tappi/">Timbro e TAPPI</a><a href="it/alternativa-loopy-loyalty/">Alternativa a Loopy Loyalty</a></div><div><h4>Informazioni</h4><a href="it/carta-fedelta-apple-wallet-google-wallet/">Come funziona nel Wallet</a><a href="app/dashboard.html">Accedi</a><a href="legal/">Privacy</a></div></div><div class="cols" data-only="en"><div><h4>Timbro</h4><a href="?lang=en#come">How it works</a><a href="karty-podarunkowe/">Gift cards</a><a href="?lang=en#prezzi">Pricing</a><a href="wizytowki/">Business cards</a></div><div><h4>For your business</h4><a href="en/loyalty-card-for-cafes/">For cafés</a><a href="en/loyalty-card-for-bakeries/">For bakeries and gelato</a><a href="en/loyalty-card-for-restaurants/">For restaurants</a><a href="en/loyalty-card-for-salons-and-barbers/">For salons and barbers</a></div><div><h4>Comparisons</h4><a href="en/compare-digital-loyalty-cards/">Compare services</a><a href="en/digital-vs-paper-loyalty-cards/">Digital or paper?</a><a href="en/timbro-vs-tappi/">Timbro vs TAPPI</a><a href="en/loopy-loyalty-alternative/">Loopy Loyalty alternative</a></div><div><h4>About</h4><a href="en/apple-wallet-google-wallet-loyalty-card/">How Wallet cards work</a><a href="app/dashboard.html">Log in</a><a href="legal/">Privacy</a></div></div><div class="cols" data-only="pl"><div><h4>Timbro</h4><a href="?lang=pl#come">Jak to działa</a><a href="karty-podarunkowe/">Karty podarunkowe</a><a href="?lang=pl#prezzi">Cennik</a><a href="wizytowki/">Wizytówki</a></div><div><h4>Dla Twojego lokalu</h4><a href="pl/karta-lojalnosciowa-dla-kawiarni/">Dla kawiarni</a><a href="pl/karta-lojalnosciowa-dla-piekarni-i-lodziarni/">Dla piekarni i lodziarni</a><a href="pl/karta-lojalnosciowa-dla-restauracji/">Dla restauracji</a><a href="pl/karta-lojalnosciowa-dla-fryzjera-i-barbera/">Dla fryzjerów i barberów</a></div><div><h4>Porównania</h4><a href="pl/porownanie-kart-lojalnosciowych/">Porównanie usług</a><a href="pl/karta-lojalnosciowa-cyfrowa-czy-papierowa/">Cyfrowa czy papierowa?</a><a href="pl/timbro-czy-tappi/">Timbro czy TAPPI?</a><a href="pl/alternatywa-dla-loopy-loyalty/">Alternatywa dla Loopy Loyalty</a></div><div><h4>Informacje</h4><a href="pl/karta-lojalnosciowa-apple-wallet-google-wallet/">Jak działa karta w Wallet</a><a href="app/dashboard.html">Zaloguj się</a><a href="legal/">Prywatność</a></div></div><!--/pages:foot-->
+  <div class="end">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Timbro</a>
+    <span><a href="legal/#termini" data-i18n="ft.terms">Termini e disdetta</a> &nbsp;·&nbsp; <a href="legal/#privacy" data-i18n="ft.privacy">Privacy</a> &nbsp;·&nbsp; <a href="https://witkowskidesign.com/" data-i18n="ft.by">Un progetto Witkowski Design</a></span>
   </div>
-</footer>
+</div></footer>
 
 <script src="assets/vendor/qrcode.js"></script>
 <script src="assets/js/config.js?v=20261226b"></script>
@@ -673,14 +506,12 @@ addEventListener('DOMContentLoaded', () => {
 <script>
 I18N.add({
   it: {
-    'bf.t': 'Black Friday: −50% per sempre', 'bf.p': 'Abbonati entro il 30 novembre e paghi metà prezzo ogni mese, finché resti con noi: Start 9,50 €, Pro da 19,50 € al mese (anche l\'annuale a metà). Lo sconto si applica da solo al pagamento.', 'bf.low': 'Prezzo più basso degli ultimi 30 giorni prima dello sconto: Start 19 €, Pro 39 € al mese (1 sede).',
     'bz.label': 'Biglietti da visita', 'bz.title': 'Il biglietto da visita, nel telefono.', 'bz.lede': 'Con la stessa tecnologia della carta fedeltà facciamo biglietti da visita per Apple Wallet e Google Wallet, con il logo e i colori della tua azienda.',
     'bz.l1': 'Mostri un QR: il cliente salva il biglietto in 5 secondi', 'bz.l2': 'iPhone e Android, più il contatto in rubrica', 'bz.l3': 'Numero o ruolo nuovo? Il biglietto si aggiorna da solo',
     'bz.price': 'Da 12 €', 'bz.once': 'una tantum, senza abbonamento', 'bz.cta': 'Scopri i biglietti', 'bz.ex': 'Vedi un esempio', 'bz.alt': 'Un telefono con un biglietto da visita in Wallet',
     'nav.biz': 'Biglietti da visita', 'nav.how': 'Come funziona', 'nav.try': 'Prova', 'nav.help': 'Design su misura', 'nav.numbers': 'Numeri', 'nav.pricing': 'Prezzi',
     'nav.login': 'Accedi', 'nav.start': 'Prova gratis', 'nav.startShort': 'Prova',
     'hero.a': 'La carta fedeltà che nessuno', 'hero.b': 'perde.',
-    'hero.lede': 'Una carta a timbri nel Wallet dei tuoi clienti, su iPhone e Android. Senza app e senza cartoncini. E non sei da solo: la disegniamo con te, la stampiamo e ti diamo i post per farla conoscere.',
     'hero.cta1': 'Crea la tua carta', 'hero.cta2': 'Come funziona',
     'hero.f1': 'Pronta in 10 minuti', 'hero.f2': 'Nessuna app per i clienti', 'hero.f3': '30 giorni gratis',
     'hero.stamp': 'Metti un timbro', 'hero.redeem': 'Dai il premio', 'hero.reset': 'Ricomincia',
@@ -688,26 +519,23 @@ I18N.add({
     'hero.hLeft': 'Ancora {n} per il premio.', 'hero.hFull': 'Carta piena: il cliente vede "Premio pronto".',
     'hero.hDone': 'Premio dato. La carta riparte da zero, e il cliente torna.',
     'cl.title': 'Lo usano già',
-    'ty.label': 'Premi', 'ty.title': 'Il premio che vuoi tu.', 'ty.t1': 'Carta timbri', 'ty.t1p': 'La classica: 10 caffè, uno gratis. Senza cartoncino.', 'ty.t2': 'Sconto', 'ty.t2p': 'Carta piena = 50% di sconto, o lo sconto che scegli tu.', 'ty.t3': 'Compleanno e amici', 'ty.t3p': 'Un regalo per il compleanno e un timbro a chi porta un amico.', 'ty.t4': 'Carte regalo', 'ty.t4p': 'Credito prepagato da regalare, direttamente nel Wallet.', 'ty.soon': 'In arrivo',
-    'lo.size': 'Dimensione', 'lo.q': 'Quante sedi hai?', 'lo.unit': 'sedi', 'lo.best': 'Il piano giusto', 'lo.m': 'al mese', 'lo.from': 'da', 'lo.per': 'a sede al mese',
-    'how.label': 'Come funziona', 'how.title': 'Tre passi e sei pronto.',
-    'how.s1': 'Disegniamo la tua carta', 'how.s1p': 'Ci racconti il locale e il premio. Noi disegniamo carta, timbro e poster su misura.', 'how.s1w': 'Tu, una volta',
-    'how.s2': 'Il cliente inquadra il QR', 'how.s2p': 'Il poster alla cassa fa il lavoro. In 10 secondi la carta è sul suo telefono.', 'how.s2w': 'Il cliente, 10 secondi',
-    'how.s3': 'Timbri dal telefono', 'how.s3p': 'Il barista inquadra la carta del cliente e tocca una volta. Carta piena? Si offre il premio.', 'how.s3w': 'Il barista, a ogni visita',
+    'ty.label': 'Premi', 'ty.t1': 'Carta timbri', 'ty.t1p': 'La classica: 10 caffè, uno gratis. Senza cartoncino.', 'ty.t2': 'Sconto', 'ty.t2p': 'Carta piena = 50% di sconto, o lo sconto che scegli tu.', 'ty.t3': 'Compleanno e amici', 'ty.t3p': 'Un regalo per il compleanno e un timbro a chi porta un amico.', 'ty.t4': 'Carte regalo', 'ty.t4p': 'Credito prepagato da regalare, direttamente nel Wallet.', 
+    'lo.size': 'Dimensione', 'lo.unit': 'sedi', 'lo.best': 'Il piano giusto', 'lo.m': 'al mese', 'lo.from': 'da', 'lo.per': 'a sede al mese',
+    'how.label': 'Come funziona', 
+    'how.s1w': 'Tu, una volta',
+    'how.s2w': 'Il cliente, 10 secondi',
+    'how.s3w': 'Il barista, a ogni visita',
     'b.label': 'Crea la tua carta', 'b.title': 'Sei domande. La tua carta in un minuto.',
     'b.lede': 'Rispondi a qualche domanda sul tuo locale e guarda la carta prendere forma. Alla fine crei l\'account e la trovi lì, pronta per i clienti.', 'b.s1': 'Trova il tuo locale su Google Maps', 'b.s2': 'Scegli premio, colori e logo', 'b.s3': 'Crea l\'account: la carta è già dentro',
     'b.name': 'Nome del locale', 'b.namePh': 'Es. Bar Centrale', 'b.type': 'Che tipo di locale è?', 'b.style': 'Che stile?', 'b.reward': 'Il premio', 'b.stamps': 'Timbri per il premio',
     'b.go': 'Crea la carta per il tuo locale', 'b.note': '30 giorni gratis, senza carta di credito. Il design definitivo lo rifiniamo noi.',
     'b.tPhone': 'Sul telefono', 'b.tPoster': 'Poster per la cassa', 'b.tInsta': 'Post Instagram',
     'b.cPhone': 'Nel Wallet del cliente, accanto ai biglietti e alle carte d\'imbarco.', 'b.cPoster': 'Formato A5. Te lo spediamo stampato, oppure lo stampi tu.', 'b.cInsta': 'Pronto da pubblicare. Lo scarichi con un tocco.',
-    'ds.label': 'Design su misura', 'ds.title': 'Ogni carta la disegniamo noi.',
-    'ds.lede': 'Con il piano Start personalizzi tu logo, colori, sfondo e timbro, e noi controlliamo ogni modifica prima che la vedano i clienti. Con Plus e Pro la carta la disegniamo noi, su misura per il tuo locale.',
+    'ds.label': 'Design su misura', 
     'ds.s1': 'Ci racconti il locale', 'ds.s1p': 'Logo, colori, qualche foto e il premio. Bastano dieci minuti, anche al bancone.',
     'ds.s2': 'Ti mandiamo la proposta', 'ds.s2p': 'Disegniamo la carta e il timbro su misura. La vedi sul telefono prima che parta.',
     'ds.s3': 'Vuoi cambiare? Basta chiedere', 'ds.s3p': 'Ci scrivi dalla tua area e aggiorniamo noi il design. Con Start puoi anche farlo da solo: noi approviamo ogni modifica.',
-    'ds.g1': 'The Coffee, Milano: minimal, punti neri', 'ds.g2': 'Esempio: bottega di quartiere', 'ds.g3': 'Esempio: cocktail bar',
-    'h.label': 'Cosa facciamo noi', 'h.title': 'Non serve essere grafici. Né esperti di marketing.',
-    'h.lede': 'Gli altri ti danno uno strumento e ti lasciano da solo. Con Timbro hai qualcuno che ti aiuta, dall\'idea al primo cliente.',
+    'h.label': 'Cosa facciamo noi', 
     'h.1': 'Disegniamo la carta con te', 'h.1p': 'Con il tuo logo e i tuoi colori, per Apple Wallet e Google Wallet. Scegli tu il premio, al resto pensiamo noi.',
     'h.2': 'Il kit stampato, su carta vera', 'h.2p': 'Poster per la cassa, adesivo per la vetrina e cartellini per i tavoli. Arrivano pronti da appendere, con il piano Pro annuale.',
     'h.3': 'Post e messaggi già scritti', 'h.3p': 'Instagram, storie, WhatsApp e Google. Copi, incolli, pubblichi.',
@@ -729,8 +557,7 @@ I18N.add({
     'p.forN': ({ n }) => +n <= 3 ? 'Fino a 3 sedi' : `Prezzo per ${n} sedi`, 'p.from': 'da', 'p.perLoc': '/ sede al mese', 'p.chainBilled': 'Prima una prova in alcune sedi', 'p.contact': 'Parliamone',
     'p.waText': 'Ciao! Vorrei sapere di più sul piano Catene di Timbro.',
     'p.all': 'Tutti i piani: clienti illimitati, timbri illimitati, carta in italiano, inglese e polacco. Prezzi IVA esclusa.',
-    'f.title': 'Le domande che ci fanno al bancone',
-    'f.q1': 'I miei clienti devono scaricare un\'app?', 'f.a1': 'No. Inquadrano il QR e la carta si apre sul telefono. Con un tocco la aggiungono alla schermata Home.',
+    'f.q1': 'I miei clienti devono scaricare un\'app?', 
     'f.q2': 'Devo comprare qualcosa per la cassa?', 'f.a2': 'No. Basta il telefono o il tablet che hai già. Il barista apre il timbratore e inquadra la carta del cliente.',
     'f.q3': 'E chi non ha lo smartphone?', 'f.a3': 'Puoi continuare a usare i cartoncini per chi li preferisce. Timbro non ti obbliga a scegliere.',
     'f.q4': 'Cosa succede quando la carta è piena?', 'f.a4': 'La carta mostra "Premio pronto". Il barista tocca "Dai il premio" e la carta riparte da zero.',
@@ -741,14 +568,12 @@ I18N.add({
     'ft.dash': 'Area locale', 'ft.stamper': 'Timbratore per baristi', 'ft.example': 'Esempio: The Coffee', 'ft.terms': 'Termini e disdetta', 'ft.privacy': 'Privacy', 'ft.by': 'Un progetto Witkowski Design'
   },
   en: {
-    'bf.t': 'Black Friday: 50% off for life', 'bf.p': 'Subscribe by 30 November and pay half price every month for as long as you stay: Start €9.50, Pro from €19.50 a month (yearly is half price too). Applied automatically at checkout.', 'bf.low': 'Lowest price in the 30 days before the discount: Start €19, Pro €39 a month (1 location).',
     'bz.label': 'Business cards', 'bz.title': 'Your business card, in the phone.', 'bz.lede': 'With the same technology as the loyalty card we make business cards for Apple Wallet and Google Wallet, in your company\'s logo and colours.',
     'bz.l1': 'Show a QR code: the other person saves your card in 5 seconds', 'bz.l2': 'iPhone and Android, plus the contact in their address book', 'bz.l3': 'New number or role? The card updates itself',
     'bz.price': 'From €12', 'bz.once': 'one-time, no subscription', 'bz.cta': 'See business cards', 'bz.ex': 'See an example', 'bz.alt': 'A phone with a business card in Wallet',
     'nav.biz': 'Business cards', 'nav.how': 'How it works', 'nav.try': 'Try it', 'nav.help': 'Custom design', 'nav.numbers': 'Numbers', 'nav.pricing': 'Pricing',
     'nav.login': 'Log in', 'nav.start': 'Try it free', 'nav.startShort': 'Try free',
     'hero.a': 'The loyalty card nobody', 'hero.b': 'loses.',
-    'hero.lede': 'A stamp card in your customers\' Wallet, on iPhone and Android. No app, no paper cards. And you\'re not on your own: we design it with you, print it and hand you the posts to promote it.',
     'hero.cta1': 'Create your card', 'hero.cta2': 'How it works',
     'hero.f1': 'Ready in 10 minutes', 'hero.f2': 'No app for customers', 'hero.f3': '30 days free',
     'hero.stamp': 'Add a stamp', 'hero.redeem': 'Give the reward', 'hero.reset': 'Start over',
@@ -756,26 +581,23 @@ I18N.add({
     'hero.hLeft': '{n} more to the reward.', 'hero.hFull': 'Full card: the customer sees "Reward ready".',
     'hero.hDone': 'Reward given. The card starts again, and the customer comes back.',
     'cl.title': 'Already using it',
-    'ty.label': 'Rewards', 'ty.title': 'The reward you choose.', 'ty.t1': 'Stamp card', 'ty.t1p': 'The classic: 10 coffees, one free. Without the paper.', 'ty.t2': 'Discount', 'ty.t2p': 'A full card = 50% off, or any discount you choose.', 'ty.t3': 'Birthdays and friends', 'ty.t3p': 'A birthday treat, and a stamp for bringing a friend.', 'ty.t4': 'Gift cards', 'ty.t4p': 'Prepaid credit to give, straight into their Wallet.', 'ty.soon': 'Coming soon',
-    'lo.size': 'Business size', 'lo.q': 'How many locations do you have?', 'lo.unit': 'locations', 'lo.best': 'Your plan', 'lo.m': 'a month', 'lo.from': 'from', 'lo.per': 'per location a month',
-    'how.label': 'How it works', 'how.title': 'Three steps and you\'re ready.',
-    'how.s1': 'We design your card', 'how.s1p': 'Tell us about your place and the reward. We design the card, the stamp and the poster for you.', 'how.s1w': 'You, once',
-    'how.s2': 'Customers scan the QR', 'how.s2p': 'The poster at the till does the work. In 10 seconds the card is on their phone.', 'how.s2w': 'Your customer, 10 seconds',
-    'how.s3': 'Stamp from your phone', 'how.s3p': 'Staff scan the customer\'s card and tap once. Full card? Hand over the reward.', 'how.s3w': 'Your staff, every visit',
+    'ty.label': 'Rewards', 'ty.t1': 'Stamp card', 'ty.t1p': 'The classic: 10 coffees, one free. Without the paper.', 'ty.t2': 'Discount', 'ty.t2p': 'A full card = 50% off, or any discount you choose.', 'ty.t3': 'Birthdays and friends', 'ty.t3p': 'A birthday treat, and a stamp for bringing a friend.', 'ty.t4': 'Gift cards', 'ty.t4p': 'Prepaid credit to give, straight into their Wallet.', 
+    'lo.size': 'Business size', 'lo.unit': 'locations', 'lo.best': 'Your plan', 'lo.m': 'a month', 'lo.from': 'from', 'lo.per': 'per location a month',
+    'how.label': 'How it works', 
+    'how.s1w': 'You, once',
+    'how.s2w': 'Your customer, 10 seconds',
+    'how.s3w': 'Your staff, every visit',
     'b.label': 'Make your card', 'b.title': 'Six questions. Your card in a minute.',
     'b.lede': 'Answer a few questions about your place and watch the card come together. At the end you create your account and it\'s waiting inside, ready for your customers.', 'b.s1': 'Find your place on Google Maps', 'b.s2': 'Pick the reward, colours and logo', 'b.s3': 'Create your account: the card is already there',
     'b.name': 'Name of your place', 'b.namePh': 'E.g. Corner Café', 'b.type': 'What kind of place is it?', 'b.style': 'Which style?', 'b.reward': 'The reward', 'b.stamps': 'Stamps for the reward',
     'b.go': 'Make the card for your business', 'b.note': '30 days free, no credit card. We polish the final design for you.',
     'b.tPhone': 'On the phone', 'b.tPoster': 'Poster for the till', 'b.tInsta': 'Instagram post',
     'b.cPhone': 'In your customer\'s Wallet, next to their tickets and boarding passes.', 'b.cPoster': 'A5 size. We post it to you printed, or you print it yourself.', 'b.cInsta': 'Ready to publish. Download it in one tap.',
-    'ds.label': 'Custom design', 'ds.title': 'We design every card.',
-    'ds.lede': 'On the Start plan you customise the logo, colours, background and stamp, and we check every change before your customers see it. On Plus and Pro we design the card for your place.',
+    'ds.label': 'Custom design', 
     'ds.s1': 'Tell us about your place', 'ds.s1p': 'Logo, colours, a few photos and the reward. Ten minutes is enough, even at the counter.',
     'ds.s2': 'We send you a proposal', 'ds.s2p': 'We design the card and the stamp for you. You see it on your phone before it goes live.',
     'ds.s3': 'Want a change? Just ask', 'ds.s3p': 'Message us from your account and we update the design. On Start you can also do it yourself: we approve every change.',
-    'ds.g1': 'The Coffee, Milan: minimal black dots', 'ds.g2': 'Example: neighbourhood bakery', 'ds.g3': 'Example: cocktail bar',
-    'h.label': 'What we do for you', 'h.title': 'You don\'t need to be a designer. Or a marketer.',
-    'h.lede': 'Other services hand you a tool and leave you to it. With Timbro you get someone who helps, from the idea to your first customer.',
+    'h.label': 'What we do for you', 
     'h.1': 'We design the card with you', 'h.1p': 'With your logo and colours, for Apple Wallet and Google Wallet. You choose the reward, we handle the rest.',
     'h.2': 'A printed kit, on real paper', 'h.2p': 'Poster for the till, window sticker and table cards. They arrive ready to put up, with the yearly Pro plan.',
     'h.3': 'Posts and messages, already written', 'h.3p': 'Instagram, stories, WhatsApp and Google. Copy, paste, publish.',
@@ -797,8 +619,7 @@ I18N.add({
     'p.forN': ({ n }) => +n <= 3 ? 'Up to 3 locations' : `Price for ${n} locations`, 'p.from': 'from', 'p.perLoc': '/ location a month', 'p.chainBilled': 'A pilot in a few locations first', 'p.contact': 'Let\'s talk',
     'p.waText': 'Hi! I\'d like to know more about the Timbro Chains plan.',
     'p.all': 'All plans: unlimited customers, unlimited stamps, card in English, Italian and Polish. Prices exclude VAT.',
-    'f.title': 'Questions we get asked at the counter',
-    'f.q1': 'Do my customers need to download an app?', 'f.a1': 'No. They scan the QR code and the card opens on their phone. One tap adds it to their home screen.',
+    'f.q1': 'Do my customers need to download an app?', 
     'f.q2': 'Do I need to buy anything for the till?', 'f.a2': 'No. The phone or tablet you already have is enough. Staff open the stamper and scan the customer\'s card.',
     'f.q3': 'What about customers without a smartphone?', 'f.a3': 'Keep paper cards for the people who prefer them. Timbro doesn\'t make you choose.',
     'f.q4': 'What happens when a card is full?', 'f.a4': 'The card shows "Reward ready". Staff tap "Give the reward" and the card starts again from zero.',
@@ -809,14 +630,12 @@ I18N.add({
     'ft.dash': 'Business login', 'ft.stamper': 'Stamper for staff', 'ft.example': 'Example: The Coffee', 'ft.terms': 'Terms and cancellation', 'ft.privacy': 'Privacy', 'ft.by': 'A Witkowski Design project'
   },
   pl: {
-    'bf.t': 'Black Friday: −50% na zawsze', 'bf.p': 'Zapisz się do 30 listopada i płać połowę ceny co miesiąc, tak długo, jak jesteś z nami: Start 9,50 €, Pro od 19,50 € miesięcznie (rocznie też o połowę taniej). Zniżka nalicza się sama przy płatności.', 'bf.low': 'Najniższa cena z 30 dni przed obniżką: Start 19 €, Pro 39 € miesięcznie (1 lokal).',
     'bz.label': 'Wizytówki', 'bz.title': 'Wizytówka w telefonie.', 'bz.lede': 'Tą samą technologią co kartę lojalnościową robimy wizytówki do Apple Wallet i Google Wallet, z logo i w kolorach Twojej firmy.',
     'bz.l1': 'Pokazujesz kod QR: rozmówca zapisuje wizytówkę w 5 sekund', 'bz.l2': 'iPhone i Android, do tego kontakt w telefonie', 'bz.l3': 'Nowy numer lub stanowisko? Wizytówka sama się aktualizuje',
     'bz.price': 'Od 49 zł', 'bz.once': 'jednorazowo, bez abonamentu', 'bz.cta': 'Zobacz wizytówki', 'bz.ex': 'Zobacz przykład', 'bz.alt': 'Telefon z wizytówką w Wallet',
     'nav.biz': 'Wizytówki', 'nav.how': 'Jak to działa', 'nav.try': 'Wypróbuj', 'nav.help': 'Projekt na miarę', 'nav.numbers': 'Liczby', 'nav.pricing': 'Cennik',
     'nav.login': 'Zaloguj się', 'nav.start': 'Wypróbuj za darmo', 'nav.startShort': 'Wypróbuj',
     'hero.a': 'Karta lojalnościowa, której nikt', 'hero.b': 'nie gubi.',
-    'hero.lede': 'Karta na pieczątki w telefonach Twoich klientów, w Apple Wallet i Google Wallet. Bez aplikacji i bez papierowych kartoników. Nie zostajesz z tym sam: projektujemy ją razem z Tobą, drukujemy materiały i dajemy Ci gotowe posty do promocji.',
     'hero.cta1': 'Stwórz swoją kartę', 'hero.cta2': 'Jak to działa',
     'hero.f1': 'Gotowa w 10 minut', 'hero.f2': 'Klient nie pobiera aplikacji', 'hero.f3': '30 dni za darmo',
     'hero.stamp': 'Dodaj pieczątkę', 'hero.redeem': 'Wydaj nagrodę', 'hero.reset': 'Od nowa',
@@ -825,26 +644,23 @@ I18N.add({
     'hero.hFull': 'Karta pełna: klient widzi komunikat „Nagroda gotowa”.',
     'hero.hDone': 'Nagroda wydana. Karta zaczyna się od nowa, a klient wraca.',
     'cl.title': 'Już z nami',
-    'ty.label': 'Nagrody', 'ty.title': 'Nagroda, jaką wybierzesz.', 'ty.t1': 'Karta pieczątek', 'ty.t1p': 'Klasyka: 10 kaw, jedna gratis. Bez kartonika.', 'ty.t2': 'Rabat', 'ty.t2p': 'Pełna karta = 50% zniżki albo dowolny rabat.', 'ty.t3': 'Urodziny i znajomi', 'ty.t3p': 'Prezent na urodziny i pieczątka za przyprowadzenie znajomego.', 'ty.t4': 'Karty podarunkowe', 'ty.t4p': 'Przedpłacona kwota na prezent, prosto do Portfela.', 'ty.soon': 'Wkrótce',
-    'lo.size': 'Wielkość firmy', 'lo.q': 'Ile masz lokali?', 'lo.unit': 'lokali', 'lo.best': 'Twój plan', 'lo.m': 'miesięcznie', 'lo.from': 'od', 'lo.per': 'za lokal miesięcznie',
-    'how.label': 'Jak to działa', 'how.title': 'Trzy kroki i gotowe.',
-    'how.s1': 'Projektujemy Twoją kartę', 'how.s1p': 'Opowiadasz nam o lokalu i nagrodzie. My projektujemy kartę, pieczątkę i plakat specjalnie dla Ciebie.', 'how.s1w': 'Ty, tylko raz',
-    'how.s2': 'Klient skanuje kod QR', 'how.s2p': 'Wystarczy plakat przy kasie. Po 10 sekundach karta jest w telefonie klienta.', 'how.s2w': 'Klient, 10 sekund',
-    'how.s3': 'Pieczątki przez telefon', 'how.s3p': 'Obsługa skanuje kartę klienta i jednym dotknięciem dodaje pieczątkę. Karta pełna? Wydajesz nagrodę.', 'how.s3w': 'Obsługa, przy każdej wizycie',
+    'ty.label': 'Nagrody', 'ty.t1': 'Karta pieczątek', 'ty.t1p': 'Klasyka: 10 kaw, jedna gratis. Bez kartonika.', 'ty.t2': 'Rabat', 'ty.t2p': 'Pełna karta = 50% zniżki albo dowolny rabat.', 'ty.t3': 'Urodziny i znajomi', 'ty.t3p': 'Prezent na urodziny i pieczątka za przyprowadzenie znajomego.', 'ty.t4': 'Karty podarunkowe', 'ty.t4p': 'Przedpłacona kwota na prezent, prosto do Portfela.', 
+    'lo.size': 'Wielkość firmy', 'lo.unit': 'lokali', 'lo.best': 'Twój plan', 'lo.m': 'miesięcznie', 'lo.from': 'od', 'lo.per': 'za lokal miesięcznie',
+    'how.label': 'Jak to działa', 
+    'how.s1w': 'Ty, tylko raz',
+    'how.s2w': 'Klient, 10 sekund',
+    'how.s3w': 'Obsługa, przy każdej wizycie',
     'b.label': 'Stwórz swoją kartę', 'b.title': 'Sześć pytań. Twoja karta w minutę.',
     'b.lede': 'Odpowiedz na kilka pytań o swój lokal i zobacz, jak powstaje karta. Na końcu zakładasz konto, a karta czeka w środku, gotowa dla klientów.', 'b.s1': 'Znajdź swój lokal w Mapach Google', 'b.s2': 'Wybierz nagrodę, kolory i logo', 'b.s3': 'Załóż konto: karta już tam jest',
     'b.name': 'Nazwa lokalu', 'b.namePh': 'Np. Kawiarnia Rynek', 'b.type': 'Rodzaj lokalu', 'b.style': 'Styl', 'b.reward': 'Nagroda', 'b.stamps': 'Liczba pieczątek do nagrody',
     'b.go': 'Stwórz kartę dla swojego lokalu', 'b.note': '30 dni za darmo, bez karty płatniczej. Ostateczny wygląd dopracujemy za Ciebie.',
     'b.tPhone': 'W telefonie', 'b.tPoster': 'Plakat przy kasie', 'b.tInsta': 'Post na Instagramie',
     'b.cPhone': 'W Portfelu klienta, obok biletów i kart pokładowych.', 'b.cPoster': 'Format A5. Wysyłamy go już wydrukowany albo drukujesz go sam.', 'b.cInsta': 'Gotowy do publikacji. Pobierasz go jednym dotknięciem.',
-    'ds.label': 'Projekt na miarę', 'ds.title': 'Karta zaprojektowana dla Twojego lokalu.',
-    'ds.lede': 'W planie Start sam ustawiasz logo, kolory, tło i pieczątkę, a my sprawdzamy każdą zmianę, zanim zobaczą ją klienci. W planach Plus i Pro kartę projektujemy my, dla Twojego lokalu.',
+    'ds.label': 'Projekt na miarę', 
     'ds.s1': 'Opowiedz nam o lokalu', 'ds.s1p': 'Logo, kolory, kilka zdjęć i nagroda. Wystarczy dziesięć minut, nawet za ladą.',
     'ds.s2': 'Wysyłamy Ci projekt', 'ds.s2p': 'Projektujemy kartę i pieczątkę specjalnie dla Ciebie. Oglądasz ją w telefonie, zanim trafi do klientów.',
     'ds.s3': 'Chcesz coś zmienić? Napisz', 'ds.s3p': 'Piszesz do nas ze swojego panelu, a my poprawiamy projekt. W planie Start możesz też zmienić go sam, a my zatwierdzamy każdą zmianę.',
-    'ds.g1': 'The Coffee, Mediolan: minimalistyczne czarne kropki', 'ds.g2': 'Przykład: osiedlowa piekarnia', 'ds.g3': 'Przykład: bar koktajlowy',
-    'h.label': 'Co robimy dla Ciebie', 'h.title': 'Nie musisz być grafikiem. Ani marketingowcem.',
-    'h.lede': 'Inni dają Ci narzędzie i zostawiają Cię z nim samego. Z Timbro masz kogoś, kto pomaga Ci od pomysłu aż do pierwszego klienta.',
+    'h.label': 'Co robimy dla Ciebie', 
     'h.1': 'Projektujemy kartę z Tobą', 'h.1p': 'Z Twoim logo i kolorami, dla Apple Wallet i Google Wallet. Ty wybierasz nagrodę, resztą zajmujemy się my.',
     'h.2': 'Zestaw materiałów drukowanych', 'h.2p': 'Plakat przy kasie, naklejka na witrynę i karteczki na stoliki. Dostajesz je gotowe do powieszenia w rocznym planie Pro.',
     'h.3': 'Posty i wiadomości już napisane', 'h.3p': 'Instagram, relacje, WhatsApp i Google. Kopiujesz, wklejasz, publikujesz.',
@@ -868,8 +684,7 @@ I18N.add({
     'p.forN': ({ n }) => +n <= 3 ? 'Do 3 lokali' : `Cena za ${n} ${I18N.plural(+n, ['lokal', 'lokale', 'lokali'])}`, 'p.from': 'od', 'p.perLoc': '/ lokal miesięcznie', 'p.chainBilled': 'Najpierw pilotaż w kilku lokalach', 'p.contact': 'Porozmawiajmy',
     'p.waText': 'Dzień dobry! Chcę dowiedzieć się więcej o planie Sieci w Timbro.',
     'p.all': 'W każdym planie: bez limitu klientów i pieczątek, karta po polsku, włosku i angielsku. Ceny netto (bez VAT).',
-    'f.title': 'Pytania, które słyszymy przy ladzie',
-    'f.q1': 'Czy moi klienci muszą pobrać aplikację?', 'f.a1': 'Nie. Skanują kod QR i karta otwiera się w telefonie. Jednym dotknięciem zapisują ją w Apple Wallet lub Google Wallet.',
+    'f.q1': 'Czy moi klienci muszą pobrać aplikację?', 
     'f.q2': 'Czy muszę kupić coś do kasy?', 'f.a2': 'Nie. Wystarczy telefon albo tablet, który już masz. Obsługa otwiera skaner pieczątek i skanuje kartę klienta.',
     'f.q3': 'A co z klientami bez smartfona?', 'f.a3': 'Zostaw papierowe karty dla tych, którzy je wolą. Timbro nie zmusza Cię do wyboru.',
     'f.q4': 'Co się dzieje, gdy karta jest pełna?', 'f.a4': 'Na karcie pojawia się „Nagroda gotowa”. Obsługa dotyka „Wydaj nagrodę” i karta zaczyna się od nowa.',
@@ -881,13 +696,83 @@ I18N.add({
   }
 });
 
+// Strings of the 2026-12 redesign (they replace older ones with the same key).
+I18N.add({
+  it: {
+    'hero.lede': 'La carta a timbri nel Wallet dei tuoi clienti, su iPhone e Android. Senza app e senza cartoncini. La crei tu in pochi minuti, o la disegniamo noi.', 'nav.more': 'Funzioni', 'nav.cmp': 'Confronto',
+    'how.title': 'Tre passi. Provali qui.', 'how.lede': 'È una carta vera: la crei tu, la salvi come farebbe un cliente e la timbri come alla cassa.',
+    'how.s1': 'Crei la carta', 'how.s1p': 'Scegli nome, colori, timbro e premio. Con il piano Pro la disegniamo noi.',
+    'how.s2': 'Il cliente inquadra il QR', 'how.s2p': 'Il poster sta alla cassa. In pochi secondi la carta è nel suo Wallet, senza scaricare app.',
+    'how.s3': 'Tu timbri dal telefono', 'how.s3p': 'Un tocco a ogni visita. La carta si aggiorna da sola e, quando è piena, compare il premio.',
+    'how.name': 'Nome', 'how.color': 'Colore', 'how.stamp': 'Timbro', 'how.go1': 'Fatto, stampa il poster', 'how.place': 'Il tuo bar', 'how.reward': 'un caffè gratis', 'how.cardT': 'Carta fedeltà',
+    'how.post': '10 timbri, un caffè gratis.', 'how.scan': 'Inquadra il QR', 'how.save': 'Aggiungi al Wallet', 'how.next': 'Ora timbrala',
+    'how.staff': 'Telefono dello staff', 'how.add': '+1 timbro', 'how.give': 'Dai il premio', 'how.nLeft': 'Ancora {n} per: {r}', 'how.nFull': 'Premio pronto: {r}!', 'how.nDone': 'Premio dato. Si riparte!', 'how.now': 'ora',
+    'ty.title': 'Molto più di dieci timbri.', 'gf.p': 'I clienti le comprano online e le regalano. I soldi arrivano sul tuo conto Stripe e il saldo si scala alla cassa.', 'gf.more': 'Scopri le carte regalo', 'gf.card': 'Carta regalo', 'gf.wallet': 'Nel Wallet, pronta da usare', 'gf.amount': 'Importo',
+    'rw.t': 'Il premio lo decidi tu', 'rw.p': 'E puoi cambiarlo quando vuoi.', 'rw.1': 'Un caffè gratis|Omaggio', 'rw.2': '50% di sconto|Sconto', 'rw.3': 'Un dolce a scelta|Dolce',
+    'qt.t': 'Riempi le ore vuote', 'qt.p': 'Timbri doppi nei giorni e negli orari che scegli tu.', 'qt.sw': 'Doppi dalle 14 alle 17',
+    'bd.t': 'Auguri, in automatico', 'bd.p': 'Il giorno del compleanno il cliente riceve il tuo regalo.', 'bd.m': 'Buon compleanno, Giulia! Oggi il caffè lo offriamo noi.',
+    'nr.t': 'Quando passano vicino', 'nr.p': 'Su iPhone la carta appare sulla schermata di blocco.', 'nr.m': 'Sei vicino a Caffè Aurora: ancora 2 timbri.',
+    'side.m': 'Ancora 2 timbri per il tuo spritz.', 'side.p': 'Il tuo caffè gratis è pronto.',
+    'ds.title': 'Sembra tua, perché lo è.', 'ds.lede': 'Con Start imposti tu logo, colori e timbro, e noi controlliamo ogni modifica. Con Pro la carta la disegniamo noi.', 'ds.g1': 'Esempio: caffetteria', 'ds.g2': 'Esempio: bottega di quartiere', 'ds.g3': 'Esempio: cocktail bar',
+    'h.title': 'Non sei da solo.', 'h.lede': 'Ti aiutiamo dall\'idea al primo cliente.',
+    'p.cmp': 'Confronta i piani nel dettaglio', 'lo.q': 'Quante sedi?',
+    'vs.title': 'Perché non restare al cartoncino?', 'vs.lede': 'Cosa cambia rispetto alla carta di carta e a un\'app tutta tua.', 'vs.paper': 'Cartoncino', 'vs.app': 'App propria', 'vs.yes': 'Sì', 'vs.no': 'No',
+    'vs.r1': 'App da scaricare', 'vs.r2': 'Dove sta', 'vs.a2': 'Nel telefono', 'vs.b2': 'Nel portafoglio, o persa', 'vs.r3': 'Messaggi ai clienti', 'vs.c3': 'Se li attivano', 'vs.r4': 'Sai quanto spesso tornano', 'vs.r5': 'Cambiare premio', 'vs.a5': 'Quando vuoi', 'vs.b5': 'Si ristampa', 'vs.c5': 'Dipende dall\'app',
+    'f.title': 'Domande frequenti', 'f.a1': 'No. Inquadrano il QR e la carta si apre sul telefono. Con un tocco la salvano in Apple Wallet o Google Wallet.'
+  },
+  en: {
+    'hero.lede': 'A stamp card in your customers\' Wallet, on iPhone and Android. No app and no paper. Make it yourself in minutes, or have us design it.', 'nav.more': 'Features', 'nav.cmp': 'Compare',
+    'how.title': 'Three steps. Try them here.', 'how.lede': 'This is a real card: you make it, save it like a customer would, and stamp it like you will at the till.',
+    'how.s1': 'You make the card', 'how.s1p': 'Pick the name, colours, stamp and reward. On the Pro plan we design it for you.',
+    'how.s2': 'Your customer scans the code', 'how.s2p': 'The poster stands at the till. Seconds later the card is in their Wallet, with no app to download.',
+    'how.s3': 'You stamp from your phone', 'how.s3p': 'One tap per visit. The card updates itself and, when it\'s full, shows the reward.',
+    'how.name': 'Name', 'how.color': 'Colour', 'how.stamp': 'Stamp', 'how.go1': 'Done, make the poster', 'how.place': 'Your café', 'how.reward': 'a free coffee', 'how.cardT': 'Loyalty card',
+    'how.post': '10 stamps, one free coffee.', 'how.scan': 'Scan the code', 'how.save': 'Add to Wallet', 'how.next': 'Now stamp it',
+    'how.staff': 'Staff phone', 'how.add': '+1 stamp', 'how.give': 'Give the reward', 'how.nLeft': '{n} more to go: {r}', 'how.nFull': 'Reward ready: {r}!', 'how.nDone': 'Reward given. Here we go again!', 'how.now': 'now',
+    'ty.title': 'Much more than ten stamps.', 'gf.p': 'Customers buy them online and give them away. The money goes to your own Stripe account, and you deduct the balance at the till.', 'gf.more': 'See gift cards', 'gf.card': 'Gift card', 'gf.wallet': 'In Wallet, ready to spend', 'gf.amount': 'Amount',
+    'rw.t': 'You decide the reward', 'rw.p': 'And change it whenever you like.', 'rw.1': 'A free coffee|Free drink', 'rw.2': '50% off|Discount', 'rw.3': 'Any dessert|Dessert',
+    'qt.t': 'Fill the quiet hours', 'qt.p': 'Double stamps on the days and hours you choose.', 'qt.sw': 'Double from 2 to 5 pm',
+    'bd.t': 'Birthdays, handled', 'bd.p': 'On the day, your customer gets your gift automatically.', 'bd.m': 'Happy birthday, Giulia! Today\'s coffee is on us.',
+    'nr.t': 'When they walk past', 'nr.p': 'On iPhone, the card shows up on the lock screen.', 'nr.m': 'You\'re near Caffè Aurora: 2 stamps to go.',
+    'side.m': '2 more stamps to your free spritz.', 'side.p': 'Your free coffee is ready.',
+    'ds.title': 'Looks like yours. Because it is.', 'ds.lede': 'On Start you set the logo, colours and stamp, and we check every change. On Pro we design the card for you.', 'ds.g1': 'Example: coffee shop', 'ds.g2': 'Example: neighbourhood bakery', 'ds.g3': 'Example: cocktail bar',
+    'h.title': 'You\'re not on your own.', 'h.lede': 'We help from the first idea to your first customer.',
+    'p.cmp': 'Compare the plans in detail', 'lo.q': 'How many locations?',
+    'vs.title': 'Why not stay with paper?', 'vs.lede': 'What changes compared with a paper card, and with an app of your own.', 'vs.paper': 'Paper card', 'vs.app': 'Your own app', 'vs.yes': 'Yes', 'vs.no': 'No',
+    'vs.r1': 'App to download', 'vs.r2': 'Where it lives', 'vs.a2': 'In the phone', 'vs.b2': 'In a wallet, or lost', 'vs.r3': 'Messages to customers', 'vs.c3': 'If they turn them on', 'vs.r4': 'You see how often they return', 'vs.r5': 'Changing the reward', 'vs.a5': 'Any time', 'vs.b5': 'Print again', 'vs.c5': 'Depends on the app',
+    'f.title': 'Questions', 'f.a1': 'No. They scan the QR code and the card opens on their phone. One tap saves it to Apple Wallet or Google Wallet.'
+  },
+  pl: {
+    'hero.lede': 'Karta na pieczątki w telefonach Twoich klientów, na iPhonie i Androidzie. Bez aplikacji i bez kartoników. Zrobisz ją w kilka minut albo zaprojektujemy ją my.', 'nav.more': 'Funkcje', 'nav.cmp': 'Porównanie',
+    'how.title': 'Trzy kroki. Wypróbuj je tutaj.', 'how.lede': 'To prawdziwa karta: tworzysz ją, zapisujesz jak klient i przybijasz pieczątkę jak przy kasie.',
+    'how.s1': 'Tworzysz kartę', 'how.s1p': 'Wybierasz nazwę, kolory, pieczątkę i nagrodę. W planie Pro projektujemy ją my.',
+    'how.s2': 'Klient skanuje kod', 'how.s2p': 'Plakat stoi przy kasie. Po kilku sekundach karta jest w telefonie klienta, bez pobierania aplikacji.',
+    'how.s3': 'Dodajesz pieczątki telefonem', 'how.s3p': 'Jedno dotknięcie przy każdej wizycie. Karta sama się aktualizuje, a gdy jest pełna, pokazuje nagrodę.',
+    'how.name': 'Nazwa', 'how.color': 'Kolor', 'how.stamp': 'Pieczątka', 'how.go1': 'Gotowe, zrób plakat', 'how.place': 'Twój lokal', 'how.reward': 'kawa gratis', 'how.cardT': 'Karta stałego klienta',
+    'how.post': '10 pieczątek i kawa gratis.', 'how.scan': 'Zeskanuj kod', 'how.save': 'Dodaj do Portfela', 'how.next': 'Teraz przybij pieczątkę',
+    'how.staff': 'Telefon obsługi', 'how.add': '+1 pieczątka', 'how.give': 'Wydaj nagrodę', 'how.nLeft': ({ n, r }) => `Jeszcze ${n} ${I18N.plural(+n, ['pieczątka', 'pieczątki', 'pieczątek'])} i ${r}`, 'how.nFull': 'Nagroda gotowa: {r}!', 'how.nDone': 'Nagroda wydana. Zaczynamy od nowa!', 'how.now': 'teraz',
+    'ty.title': 'Dużo więcej niż dziesięć pieczątek.', 'gf.p': 'Klienci kupują je online i dają w prezencie. Pieniądze trafiają na Twoje konto Stripe, a kwotę odejmujesz przy kasie.', 'gf.more': 'Zobacz karty podarunkowe', 'gf.card': 'Karta podarunkowa', 'gf.wallet': 'W Portfelu, gotowa do użycia', 'gf.amount': 'Kwota',
+    'rw.t': 'Ty ustalasz nagrodę', 'rw.p': 'I zmieniasz ją, kiedy chcesz.', 'rw.1': 'Kawa gratis|Gratis', 'rw.2': '50% zniżki|Rabat', 'rw.3': 'Dowolny deser|Deser',
+    'qt.t': 'Ruch w spokojnych godzinach', 'qt.p': 'Podwójne pieczątki w dni i godziny, które wybierzesz.', 'qt.sw': 'Podwójne od 14 do 17',
+    'bd.t': 'Życzenia same się wysyłają', 'bd.p': 'W dniu urodzin klient dostaje prezent od Twojego lokalu.', 'bd.m': 'Wszystkiego najlepszego, Julia! Dziś kawa na nasz koszt.',
+    'nr.t': 'Gdy przechodzą obok', 'nr.p': 'Na iPhonie karta pojawia się na zablokowanym ekranie.', 'nr.m': 'Caffè Aurora jest blisko: jeszcze 2 pieczątki.',
+    'side.m': 'Jeszcze 2 pieczątki i spritz gratis.', 'side.p': 'Twoja darmowa kawa czeka.',
+    'ds.title': 'Wygląda jak Twoja, bo jest Twoja.', 'ds.lede': 'W planie Start sam ustawiasz logo, kolory i pieczątkę, a my sprawdzamy każdą zmianę. W planie Pro kartę projektujemy my.', 'ds.g1': 'Przykład: kawiarnia', 'ds.g2': 'Przykład: osiedlowa piekarnia', 'ds.g3': 'Przykład: bar koktajlowy',
+    'h.title': 'Nie zostajesz z tym sam.', 'h.lede': 'Pomagamy od pomysłu do pierwszego klienta.',
+    'p.cmp': 'Porównaj plany szczegółowo', 'lo.q': 'Ile lokali?',
+    'vs.title': 'Dlaczego nie zostać przy papierze?', 'vs.lede': 'Co się zmienia w porównaniu z kartonikiem i z własną aplikacją.', 'vs.paper': 'Papierowa karta', 'vs.app': 'Własna aplikacja', 'vs.yes': 'Tak', 'vs.no': 'Nie',
+    'vs.r1': 'Trzeba pobrać aplikację', 'vs.r2': 'Gdzie jest karta', 'vs.a2': 'W telefonie', 'vs.b2': 'W portfelu albo zgubiona', 'vs.r3': 'Wiadomości do klientów', 'vs.c3': 'Jeśli je włączą', 'vs.r4': 'Wiesz, jak często wracają', 'vs.r5': 'Zmiana nagrody', 'vs.a5': 'Kiedy chcesz', 'vs.b5': 'Nowy wydruk', 'vs.c5': 'Zależy od aplikacji',
+    'f.title': 'Częste pytania'
+  }
+});
+
 (() => {
   const L = () => I18N.lang;
   const fmt = (n, dec = 0) => CONFIG.money(n, dec);
 
 
 
-  // ---------- full comparison: [group or row, Start, Pro, Chains]; true ✓, false –, 'soon', or text ----------
+  // ---------- full comparison: [group or row, Start, Pro, Chains]; true ✓, false –, or text ----------
   const CMP = [
     ['g', { it: 'Carte e clienti', en: 'Cards and customers', pl: 'Karty i klienci' }],
     [{ it: 'Apple Wallet e Google Wallet', en: 'Apple Wallet and Google Wallet', pl: 'Apple Wallet i Google Wallet' }, true, true, true],
@@ -912,7 +797,7 @@ I18N.add({
     [{ it: 'Poster e QR da stampare', en: 'Printable poster and QR code', pl: 'Plakat i kod QR do wydruku' }, true, true, true],
     [{ it: 'Kit stampato a casa tua', en: 'Printed kit sent to you', pl: 'Wydrukowane materiały z wysyłką' }, false, { it: 'Con l\'annuale', en: 'Yearly plan', pl: 'Plan roczny' }, true],
     ['g', { it: 'Carte regalo', en: 'Gift cards', pl: 'Karty podarunkowe' }],
-    [{ it: 'Carte regalo nel Wallet, vendute online', en: 'Gift cards in Wallet, sold online', pl: 'Karty podarunkowe w Wallet, sprzedaż online' }, 'soon', 'soon', 'soon'],
+    [{ it: 'Carte regalo nel Wallet, vendute online', en: 'Gift cards in Wallet, sold online', pl: 'Karty podarunkowe w Wallet, sprzedaż online' }, true, true, true],
     ['g', { it: 'Assistenza', en: 'Support', pl: 'Wsparcie' }],
     [{ it: 'Email', en: 'Email', pl: 'E-mail' }, true, true, true],
     [{ it: 'WhatsApp prioritario', en: 'Priority WhatsApp', pl: 'Priorytetowy WhatsApp' }, false, true, true],
@@ -920,28 +805,85 @@ I18N.add({
   ];
   function compare() {
     const L = I18N.lang, tx = v => typeof v === 'object' ? (v[L] || v.en) : v;
-    const cell = v => v === true ? '<td class="y">✓</td>' : v === false ? '<td class="n">–</td>' : v === 'soon' ? `<td><span class="soon">${I18N.t('ty.soon')}</span></td>` : `<td>${UI.esc(tx(v))}</td>`;
+    const cell = v => v === true ? '<td class="y">✓</td>' : v === false ? '<td class="n">–</td>' : `<td>${UI.esc(tx(v))}</td>`;
     const names = CONFIG.plans.filter(p => !p.hidden).map(p => I18N.pick(p).name);
     document.getElementById('cmp').innerHTML = `<table><thead><tr><th></th>${names.map(n => `<th>${UI.esc(n)}</th>`).join('')}</tr></thead><tbody>${CMP.map(r =>
       r[0] === 'g' ? `<tr class="grp"><td colspan="4">${UI.esc(tx(r[1]))}</td></tr>` : `<tr><td>${UI.esc(tx(r[0]))}</td>${r.slice(1).map(cell).join('')}</tr>`).join('')}</tbody></table>`;
   }
   document.addEventListener('langchange', compare); setTimeout(compare, 0);
 
-  // ---------- step videos: tap to play ----------
-  document.querySelectorAll('.vid').forEach(v => v.addEventListener('click', () => {
-    const video = v.querySelector('video');
-    if (video.paused) { v.classList.add('on'); video.play(); } else { video.pause(); v.classList.remove('on'); }
-    video.onended = () => v.classList.remove('on');
-  }));
+  // ---------- the three steps: one card the visitor makes, saves and stamps ----------
+  const demo = (() => {
+    const $ = id => document.getElementById(id), COLORS = ['#17734A', '#2B32FF', '#B3362B', '#1D1D1F', '#7A4A2B'], STAMPS = ['punto', 'cornetto', 'stella', 'fiore'];
+    let step = 0, color = COLORS[0], stamp = 'punto', name = '', stamps = 3, scan = 0, timers = [], done = [false, false, false];
+    const later = (ms, fn) => timers.push(setTimeout(fn, ms)), place = () => name.trim() || I18N.t('how.place');
+    const card = () => ({ id: 'demo', business: place(), title: I18N.t('how.cardT'), titleEn: I18N.t('how.cardT'), reward: I18N.t('how.reward'), rewardEn: I18N.t('how.reward'), lang: L(), stampsNeeded: 10,
+      style: 'minimal', color: '#FFFFFF', ink: '#FAFAF8', font: 'sans', strip: color, stamp, hideFields: true });
+    const pass = (n, pop, compact) => UI.renderPass(card(), null, { stamps: n, pop, platform: 'apple', compact });
+    const cup = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M9 3v2.5M12.5 3v2.5"/></svg>';
+    const bubble = (t, m, c = color) => `<div class="bubble" style="--b:${c}"><i>${cup}</i><b>${UI.esc(t)}</b><small>${I18N.t('how.now')}</small><span>${UI.esc(m)}</span></div>`;
+    function draw(pop) {
+      $('d-card').innerHTML = pass(3, null, true);
+      $('d-colors').innerHTML = COLORS.map(c => `<button type="button" style="--v:${c}" data-c="${c}" aria-pressed="${c === color}" aria-label="${c}"></button>`).join('');
+      $('d-stamps').innerHTML = STAMPS.map(s => { const a = UI.stampArt({ ...card(), stamp: s, strip: color, ink: '#1D1D1F' }); return `<button type="button" data-s="${s}" aria-pressed="${s === stamp}" aria-label="${s}">${a ? `<img src="${UI.esc(a)}" alt="">` : ''}</button>`; }).join('');
+      $('d-post').textContent = I18N.t('how.post'); $('d-qr').innerHTML = UI.qrSvg(CONFIG.siteUrl);
+      $('d-got').innerHTML = pass(0, null, false);
+      $('d-scan').textContent = I18N.t(scan < 2 ? 'how.scan' : scan === 2 ? 'how.save' : 'how.next');
+      document.querySelector('.sc-scan').dataset.s = scan;
+      $('d-wallet').innerHTML = pass(stamps, pop); $('d-count').textContent = `${stamps}/10`;
+      $('d-add').textContent = I18N.t(stamps >= 10 ? 'how.give' : 'how.add');
+      if (document.activeElement !== $('d-name')) { $('d-name').value = name; } $('d-name').placeholder = I18N.t('how.place');
+    }
+    function go(n) {
+      timers.forEach(clearTimeout); timers = []; if (n > step) done[step] = true; step = n; if (n === 1) scan = 0; if (n === 2) stamps = Math.min(stamps, 3);
+      document.querySelectorAll('.dstep').forEach((b, i) => { b.setAttribute('aria-selected', i === n); b.classList.toggle('ok', done[i] && i !== n); });
+      document.querySelectorAll('.sc').forEach((s, i) => s.classList.toggle('on', i === n));
+      $('d-note').classList.remove('on'); draw();
+    }
+    const say = m => { $('d-note').innerHTML = bubble(place(), m); $('d-note').classList.add('on'); timers.forEach(clearTimeout); timers = []; later(2600, () => $('d-note').classList.remove('on')); };
+    document.querySelectorAll('.dstep').forEach((b, i) => b.addEventListener('click', () => go(i)));
+    $('d-name').addEventListener('input', e => { name = e.target.value; draw(); });
+    $('d-colors').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { color = b.dataset.c; draw(); } });
+    $('d-stamps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stamp = b.dataset.s; draw(); } });
+    $('d-next').addEventListener('click', () => go(1));
+    $('d-scan').addEventListener('click', () => {
+      if (scan === 0) { scan = 1; draw(); later(1100, () => { scan = 2; draw(); }); }
+      else if (scan === 2) { scan = 3; draw(); }
+      else if (scan === 3) go(2);
+    });
+    $('d-add').addEventListener('click', () => {
+      if (stamps >= 10) { stamps = 0; done[2] = true; draw(); say(I18N.t('how.nDone')); return; }
+      stamps++; draw(stamps - 1);
+      say(stamps >= 10 ? I18N.t('how.nFull', { r: I18N.t('how.reward') }) : I18N.t('how.nLeft', { n: 10 - stamps, r: I18N.t('how.reward') }));
+    });
+    return { draw, go, bubble };
+  })();
+  demo.go(0);
+
+  // ---------- tiles ----------
+  let gift = 1, rew = 1;
+  function tiles() {
+    const $ = id => document.getElementById(id), amounts = CONFIG.currency() === 'PLN' ? [50, 100, 200] : [25, 50, 100];
+    $('gift-v').textContent = CONFIG.money(amounts[gift]);
+    $('amts').innerHTML = amounts.map((a, i) => `<button type="button" aria-pressed="${i === gift}" data-i="${i}">${CONFIG.money(a)}</button>`).join('');
+    const r = [1, 2, 3].map(k => I18N.t('rw.' + k).split('|'));
+    $('rew-v').textContent = r[rew - 1][0];
+    $('rew-b').innerHTML = r.map((x, i) => `<button type="button" data-i="${i + 1}" aria-pressed="${i + 1 === rew}">${x[1]}</button>`).join('');
+    if (!$('quiet').children.length) $('quiet').innerHTML = [34, 62, 88, 70, 80, 52, 24, 20, 26, 48, 74, 58].map((h, i) => `<i style="--h:${h}%"${i > 5 && i < 9 ? ' class="q"' : ''}></i>`).join('');
+    $('b-bd').innerHTML = demo.bubble('Caffè Aurora', I18N.t('bd.m'), '#2B32FF'); $('b-nr').innerHTML = demo.bubble('Caffè Aurora', I18N.t('nr.m'), '#2B32FF');
+    const side = (c, on, n, m, b) => UI.renderPass(c, null, { stamps: on, platform: 'apple', compact: true }) + demo.bubble(n, m, b);
+    $('side1').innerHTML = side(EXAMPLES.list[2], 6, 'Notte Blu', I18N.t('side.m'), '#C9A24A');
+    $('side2').innerHTML = side(EXAMPLES.client, 8, 'Parzymy Tutaj', I18N.t('side.p'), '#528E36');
+  }
+  document.getElementById('amts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; gift = +b.dataset.i; tiles(); const g = document.getElementById('gift'); g.classList.add('hop'); setTimeout(() => g.classList.remove('hop'), 420); });
+  document.getElementById('rew-b').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { rew = +b.dataset.i; tiles(); } });
+  document.getElementById('quiet-sw').addEventListener('change', e => document.getElementById('quiet').classList.toggle('on', e.target.checked));
+
   // ---------- how many locations → which plan ----------
   function locPlan() {
     const el = document.getElementById('locn'), n = +el.value, max = +el.max;
     document.getElementById('locv').textContent = n > 10 ? '11+' : n;
     document.getElementById('locu').textContent = I18N.t(n === 1 ? 'p.loc1' : 'p.loc', { n });
-    const t = document.getElementById('ticks');
-    if (!t.children.length) t.innerHTML = Array.from({ length: max }, () => '<i></i>').join('');
-    [...t.children].forEach((x, i) => x.classList.toggle('on', i < n));
-    document.getElementById('knob').style.left = `calc(10px + (100% - 20px) * ${(n - 1) / (max - 1)})`;
     if (typeof plans === 'function') plans();
   }
   document.getElementById('locn').addEventListener('input', locPlan);
@@ -949,8 +891,8 @@ I18N.add({
 
   // ---------- hero: a card you can stamp ----------
   // The hero's card: a minimal white card with a black stripe and dot stamps.
-  const heroCard = () => ({ id: 'hero', business: 'THE COFFEE', title: 'Coffee card', reward: 'a free coffee', titleEn: 'Coffee card', rewardEn: 'a free coffee',
-    lang: 'en', stampsNeeded: 10, style: 'minimal', color: '#FFFFFF', ink: '#FAFAF8', font: 'sans', strip: '#111111', stamp: 'punto', hideFields: true });
+  const heroCard = () => ({ id: 'hero', business: 'CAFFÈ AURORA', title: 'Coffee card', reward: I18N.t('how.reward'), titleEn: 'Coffee card', rewardEn: 'a free coffee',
+    lang: L(), stampsNeeded: 10, style: 'minimal', color: '#FFFFFF', ink: '#FAFAF8', font: 'sans', strip: '#2B32FF', stamp: 'punto', hideFields: true });
   let n = 3, hint = 'hero.h0', hintVars;
   const heroBtn = document.getElementById('hero-stamp');
   function hero(pop) {
@@ -979,7 +921,7 @@ I18N.add({
   }
 
   // ---------- kit ----------
-  function kit() { document.getElementById('kit-poster').innerHTML = MARKETING.poster(Store.getCard('the-coffee'), { lang: L() === 'en' ? 'en' : 'it' }); }
+  function kit() { document.getElementById('kit-poster').innerHTML = MARKETING.poster({ ...Store.getCard('the-coffee'), id: 'aurora', ...EXAMPLES.list[0], titleEn: 'Coffee card', rewardEn: 'a free coffee' }, { lang: L() }); }
 
   // ---------- pricing ----------
   let bill = 'month';
@@ -1030,7 +972,7 @@ I18N.add({
   // ---------- contact ----------
   function contact() {
     const c = CONFIG.contact, out = [];
-    if (c.phone) out.push(`<a class="btn pop" href="https://wa.me/${c.phone.replace(/\D/g, '')}">${I18N.t('v.wa')}</a>`);
+    if (c.phone) out.push(`<a class="btn" href="https://wa.me/${c.phone.replace(/\D/g, '')}">${I18N.t('v.wa')}</a>`);
     if (c.email) out.push(`<a class="btn line" href="mailto:${c.email}">${I18N.t('v.mail')}</a>`);
     if (!out.length) out.push(`<a class="btn pop" href="#prova">${I18N.t('v.start')}</a>`);
     document.getElementById('contact').innerHTML = out.join('');
@@ -1039,7 +981,7 @@ I18N.add({
   // ---------- custom design examples ----------
   function gallery() {
     const ex = [
-      [Store.getCard('the-coffee'), 'ds.g1'],
+      [{ ...EXAMPLES.list[0], id: 'aurora' }, 'ds.g1'],
       [{ business: 'Forno Bottega', title: 'Carta pane', reward: 'una focaccia gratis', titleEn: 'Bread card', rewardEn: 'a free focaccia', stampsNeeded: 8, icon: 'cake', ...CONFIG.styles.find(x => x.id === 'bottega').look, tagline: 'dal 1962' }, 'ds.g2'],
       [{ business: 'Bar Brera', title: 'Carta aperitivo', reward: 'uno spritz gratis', titleEn: 'Aperitivo card', rewardEn: 'a free spritz', stampsNeeded: 8, icon: 'glass', ...CONFIG.styles.find(x => x.id === 'milano').look }, 'ds.g3']
     ];
@@ -1076,7 +1018,9 @@ I18N.add({
 
   function all() {
     I18N.apply();
-    hero(); starter(); kit(); plans(); contact(); gallery(); numbers();
+    hero(); demo.draw(); tiles(); starter(); kit(); plans(); contact(); gallery(); numbers();
+    document.querySelectorAll('input[type=range]').forEach(r => window.SITE && SITE.fill(r));
+    document.documentElement.classList.remove('tr');
     document.title = { it: 'Timbro · La carta fedeltà digitale per il tuo bar', en: 'Timbro · The digital loyalty card for your café', pl: 'Timbro · Cyfrowa karta lojalnościowa dla Twojej kawiarni' }[L()];
   }
   // ?bar=Name (used by the brochure QR): the button starts the questionnaire with that name.
