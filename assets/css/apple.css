@@ -118,3 +118,4 @@ html.dark .err:not(:empty)::before,html.dark .msg.err:not(:empty)::before{color:
 .theme-b.word{display:flex;align-items:center;gap:10px;width:100%;height:auto;min-height:38px;padding:9px 10px;border-radius:9px;font:400 14px/1.15 var(--font);text-align:left}
 @media (hover:hover){.theme-b:hover{background:var(--fill)}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+html.dark .wk{--an-mu:#C7C7CC}
