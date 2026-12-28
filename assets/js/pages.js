@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id), P = window.PAGE, c = { ...P.card, id: 'x' };
   let on = c.on;
-  const draw = pop => { $('try-card').innerHTML = UI.renderPass(c, null, { stamps: on, pop, platform: 'apple' }); $('try-b').textContent = on >= c.stampsNeeded ? P.again : P.stamp; };
+  const draw = pop => { UI.livePass($('try-card'), c, { stamps: on, pop, platform: 'apple' }); $('try-b').textContent = on >= c.stampsNeeded ? P.again : P.stamp; };
   $('try-b').addEventListener('click', () => { if (on >= c.stampsNeeded) { on = 0; draw(); } else { on++; draw(on - 1); } });
   draw();
 
