@@ -1,0 +1,34 @@
+/*
+ * Colours of the public site, the same as the owners' app (owner/ios.css): a light grey page with white cards,
+ * and at night a black page with dark grey cards. theme.js sets html.dark. Loaded after base.css.
+ *   --wash page   --card card   --inset field or chosen row inside a card   --thumb chosen part of a switch
+ *   --pop what you press   --pop-on the same blue as text   --pop-fill the same blue in charts and bars
+ */
+:root{--font:-apple-system,"SF Pro Display","SF Pro Text",BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --wash:#F2F2F7;--paper:#F2F2F7;--card:#fff;--card-2:#F7F7FA;--inset:#F2F2F7;--ink:#000;--ink-2:#3C3C43;--muted:#6A6A70;--line:rgba(60,60,67,.16);--fill:rgba(118,118,128,.12);--thumb:#fff;--glass:rgba(242,242,247,.8);
+  --off:#D1D1D6;--tip:#1D1D1F;--green:#136B31;--pop-on:#2B32FF;--pop-fill:#2B32FF;--us:rgba(43,50,255,.055);--mix:#fff;
+  --bub:rgba(255,255,255,.95);--bub-ink:#000;--bub-2:#6A6A70;--glow:rgba(43,50,255,.17);--stage:linear-gradient(160deg,#E4E7FF,#C9CEFF 70%,#BDC3FF);--lift:0 24px 40px -28px rgba(0,0,0,.35)}
+html.dark{color-scheme:dark;
+  --wash:#000;--paper:#000;--card:#1C1C1E;--card-2:#242426;--inset:#2C2C2E;--ink:#fff;--ink-2:#EBEBF5;--muted:#98989F;--line:rgba(84,84,88,.6);--fill:rgba(118,118,128,.24);--thumb:#636366;--glass:rgba(22,22,24,.8);
+  --off:#48484A;--tip:#3A3A3C;--green:#30D158;--pop-on:#8F96FF;--pop-fill:#6B72FF;--pop-wash:#23254A;--us:rgba(143,150,255,.12);--mix:#1C1C1E;
+  --an-mu:#98989F;--an-fg:#fff;--an-grid:rgba(84,84,88,.35);--an-axis:rgba(84,84,88,.8);--an-card:#1C1C1E;--bub:rgba(44,44,46,.96);--bub-ink:#fff;--bub-2:#98989F;--glow:rgba(75,82,255,.42);--stage:linear-gradient(160deg,#2A2E66,#191C48 70%,#10122F);--lift:none}
+html,body{background:var(--wash)}
+/* cards and printed posters keep their own fonts and colours, day and night */
+.pass,.poster{--font:"Archivo",system-ui,sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace;--ink:#0B0B0C;--ink-2:#3B3B3F;--muted:#6B6B70;--line:#E3E3E1;--wash:#F4F4F2;--paper:#fff;color-scheme:light}
+html.dark .phone-screen:has(.pass){background:#000}
+.theme-b{flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink-2);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.theme-b svg{width:20px;height:20px}
+.theme-b:active{opacity:.4}
+@media (hover:hover){.theme-b:hover{background:var(--fill)}}
+.theme-b .sun,html.dark .theme-b .moon{display:none}html.dark .theme-b .sun{display:inline}
+.theme-b.word{display:none}.theme-b.word:hover{background:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+/* shared parts of base.css in the same look */
+.btn{border:0;background:var(--pop);color:#fff}.btn:hover{background:var(--pop-hover)}
+.btn.line,.btn.line:hover{background:var(--fill);color:var(--ink)}
+.lang{border:0;padding:3px;background:var(--fill)}
+.lang button[aria-pressed="true"]{background:var(--thumb);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+input[type=text],input[type=date],input[type=email],input[type=tel],input[type=number],input[type=password],input[type=url],input[type=search],select,textarea{background-color:var(--card);color:var(--ink);border-color:var(--line)}
+.order form :is(input,select,textarea){background-color:var(--inset)}
+.chips label{background:var(--card)}.chips input:checked + label{color:var(--wash)}
+.toast{background:var(--tip)}

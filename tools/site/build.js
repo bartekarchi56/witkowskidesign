@@ -66,7 +66,9 @@ ${LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${SITE}${url(x, p)
 <meta property="og:image" content="${SITE}/assets/og/timbro.jpg">
 <link rel="icon" href="${R}assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${R}assets/css/base.css">
+<link rel="stylesheet" href="${R}assets/css/theme.css">
 <link rel="stylesheet" href="${R}assets/css/site.css">
+<script src="${R}assets/js/theme.js"></script>
 <link rel="stylesheet" href="${R}assets/css/pages.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="${R}assets/js/site.js"></script>
