@@ -57,6 +57,7 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `reel-street.mp4` | Reel 9:16, 26.8 s, English voice | 3D: a street at dusk, everybody on their phone; one lock screen lights up by the café and the door gets busy. Made in `marketing/blender/street/` |
 | `reel-crew-birthday.mp4` | Reel 9:16, 28 s, English voice | 3D: the blue and white crew bakes for Giulia and sends her one little note. Made in `marketing/blender/birthday/` |
 | `reel-crew-friend.mp4` | Reel 9:16, 26.6 s, English voice | 3D: the best customer has a superpower, friends; both cards get a stamp and the café needs more chairs. Made in `marketing/blender/friend/` |
+| `reel-crew-coins.mp4` | Reel 9:16, 31.4 s, English voice | 3D: what is one more coffee worth? An example: 100 regulars, one more €4 coffee a month, €4,800 of sales a year, next to a card at €15 a month. Made in `marketing/blender/coins/` |
 | `reel-*-cover.png` | 9:16 | Cover image for each reel |
 | `covers/reel-*-cover.png` | 9:16 | The new covers, one style for all (see `STYLE.md`); `covers/grid.jpg` is the profile grid with them |
 | `brand/profile.png` | 1:1 | Profile picture (the Timbro stamp) |
@@ -565,6 +566,31 @@ Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9
 > Their Timbro loyalty card does. When the day comes, the customer gets a happy birthday on their card and a gift to use within 7 days. You choose the gift, and you hand it over at the till.
 > You switch it on when you like. It only needs the customer's date of birth. The card lives in Apple Wallet and Google Wallet, no app.
 > What would you give: a coffee or a slice of cake?
+> 30 days free. Comment TIMBRO.
+>
+> #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #coffeebusiness
+
+### reel-crew-coins
+The sum is an example (100 regulars x 1 more visit a month x €4), sales before costs: never present it as a result of Timbro. The study is Kivetz, Urminsky and Zheng, "The Goal-Gradient Hypothesis Resurrected", Journal of Marketing Research, 2006.
+
+**IT**
+> Un caffè in più. Quanto vale? ☕
+> Facciamo i conti. Un cliente abituale torna una volta in più al mese: 4 €. Poca cosa. Con 100 clienti sono 400 € al mese, 4.800 € l'anno.
+> È un esempio: vendite, prima dei costi. Metti i tuoi numeri: clienti abituali × scontrino medio × 12.
+> E perché dovrebbero tornare? Uno studio fatto in una vera caffetteria ha visto che più il caffè gratis si avvicina, prima le persone tornano (Kivetz e colleghi, 2006).
+> Con Timbro i timbri stanno in Apple Wallet e Google Wallet, senza app. Da 15 € al mese.
+> Quanto fa nel tuo locale? Scrivilo nei commenti.
+> 30 giorni gratis. Scrivi TIMBRO nei commenti.
+>
+> #cartafedeltà #barista #baritaliani #piccoleimprese #ristorazione
+
+**EN**
+> One more coffee. How much is it worth? ☕
+> Let's count. One regular comes back one more time a month: €4. Not much. With 100 regulars that is €400 a month, €4,800 a year.
+> It's an example: sales, before costs. Put in your own numbers: regulars × average bill × 12.
+> And why would they come back? A study in a real café found that the closer people got to the free coffee, the sooner they returned (Kivetz and colleagues, 2006).
+> With Timbro the stamps live in Apple Wallet and Google Wallet, no app. From €15 a month.
+> What does it come to in your place? Tell me in the comments.
 > 30 days free. Comment TIMBRO.
 >
 > #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #coffeebusiness

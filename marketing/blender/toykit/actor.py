@@ -49,7 +49,7 @@ class Actor:
         for i, l in enumerate((q['ll'], q['lr'])): p.th[i].rotation_euler = (R(l[0]), 0, 0); p.sn[i].rotation_euler = (R(l[1]), 0, 0)
         b = (t + p.seed * 1.37) % 2.9; c = max(q['shut'], 1 - abs(b - .09) / .09 if b < .18 else 0)
         for e in p.eyes: e.scale = (1 + .12 * c + .1 * q['brow'], 1, max(.1, 1 - .92 * c + .16 * q['brow']))
-        for x, b_ in zip((-1, 1), p.brows): b_.location.z = .42 + .16 * q['brow'] - .05 * c; b_.rotation_euler = (0, R(-x * 9 * q['brow']), 0)
+        for x, b_ in zip((-1, 1), p.brows): b_.location.z = .42 + .16 * q['brow'] - .05 * c; b_.rotation_euler = (0, R(x * 6 * q['brow']), 0)
         m = max(0., min(1., q['mouth'])); p.open.scale = (.55 + .55 * m, 1, max(.02, m)); hide(p.open, m < .12); p.smile.hide_render = m >= .12
     def play(p, fn):
         p.fn = fn

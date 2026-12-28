@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from grounds import GROUND
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'out/final'; OUT = sys.argv[2] if len(sys.argv) > 2 else 'out/covers'; os.makedirs(OUT, exist_ok=True)
 F = '../toykit/fonts/archivo-800-wide.ttf'; TOP, SIZE, WIDE = 315, 116, 965       # Instagram's grid cuts 240 px at the top and at the bottom
-GRID = ['inside-phone', 'street', 'three-oclock', 'friend', 'double', 'dominoes', 'birthday', 'review', 'three-cafes']
+GRID = ['coins', 'inside-phone', 'street', 'three-oclock', 'friend', 'double', 'dominoes', 'birthday', 'review']   # the nine newest
 def line(s, sz):
     f = ImageFont.truetype(F, sz); tr = -.035 * sz; return f, tr, sum(f.getlength(c) + tr for c in s) - tr
 def title(im, name):

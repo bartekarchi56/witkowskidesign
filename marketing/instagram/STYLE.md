@@ -45,7 +45,7 @@ Make one: add a line to `marketing/blender/covers/grounds.py` and a scene to `sc
     /opt/bpy5/bin/python scene.py NAME --at 0 out/final --pct 100 --samples 48
     python3 title.py
 
-`out/grid.jpg` shows the profile grid. Finished covers live in `marketing/instagram/covers/` (nine so far, English). The phone film of 28 December 2026 keeps its own cover, a picture from the film (`en/reel-inside-phone-cover.png`), and its first crew in yellow hats.
+`out/grid.jpg` shows the profile grid. Finished covers live in `marketing/instagram/covers/` (ten so far, English). The phone film of 28 December 2026 keeps its own cover, a picture from the film (`en/reel-inside-phone-cover.png`), and its first crew in yellow hats.
 `node make.js` redraws the old flat covers in `en/` and `it/`: the crew covers are the ones in `covers/`.
 
 ## Is it working?

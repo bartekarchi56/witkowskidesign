@@ -3,7 +3,7 @@
 import sys, os; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..', 'toykit')]
 from stage import *; import random
 ui.stand('cafe'); from grounds import GROUND
-from crew import *; HAT = '#FFC93C'
+from crew import *; from counter import big_, group; HAT = '#FFC93C'
 def studio(name):
     """floor and wall in one piece of one colour, soft light from the left"""
     m = mat(GROUND[name][0], .8); vs, fs = [], []; prof = [(-60, 0), (9, 0)] + [(9 + 7 * math.sin(R(q)), 7 - 7 * math.cos(R(q))) for q in range(9, 91, 9)] + [(16, 70)]
@@ -65,4 +65,17 @@ def _():
         for k in range(6): box((.86, 1.8, .28), (x - 2.15 + .86 * k, y - 2.3, 6.0), mat(INK if k % 2 == 0 else CREAM, .5), .05, (R(24), 0, 0))
         d = cup_disc(1.4, bg=LOGO); d.location = (x, y - 2.0, 8.0)
     for i, x in ((0, -5.2), (3, 0), (2, 5.2)): w = worker(i, x * .98, -4.6, 0, -x * 3, .46); w.cheer(150 if i == 3 else 20, 150 if i != 0 else 20); w.head(nod=-8)
+@cover('coins')
+def _():
+    g, w = mat('#FFC72E', .3, .3, coat=.4), mat('#F6F3EA', .3, .2, coat=.5); r = 4.9
+    def coin(r, h, loc, rot):
+        """a gold and cream coin with a euro sign, its face up"""
+        t = big_('\u20ac', r * 1.15, '#F2A91E', .12); t.location = (0, 0, h); t.rotation_euler = (0, 0, 0)
+        rim = lathe([(0, 0), (r * .96, 0), (r, .1), (r, h - .1), (r * .96, h), (r * .88, h), (r * .85, h - .12), (0, h - .12)], (0, 0, 0), g, 144, lambda a, t: 1 + .01 * (math.cos(60 * a) > 0) * (.15 < t < .4))
+        return group([rim, cyl(r * .66, .1, (0, 0, h - .06), w, .03), t], loc, rot)
+    coin(r, 1.3, (0, 2.0, 4.95), (R(86), 0, R(-9)))
+    q = random.Random(4)
+    for x, y, n in ((-6.6, 1.2, 3), (6.7, 1.0, 6)):
+        for k in range(n): coin(1.75, .55, (x + q.uniform(-.12, .12), y + q.uniform(-.1, .1), .56 * k), (0, 0, q.uniform(0, 6)))
+    a = worker(3, -4.9, -3.0, 0, 26, .78); a.arms(-100, -100, 10); a.head(nod=-14); b = worker(0, 4.9, -3.0, 0, -26, .78); b.cheer(150, 30); b.head(nod=-14); d = worker(2, .2, 1.4, 9.95, -6, .5); d.cheer(130, 130)
 if __name__ == '__main__': main()

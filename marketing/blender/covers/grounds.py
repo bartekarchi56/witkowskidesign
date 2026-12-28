@@ -2,6 +2,7 @@
 # butter, mint, lilac (never blue: the crew wears blue). Three reels a row, so each column of the profile keeps its colour as new reels push the old ones along.
 BUTTER, MINT, LILAC = '#FFCF4A', '#8FE0C4', '#C3A6FF'
 GROUND = {
+    'coins':        (LILAC, '+1 coffee', '= how much?'),
     'inside-phone': (BUTTER, 'You scan.', 'Then what?'),
     'street':       (MINT, 'They walk', 'right past'),
     'three-oclock': (LILAC, 'Packed at 8.', 'Empty at 3?'),
