@@ -1,4 +1,4 @@
-/* Light and dark for the public site, like the owners' app: follows the phone until the visitor chooses.
+/* Light and dark for the public site, the dashboard, login and till, like the owners' app: follows the phone until the visitor chooses.
    Loaded in <head> without defer, so a dark page never flashes white. Same setting as the app ('timbro:theme'). */
 (() => {
   const KEY = 'timbro:theme', sys = matchMedia('(prefers-color-scheme: dark)'), root = document.documentElement;
@@ -25,8 +25,9 @@
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.6M12 19.4V21M3 12h1.6M19.4 12H21M5.6 5.6l1.2 1.2M17.2 17.2l1.2 1.2M5.6 18.4l1.2-1.2M17.2 6.8l1.2-1.2"/></g><path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/></svg>';
   const button = word => { const b = document.createElement('button'); b.type = 'button'; b.className = 'theme-b' + (word ? ' word' : ''); b.innerHTML = ICON + (word ? '<span></span>' : ''); b.addEventListener('click', flip); return b; };
   const start = () => {
-    const lang = document.querySelector('header .lang'), menu = document.querySelector('.bar nav');
+    const lang = document.querySelector('header .lang, main > .top .lang'), menu = document.querySelector('.bar nav'), side = document.querySelector('.side-foot .lang');
     if (lang) lang.after(button());
+    if (side) side.before(button(true));   // the dashboard's sidebar
     if (menu) menu.append(button(true));
     names(); new MutationObserver(names).observe(root, { attributes: true, attributeFilter: ['lang'] });
   };

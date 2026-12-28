@@ -423,6 +423,7 @@ I18N.add({
       const v = values[el.dataset.l];
       el.textContent = v || '[' + I18N.t('lg.todo') + ']';
       el.classList.toggle('todo', !v);
+      if (el.dataset.l === 'vat') el.parentElement.hidden = !v;   // no VAT number yet: the line appears once config.js has one
     });
   }
   I18N.switchers(); I18N.apply(); draw();

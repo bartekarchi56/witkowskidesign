@@ -32,3 +32,4 @@ input[type=text],input[type=date],input[type=email],input[type=tel],input[type=n
 .order form :is(input,select,textarea){background-color:var(--inset)}
 .chips label{background:var(--card)}.chips input:checked + label{color:var(--wash)}
 .toast{background:var(--tip)}
+.link{color:var(--pop-on)}

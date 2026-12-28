@@ -37,7 +37,7 @@ h1{font-size:24px;font-stretch:112%;font-weight:800}
 .ready{display:none}
 body.till main{max-width:960px;padding-top:28px}
 body.till #cam,body.till .or{display:none}
-body.till .ready{display:grid;justify-items:center;gap:10px;text-align:center;padding:56px 20px;border-radius:26px;background:var(--ink);color:#fff}
+body.till .ready{display:grid;justify-items:center;gap:10px;text-align:center;padding:56px 20px;border-radius:26px;background:#1D1D1F;color:#fff}
 .ready i{width:22px;height:22px;border-radius:50%;background:#2FD27A;box-shadow:0 0 0 8px rgba(47,210,122,.18)}
 .ready b{font-size:34px;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
 .ready span{color:#B5B5B8;font-size:18px}
@@ -65,6 +65,7 @@ body.till .minor .btn{padding:18px;font-size:17px}
 <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/css/apple.css">
+<script src="../assets/js/theme.js"></script>
 </head>
 <body>
 <header class="appbar">
@@ -129,7 +130,7 @@ body.till .minor .btn{padding:18px;font-size:17px}
         <input name="eur" inputmode="decimal" placeholder="0,00" style="max-width:140px;font-size:22px;text-align:right" aria-label="€">
         <button class="btn pop" type="submit" data-i18n="s.vSpend"></button>
       </form>
-      <p id="v-err" style="color:#c0392b"></p>
+      <p id="v-err" style="color:var(--red)"></p>
       <button class="btn line" type="button" id="v-next" data-i18n="s.next"></button>
     </div>
   </section>
