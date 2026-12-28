@@ -76,7 +76,7 @@ def coffee():
             a = dict(x=cx(t) - 5.6 - .9 * i, y=[-1.2, .6, -2.8][i], face=80, **{k: v for k, v in run(cx(t) * 1.5 + i, .8).items() if k in ('ll', 'lr', 'lift')}, lean=24, al=(-92, 8, 8), ar=(-92, 8, 8), nod=-14, mouth=.3); b = dict(x=[-3.4, -1.2, -5.0][i], y=[-6.6, -7.4, -5.0][i], face=[14, 4, 22][i], tilt=12 * (-1) ** i, al=(-20, 44, 96), ar=(-20, 44, 96), nod=-8, brow=1, mouth=.3); return mix(a, b, io((t - te - .05 - .1 * i) / .5))
         w.play(fn)
     T.play(lambda t: dict(x=5.0, y=-4.0, z=-9 + 9 * rise(t, tq, .3), face=-10, al=(-60, 10, 118), ar=(-60, 10, 118), brow=.8, mouth=.5, side=3 * math.sin(t * 6), nod=-4))
-    G.play(lambda t: dict(x=4.6, y=21, z=FL + .5 * abs(math.sin(t * 5)) * (t < 1.6), face=-10, nod=8, turn=10 - 14 * io((t - tq) / .2), tilt=10 * io((t - tq) / .25), al=(-52, 14, 100), ar=(-52, 14, 100), mouth=.7 * (t < tq), brow=.7))
+    G.play(lambda t: dict(x=4.6, y=21, z=FL + .5 * abs(math.sin(t * 5)) * (t < 1.6), face=-10, nod=8, turn=10 - 14 * io((t - tq) / .2), tilt=10 * io((t - tq) / .25), al=(-26, 16, 40), ar=(-26, 16, 40), mouth=.7 * (t < tq), brow=.7))
     def f(t):
         x = cx(t); v = (cx(t + .02) - cx(t - .02)) / .04; C.location = (x, 0, 0); C.rotation_euler = (0, R(-min(5, v * .35) + 4 * math.exp(-7 * max(0, t - te)) * math.sin(22 * (t - te)) * (t > te)), 0); p, q = path(t, [(0, (-7, -46, 8), (-5.2, 0, 7.6)), (te + .1, (0, -56, 9.6), (-.2, 0, 9.4)), (tq - .1, (.2, -55, 9.6), (0, 0, 9.4)), (tq + .3, (.8, -51, 9.4), (.4, 0, 9.3)), (n, (1, -50, 9.4), (.5, 0, 9.3))]); eye(p, q, (q[0], -1, 5))
     def lights(t): q = io((t - tq) / .3); rg(base=1 - .3 * q, lamps=.8 + .55 * q, neon=.9 + .1 * math.sin(t * 9))
