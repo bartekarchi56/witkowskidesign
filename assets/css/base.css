@@ -168,6 +168,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .wp-code small{font-size:12px;color:var(--t);opacity:.75;letter-spacing:.08em}
 .wp-ready{margin:4px 18px 0;padding:9px 12px;border-radius:8px;background:var(--s);color:#fff;font-weight:600;font-size:13px;text-align:center}
 
+/* steady (UI.livePass): the card keeps its size when full; the message fades in over the code's text */
+.steady .wp-ready{position:absolute;left:14px;right:14px;bottom:10px;margin:0;padding:7px 8px;font-size:12.5px;line-height:1.3;transition:opacity .22s,transform .35s cubic-bezier(.23,1,.32,1)}
+.steady .wp-ready.off{opacity:0;transform:translateY(8px);visibility:hidden}
+.steady .wp-code small,.steady .wp-tap{transition:opacity .18s}
+.steady.full .wp-code small,.steady.full .wp-tap{opacity:0}
+.google.steady .wp-code{position:relative}
+.google.steady .wp-ready{left:8px;right:8px;bottom:7px;font-size:12px;padding:5px 4px}
+@media (prefers-reduced-motion:reduce){.steady .wp-ready{transition:opacity .2s}.wp-dot.pop,.wp-dot.s-hanko.on.pop{animation:none}}
+
 /* Apple Wallet store card */
 .pass.apple{border-radius:18px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.18),0 10px 30px -14px rgba(0,0,0,.4)}
 .apple .wp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px 0;min-height:52px}

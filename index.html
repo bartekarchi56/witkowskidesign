@@ -77,7 +77,7 @@
 .sc.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .sc-build{align-content:center;gap:24px}
 .sc-build .pass{width:326px;max-width:100%}
-.tools{width:100%;max-width:390px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:24px;padding:16px 18px;display:grid;gap:13px}
+.tools{width:100%;max-width:390px;background:rgba(255,255,255,.88);border-radius:24px;padding:16px 18px;display:grid;gap:13px}
 .tools .r{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:15px;color:var(--ink-2)}
 .tools input[type=text]{flex:0 1 210px;min-width:0;min-height:40px;padding:8px 13px;border:0;border-radius:12px;background:rgba(118,118,128,.14);font-size:16px;font-weight:500;letter-spacing:-.02em}
 .tools input[type=text]:focus{box-shadow:0 0 0 2px var(--pop);outline:none}
@@ -255,7 +255,9 @@
 @media (max-width:900px){.biz{grid-template-columns:1fr;border-radius:28px}.biz img{order:-1;min-height:0;aspect-ratio:4/3}.biz > div{padding:32px 24px 36px}}
 .last{text-align:center}.last .lede{max-width:30em;margin:16px auto 28px}
 @media (max-width:640px){.vs{font-size:13px}.vs th,.vs td{padding:12px 7px}.vs thead th{font-size:13px;white-space:normal}.vs td:first-child{padding-left:14px}.fan{height:370px}}
-.sc-stamp .wp-ready{background:#1D1D1F;color:#fff}
+.sc-stamp .steady .wp-ready{left:10px;right:10px;font-size:11.5px}
+#hero-stamp{min-width:200px}
+.staff{flex:none}
 .cam u{transition:transform .8s var(--ease)}.sc-scan[data-s="0"] .cam u{transform:translateY(-112px)}
 </style>
 </head>
@@ -822,16 +824,22 @@ I18N.add({
     const pass = (n, pop, compact) => UI.renderPass(card(), null, { stamps: n, pop, platform: 'apple', compact });
     const cup = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M9 3v2.5M12.5 3v2.5"/></svg>';
     const bubble = (t, m, c = color) => `<div class="bubble" style="--b:${c}"><i>${cup}</i><b>${UI.esc(t)}</b><small>${I18N.t('how.now')}</small><span>${UI.esc(m)}</span></div>`;
-    function draw(pop) {
+    // the customer's card and the staff phone: all a tap on "+1 stamp" changes
+    function wallet(pop) {
+      UI.livePass($('d-wallet'), card(), { stamps, pop, platform: 'apple' }); $('d-count').textContent = `${stamps}/10`;
+      $('d-add').textContent = I18N.t(stamps >= 10 ? 'how.give' : 'how.add');
+    }
+    function scanner() {
+      $('d-scan').textContent = I18N.t(scan < 2 ? 'how.scan' : scan === 2 ? 'how.save' : 'how.next');
+      document.querySelector('.sc-scan').dataset.s = scan;
+    }
+    function draw() {
       $('d-card').innerHTML = pass(3, null, true);
       $('d-colors').innerHTML = COLORS.map(c => `<button type="button" style="--v:${c}" data-c="${c}" aria-pressed="${c === color}" aria-label="${c}"></button>`).join('');
       $('d-stamps').innerHTML = STAMPS.map(s => { const a = UI.stampArt({ ...card(), stamp: s, strip: color, ink: '#1D1D1F' }); return `<button type="button" data-s="${s}" aria-pressed="${s === stamp}" aria-label="${s}">${a ? `<img src="${UI.esc(a)}" alt="">` : ''}</button>`; }).join('');
       $('d-post').textContent = I18N.t('how.post'); $('d-qr').innerHTML = UI.qrSvg(CONFIG.siteUrl);
       $('d-got').innerHTML = pass(0, null, false);
-      $('d-scan').textContent = I18N.t(scan < 2 ? 'how.scan' : scan === 2 ? 'how.save' : 'how.next');
-      document.querySelector('.sc-scan').dataset.s = scan;
-      $('d-wallet').innerHTML = pass(stamps, pop); $('d-count').textContent = `${stamps}/10`;
-      $('d-add').textContent = I18N.t(stamps >= 10 ? 'how.give' : 'how.add');
+      scanner(); wallet();
       if (document.activeElement !== $('d-name')) { $('d-name').value = name; } $('d-name').placeholder = I18N.t('how.place');
     }
     function go(n) {
@@ -847,13 +855,13 @@ I18N.add({
     $('d-stamps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stamp = b.dataset.s; draw(); } });
     $('d-next').addEventListener('click', () => go(1));
     $('d-scan').addEventListener('click', () => {
-      if (scan === 0) { scan = 1; draw(); later(1100, () => { scan = 2; draw(); }); }
-      else if (scan === 2) { scan = 3; draw(); }
+      if (scan === 0) { scan = 1; scanner(); later(1100, () => { scan = 2; scanner(); }); }
+      else if (scan === 2) { scan = 3; scanner(); }
       else if (scan === 3) go(2);
     });
     $('d-add').addEventListener('click', () => {
-      if (stamps >= 10) { stamps = 0; done[2] = true; draw(); say(I18N.t('how.nDone')); return; }
-      stamps++; draw(stamps - 1);
+      if (stamps >= 10) { stamps = 0; done[2] = true; wallet(); say(I18N.t('how.nDone')); return; }
+      stamps++; wallet(stamps - 1);
       say(stamps >= 10 ? I18N.t('how.nFull', { r: I18N.t('how.reward') }) : I18N.t('how.nLeft', { n: 10 - stamps, r: I18N.t('how.reward') }));
     });
     return { draw, go, bubble };
@@ -897,7 +905,7 @@ I18N.add({
   const heroBtn = document.getElementById('hero-stamp');
   function hero(pop) {
     const card = heroCard();
-    document.getElementById('hero-pass').innerHTML = UI.renderPass(card, null, { stamps: n, pop });
+    UI.livePass(document.getElementById('hero-pass'), card, { stamps: n, pop });
     heroBtn.textContent = I18N.t(n >= card.stampsNeeded ? 'hero.redeem' : 'hero.stamp');
     document.getElementById('hero-hint').textContent = I18N.t(hint, hintVars);
   }

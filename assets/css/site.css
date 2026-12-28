@@ -25,6 +25,8 @@ h1,h2,h3{font-stretch:normal;text-wrap:balance}
 /* buttons */
 .btn{font:500 17px/1.2 var(--font);letter-spacing:-.022em;padding:13px 23px;border:0;background:var(--pop);color:#fff;transition:transform .16s var(--ease),background-color .18s}
 .btn:active{transform:scale(.97)}
+button,.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{-webkit-user-select:none;user-select:none}
 .btn.line{background:var(--fill);color:var(--ink)}
 .btn.pop{background:var(--pop)}
 .btn.small{font-size:14px;padding:8px 15px}

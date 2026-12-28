@@ -30,7 +30,8 @@
   }
 
   function qr(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q; }
-  const qrSvg = text => qr(text).createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  const qrMade = new Map();   // drawing a code is slow: each one is drawn once
+  const qrSvg = text => { if (!qrMade.has(text)) qrMade.set(text, qr(text).createSvgTag({ cellSize: 4, margin: 0, scalable: true })); return qrMade.get(text); };
 
   function qrCanvas(text, px, margin = 4) {
     const q = qr(text);
@@ -88,6 +89,7 @@
    * opts.stamps: stamps to show when there is no customer
    * opts.pop: index of a stamp to animate in
    * opts.compact: no QR code (used on the stamper, where staff already scanned it)
+   * opts.steady: the card keeps its height when it fills up ("reward ready" takes the place of the code's text); see livePass
    */
   // Two colour versions (design.alt, e.g. wine red or travertine). versions(card): [] or the two
   // looks with their names; withLook(card, 1): the card in its second version.
@@ -128,12 +130,13 @@
     const title = (en && card.titleEn) || card.title;
     const reward = (en && card.rewardEn) || card.reward;
     const code = customer ? customer.id : SAMPLE_CODE;
-    const codeBox = opts.compact ? '' : `<div class="wp-code"><div class="qr" aria-hidden="true">${qrSvg(code)}</div><small>${esc(code)}</small></div>`;
+    const steady = opts.steady && !opts.compact;
+    const ready = steady ? `<div class="wp-ready${full ? '' : ' off'}" style="background:${esc(look.strip || card.ink || '#2B32FF')};color:${textOn(look.strip || card.ink || '#2B32FF')}">${t('pass.ready')}</div>` : full ? `<div class="wp-ready">${t('pass.ready')}</div>` : '';
+    const codeBox = opts.compact ? '' : `<div class="wp-code"><div class="qr" aria-hidden="true">${qrSvg(code)}</div><small>${esc(code)}</small>${steady && kind === 'google' ? ready : ''}</div>`;
     const field = (label, value, cls = '') => `<div class="${cls}"><span class="wp-label">${esc(label)}</span><span class="wp-val">${esc(value)}</span></div>`;
-    const ready = full ? `<div class="wp-ready">${t('pass.ready')}</div>` : '';
     const strip = `<div class="wp-strip" style="--cols:${cols}${card.stripImage ? `;background-image:url('${esc(card.stripImage)}')` : ''}" aria-hidden="true">${dots}</div>`;
     const style = `--c:${esc(bg)};--t:${textOn(bg)};--s:${esc(card.ink || '#2B32FF')};--sb:${esc(look.strip || bg)}`;
-    const fontCls = ` f-${look.font}`;
+    const fontCls = ` f-${look.font}${steady ? ' steady' : ''}${steady && full ? ' full' : ''}`;
     const aria = esc(t('pass.aria', { title, have, need }));
 
     if (kind === 'google') {
@@ -142,10 +145,10 @@
       const logo = mark ? `<img src="${esc(mark)}" alt=""${card.iconLogo ? ' class="wp-gmark"' : ''}>` : art ? `<img class="wp-gstamp" src="${esc(art)}" alt="">` : icon('star');
       return `
       <div class="pass google${fontCls}" style="${style}" role="group" aria-label="${aria}">
-        <div class="wp-head"><span class="wp-glogo">${logo}</span><span class="wp-name">${esc(card.business)}</span></div>
+        <div class="wp-head"><span class="wp-glogo"${steady && look.strip && !mark ? ` style="background:${esc(look.strip)}"` : ''}>${logo}</span><span class="wp-name">${esc(card.business)}</span></div>
         ${card.hideFields ? '' : `<div class="wp-title">${esc(title)}</div>`}
         <div class="wp-fields">${card.hideCount ? '' : field(t('pass.stamps'), `${have}/${need}`)}${card.hideFields || card.hideReward ? '' : field(t('pass.reward'), reward)}</div>
-        ${ready}
+        ${steady ? '' : ready}
         ${codeBox}
         ${strip}
       </div>`;
@@ -162,6 +165,24 @@
         ${codeBox}
         ${opts.compact ? '' : `<div class="wp-tap">${t('pass.tap')}</div>`}
       </div>`;
+  }
+
+  // A card people tap: draws it once, then changes only what is different (the new stamp, the count, "reward ready").
+  // Nothing else is redrawn, so quick taps stay smooth and every stamp finishes its own animation.
+  function livePass(el, card, opts = {}) {
+    const box = document.createElement('template');
+    box.innerHTML = renderPass(card, null, { ...opts, steady: true }).trim();
+    const next = box.content.firstElementChild, now = el.firstElementChild;
+    if (!now || el.children.length !== 1) el.replaceChildren(next); else sync(now, next);
+  }
+  function sync(a, b) {
+    if (a.isEqualNode(b)) return;
+    const dot = a.classList.contains('wp-dot') && b.classList.contains('wp-dot');
+    if (dot && a.innerHTML === b.innerHTML && a.classList.contains('on') === b.classList.contains('on')) return;
+    if (dot || a.tagName !== b.tagName || a.children.length !== b.children.length || a.tagName === 'svg') { a.replaceWith(b); return; }
+    for (const n of new Set([...a.getAttributeNames(), ...b.getAttributeNames()])) if (a.getAttribute(n) !== b.getAttribute(n)) b.hasAttribute(n) ? a.setAttribute(n, b.getAttribute(n)) : a.removeAttribute(n);
+    if (!a.children.length) { if (a.textContent !== b.textContent) a.textContent = b.textContent; return; }
+    const kids = [...b.children]; [...a.children].forEach((x, i) => sync(x, kids[i]));
   }
 
   // Renders an iPhone / Android switch into `el`; calls onChange after a switch.
@@ -364,5 +385,5 @@
   // The link a customer shares to invite a friend (Bring a friend).
   const inviteUrl = (card, customer) => publicJoinUrl(card.id) + '&ref=' + encodeURIComponent(customer.id);
 
-  window.UI = { versions, withLook, canChoose, messagesOf, newsOf, fillMessage, paperOf, doubleNow, doubleWhen, extraOf, inviteUrl, cardLang, msgLang, stampsWord, walletAssets, lookOf, stampArt, stampEmpty, platformSwitch, getPlatform: () => platform, inkStamp, esc, icon, ICONS: Object.keys(PATHS), textOn, qrSvg, qrCanvas, renderPass, toast, copy, joinUrl, publicUrl, publicJoinUrl, timeAgo };
+  window.UI = { versions, withLook, canChoose, messagesOf, newsOf, fillMessage, paperOf, doubleNow, doubleWhen, extraOf, inviteUrl, cardLang, msgLang, stampsWord, walletAssets, lookOf, stampArt, stampEmpty, platformSwitch, getPlatform: () => platform, inkStamp, esc, icon, ICONS: Object.keys(PATHS), textOn, qrSvg, qrCanvas, renderPass, livePass, toast, copy, joinUrl, publicUrl, publicJoinUrl, timeAgo };
 })();
