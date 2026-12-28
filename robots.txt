@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://timbro.witkowskidesign.com/sitemap.xml
