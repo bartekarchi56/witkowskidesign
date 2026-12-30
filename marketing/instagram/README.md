@@ -59,6 +59,7 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `reel-crew-friend.mp4` | Reel 9:16, 26.6 s, English voice | 3D: the best customer has a superpower, friends; both cards get a stamp and the café needs more chairs. Made in `marketing/blender/friend/` |
 | `reel-crew-coins.mp4` | Reel 9:16, 31.4 s, English voice | 3D: what is one more coffee worth? An example: 100 regulars, one more €4 coffee a month, €4,800 of sales a year, next to a card at €15 a month. Made in `marketing/blender/coins/` |
 | `reel-crew-matcha.mp4` | Reel 9:16, 50 s, English voice | 3D: "If I were a matcha café, every new customer would become my regular": the card, first stamp, double-stamp hours, bring a friend, birthday, the three-week reminder, the free matcha. Made in `marketing/blender/matcha/` |
+| `it/reel-crew-matcha.mp4` | Reel 9:16, 50 s, Italian voice | The matcha reel in Italian: voice, words, card, QR stand, calendar and phone note. Same cut; `FILM_LANG=it` in `marketing/blender/matcha/` renders again only the eight scenes with text |
 | `reel-*-cover.png` | 9:16 | Cover image for each reel |
 | `covers/reel-*-cover.png` | 9:16 | The new covers, one style for all (see `STYLE.md`); `covers/grid.jpg` is the profile grid with them |
 | `brand/profile.png` | 1:1 | Profile picture (the Timbro stamp) |
@@ -572,7 +573,7 @@ Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9
 > #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #coffeebusiness
 
 ### reel-crew-matcha
-Verdina and Giulia are made up. Everything in the film exists in Timbro: the card in Apple and Google Wallet, double-stamp hours, bring a friend (a stamp for both), the birthday gift, the reminder after 21 days without a visit. The café switches the extras on. "Every new customer would become my regular" is the wish the story starts from, not a result: don't present it as one. Voice: Anvila (ElevenLabs).
+Verdina and Giulia are made up. Everything in the film exists in Timbro: the card in Apple and Google Wallet, double-stamp hours, bring a friend (a stamp for both), the birthday gift, the reminder after 21 days without a visit. The café switches the extras on. "Every new customer would become my regular" is the wish the story starts from, not a result: don't present it as one. Voice: Anvila (ElevenLabs); Italian film: Alina, two takes joined in `voice_it.py`.
 
 **IT**
 > Se avessi un matcha café, vorrei che ogni nuovo cliente diventasse abituale. 🍵

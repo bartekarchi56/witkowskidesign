@@ -1,6 +1,7 @@
 # What the phones show, second by second. Each function returns fn(t) -> PIL image, t in seconds from the start of the shot.
 import math, random, os, functools
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
+import ui
 from ui import *
 cl = lambda x: max(0., min(1., x)); out = lambda x: 1 - (1 - cl(x)) ** 4; io = lambda x: (lambda c: c * c * (3 - 2 * c))(cl(x))
 @functools.lru_cache(None)
@@ -26,7 +27,7 @@ def stamps(shop, n0, hits, reward=None):
             if 0 < u < 1: rr = r * (1 + .32 * out(u)); L = Image.new('RGBA', c.size, (0, 0, 0, 0)); ImageDraw.Draw(L).ellipse((x-rr, y-rr, x+rr, y+rr), outline=s['stamp'], width=7); L.putalpha(L.getchannel('A').point(lambda a: int(a * (1 - u)))); c.alpha_composite(L)
         if reward and t > reward:
             u = out((t - reward) / .35); L = Image.new('RGBA', c.size, (0, 0, 0, 0)); q = ImageDraw.Draw(L); q.rounded_rectangle((36, 978, 60 + F('k', 54).getlength(s['reward']) + 24, 1124), 26, fill=s['stamp'])
-            q.text((60, 1020), 'REWARD READY', font=F('s', 30), fill=s['bg'], anchor='lm'); q.text((60, 1080), s['reward'], font=F('k', 54), fill=s['bg'], anchor='lm'); L.putalpha(L.getchannel('A').point(lambda a: int(a * u))); c.alpha_composite(L)
+            q.text((60, 1020), ui.T['ready'], font=F('s', 30), fill=s['bg'], anchor='lm'); q.text((60, 1080), s['reward'], font=F('k', 54), fill=s['bg'], anchor='lm'); L.putalpha(L.getchannel('A').point(lambda a: int(a * u))); c.alpha_composite(L)
         im.paste(c, (60, 370), c); return im
     return f
 def slide_in(shop, t0, t1):

@@ -152,7 +152,7 @@ def bday():
 DAYS = {}
 def day_(d):
     if d not in DAYS:
-        im = Image.new('RGB', (900, 1000), '#FBF6E6'); q = ImageDraw.Draw(im); q.rectangle((0, 0, 900, 230), fill='#44702F'); q.text((450, 118), 'DAY', font=ui.F('k', 150), fill='#F8F3DF', anchor='mm'); q.text((450, 620), str(d), font=ui.F('k', 520), fill='#26351C', anchor='mm'); DAYS[d] = im
+        im = Image.new('RGB', (900, 1000), '#FBF6E6'); q = ImageDraw.Draw(im); q.rectangle((0, 0, 900, 230), fill='#44702F'); q.text((450, 118), 'GIORNO' if IT else 'DAY', font=ui.F('k', 150), fill='#F8F3DF', anchor='mm'); q.text((450, 620), str(d), font=ui.F('k', 520), fill='#26351C', anchor='mm'); DAYS[d] = im
     return DAYS[d]
 @shot
 def quiet():

@@ -1,6 +1,7 @@
 # Phone screens and printed paper for the three films. python3 ui.py -> tex/*.png
 import os, random, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+T = dict(stamps='STAMPS', free='FREE', free_k=.5, reward='REWARD', name='NAME', now='now', scan='SCAN FOR YOUR CARD', noapp='No app to download', ready='REWARD READY')     # the words on card, note and stand: a film in another language updates them
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'tex'); os.makedirs(OUT, exist_ok=True)
 FD = os.path.join(HERE, '..', 'invisible-regular', 'fonts')
 F = lambda n, s: ImageFont.truetype(os.path.join(FD, {'k': 'archivo-black', 'c': 'archivo-bold-cond', 's': 'archivo-semibold'}[n] + '.ttf'), s)
@@ -38,7 +39,7 @@ def card(shop, n, w=960, h=1220, plain=False):
     d.rounded_rectangle((0, 0, w - 1, h - 1), 54, fill=bg)
     d.ellipse((56, 56, 156, 156), fill=ink); icon(d, s['icon'], 106, 106, 46, bg, ink)
     d.text((184, 106), s['name'], font=F('k', 58), fill=ink, anchor='lm')
-    d.text((w - 60, 92), 'STAMPS', font=F('s', 28), fill=ink, anchor='rm'); d.text((w - 60, 132), f'{n} / {s["slots"]}', font=F('k', 42), fill=ink, anchor='rm')
+    d.text((w - 60, 92), T['stamps'], font=F('s', 28), fill=ink, anchor='rm'); d.text((w - 60, 132), f'{n} / {s["slots"]}', font=F('k', 42), fill=ink, anchor='rm')
     d.line((56, 200, w - 56, 200), fill=ink, width=2)
     pts, r = slots(s['slots'], w - 60, 390)
     for k, (x, y) in enumerate(pts):
@@ -47,9 +48,9 @@ def card(shop, n, w=960, h=1220, plain=False):
             d.ellipse((x - r, y - r, x + r, y + r), fill=s['stamp']); icon(d, s['icon'], x, y, r * .82, s['bg'], s['stamp'])
         else:
             d.ellipse((x - r, y - r, x + r, y + r), outline=ink, width=5)
-            if k == s['slots'] - 1: d.text((x, y), 'FREE', font=F('k', int(r * .5)), fill=ink, anchor='mm')
-    d.text((60, h - 200), 'REWARD', font=F('s', 30), fill=ink, anchor='lm'); d.text((60, h - 140), s['reward'], font=F('k', 54), fill=ink, anchor='lm')
-    d.text((w - 60, h - 200), 'NAME', font=F('s', 30), fill=ink, anchor='rm'); d.text((w - 60, h - 140), s['who'], font=F('k', 54), fill=ink, anchor='rm')
+            if k == s['slots'] - 1: d.text((x, y), T['free'], font=F('k', int(r * T['free_k'])), fill=ink, anchor='mm')
+    d.text((60, h - 200), T['reward'], font=F('s', 30), fill=ink, anchor='lm'); d.text((60, h - 140), s['reward'], font=F('k', 54), fill=ink, anchor='lm')
+    d.text((w - 60, h - 200), T['name'], font=F('s', 30), fill=ink, anchor='rm'); d.text((w - 60, h - 140), s['who'], font=F('k', 54), fill=ink, anchor='rm')
     return im
 def qr(d, x, y, size, fg, n=25, seed=9):
     rnd = random.Random(seed); c = size / n
@@ -75,7 +76,7 @@ def lock(shop, body, day, clock):
     w, h = 1000, 400; n = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(n)
     d.rounded_rectangle((0, 0, w - 1, h - 1), 70, fill='#F7F6F4')
     d.rounded_rectangle((44, 48, 164, 168), 30, fill=s['bg']); icon(d, s['icon'], 104, 108, 48, s['ink'], s['bg'])
-    d.text((196, 78), s['name'], font=F('k', 46), fill='#16161A', anchor='lm'); d.text((w - 50, 78), 'now', font=F('s', 38), fill='#85858C', anchor='rm')
+    d.text((196, 78), s['name'], font=F('k', 46), fill='#16161A', anchor='lm'); d.text((w - 50, 78), T['now'], font=F('s', 38), fill='#85858C', anchor='rm')
     for i, l in enumerate(body): d.text((196, 142 + i * 62), l, font=F('s', 48), fill='#16161A', anchor='lm')
     n.save(f'{OUT}/{shop}-note.png'); c = im.convert('RGBA'); c.alpha_composite(n, (40, 900)); c.convert('RGB').save(f'{OUT}/{shop}-notified.png')
 def paper(shop, n, extra=0):
@@ -94,7 +95,7 @@ def paper(shop, n, extra=0):
 def stand(shop):
     s = SHOPS[shop]; w, h = 900, 1200; im = Image.new('RGB', (w, h), s['bg']); d = ImageDraw.Draw(im)
     d.text((w/2, 130), s['name'], font=F('k', 84), fill=s['ink'], anchor='mm'); d.rounded_rectangle((130, 230, 770, 870), 40, fill='#FFFFFF'); qr(d, 175, 275, 550, '#111111')
-    d.text((w/2, 970), 'SCAN FOR YOUR CARD', font=F('k', 58), fill=s['ink'], anchor='mm'); d.text((w/2, 1060), 'No app to download', font=F('s', 50), fill=s['ink'], anchor='mm'); im.save(f'{OUT}/{shop}-stand.png')
+    d.text((w/2, 970), T['scan'], font=F('k', 58), fill=s['ink'], anchor='mm'); d.text((w/2, 1060), T['noapp'], font=F('s', 50), fill=s['ink'], anchor='mm'); im.save(f'{OUT}/{shop}-stand.png')
 if __name__ == '__main__':
     for s in SHOPS:
         for n in range(SHOPS[s]['slots'] + 1): wallet(s, n)

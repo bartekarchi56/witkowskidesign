@@ -1,8 +1,9 @@
 # The matcha café: pale oak, sage limewash, glazed green tiles, a round paper window, lanterns. Same scale as toykit/counter.py (a worker is 4 high).
 from counter import *
 OAK, OAK2, SAGE, LEAF, DEEP, FOAM, BLUSH, CLAY, MILK = '#C9A272', '#E3C79C', '#DBDFC6', '#7F9F58', '#47693A', '#A9C564', '#F2B5B5', '#D98A66', '#FBF6E6'
-ui.SHOPS['matcha'] = dict(name='VERDINA', bg='#4A7038', ink='#F8F3DF', stamp='#F8F3DF', slots=8, reward='Free matcha', who='GIULIA', icon='bowl', sky=('#16302A', '#7E9E5C')); ui.SHOPS['matcha2'] = dict(ui.SHOPS['matcha'], who='EMMA'); ui.stand('matcha')
-ui.lock('matcha', ['Just 2 stamps to go for a', 'free matcha! Come and', 'see us at Verdina.'], 'Tuesday 18 May', '20:47')
+if IT: ui.T.update(stamps='TIMBRI', free='GRATIS', free_k=.36, reward='PREMIO', name='NOME', now='ora', scan='INQUADRA IL CODICE', noapp='Niente app da scaricare', ready='PREMIO PRONTO')
+ui.SHOPS['matcha'] = dict(name='VERDINA', bg='#4A7038', ink='#F8F3DF', stamp='#F8F3DF', slots=8, reward='Matcha gratis' if IT else 'Free matcha', who='GIULIA', icon='bowl', sky=('#16302A', '#7E9E5C')); ui.SHOPS['matcha2'] = dict(ui.SHOPS['matcha'], who='EMMA'); ui.stand('matcha')
+ui.lock('matcha', ['Ciao Giulia! Ancora 2 timbri', 'per un matcha gratis. Passa', 'a trovarci da Verdina.'], 'martedì 18 maggio', '20:47') if IT else ui.lock('matcha', ['Just 2 stamps to go for a', 'free matcha! Come and', 'see us at Verdina.'], 'Tuesday 18 May', '20:47')
 def P_(pts, m):
     me = bpy.data.meshes.new('p'); me.from_pydata(pts, [], [tuple(range(len(pts)))]); o = bpy.data.objects.new('p', me); bpy.context.collection.objects.link(o); return add(o, m, smooth=False)
 def leafpts(l, w, n=9): return [(l * k / n, w * math.sin(pi * (k / n) ** .8), 0) for k in range(n + 1)] + [(l * k / n, -w * math.sin(pi * (k / n) ** .8), 0) for k in range(n - 1, 0, -1)]

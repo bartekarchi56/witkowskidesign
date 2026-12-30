@@ -2,6 +2,7 @@
 import sys, os; H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H); sys.path[:0] = [H, os.path.join(H, '..', 'toykit')]
 import reel; from reel import ph, LOGO, s0; from cut import *
 DK, GR, CRM, LIM = (32, 44, 26), (76, 122, 44), (252, 247, 230), (206, 232, 128); Y = 272; S1 = at('First', at('matcha?'))
+if IT: ph = lambda shot, *a, **k: (shot, 0, 0, [[('', 0, False)]], 0)                # the English words below are not for this film
 W = [
  ph('swirl', Y, 118, 'If@If I@I were@were a@a', '*matcha@matcha *café,@café,'),
  ph('new', Y, 122, 'every@every *new@new', '*customer@customer', end=at('would') - .05), ph('new', Y, 116, 'would@would become@become', 'my@my *regular.@regular.'),
@@ -31,4 +32,28 @@ SF += [('whoosh', s0['back'] + .1, -17, .5, 1.), ('bell', BK, -13, 1.4, 1.1), ('
 SF += [('cup', RR + .06 * k, -14, .5, 1.5 + .16 * k) for k in range(4)] + [('chime', RR + .05, -15, 1.4, 1.25), ('stamp', LOGO, -10, 1.2, .8), ('whisk', s0['end'] + .4, -24, 3.2, 1.), ('bell', at('them', s0['end']) + .5, -20, 1.4, 1)]
 PAP, NIG = (250, 246, 228), (14, 32, 26); NN = ('bday', 'quiet', 'hello', 'end')
 C = dict(words=W, ink={None: (DK, GR), **{k: (CRM, LIM) for k in NN}}, shade={**{k: (PAP, .8, 860) for k in CUT if k not in NN}, **{k: (NIG, .62, 860) for k in NN}, 'bday': ((52, 18, 40), .6, 860), 'end': (NIG, .62, 1180)}, hits=[(RG, .5), (NA, .3), (ST, .9), (EV, .4), (C1, .4), (C2, .6), (F2, .6), (ME, .5), (BK, .6), (H1, .3), (H2, .4), (DR, .9), (AG, .5), (LOGO + .02, .5)], tag=(('The loyalty card that', 'The'), ('brings them back', 'brings')), last='them', up=36, music=[(0, 0., 4), (s0['end'], 55.4, 3)], sfx=SF)
+if IT:                                                                         # Italian words: the words follow audio/words-it.json one by one, * = green
+    import json; Q = iter(json.load(open('audio/words-it.json')))
+    def pi(shot, size, *lines, end=None):
+        out = []
+        for l in lines:
+            row = []
+            for w in l.split(): k, t = next(Q); assert k == w.lstrip('*'), (k, w); row.append((k, max(t, s0[shot] - .02), w[0] == '*'))
+            out.append(row)
+        return (shot, Y, size, out, end)
+    iw = lambda w, n=0: [t for k, t in json.load(open('audio/words-it.json')) if k == w][n]
+    C['words'] = [pi('swirl', 118, 'Se fossi un', '*matcha *café,'),
+        pi('new', 122, 'ogni *nuovo', '*cliente', end=iw('diventerebbe') - .05), pi('new', 112, 'diventerebbe', '*abituale.'),
+        pi('sift', 140, 'Ecco *come.'), pi('scan', 128, 'Inquadrano', '*un *codice,'),
+        pi('phone', 120, 'e la mia carta', 'è *nel *loro *telefono.', end=iw('Niente') - .05), pi('phone', 150, '*Niente *app.'),
+        pi('pour', 128, 'Primo *matcha?'), pi('stamp', 132, 'Primo *timbro,', 'subito.'),
+        pi('slow', 124, 'Nei *pomeriggi', '*lenti,', end=iw('ogni', 1) - .05), pi('slow', 124, 'ogni matcha', '*vale *doppio.'),
+        pi('friend', 128, 'Portano', 'un *amico?', end=iw('Un') - .05), pi('friend', 124, 'Un timbro', '*a *tutti *e *due.'),
+        pi('bday', 118, 'È il loro', '*compleanno?', end=iw('Il') - .05), pi('bday', 128, 'Il matcha', '*lo *offro *io.'),
+        pi('quiet', 112, 'E se non li vedo', '*da *tre *settimane,'),
+        pi('hello', 122, 'la loro carta', '*li *saluta.', end=iw('Mancano') - .05), pi('hello', 122, 'Mancano solo', '*due *timbri.'),
+        pi('back', 132, 'Così', '*tornano.'), pi('full', 128, 'Otto timbri', 'dopo,', end=iw('un', 3) - .05), pi('full', 128, 'un matcha', '*gratis.'),
+        pi('again', 122, 'E la carta', '*ricomincia.'), pi('regular', 118, 'Così il *nuovo', 'diventa *abituale.')]
+    C['words'][0][3][0][0] = ('Se', -.2, False)
+    C.update(voice='audio/voice-it.mp3', free='30 giorni gratis', cta='Commenta TIMBRO', tag=(('La carta fedeltà', 'The'), ('che li fa tornare', 'brings')))
 if __name__ == '__main__': reel.main(C)
