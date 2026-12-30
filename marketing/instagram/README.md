@@ -58,6 +58,7 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `reel-crew-birthday.mp4` | Reel 9:16, 28 s, English voice | 3D: the blue and white crew bakes for Giulia and sends her one little note. Made in `marketing/blender/birthday/` |
 | `reel-crew-friend.mp4` | Reel 9:16, 26.6 s, English voice | 3D: the best customer has a superpower, friends; both cards get a stamp and the café needs more chairs. Made in `marketing/blender/friend/` |
 | `reel-crew-coins.mp4` | Reel 9:16, 31.4 s, English voice | 3D: what is one more coffee worth? An example: 100 regulars, one more €4 coffee a month, €4,800 of sales a year, next to a card at €15 a month. Made in `marketing/blender/coins/` |
+| `reel-crew-matcha.mp4` | Reel 9:16, 50 s, English voice | 3D: "If I were a matcha café, every new customer would become my regular": the card, first stamp, double-stamp hours, bring a friend, birthday, the three-week reminder, the free matcha. Made in `marketing/blender/matcha/` |
 | `reel-*-cover.png` | 9:16 | Cover image for each reel |
 | `covers/reel-*-cover.png` | 9:16 | The new covers, one style for all (see `STYLE.md`); `covers/grid.jpg` is the profile grid with them |
 | `brand/profile.png` | 1:1 | Profile picture (the Timbro stamp) |
@@ -569,6 +570,41 @@ Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9
 > 30 days free. Comment TIMBRO.
 >
 > #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #coffeebusiness
+
+### reel-crew-matcha
+Verdina and Giulia are made up. Everything in the film exists in Timbro: the card in Apple and Google Wallet, double-stamp hours, bring a friend (a stamp for both), the birthday gift, the reminder after 21 days without a visit. The café switches the extras on. "Every new customer would become my regular" is the wish the story starts from, not a result: don't present it as one. Voice: Anvila (ElevenLabs).
+
+**IT**
+> Se avessi un matcha café, vorrei che ogni nuovo cliente diventasse abituale. 🍵
+> Ecco cosa farei:
+> 1. Un QR sul bancone: la mia carta è nel loro telefono. Niente app.
+> 2. Il primo timbro subito, con il primo matcha.
+> 3. Nei pomeriggi lenti, ogni matcha vale doppio.
+> 4. Portano un amico? Un timbro a tutti e due.
+> 5. È il loro compleanno? Il matcha lo offro io.
+> 6. Non li vedo da tre settimane? La carta li saluta: "Ti mancano solo 2 timbri".
+> Otto timbri dopo, un matcha gratis. E la carta ricomincia.
+> Con Timbro si fa tutto con una carta fedeltà in Apple Wallet e Google Wallet.
+> Tu quale useresti per primo? Scrivi il numero.
+> 30 giorni gratis, senza carta di credito. Scrivi TIMBRO nei commenti.
+>
+> #matcha #matchacafe #cartafedeltà #baritaliani #ristorazione
+
+**EN**
+> If I were a matcha café, I'd want every new customer to become a regular. 🍵
+> Here's what I'd do:
+> 1. One QR code on the counter: my card is in their phone. No app.
+> 2. First matcha, first stamp, right away.
+> 3. On slow afternoons, every matcha counts twice.
+> 4. They bring a friend? A stamp for both.
+> 5. It's their birthday? The matcha is on me.
+> 6. Not seen for three weeks? Their card says hello: "Just 2 stamps to go".
+> Eight stamps later, one free matcha. And the card starts again.
+> Timbro does all of it with one loyalty card in Apple Wallet and Google Wallet.
+> Which one would you try first? Tell me the number.
+> 30 days free, no credit card. Comment TIMBRO.
+>
+> #matcha #matchacafe #matchalover #cafeowner #loyaltycard
 
 ### reel-crew-coins
 The sum is an example (100 regulars x 1 more visit a month x €4), sales before costs: never present it as a result of Timbro. The study is Kivetz, Urminsky and Zheng, "The Goal-Gradient Hypothesis Resurrected", Journal of Marketing Research, 2006.

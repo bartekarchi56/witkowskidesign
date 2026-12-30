@@ -84,7 +84,7 @@ def mix(C):
     for i, w in enumerate(e > .02): q += (w - q) * (.35 if w else .035); s[i] = q
     out *= db(-5 * np.interp(np.arange(n), np.arange(len(s)) * k, s))[:, None]; fx = np.zeros((n, 2), np.float32)
     for name, t0, lv, sec, p in C['sfx']:
-        x = load(f'{SFX}/{name}.mp3', p); o = np.argmax(np.abs(x).max(1) > np.abs(x).max() * .06); x = x[max(0, o - 200):][:int(sec * SR)]; x *= db(lv) / max(1e-6, np.abs(x).max()); f = min(len(x), int(.12 * SR if sec > .6 else .03 * SR)); x[-f:] *= np.linspace(1, 0, f)[:, None]; i = max(0, int(t0 * SR)); x = x[:max(0, n - i)]; fx[i:i + len(x)] += x
+        x = load(f'audio/sfx/{name}.mp3' if os.path.exists(f'audio/sfx/{name}.mp3') else f'{SFX}/{name}.mp3', p); o = np.argmax(np.abs(x).max(1) > np.abs(x).max() * .06); x = x[max(0, o - 200):][:int(sec * SR)]; x *= db(lv) / max(1e-6, np.abs(x).max()); f = min(len(x), int(.12 * SR if sec > .6 else .03 * SR)); x[-f:] *= np.linspace(1, 0, f)[:, None]; i = max(0, int(t0 * SR)); x = x[:max(0, n - i)]; fx[i:i + len(x)] += x
     q = (e > .02).repeat(k); L = len(q); print('voice over the rest while speaking: %.1f dB' % (20 * np.log10(np.sqrt((vo[:L][q] ** 2).mean()) / np.sqrt(((out + fx)[:L][q] ** 2).mean()))))
     os.makedirs('out', exist_ok=True); subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-14.5:TP=-1.3:LRA=11', '-ar', str(SR), 'out/mix.wav'], input=(vo + out + fx).astype(np.float32).tobytes(), check=True)
 def main(C):

@@ -23,6 +23,9 @@ def icon(d, kind, x, y, r, c, bg):
     elif kind == 'moon':
         d.ellipse((x - r * .6, y - r * .6, x + r * .6, y + r * .6), fill=c)
         d.ellipse((x - r * .2, y - r * .75, x + r * .9, y + r * .4), fill=bg)
+    elif kind == 'bowl':                                                        # a matcha bowl with a leaf above it
+        d.pieslice((x - r * .68, y - r * .62, x + r * .68, y + r * .62), 0, 180, fill=c); d.rounded_rectangle((x - r * .26, y + r * .5, x + r * .26, y + r * .74), int(r * .06) + 1, fill=c)
+        L = [(x + r * (.62 * u - .31) * .8 + s * r * .17 * math.sin(math.pi * u), y - r * .16 - r * .56 * u + s * r * .17 * math.sin(math.pi * u) * .6) for s, U in ((1, range(0, 13)), (-1, range(12, -1, -1))) for u in (k / 12 for k in U)]; d.polygon(L, fill=c)
     else:
         d.rounded_rectangle((x - r * .55, y - r * .3, x + r * .3, y + r * .5), int(r * .22), fill=c)
         d.ellipse((x + r * .1, y - r * .18, x + r * .62, y + r * .3), outline=c, width=max(3, int(r * .13)))

@@ -78,4 +78,11 @@ def _():
     for x, y, n in ((-6.6, 1.2, 3), (6.7, 1.0, 6)):
         for k in range(n): coin(1.75, .55, (x + q.uniform(-.12, .12), y + q.uniform(-.1, .1), .56 * k), (0, 0, q.uniform(0, 6)))
     a = worker(3, -4.9, -3.0, 0, 26, .78); a.arms(-100, -100, 10); a.head(nod=-14); b = worker(0, 4.9, -3.0, 0, -26, .78); b.cheer(150, 30); b.head(nod=-14); d = worker(2, .2, 1.4, 9.95, -6, .5); d.cheer(130, 130)
+@cover('matcha')
+def _():
+    sys.path.append(os.path.join(H, '..', 'matcha')); import tea
+    b, f = tea.chawan('#FBF6E6', '#4F7F2C', 7.0); b.location = (0, 1.2, 0); w = tea.chasen(); w.scale = (3.3,) * 3; w.location = (1.3, 1.6, 3.0); w.rotation_euler = (R(-4), R(12), .4); g = tea.latte(); g.scale = (.001,) * 3; g.location = (0, 0, -40)
+    for x, y, c in ((-2.5, -.3, '#F2A9A0'),): torus(1.05, .38, (x, y, 4.62), mat(c, .3, coat=.8))
+    d = worker(3, -2.5, -.3, 3.35, 14, .46); d.cheer(150, 150); d.head(nod=-8)
+    a = worker(0, -5.0, -4.6, 0, 22, .74); a.cheer(140, 24); a.head(turn=10, nod=-10); c = worker(1, 5.0, -4.6, 0, -22, .74); c.cheer(24, 140); c.head(turn=-10, nod=-10)
 if __name__ == '__main__': main()
