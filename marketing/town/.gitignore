@@ -1,0 +1,5 @@
+node_modules/
+frames/
+out/
+v.json
+package-lock.json
