@@ -85,4 +85,14 @@ def _():
     for x, y, c in ((-2.5, -.3, '#F2A9A0'),): torus(1.05, .38, (x, y, 4.62), mat(c, .3, coat=.8))
     d = worker(3, -2.5, -.3, 3.35, 14, .46); d.cheer(150, 150); d.head(nod=-8)
     a = worker(0, -5.0, -4.6, 0, 22, .74); a.cheer(140, 24); a.head(turn=10, nod=-10); c = worker(1, 5.0, -4.6, 0, -22, .74); c.cheer(24, 140); c.head(turn=-10, nod=-10)
+@cover('somewhere')
+def _():
+    import importlib.util as iu; q = iu.spec_from_file_location('somewhere_', os.path.join(H, '..', 'somewhere', 'scene.py')); M = iu.module_from_spec(q); M.FLY = .42; q.loader.exec_module(M)
+    l = mat('#7A4526', .6, bump=.2, bscale=2); li = mat('#5C3119', .7); st = mat('#E0A870', .7)
+    box((11.6, 1.0, 7.2), (0, 1.9, 3.6), li, .45); box((11.6, .9, 5.4), (0, -.2, 2.7), l, .45); box((3.0, .5, 1.7), (4.6, -.75, 3.6), l, .3); ball(.42, (3.9, -1.05, 3.6), mat('#E8C36A', .25, .9), (1, .5, 1))
+    for k in range(13): box((.5, .08, .1), (-5.1 + .85 * k, -.68, 4.95), st, .03)
+    for i, (x, z, a, y) in enumerate(((-3.6, 7.4, -24, 1.2), (3.7, 7.2, 22, 1.25), (-1.6, 8.6, -9, .9), (1.9, 8.3, 12, .7), (.1, 7.0, -3, .45), (-3.0, 5.9, -13, .4), (3.2, 5.8, 9, .35))):
+        p = M.plastic([4, 6, 0, 7, 1, 5, 3][i], .86); p.location = (x, y, z); p.rotation_euler = (R(-3), R(a), 0)
+    for i, (x, y, a) in enumerate(((-3.0, -5.4, 18), (2.6, -6.2, -24))): p = M.plastic([8, 2][i], .5); p.location = (x, y, .06 + .05 * i); p.rotation_euler = (R(-90), 0, R(a))
+    a = worker(0, -5.4, -2.6, 0, 26, .8); a.arms(-6, -6); a.head(nod=-6, tilt=-10, turn=24); b = Person('#FF7A4D', 1, '#1C1512', 'bun', trousers='#2B3350', scale=.8); b.at(5.3, -2.6, 0, -26); b.cheer(128, 24); b.head(nod=-8, turn=-20, tilt=8)
 if __name__ == '__main__': main()

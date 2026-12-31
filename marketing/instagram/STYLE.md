@@ -17,6 +17,15 @@ Research read on 27 December 2026; sources at the end. Nothing here guarantees a
 
 We found no study that compares animation styles with each other. The choice of the toy crew is our judgement.
 
+## Short jokes (a test, from 31 December 2026)
+
+Aubrium looked at more than 800 café reels that travelled (November 2026): barista and customer sketches went furthest for their account's size, two thirds asked for nothing, and a little text on screen did better than a lot. Highviz (346 reels) saw 66% watched under 15 seconds and 22% between 30 and 60. Neither compares 3D with real video, so we test it: six reels, three with the crew and three filmed on a phone in a real café.
+
+- 10 to 15 seconds, one moment every barista knows, one twist. No voice: quotes on screen and real café sounds.
+- Nothing is sold. No "Comment TIMBRO", no price. The name Timbro is small, in the last second only.
+- The caption is one line and one question people like to answer.
+- After 7 days keep the kind that wins. The rules below stay for the longer films. First one: `marketing/blender/somewhere/`.
+
 ## The film
 
 1. **The cast.** The crew: blue cap with the Timbro logo, white shirt with a blue collar, plain blue apron, navy trousers. The logo is on the cap only, never on the tummy. Neat and professional, faces always visible under the cap. Same five people every time (`from crew import worker`, `marketing/blender/toykit/crew.py`). Customers wear plain warm colours, never blue, no cap.
