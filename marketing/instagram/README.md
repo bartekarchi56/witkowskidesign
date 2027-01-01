@@ -60,6 +60,7 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `reel-crew-coins.mp4` | Reel 9:16, 31.4 s, English voice | 3D: what is one more coffee worth? An example: 100 regulars, one more €4 coffee a month, €4,800 of sales a year, next to a card at €15 a month. Made in `marketing/blender/coins/` |
 | `reel-crew-matcha.mp4` | Reel 9:16, 50 s, English voice | 3D: "If I were a matcha café, every new customer would become my regular": the card, first stamp, double-stamp hours, bring a friend, birthday, the three-week reminder, the free matcha. Made in `marketing/blender/matcha/` |
 | `it/reel-crew-matcha.mp4` | Reel 9:16, 50 s, Italian voice | The matcha reel in Italian: voice, words, card, QR stand, calendar and phone note. Same cut; `FILM_LANG=it` in `marketing/blender/matcha/` renders again only the eight scenes with text |
+| `en/reel-every-day.mp4` | Reel 9:16, 28 s, English, voice and words | "This might be the simplest way to bring your regulars back every day": flat colour scenes, one idea each (coffee, stamp, paper in a drawer, card in the phone, nearby message on iPhone, free coffee, start again). Made in `marketing/regulars/` |
 | `en/reel-in-this-town.mp4` | Reel 9:16, 23 s, English, voice and captions | The "In this town…" / "huss huss huss" trend (blocky people): nobody gets the free coffee because they lose the card, except the runner with the card in the phone; then everybody does, except the barista. Own characters, own voice and music, no Roblox material. Made in `marketing/town/` |
 | `en/reel-crew-somewhere.mp4` | Reel 9:16, 14.6 s, English, no voice | 3D joke, the first of the short test reels: "I had a card somewhere…": a customer empties a whole wallet while the queue grows and night falls, finds the card, and it is the wrong café's. Café sounds, no request. Made in `marketing/blender/somewhere/` |
 | `reel-*-cover.png` | 9:16 | Cover image for each reel |
@@ -573,6 +574,19 @@ Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9
 > 30 days free. Comment TIMBRO.
 >
 > #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #coffeebusiness
+
+### reel-every-day
+Voice: Adam, Engaging, Friendly and Bright (ElevenLabs). Caffè Aurora is invented. Not scheduled.
+
+> This might be the simplest way to bring your regulars back. ☕
+>
+> One coffee, one stamp, and the card stays in their phone. Not in a drawer.
+>
+> Your loyalty card in Apple Wallet and Google Wallet. No app to download, ready in about 10 minutes.
+>
+> 30 days free. Comment TIMBRO.
+>
+> #coffeeshopowner #cafeowner #loyaltycard
 
 ### reel-in-this-town
 
