@@ -1,6 +1,25 @@
 -- Timbro database, part 11 of 14. Run the parts in order.
 set search_path = timbro, extensions;
 
+create or replace function _alert_design() returns trigger
+language plpgsql security definer set search_path = timbro
+as $$
+declare v_status text := new.review->>'status';
+begin
+  if v_status = 'pending' and (old.review is null or old.review->>'sentAt' is distinct from new.review->>'sentAt') then
+    perform _alert('design', new.business_id, jsonb_build_object('card', new.id, 'cardName', new.business,
+      'request', new.review->>'kind' = 'request', 'note', left(new.review->>'note', 600),
+      'images', jsonb_array_length(coalesce(new.review->'images', '[]'::jsonb))));
+  elsif v_status in ('approved', 'changes') and (old.review is null or old.review->>'status' is distinct from v_status or old.review->>'at' is distinct from new.review->>'at') then
+    perform _alert(v_status, new.business_id, jsonb_build_object('card', new.id, 'cardName', new.business, 'lang', new.lang,
+      'reply', left(new.review->>'reply', 600)));
+  end if;
+  return new;
+end $$;
+drop trigger if exists alert_design on cards;
+
+create trigger alert_design after update of review on cards for each row execute function _alert_design();
+
 create or replace function _alert_billing() returns trigger
 language plpgsql security definer set search_path = timbro
 as $$
@@ -72,14 +91,4 @@ declare v_card text := _my_card(p_card_id);
 begin
   return coalesce((select jsonb_agg(jsonb_build_object('p', platform, 'id', order_id, 't', (extract(epoch from at) * 1000)::bigint,
     'v', total, 'c', currency) order by at) from online_orders where card_id = v_card and at > now() - interval '400 days'), '[]'::jsonb);
-end $$;
-
-create or replace function owner_clear_orders(p_card_id text, p_platform text) returns int
-language plpgsql security definer set search_path = timbro
-as $$
-declare v_card text := _my_card(p_card_id); n int;
-begin
-  delete from online_orders where card_id = v_card and platform = p_platform;
-  get diagnostics n = row_count;
-  return n;
 end $$;

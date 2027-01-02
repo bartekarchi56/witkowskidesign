@@ -43,19 +43,28 @@ as $$
   where m.id = upper(p_code) and m.secret_hash = _hash(p_secret)
 $$;
 
-create or replace function device_link(p_code text, p_name text) returns jsonb
+drop function if exists device_link(text, text);
+
+create or replace function device_link(p_code text, p_name text, p_old text default null) returns jsonb
 language plpgsql security definer set search_path = timbro
 as $$
 declare
-  v_biz uuid; v_token text := _token(); v_name text;
+  v_biz uuid; v_token text := _token(); v_id uuid; v_name text := coalesce(nullif(left(trim(p_name), 40), ''), 'Cassa');
 begin
   delete from link_codes where expires_at < now();
   delete from link_codes where code = upper(trim(p_code)) returning business_id into v_biz;
   if v_biz is null then raise exception 'This code has expired or was already used. Ask the owner for a new one.' using errcode = '28000'; end if;
-  insert into devices (business_id, name, token_hash) values (v_biz, coalesce(nullif(left(trim(p_name), 40), ''), 'Cassa'), _hash(v_token));
-  select name into v_name from businesses where id = v_biz;
-  return jsonb_build_object('token', v_token, 'business', v_name);
+  update devices set name = v_name, token_hash = _hash(v_token) where token_hash = _hash(p_old) and business_id = v_biz returning id into v_id;
+  if v_id is null then
+    delete from devices where token_hash = _hash(p_old);      -- the phone moved to another café
+    insert into devices (business_id, name, token_hash) values (v_biz, v_name, _hash(v_token)) returning id into v_id;
+  end if;
+  return jsonb_build_object('token', v_token, 'id', v_id, 'business', (select name from businesses where id = v_biz));
 end $$;
+
+create or replace function device_unlink(p_token text) returns void
+language sql security definer set search_path = timbro
+as $$ delete from devices where token_hash = _hash(p_token) $$;
 
 create or replace function stamper_lookup(p_token text, p_code text) returns jsonb
 language plpgsql security definer set search_path = timbro
@@ -66,33 +75,4 @@ begin
   from customers m join cards c on c.id = m.card_id
   where m.id = upper(trim(p_code)) and c.business_id = d.business_id;
   return r;   -- null: no card with this code at this café
-end $$;
-
-create or replace function stamper_stamp(p_token text, p_code text, p_delta int) returns jsonb
-language plpgsql security definer set search_path = timbro
-as $$
-declare d devices := _device(p_token); m customers; c cards; v_next int; v_extra int := 0; v_double boolean := false; v_friend text;
-begin
-  select m2.* into m from customers m2 join cards c2 on c2.id = m2.card_id
-  where m2.id = upper(trim(p_code)) and c2.business_id = d.business_id for update of m2;
-  if not found then raise exception 'No customer with that code.' using errcode = 'P0002'; end if;
-  select * into c from cards where id = m.card_id;
-  if p_delta > 0 and m.stamps < c.stamps_needed then
-    v_double := _double_now(c);
-    if v_double then v_extra := 1; end if;
-    if m.referred_by is not null and not m.ref_paid and coalesce((c.messages->'friend'->>'on')::boolean, false)
-       and not exists (select 1 from events where customer_id = m.id and type = 'stamp') then   -- their very first stamp only
-      v_extra := v_extra + 1;
-      update customers set ref_paid = true where id = m.id;
-      update customers set stamps = stamps + 1 where id = m.referred_by and card_id = m.card_id and stamps < c.stamps_needed returning id into v_friend;
-      if v_friend is not null then insert into events (customer_id, device_id, type, n) values (v_friend, d.id, 'friend', 1); end if;
-    end if;
-  end if;
-  v_next := greatest(0, least(c.stamps_needed, m.stamps + case when p_delta > 0 then 1 + v_extra else -1 end));
-  if v_next <> m.stamps then
-    insert into events (customer_id, device_id, type, n) values (m.id, d.id, case when p_delta > 0 then 'stamp' else 'unstamp' end, 1);
-    if v_next - m.stamps > 1 then insert into events (customer_id, device_id, type, n) values (m.id, d.id, 'bonus', v_next - m.stamps - 1); end if;
-    update customers set stamps = v_next, last_visit = now() where id = m.id returning * into m;
-  end if;
-  return jsonb_build_object('customer', _customer_json(m), 'card', _card_json(c), 'extra', jsonb_build_object('double', v_double, 'friend', v_friend));
 end $$;

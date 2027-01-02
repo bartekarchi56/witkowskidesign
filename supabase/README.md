@@ -84,6 +84,7 @@ node security.test.js                         # who can do what (11 checks)
 node fake-supabase.js &                       # stand-in for Supabase on :54321
 npx http-server -p 8123 ../.. &               # the site
 node owner-app.js                             # the owners' phone app, logged in (14 checks)
+node phones.js                                # till phones: link five, twice the same, unlink, remove (9 checks)
 node e2e.js                                   # signup → link phone → join → stamp → approve → plan
 DENO=deno node stripe.test.js                 # subscriptions: the Stripe functions (see STRIPE.md)
 ```

@@ -1,10 +1,27 @@
 -- Timbro database, part 14 of 14. Run the parts in order.
 set search_path = timbro, extensions;
 
+create or replace function gift_create(p_session text, p_business uuid, p_amount int, p_bonus int, p_email text, p_recipient text, p_note text, p_months int) returns jsonb
+language plpgsql security definer set search_path = timbro as $$
+declare v vouchers;
+begin
+  select * into v from vouchers where session = p_session;
+  if not found then
+    insert into vouchers (id, business_id, amount, bonus, balance, buyer_email, recipient, note, session, expires_at)
+    values ('G' || _code(9), p_business, p_amount, p_bonus, p_amount + p_bonus, left(coalesce(p_email, ''), 200), left(coalesce(p_recipient, ''), 80),
+      left(coalesce(p_note, ''), 300), p_session, now() + make_interval(months => greatest(p_months, 1))) returning * into v;
+  end if;
+  return _voucher_json(v);
+end $$;
+
+grant usage on schema timbro to anon, authenticated;
+
+revoke all on all tables in schema timbro from anon, authenticated;
+
 revoke execute on all functions in schema timbro from public, anon, authenticated;
 
 grant execute on function get_card(text), join_card(text, text, text, text, date, boolean, text, int), get_my_card(text, text),
-  device_link(text, text), stamper_lookup(text, text), stamper_stamp(text, text, int), stamper_redeem(text, text), stamper_gift(text, text),
+  device_link(text, text, text), device_unlink(text), stamper_lookup(text, text), stamper_stamp(text, text, int), stamper_redeem(text, text), stamper_gift(text, text),
   gift_shop(uuid), gift_get(text), stamper_voucher(text, text), stamper_voucher_spend(text, text, int), gift_by_session(text),
   wallet_register(text, text, text, text), wallet_unregister(text, text, text), wallet_updated(text, bigint), wallet_targets(text, text), reminders_due(text)
   to anon, authenticated;

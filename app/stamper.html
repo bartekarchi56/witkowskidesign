@@ -238,7 +238,7 @@ I18N.add({
   }
   async function openVoucher(code) {
     let v;
-    try { v = await Remote.voucher(code); } catch (err) { if (/not linked/i.test(err.message)) return showLink(err.message); fail(err); return false; }
+    try { v = await Remote.voucher(code); } catch (err) { if (err.unlinked) return showLink(err.message); fail(err); return false; }
     if (!v) { $('err').textContent = t('s.notFound', { code }); return false; }
     stopCamera(); voucher = v; $('find').hidden = true; $('stamp').hidden = true; $('voucher').hidden = false; $('v-err').textContent = '';
     drawVoucher(); return true;
@@ -254,7 +254,7 @@ I18N.add({
   async function open(code) {
     if (/^G[A-Z0-9]{9}$/i.test((code || '').trim()) && Remote.enabled) return openVoucher(code.trim().toUpperCase());
     let r;
-    try { r = await api.lookup((code || '').trim()); } catch (err) { if (/not linked/i.test(err.message)) return showLink(err.message); fail(err); return false; }
+    try { r = await api.lookup((code || '').trim()); } catch (err) { if (err.unlinked) return showLink(err.message); fail(err); return false; }
     if (!r) { lastErr = { key: 's.notFound', v: { code: (code || '').toUpperCase() } }; $('err').textContent = t(lastErr.key, lastErr.v); return false; }
     lastErr = null; $('err').textContent = '';
     stopCamera();
@@ -281,11 +281,13 @@ I18N.add({
   }
   $('link-form').addEventListener('submit', async e => {
     e.preventDefault();
+    const btn = e.target.querySelector('button'); btn.disabled = true;   // a double tap would use the code twice
     try {
       await Remote.linkDevice(e.target.code.value.trim(), e.target.name.value.trim());
       history.replaceState(null, '', location.pathname);
       $('link').hidden = true; $('find').hidden = false; showLinked();
     } catch (err) { $('link-err').textContent = err.message; }
+    btn.disabled = false;
   });
   document.addEventListener('click', e => {
     if (e.target.id === 'unlink' && confirm(t('s.unlinkQ'))) { Remote.unlinkDevice(); showLink(); }

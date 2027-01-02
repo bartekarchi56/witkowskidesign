@@ -1,6 +1,31 @@
 -- Timbro database, part 9 of 14. Run the parts in order.
 set search_path = timbro, extensions;
 
+alter table businesses add column if not exists billing_free boolean not null default false;
+
+create or replace function _biz_live(p_biz uuid) returns boolean
+language sql stable security definer set search_path = timbro
+as $$
+  select exists (select 1 from businesses b where b.id = p_biz and (
+    b.billing_free
+    or b.trial_until > now()
+    or b.billing_status in ('trialing', 'active', 'past_due', 'unpaid', 'paused')
+    or not exists (select 1 from auth.users u where u.id = b.owner_id)
+    or exists (select 1 from admins a where a.user_id = b.owner_id)
+    or exists (select 1 from cards c where c.business_id = b.id and c.plan = 'chain')))
+$$;
+
+create or replace function _billing_json(b businesses) returns jsonb
+language sql stable
+as $$
+  select jsonb_build_object('status', case when f.trial then 'trialing' else b.billing_status end, 'plan', case when f.trial then 'start' else b.billing_plan end,
+    'interval', b.billing_interval, 'periodEnd', (extract(epoch from case when f.trial then b.trial_until else b.billing_period_end end) * 1000)::bigint,
+    'trial', f.trial, 'trialUsed', b.trial_used or b.trial_until is not null,
+    'customer', b.stripe_customer is not null, 'canceling', b.billing_canceling, 'live', _biz_live(b.id),
+    'free', b.billing_free)
+  from (select b.billing_status = '' and coalesce(b.trial_until > now(), false) as trial) f
+$$;
+
 create or replace function _need_plan() returns trigger
 language plpgsql security definer set search_path = timbro
 as $$
@@ -71,28 +96,3 @@ begin
   delete from wallet_devices where device_id = p_device and customer_id = upper(p_code);
   return 200;
 end $$;
-
-create or replace function wallet_updated(p_device text, p_since bigint) returns jsonb
-language sql stable security definer set search_path = timbro
-as $$
-  select jsonb_build_object('serialNumbers', coalesce(jsonb_agg(c.id || '-' || m.id), '[]'::jsonb),
-    'lastUpdated', coalesce(max(_pass_updated(m)), 0)::text)
-  from wallet_devices w join customers m on m.id = w.customer_id join cards c on c.id = m.card_id
-  where w.device_id = p_device and _pass_updated(m) > coalesce(p_since, 0)
-$$;
-
-create or replace function wallet_targets(p_token text, p_code text) returns jsonb
-language plpgsql security definer set search_path = timbro
-as $$
-declare d devices := _device(p_token);
-begin
-  return coalesce((select jsonb_agg(w.push_token) from wallet_devices w join customers m on m.id = w.customer_id
-    join cards c on c.id = m.card_id where m.id = upper(trim(p_code)) and c.business_id = d.business_id), '[]'::jsonb);
-end $$;
-
-create table if not exists job_keys (
-  name  text primary key,
-  key   text not null default _token()
-);
-
-insert into job_keys (name) values ('reminders') on conflict (name) do nothing;
