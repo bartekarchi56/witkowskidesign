@@ -113,7 +113,11 @@
     },
     async resetPassword(email) { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL('app/login.html?reset=1', WEB).href }); if (error) throw error; },
     async updatePassword(password) { const { error } = await sb.auth.updateUser({ password }); if (error) throw error; },
-    async signOut() { await sb.auth.signOut(); },
+    // Never waits long: without a connection (or a slow one) this phone is still logged out.
+    async signOut() {
+      await Promise.race([sb.auth.signOut().catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
+      try { Object.keys(localStorage).filter(k => /^sb-.+-auth-token/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+    },
     // Sends people who are not logged in to the login page.
     async requireLogin() {
       const s = await this.session();
