@@ -31,7 +31,7 @@ const kept = (have, want) => Object.keys(want).filter(k => have && have[k] && ha
 async function texts(kind, parentType, parentId, list, want, fill) {
   for (const [loc, w] of Object.entries(want)) {
     const l = list.find(x => x.attributes.locale === loc), m = missing(l && l.attributes, w), k = kept(l && l.attributes, w);
-    log(`  ${loc}: ${l ? 'exists' : 'no page yet'}; empty: ${Object.keys(m).join(', ') || 'nothing'}${k.length ? '; already different, left alone: ' + k.join(', ') : ''}`);
+    log(`  ${loc}: ${l && l.attributes.name ? l.attributes.name + ': ' : ''}${l ? 'exists' : 'no page yet'}; empty: ${Object.keys(m).join(', ') || 'nothing'}${k.length ? '; already different, left alone: ' + k.join(', ') : ''}`);
     if (!fill || !Object.keys(m).length) continue;
     await attempt(loc + ' ' + Object.keys(m).join(', '), () => l ? api('PATCH', `/v1/${kind}/${l.id}`, { type: kind, id: l.id, attributes: m })
       : api('POST', '/v1/' + kind, { type: kind, attributes: { locale: loc, ...m }, relationships: { [parentType]: { data: { type: parentType === 'appInfo' ? 'appInfos' : 'appStoreVersions', id: parentId } } } }));
@@ -61,6 +61,11 @@ async function main() {
   if (!v) return log('There is no version that can be changed now.');
   const info = (await all(`/v1/apps/${app.id}/appInfos`)).find(x => OPEN.includes(x.attributes.state || x.attributes.appStoreState)) || (await all(`/v1/apps/${app.id}/appInfos`))[0];
   const A = {}, B = {}; for (const [loc, k] of Object.entries(LOCALES)) { const t = L[k]; A[loc] = { name: t.name, subtitle: t.subtitle, privacyPolicyUrl: k === 'it' ? SITE + 'legal/#privacy' : k === 'pl' ? SITE + 'legal/#privacy-pl' : PRIVACY }; B[loc] = { description: t.description, keywords: t.keywords, promotionalText: t.promo || t.promotional || t.promotionalText, supportUrl: SITE, marketingUrl: SITE }; }
+  // "names": {"it": ["first choice", "second choice"]} changes a name that is already there: the first one that Apple accepts
+  for (const [loc, tries] of Object.entries(ask.names || {})) {
+    const l = (await all(`/v1/appInfos/${info.id}/appInfoLocalizations?limit=50`)).find(x => x.attributes.locale === loc); log(`Name in ${loc} now: ${l && l.attributes.name}`);
+    for (const name of l ? tries : []) { try { await api('PATCH', '/v1/appInfoLocalizations/' + l.id, { type: 'appInfoLocalizations', id: l.id, attributes: { name } }); log('  changed to ' + name); break; } catch (e) { log(`  ${name}: ${e.message}`); } }
+  }
   log('Name and subtitle'); await texts('appInfoLocalizations', 'appInfo', info.id, await all(`/v1/appInfos/${info.id}/appInfoLocalizations?limit=50`), A, fill);
   log('Texts'); await texts('appStoreVersionLocalizations', 'appStoreVersion', v.id, await all(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations?limit=50`), B, fill);
   log('Screenshots'); const locs = await all(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations?limit=50`); await Promise.all(locs.filter(l => LOCALES[l.attributes.locale]).map(l => shots(l, LOCALES[l.attributes.locale], fill)));
