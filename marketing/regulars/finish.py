@@ -6,7 +6,7 @@ rms=lambda x:(lambda m:np.sqrt((m[m>m.max()*.08]**2).mean()))(np.sqrt((x.mean(1)
 v=load('audio/line.wav')[:n]; v*=db(-16)/rms(v); vo=np.zeros((n,2),np.float32); vo[:len(v)]=v
 m=load('audio/music.mp3'); m*=db(-24.5)/rms(m); mu=m[:n].copy(); hit=w(50)+.04; a,b=int((hit-.34)*SR),int(hit*SR); g=np.ones(n); g[a:b]=.12; g=np.convolve(g,np.ones(960)/960,'same'); mu*=g[:,None]      # a held breath before the tenth stamp
 fx=np.zeros((n,2),np.float32); K='../blender/three-shops/audio/sfx/'; S='../blender/somewhere/audio/sfx/'; T='../town/audio/sfx/'
-cut=[w(i)-.2 for i in (13,17,26,32,49,53,61)]; days=[w(11)+.1+i*.075 for i in range(7)]; L=[(K+'whoosh.mp3',t,-15,.4,1.25) for t in cut]
+cut=[w(i)-.2 for i in (13,17,26,32,49,53,61)]; days=[w(11)+.1+i*.058 for i in range(7)]; L=[(K+'whoosh.mp3',t,-15,.4,1.25) for t in cut]
 L+=[(K+'whoosh.mp3',.25,-17,.5,.9),(K+'whoosh.mp3',1.5,-20,.5,1.1),(K+'whoosh.mp3',2.85,-12,.45,1.2),(K+'chime.mp3',w(10)+.05,-13,.7,1.3)]+[(T+'pop.mp3',t,-15,.2,1+i*.07) for i,t in enumerate(days)]
 L+=[(K+'cup.mp3',w(14)-.02,-8,.5,.8),(K+'steam.mp3',w(14)+.1,-22,.6,1),(K+'stamp.mp3',w(16)+.06,-5,.5,1),(S+'card.mp3',w(17)-.05,-12,.5,1),(S+'rummage.mp3',w(21)-.1,-19,.9,1),(S+'card.mp3',w(23)+.1,-11,.4,1.1),(K+'stamp.mp3',w(25)+.2,-5,.5,.62)]
 L+=[(K+'whoosh.mp3',w(28),-14,.5,1),(K+'chime.mp3',w(31)+.04,-11,.7,1.2),(T+'steps.mp3',w(32)-.1,-19,1.0,1.1),(K+'beep.mp3',w(35)-.02,-15,.5,1.1),(T+'pop.mp3',w(38)-.06,-12,.3,1.2)]
