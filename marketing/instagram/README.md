@@ -163,6 +163,24 @@ The night look (`marketing/blender/night`): a real-looking car, rain, neon, no t
 >
 > #carwash #carwashowner #loyaltycard
 
+### reel-night-wash-paper
+**EN**
+> Paper loyalty cards don't survive a car wash. 🧽 So I'd do this:
+>
+> 1. Every wash is a stamp, on a card in their phone.
+> 2. Slow Tuesday? Double stamps.
+> 3. Three weeks without a visit? The card writes to them.
+> 4. They bring a friend? A stamp for both.
+> 5. Birthday? The wax is on me.
+>
+> Which business should I open next?
+>
+> Apple Wallet and Google Wallet, no app to download. 30 days free. Comment TIMBRO.
+>
+> 3D car: Car Concept, Khronos Group, CC BY 4.0 (modified)
+>
+> #carwash #carwashowner #loyaltycard
+
 ### reel-inside-phone
 **IT**
 > Cosa succede davvero quando inquadri il QR? 👷
