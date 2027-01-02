@@ -63,6 +63,8 @@ Since 2 January 2027 the owner wants reels "darker, with lights, more realistic,
 
 ## Three openings: every new reel is a test
 
+Until the account has about 200 followers Instagram offers no trial reels: post the three openings as normal reels, one a day, and compare their Insights after a week.
+
 One film, three first sentences, posted as Instagram **trial reels** (only people who don't follow us see them, and they stay off the profile). The winner is then shared with everyone.
 
 1. **Make three openings of 2.5 to 4 seconds**; everything after them is identical, so only the first sentence is tested. One of each kind: a *story* ("If I opened a car wash..."), a *loss* ("Your best customer just drove to another car wash."), a *surprise* ("Paper loyalty cards don't survive a car wash."). The opening has its own picture, moving from the first frame. Never a claim we can't prove. How: `OPEN=story|drove|paper` in `marketing/blender/night` (`voice.py`, `cut.py`, `finish.py`).

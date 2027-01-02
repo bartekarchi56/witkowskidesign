@@ -596,7 +596,7 @@ Voice: Roger, Laid-Back, Casual, Resonant (ElevenLabs). Washberry and Nina are i
 > #carwash #carwashowner #loyaltycard
 
 ### reel-night-wash
-The night look (`marketing/blender/night`): a real-looking car, rain, neon, no toys. One film, three openings, to post as trial reels (`STYLE.md`, "Three openings"). Voice: JM, Husky & Engaging (ElevenLabs). Washberry, Nina and Leo are invented. Everything shown exists in Timbro; the owner switches the extras on. The opening lines are a wish and a story, not results. The line about the 3D car is its licence: keep it. In `schedule.json`: `"cta": false`, `"trial": "night-wash"`.
+The night look (`marketing/blender/night`): a real-looking car, rain, neon, no toys. One film, three openings, posted on different days to compare the openings (trial reels need 200 followers, which the account does not have yet). Voice: JM, Husky & Engaging (ElevenLabs). Washberry, Nina and Leo are invented. Everything shown exists in Timbro; the owner switches the extras on. The opening lines are a wish and a story, not results. The line about the 3D car is its licence: keep it. In `schedule.json`: `"cta": false`. Posted: `-drove` 2 January 2027, the first one 3 January at 18:00.
 
 **EN**
 > If I opened a car wash, no car would come just once. 🚗
