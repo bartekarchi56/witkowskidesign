@@ -125,6 +125,44 @@ Use it as the pinned post, for paid promotion, and as a story with a link sticke
 >
 > #loyaltycard #coffeeshopowner #smallbusiness #cafe #milan
 
+### reel-night-wash
+The night look (`marketing/blender/night`): a real-looking car, rain, neon, no toys. One film, three openings, posted on different days to compare the openings (trial reels need 200 followers). Voice: JM, Husky & Engaging (ElevenLabs). Washberry, Nina and Leo are invented. Everything shown exists in Timbro; the owner switches the extras on. The opening lines are a wish and a story, not results. The line about the 3D car is its licence: keep it. In `schedule.json`: `"cta": false`.
+
+**EN**
+> If I opened a car wash, no car would come just once. 🚗
+>
+> 1. Every wash is a stamp, on a card in their phone.
+> 2. Slow Tuesday? Double stamps.
+> 3. Three weeks without a visit? The card writes to them.
+> 4. They bring a friend? A stamp for both.
+> 5. Birthday? The wax is on me.
+>
+> Which business should I open next?
+>
+> Apple Wallet and Google Wallet, no app to download. 30 days free. Comment TIMBRO.
+>
+> 3D car: Car Concept, Khronos Group, CC BY 4.0 (modified)
+>
+> #carwash #carwashowner #loyaltycard
+
+### reel-night-wash-drove
+**EN**
+> Your best customer just drove to another car wash. 🚗 Here's how I'd keep them:
+>
+> 1. Every wash is a stamp, on a card in their phone.
+> 2. Slow Tuesday? Double stamps.
+> 3. Three weeks without a visit? The card writes to them.
+> 4. They bring a friend? A stamp for both.
+> 5. Birthday? The wax is on me.
+>
+> Which business should I open next?
+>
+> Apple Wallet and Google Wallet, no app to download. 30 days free. Comment TIMBRO.
+>
+> 3D car: Car Concept, Khronos Group, CC BY 4.0 (modified)
+>
+> #carwash #carwashowner #loyaltycard
+
 ### reel-inside-phone
 **IT**
 > Cosa succede davvero quando inquadri il QR? 👷
