@@ -492,6 +492,12 @@
       "post": "reel-night-wash",
       "type": "reel",
       "cta": false
+    },
+    {
+      "at": "2027-01-04 18:00",
+      "post": "reel-night-wash-paper",
+      "type": "reel",
+      "cta": false
     }
   ]
 }
