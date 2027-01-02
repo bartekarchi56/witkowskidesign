@@ -66,6 +66,8 @@ async function main() {
     const l = (await all(`/v1/appInfos/${info.id}/appInfoLocalizations?limit=50`)).find(x => x.attributes.locale === loc); log(`Name in ${loc} now: ${l && l.attributes.name}`);
     for (const name of l ? tries : []) { try { await api('PATCH', '/v1/appInfoLocalizations/' + l.id, { type: 'appInfoLocalizations', id: l.id, attributes: { name } }); log('  changed to ' + name); break; } catch (e) { log(`  ${name}: ${e.message}`); } }
   }
+  for (const [what, l] of [['App Information', await all(`/v1/appInfos/${info.id}/appInfoLocalizations?limit=50`)], ['Version page', await all(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations?limit=50`)]])
+    for (const x of l.filter(x => !LOCALES[x.attributes.locale])) log(`EXTRA LANGUAGE on ${what}: ${x.attributes.locale}; filled in: ${Object.entries(x.attributes).filter(([k, y]) => y && k !== 'locale').map(([k, y]) => k + ' = ' + String(y).slice(0, 60)).join(', ') || 'nothing'}`);
   log('Name and subtitle'); await texts('appInfoLocalizations', 'appInfo', info.id, await all(`/v1/appInfos/${info.id}/appInfoLocalizations?limit=50`), A, fill);
   log('Texts'); await texts('appStoreVersionLocalizations', 'appStoreVersion', v.id, await all(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations?limit=50`), B, fill);
   log('Screenshots'); const locs = await all(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations?limit=50`); await Promise.all(locs.filter(l => LOCALES[l.attributes.locale]).map(l => shots(l, LOCALES[l.attributes.locale], fill)));
