@@ -110,12 +110,16 @@ async function ready(id) {
   }
   throw new Error('Instagram took too long to process the upload');
 }
+// "trial": true posts a reel as an Instagram trial: only people who don't follow us see it. MANUAL: nothing is shared
+// with the followers by itself; the winner is shared in the app (README.md, "Three openings"). If Instagram refuses the
+// trial, the post fails: it never goes out as a normal reel instead.
+const TRIAL = JSON.stringify({ graduation_strategy: 'MANUAL' });
 async function publish(item, files, caption) {
   const media = p => call('POST', `${USER}/media`, p);
   let container;
   if (item.type === 'image') container = await media({ image_url: files.image, caption });
   else if (item.type === 'story') container = await media({ image_url: files.image, media_type: 'STORIES' });
-  else if (item.type === 'reel') container = await media({ media_type: 'REELS', video_url: files.video, caption, share_to_feed: 'true', ...(files.cover ? { cover_url: files.cover } : {}) });
+  else if (item.type === 'reel') container = await media({ media_type: 'REELS', video_url: files.video, caption, ...(item.trial ? { trial_params: TRIAL } : { share_to_feed: 'true' }), ...(files.cover ? { cover_url: files.cover } : {}) });
   else {
     const children = [];
     for (const image_url of files.slides) { const c = await media({ image_url, is_carousel_item: 'true' }); await ready(c.id); children.push(c.id); }
@@ -133,7 +137,7 @@ async function publish(item, files, caption) {
   const due = schedule.posts.filter(p => !posted[key(p)] && utcOf(p.at, tz) <= now);
   // Check every post's files and caption up front, so mistakes show long before their day.
   const problems = [];
-  for (const p of schedule.posts) { try { filesFor(p); if (p.type !== 'story') captionFor(p.post, all, p); utcOf(p.at, tz); } catch (e) { problems.push(`${p.at} ${p.post}: ${e.message}`); } }
+  for (const p of schedule.posts) { try { filesFor(p); if (p.trial && p.type !== 'reel') throw new Error('only a reel can be a trial'); if (p.type !== 'story') captionFor(p.post, all, p); utcOf(p.at, tz); } catch (e) { problems.push(`${p.at} ${p.post}: ${e.message}`); } }
   if (problems.length) console.log('Problems in schedule.json:\n  ' + problems.join('\n  '));
 
   if (!due.length) { console.log('Nothing due.'); process.exit(problems.length ? 1 : 0); }
@@ -157,9 +161,9 @@ async function publish(item, files, caption) {
     if (now - utcOf(p.at, tz) > LATE) { console.log(`skip  ${p.at} ${p.post} (more than 2 days late)`); if (!dry) posted[key(p)] = { skipped: true }; continue; }
     try {
       const files = filesFor(p), caption = p.type === 'story' ? '' : captionFor(p.post, all, p);
-      if (dry) { console.log(`would post  ${p.at} ${p.type} ${p.post}\n  ${Object.values(files).flat().filter(Boolean).join('\n  ')}\n  ---\n  ${caption.replace(/\n/g, '\n  ')}`); continue; }
+      if (dry) { console.log(`would post  ${p.at} ${p.type}${p.trial ? ' (trial)' : ''} ${p.post}\n  ${Object.values(files).flat().filter(Boolean).join('\n  ')}\n  ---\n  ${caption.replace(/\n/g, '\n  ')}`); continue; }
       const id = await publish(p, files, caption);
-      posted[key(p)] = { id, postedAt: new Date().toISOString() };
+      posted[key(p)] = { id, postedAt: new Date().toISOString(), ...(p.trial ? { trial: p.trial } : {}) };
       fs.writeFileSync(POSTED, JSON.stringify(posted, null, 2) + '\n');
       console.log(`posted ${p.at} ${p.type} ${p.post} → ${id}`);
       done++;

@@ -33,10 +33,16 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_API_BASE: ${{ vars.IG_API_BASE }}
         run: node marketing/instagram/replies.js
+      - name: Read the trial reels
+        if: always()
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_BASE: ${{ vars.IG_API_BASE }}
+        run: node marketing/instagram/trials.js
       - name: Remember what was posted
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in posted.json replied.json; do git add marketing/instagram/$f 2>/dev/null || true; done
+          for f in posted.json replied.json trials.json; do git add marketing/instagram/$f 2>/dev/null || true; done
           git diff --cached --quiet || (git commit -m "Instagram: record posted" && git push)

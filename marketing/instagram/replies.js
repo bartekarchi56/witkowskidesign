@@ -53,6 +53,9 @@ async function list(pathname, params, max) {
 
   const now = Date.now();
   const media = (await list(`${USER}/media`, { fields: 'id,timestamp', limit: 25 }, 50)).filter(m => now - Date.parse(m.timestamp) < 30 * 864e5);
+  // Trial reels may be missing from that list (only non-followers see them): add the ones post.js remembers.
+  const POSTED = process.env.IG_POSTED || path.join(DIR, 'posted.json');
+  for (const p of Object.values(fs.existsSync(POSTED) ? JSON.parse(fs.readFileSync(POSTED, 'utf8')) : {})) if (p.trial && p.id && now - Date.parse(p.postedAt) < 30 * 864e5 && !media.some(m => m.id === p.id)) media.push({ id: p.id, timestamp: p.postedAt });
   let sent = 0, failed = false;
   for (const m of media) {
     const comments = await list(`${m.id}/comments`, { fields: 'id,text,timestamp,username', limit: 50 }, 500).catch(e => { console.log(`  (comments of ${m.id}: ${e.message})`); return []; });

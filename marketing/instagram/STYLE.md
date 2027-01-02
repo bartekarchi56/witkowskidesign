@@ -57,6 +57,22 @@ Make one: add a line to `marketing/blender/covers/grounds.py` and a scene to `sc
 `out/grid.jpg` shows the profile grid. Finished covers live in `marketing/instagram/covers/` (twelve so far, English). The phone film of 28 December 2026 keeps its own cover, a picture from the film (`en/reel-inside-phone-cover.png`), and its first crew in yellow hats.
 `node make.js` redraws the old flat covers in `en/` and `it/`: the crew covers are the ones in `covers/`.
 
+## Three openings: every new reel is a test
+
+One film, three first sentences, posted as Instagram **trial reels** (only people who don't follow us see them, and they stay off the profile). The winner is then shared with everyone.
+
+1. **Make three openings of 2.5 to 4 seconds**; everything after them is identical, so only the first sentence is tested. One of each kind: a *story* ("If I opened a car wash..."), a *loss* ("Your best customer just drove to another car wash."), a *surprise* ("Paper loyalty cards don't survive a car wash."). The opening has its own picture, moving from the first frame. Never a claim we can't prove. How: `marketing/blender/carwash/openings.py` and `openings.sh` (`OPEN=name` in `cut.py`, `finish.py`).
+2. **Post all three the same day**, a few minutes apart, each with `"trial": "test-name"` in `schedule.json`. If Instagram refuses a trial, the bot doesn't post it as a normal reel. Change the order from test to test: near copies may get less reach, and then the last one would always lose.
+3. **Wait 72 hours after the last one.** `trials.js` compares them in `trials.json` (best = 100; the real numbers stay out of this public repository). A winner has at least 1.5 times the views of the second, and 300 views or more. Otherwise there is none: pick by watch time and shares, or call it a draw.
+4. **Share the winner in the app**: open it, View insights, Share to everyone. Instagram has no way to do this from our bot. The other two stay trials.
+5. **Write down what won** in the table below, and start the next film from it.
+
+| Test | Openings | Winner | What we learned |
+|---|---|---|---|
+| car-wash | story, loss, surprise | not posted yet | |
+
+Three reels are a hint, not proof: believe a kind of opening when it has won in several tests.
+
 ## Is it working?
 
 After 7 days write down for each reel: average watch time, sends, saves, reach among people who don't follow. Compare each with our own last ten reels, not with other accounts. Keep what beats the middle one twice.

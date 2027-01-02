@@ -126,4 +126,45 @@ def end():
         for i, c in enumerate(Q): x = (-6.4, 6.4, -2.9, 2.9)[i]; c.at(x, (3.5, 3.5, 6.5, 6.5)[i], .7 * abs(math.sin(t * 4.4 + i * 1.5)), -90 - 3 * x, 0, sq=1 + .05 * math.sin(t * 8.8 + i * 3))
         B.at(t); dolly(t, n, (0, -52, 14), (0, -49, 12.5), (0, 0, 7.6), foc=(0, -5, 3))
     UPD.append(f)
+# ---- other first seconds, tested as trial reels (openings.py, cut.py: OPEN=drove or OPEN=paper)
+@shot
+def drove():
+    """the best customer leaves our wash and drives into the one next door"""
+    place(); n = dur('drove'); g = rel('drove', 'just') - .1; A = Arch((-9.5, 5, 0), 0, 1.0); Z = Arch((11, 5, 0), 0, 1.0, c=CORAL, b=(WB, CR)); C = Car(SUN, scale=.98); B = Bubbles(40, 3, x=(-16, 18)); D = [(ball(1, (0, 0, -40), M('#FFF6E2', .9), seg=16), i) for i in range(9)]; nx = rel('drove', 'wash.')
+    def f(t):
+        u = lin_(t, g, nx); u = u * u * (3 - 2 * u); x = -9.2 + 20 * u; v = max(0, math.sin(pi * u)); k = io((t - nx + .25) / .4); C.at(x, -3.2, 1.1 * math.sin(pi * lin_(t, nx + .08, nx + .42)) + .9 * math.sin(pi * lin_(t, .02, .36)) + .7 * math.sin(pi * lin_(t, .55, .86)), 8 * math.sin(pi * u * .9) - 62 * k - 58 * (1 - io((t - g + .35) / .4)), 21 * u, sq=(1 + .04 * math.sin(t * 16) * v) * bump(t, .36, .1) * bump(t, .86, .08), lean=5 * math.sin(2 * pi * min(1, u * 1.1)) * v)
+        for o, i in D: q = t - g - .05 * i; o.location = (-13.4 + 1.1 * i - .8 * q, -3.6 + .5 * (i % 3), .5 + 1.2 * q) if 0 < q < .7 else (0, 0, -40); o.scale = (max(.01, (.35 + 1.1 * q) * (1 - q / .7)),) * 3
+        A.at(t, 1.2 * (1 - .9 * io((t - g) / 1))); Z.at(t, 1.5, push=k * .4); A.B.default_value = 1.6 * (1 - .95 * io((t - g - .5) / .5)); Z.B.default_value = 1.6 + 1.8 * (int(t * 8) % 2); STATE['b'] = (int(t * 8) % 2, round(A.B.default_value, 2)); B.at(t)
+        w = io((t - g - .1) / max(.2, nx - g + .1)); dolly(n, n, (0, 0, 0), (-9.2 + 1 + 19.6 * w, -46 + 1.5 * w, 10.5), (0, 0, 0), (-9.2 + 19.9 * w, 0, 5.3), foc=(-9.2 + 19.9 * w, -4, 3))
+    UPD.append(f)
+def papercard(wet):
+    im = Image.new('RGB', (900, 1160), '#FFF9EA'); d = ImageDraw.Draw(im); d.rounded_rectangle((34, 34, 866, 1126), 44, outline=WB, width=12); d.text((450, 170), 'LOYALTY', font=ui.F('k', 112), fill=WB, anchor='mm'); d.text((450, 290), 'CARD', font=ui.F('k', 112), fill=WB, anchor='mm')
+    for i in range(9):
+        x, y = 200 + 250 * (i % 3), 480 + 230 * (i // 3); d.ellipse((x - 92, y - 92, x + 92, y + 92), outline=WB, width=8)
+        if i < 7: d.ellipse((x - 80, y - 80, x + 80, y + 80), fill=CORAL); icon(d, 'car', x, y - 2, 74, CR, CORAL)
+    if wet:
+        import numpy as np; from PIL import ImageFilter
+        a = np.asarray(im, np.float32); o = a.copy(); w = 1.
+        for k in range(1, 26): q = .93 ** k * min(1, wet * 1.2); s = np.roll(a, int(k * 9 * wet), 0); s[:int(k * 9 * wet)] = (255, 249, 234); o = np.minimum(o, 255 - (255 - s) * q * .62)
+        im = Image.fromarray(np.clip(o * (1 - .16 * wet), 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4 * wet))
+    return im
+@shot
+def paper():
+    """a paper card goes through the wash, and melts"""
+    place(wall=PINK_, floor=AQUA); n = dur('paper'); g = rel('paper', "don't") - .25; A = Arch((0, 4.6, 0), 0, 1.05); P = [papercard(i / 7) for i in range(8)]; w, h, nx, nz = 6.6, 8.5, 20, 40; vs = [(0, 0, 0)] * ((nx + 1) * (nz + 1)); me = bpy.data.meshes.new('pc'); me.from_pydata(vs, [], [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(nz) for i in range(nx)]); uv = me.uv_layers.new()
+    for l in me.loops: uv.data[l.index].uv = ((l.vertex_index % (nx + 1)) / nx, (l.vertex_index // (nx + 1)) / nz)
+    o = bpy.data.objects.new('pc', me); bpy.context.collection.objects.link(o); add(o, pic(lambda t: P[int(7.99 * lin_(t, g, g + .9))], paper=True, rough=.6), smooth=False); [setattr(p, 'use_smooth', True) for p in me.polygons]; bpy.context.view_layer.objects.active = o
+    sm = o.modifiers.new('s', 'SOLIDIFY'); sm.thickness = .14; B = Bubbles(46, 5, r=(.15, .6)); F_ = [foam([(0, 0, 0, r)], seed=i) for i, r in enumerate((1.25, .8, .95, .7, 1.05, .8))]; fx = [(-2.5, 8.2), (2.7, 7.4), (.4, 8.9), (-2.9, 4.4), (2.6, 3.4), (-.9, 6.0)]; dr = [(ball(1, (0, 0, -40), M('#CFF1FF', .08, coat=1.), seg=16), i) for i in range(26)]; rn = random.Random(4); dp = [(rn.uniform(-3.6, 3.6), rn.uniform(0, .5), rn.uniform(.1, .2)) for _ in dr]; pu = foam([(0, 0, 0, 1.0), (2.2, .3, 0, .8), (-2.3, .2, 0, .9)], seed=9)
+    def f(t):
+        m = io((t - g) / 1.25); c = []; fl = .1 * math.sin(t * 8 + .6) * (1 - m)
+        y = z = th = 0.
+        for j in range(nz + 1):
+            s = j / nz; q = (.1 * (1 - m) + m * (2.35 * max(0, s - .18) ** 1.15 + .12 * math.sin(t * 13 + s * 5) * s)) + fl
+            if j: y -= math.sin(q) * h / nz; z += math.cos(q) * h / nz
+            for i in range(nx + 1): a = i / nx - .5; c += [a * w * (1 - .05 * m * s), y - .9 * m * s * (abs(a) * 2) ** 2 + .22 * m * math.sin(a * 11 + s * 6) * s, z - .9 * m * (abs(a) * 2) ** 2 * s + .16]
+        me.vertices.foreach_set('co', c); me.update(); STATE['m'] = round(t * 30); o.location = (0, -3.2 + .6 * m, 0)
+        for (x, zz), k, i in zip(fx, F_, range(6)): u = lin_(t, g - .12 + .1 * i, g + .2 + .1 * i); k.location = (x, -4.6 - 1.4 * m, zz * (1 - .32 * m) + 10 * (1 - u) ** 2) if u > 0 else (0, 0, -40)
+        for (b, i), (x, d0, r) in zip(dr, dp): u = (t - g + .2 - d0); u = u % .62 if u > 0 else -1; b.location = (x, -4.9 - .05 * i, 13 - 26 * u) if 0 <= u < .52 else (0, 0, -40); b.scale = (r, r, r * 2.4)
+        pu.location = (0, -5.6, .1) if t > g + .5 else (0, 0, -40); pu.scale = (io((t - g - .5) / .5) + .001,) * 3; A.at(t, 1.6, push=.6); A.B.default_value = 1.6 + 1.6 * (int(t * 8) % 2); B.at(t); dolly(t, n, (2.5, -45, 11.5), (-1.5, -42, 9.5), (0, 0, 5.9), (0, 0, 5.3), foc=(0, -4, 4))
+    UPD.append(f)
 if __name__ == '__main__': main()
