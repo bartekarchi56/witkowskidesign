@@ -14,7 +14,7 @@ def icon(d, kind, x, y, r, c, bg):
     for s in (-.42, .42): d.ellipse((x + (s - .22) * r, y + .14 * r, x + (s + .22) * r, y + .58 * r), fill=bg); d.ellipse((x + (s - .15) * r, y + .21 * r, x + (s + .15) * r, y + .51 * r), fill=c)
 ui.slots = S.slots = slots; ui.icon = S.icon = icon
 ui.SHOPS['wash'] = dict(name='WASHBERRY', bg=WB, ink=CR, stamp=CR, slots=10, reward='Free wash', who='NINA', icon='car', sky=('#141B3C', '#3F5BFF')); ui.SHOPS['wash2'] = dict(ui.SHOPS['wash'], who='LEO')
-if not os.path.exists(f'{TEX_}/wash-note.png'): ui.lock('wash', ['Hi Nina! Just 2 stamps to go', 'for a free wash. Come and', 'see us at Washberry.'], 'Friday 7 May', '18:12')
+if not os.path.exists(f'{TEX_}/wash-note.png'): ui.lock('wash', ['Hi Nina! Just 2 stamps to go', 'for a free wash. Come and', 'see us at Washberry.'], 'Saturday 22 May', '18:12')
 GREY = [0.]                                                                    # 0 = full colour, .9 = the tired, colourless world of an empty day
 def K(h):
     if not GREY[0]: return h

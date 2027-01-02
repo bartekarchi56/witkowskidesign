@@ -54,8 +54,8 @@ def endcard(C, im, t):
         if u > 0: k = .8 + .2 * back(u); q = g if u >= 1 else g.resize((int(g.width * k), int(g.height * k)), Image.BICUBIC); im.paste(q, (540 - q.width // 2, int(y + g.height / 2 - q.height / 2)), q)
     put(glyph('Timbro', 168, ink)[0], 560, at('Timbro.') + .12)
     for i, (s, w) in enumerate(C['tag']): put(glyph(s, 66, ink, 'archivo-800')[0], 770 + i * 74 - C.get('up', 0) * 2 // 5, at(w, s0['end']))
-    g, w = glyph(C.get('free', '30 days free'), 56, WHITE, 'archivo-800'); p = Image.new('RGBA', (int(w + 110) * 2, 240), (0, 0, 0, 0)); ImageDraw.Draw(p).rounded_rectangle((0, 0, p.width - 1, 239), 120, fill=(43, 47, 255, 255)); p = p.resize((p.width // 2, 120), Image.LANCZOS); p.alpha_composite(g, (35, 20)); put(p, 960 - C.get('up', 0) * 2 // 3, at(last) + .3)
-    put(glyph(C.get('cta', 'Comment TIMBRO'), 50, ink, 'archivo-800')[0], 1100 - C.get('up', 0), at(last) + .55)
+    g, w = glyph(C.get('free', '30 days free'), 56, C.get('pill', (0, WHITE))[1], 'archivo-800'); p = Image.new('RGBA', (int(w + 110) * 2, 240), (0, 0, 0, 0)); ImageDraw.Draw(p).rounded_rectangle((0, 0, p.width - 1, 239), 120, fill=C.get('pill', ((43, 47, 255, 255),))[0]); p = p.resize((p.width // 2, 120), Image.LANCZOS); p.alpha_composite(g, (35, 20)); put(p, 960 - C.get('up', 0) * 2 // 3, at(last) + .3)
+    if C.get('cta', 1): put(glyph(C.get('cta', 'Comment TIMBRO'), 50, ink, 'archivo-800')[0], 1100 - C.get('up', 0), at(last) + .55)
 FR, SUF = globals().get('FRAMES', 'frames'), globals().get('SUF', '')         # another language: own folder for the shots with text in the picture, the rest is shared
 def fdir(n): return f'{FR}/{n}' if os.path.isdir(f'{FR}/{n}') else f'frames/{n}'
 def picture(C, t, src=None):

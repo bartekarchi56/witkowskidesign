@@ -95,4 +95,10 @@ def _():
         p = M.plastic([4, 6, 0, 7, 1, 5, 3][i], .86); p.location = (x, y, z); p.rotation_euler = (R(-3), R(a), 0)
     for i, (x, y, a) in enumerate(((-3.0, -5.4, 18), (2.6, -6.2, -24))): p = M.plastic([8, 2][i], .5); p.location = (x, y, .06 + .05 * i); p.rotation_euler = (R(-90), 0, R(a))
     a = worker(0, -5.4, -2.6, 0, 26, .8); a.arms(-6, -6); a.head(nod=-6, tilt=-10, turn=24); b = Person('#FF7A4D', 1, '#1C1512', 'bun', trousers='#2B3350', scale=.8); b.at(5.3, -2.6, 0, -26); b.cheer(128, 24); b.head(nod=-8, turn=-20, tilt=8)
+@cover('car-wash')
+def _():
+    import importlib.util as iu; q = iu.spec_from_file_location('wash_', os.path.join(H, '..', 'carwash', 'wash.py')); M = iu.module_from_spec(q); q.loader.exec_module(M)
+    c = M.Car(M.CORAL, scale=1.52); c.at(.2, 2.2, 0, -106)
+    M.foam([(-.4, 0, 5.7, 1.4), (.9, .7, 5.5, 1.), (-1.8, -.7, 5.5, 1.1), (1.3, -1.2, 5.3, .8), (3.3, .8, 3.5, .8), (3.4, -.9, 3.45, .7)], parent=c.b); M.foam([(-6.2, -1.2, .3, 1.2), (-5.0, -2.0, .2, .8), (6.3, -1.0, .3, 1.3), (5.2, -2.2, .2, .7)])
+    a = worker(0, -5.1, -5.4, 0, 26, .7); a.cheer(150, 30); a.head(turn=10, nod=-10); b = worker(1, 5.1, -5.4, 0, -26, .7); b.cheer(30, 150); b.head(turn=-10, nod=-10)
 if __name__ == '__main__': main()
