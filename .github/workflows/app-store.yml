@@ -1,0 +1,22 @@
+# Fills in Timbro's App Store page (marketing/app-store/upload.js). Runs when marketing/app-store/ask.json changes on the work branch. It never submits the app.
+name: App Store page
+on:
+  push:
+    branches: [claude/busy-pasteur-1bp8sg]
+    paths: [marketing/app-store/ask.json]
+permissions: { contents: read }
+concurrency: { group: app-store }
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: marketing/app-store }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node marketing/app-store/upload.js
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
