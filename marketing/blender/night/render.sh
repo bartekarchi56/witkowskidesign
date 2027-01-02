@@ -1,0 +1,2 @@
+# every picture of the three films, two shots at a time; finished pictures are skipped, so it can simply be started again
+mkdir -p out; printf '%s\n' ${@:-drove story paper bay stamp friend once week free phone wax end bday both double weeks writes tue do} | xargs -P 2 -I{} sh -c 'case {} in drove|paper) export OPEN={};; esac; /opt/bpy5/bin/python scene.py {} --pct 46 --samples 12 2>&1 | grep "SHOT\|Error"'
