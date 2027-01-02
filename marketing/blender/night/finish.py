@@ -6,18 +6,22 @@ WH, AM = (255, 255, 255), (255, 190, 92); Y = 284; o = lambda i: WORDS[i][1]
 def picture(C, t, src=None):
     """the pictures are finished already (grade.py); only the little jump on the hits is added"""
     n = next(k for k, (a, b) in CUT.items() if a <= t + 1e-6 < b); im = Image.open(src or f'graded/{n}/{round((t - s0[n]) * FPS):04d}.jpg').convert('RGB')
+    if n in DIM: im = Image.composite(Image.new('RGB', im.size, (3, 4, 14)), im, DIM[n])                # the top is darker where words would sit on a sign, a lamp or the card's heading
     for h, a in C['hits']:
         if h <= t < h + .5: q = a * reel.math.exp(-11 * (t - h)); k = 1 - .03 * q; im = im.transform(im.size, Image.AFFINE, (k, 0, 540 * (1 - k), 0, k, 960 * (1 - k)), Image.BICUBIC)
     return im
+def dark(full, end, k):
+    m = Image.new('L', (1, 1920)); m.putdata([int(255 * k * (1 if y < full else max(0, 1 - (y - full) / (end - full)))) for y in range(1920)]); return m.resize((1080, 1920))
+DIM = {'stamp': dark(600, 790, .94), 'both': dark(620, 715, .95), 'wax': dark(560, 760, .8)}
 reel.picture = picture
 FIRST = {'story': lambda: [ph('story', Y, 130, 'If@If I@I opened@opened', 'a@a *car@car *wash,@wash,', end=o(6) - .06), ph('story', Y, 130, 'no@no car@car', 'would@would come@come', end=o(10) - .05), ph('story', Y, 170, '*just@just *once.@once.')],
  'drove': lambda: [ph('drove', Y, 130, 'Your@Your best@best', 'customer@customer', end=o(3) - .05), ph('drove', Y, 130, 'just@just *drove@drove', 'to@to another@another', end=o(7) - .05), ph('drove', Y, 168, '*car@car *wash.@wash.')],
  'paper': lambda: [ph('paper', Y, 130, 'Paper@Paper', 'loyalty@loyalty cards@cards', end=o(3) - .05), ph('paper', Y, 130, "don't@don't *survive@survive", 'a@a *car@car *wash.@wash.')]}
 WD = FIRST[OPEN]() + [ph('do', Y, 140, "Here's@Here's", "what@what *I'd@I'd *do.@do."), ph('bay', Y, 150, 'Every@Every', 'wash@wash'), ph('stamp', Y, 150, 'is@is a@a', '*stamp,@stamp,'),
  ph('phone', Y, 126, 'on@on a@a card@card that@that', 'lives@lives in@in', end=w(15) - .05), ph('phone', Y, 148, '*their@their *phone.@phone.'), ph('free', Y, 150, 'Tenth@Tenth wash?@wash?', end=w(19) - .05), ph('free', Y, 210, '*Free.@Free.'),
- ph('tue', Y, 140, 'Slow@Slow', 'Tuesday?@Tuesday?'), ph('double', Y, 150, '*Double@Double', '*stamps.@stamps.'), ph('weeks', Y, 130, 'Three@Three weeks,@weeks,', 'no@no visit?@visit?'), ph('writes', Y, 136, 'The@The card@card', '*writes@writes to@to them.@them.'),
- ph('friend', Y, 136, 'They@They bring@bring', 'a@a friend?@friend?'), ph('both', Y, 150, 'A@A stamp@stamp', '*for@for *both.@both.'), ph('bday', Y, 130, 'And@And on@on their@their', '*birthday,@birthday,'), ph('wax', Y, 150, 'the@the wax@wax', '*is@is *on@on *me.@me.'),
- ph('once', Y, 130, 'Anyone@Anyone can@can', 'wash@wash a@a car@car', end=w(55) - .05), ph('once', Y, 190, 'once.@once.'), ph('week', Y, 130, "I'd@I'd wash@wash it@it", '*every@every *week.@week.'), ph('end', Y, 124, 'Comment@Comment', '*TIMBRO@Timbro.')]
+ ph('tue', Y - 12, 118, 'Slow@Slow', 'Tuesday?@Tuesday?'), ph('double', Y + 30, 112, '*Double@Double *stamps.@stamps.'), ph('weeks', Y, 130, 'Three@Three weeks,@weeks,', 'no@no visit?@visit?'), ph('writes', Y, 136, 'The@The card@card', '*writes@writes to@to them.@them.'),
+ ph('friend', Y, 136, 'They@They bring@bring', 'a@a friend?@friend?'), ph('both', Y, 150, 'A@A stamp@stamp', '*for@for *both.@both.'), ph('bday', Y - 12, 112, 'And@And on@on their@their', '*birthday,@birthday,'), ph('wax', Y, 150, 'the@the wax@wax', '*is@is *on@on *me.@me.'),
+ ph('once', Y, 130, 'Anyone@Anyone can@can', 'wash@wash a@a car@car', end=w(55) - .05), ph('once', Y, 190, 'once.@once.'), ph('week', Y - 12, 112, "I'd@I'd wash@wash it@it", '*every@every *week.@week.'), ph('end', Y, 124, 'Comment@Comment', '*TIMBRO@Timbro.')]
 WD[0][3][0][0] = (WD[0][3][0][0][0], -.2, WD[0][3][0][0][2])                     # there from the first frame
 TB, LA = at('Timbro.') + .12, w(66)
 SF = {'story': lambda: [('neon', .0, -9, 1.4, 1.), ('clunk', .12, -9, 1.2, 1.), ('clunk', .46, -11, 1.2, 1.15), ('arrive', .7, -10, 2.8, 1.), ('hit', o(11) - .03, -7, 1.6, 1.)],
