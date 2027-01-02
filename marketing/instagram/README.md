@@ -61,7 +61,7 @@ The account posts in English: the `en/` images with the English caption (`schedu
 | `reel-crew-matcha.mp4` | Reel 9:16, 50 s, English voice | 3D: "If I were a matcha café, every new customer would become my regular": the card, first stamp, double-stamp hours, bring a friend, birthday, the three-week reminder, the free matcha. Made in `marketing/blender/matcha/` |
 | `it/reel-crew-matcha.mp4` | Reel 9:16, 50 s, Italian voice | The matcha reel in Italian: voice, words, card, QR stand, calendar and phone note. Same cut; `FILM_LANG=it` in `marketing/blender/matcha/` renders again only the eight scenes with text |
 | `en/reel-car-wash.mp4` | Reel 9:16, 29 s, English, voice and words | "If I opened a car wash, no car would ever come just once": stamps, the card in the phone, the tenth wash free, double stamps, the message after three weeks, bring a friend, the birthday gift. Made in `marketing/blender/carwash/`, cover in `covers/` (mint) |
-| `en/reel-car-wash-drove.mp4`, `en/reel-car-wash-paper.mp4` | The same film, 28 s each, with other first seconds | "Your best customer just drove to another car wash." and "Paper loyalty cards don't survive a car wash." For trial reels, see `STYLE.md`, "Three openings" |
+| `en/reel-night-wash.mp4`, `-drove.mp4`, `-paper.mp4` | The night car wash, 28 s, three openings | A real-looking car, rain and neon, no toys. "If I opened a car wash...", "Your best customer just drove to another car wash.", "Paper loyalty cards don't survive a car wash." For trial reels, see `STYLE.md` |
 | `en/reel-every-day.mp4` | Reel 9:16, 26 s, English, voice and words | "This might be the simplest way to bring your regulars back every day": flat colour scenes, one idea each (coffee, stamp, paper in a drawer, card in the phone, nearby message on iPhone, free coffee, start again). Made in `marketing/regulars/` |
 | `en/reel-in-this-town.mp4` | Reel 9:16, 23 s, English, voice and captions | The "In this town…" / "huss huss huss" trend (blocky people): nobody gets the free coffee because they lose the card, except the runner with the card in the phone; then everybody does, except the barista. Own characters, own voice and music, no Roblox material. Made in `marketing/town/` |
 | `en/reel-crew-somewhere.mp4` | Reel 9:16, 14.6 s, English, no voice | 3D joke, the first of the short test reels: "I had a card somewhere…": a customer empties a whole wallet while the queue grows and night falls, finds the card, and it is the wrong café's. Café sounds, no request. Made in `marketing/blender/somewhere/` |
@@ -578,7 +578,7 @@ Add a punchy track with a clear beat: the shots change at about 2.6, 5.1, 7.7, 9
 > #loyaltycard #coffeeshopowner #cafeowner #smallbusiness #coffeebusiness
 
 ### reel-car-wash
-The first test of three openings (`STYLE.md`, "Three openings"). Voice: Roger, Laid-Back, Casual, Resonant (ElevenLabs). Washberry and Nina are invented. Everything shown exists in Timbro; the owner switches the extras on. "No car would ever come just once" is the wish the story starts from, not a result. Not scheduled. In `schedule.json`: `"cta": false`, the call to action is already inside.
+Voice: Roger, Laid-Back, Casual, Resonant (ElevenLabs). Washberry and Nina are invented. Everything shown exists in Timbro; the owner switches the extras on. "No car would ever come just once" is the wish the story starts from, not a result. Not scheduled. In `schedule.json`: `"cta": false`, the call to action is already inside.
 
 **EN**
 > If I opened a car wash, no car would come just once. 🚗
@@ -595,7 +595,27 @@ The first test of three openings (`STYLE.md`, "Three openings"). Voice: Roger, L
 >
 > #carwash #carwashowner #loyaltycard
 
-### reel-car-wash-drove
+### reel-night-wash
+The night look (`marketing/blender/night`): a real-looking car, rain, neon, no toys. One film, three openings, to post as trial reels (`STYLE.md`, "Three openings"). Voice: JM, Husky & Engaging (ElevenLabs). Washberry, Nina and Leo are invented. Everything shown exists in Timbro; the owner switches the extras on. The opening lines are a wish and a story, not results. The line about the 3D car is its licence: keep it. In `schedule.json`: `"cta": false`, `"trial": "night-wash"`.
+
+**EN**
+> If I opened a car wash, no car would come just once. 🚗
+>
+> 1. Every wash is a stamp, on a card in their phone.
+> 2. Slow Tuesday? Double stamps.
+> 3. Three weeks without a visit? The card writes to them.
+> 4. They bring a friend? A stamp for both.
+> 5. Birthday? The wax is on me.
+>
+> Which business should I open next?
+>
+> Apple Wallet and Google Wallet, no app to download. 30 days free. Comment TIMBRO.
+>
+> 3D car: Car Concept, Khronos Group, CC BY 4.0 (modified)
+>
+> #carwash #carwashowner #loyaltycard
+
+### reel-night-wash-drove
 **EN**
 > Your best customer just drove to another car wash. 🚗 Here's how I'd keep them:
 >
@@ -609,9 +629,11 @@ The first test of three openings (`STYLE.md`, "Three openings"). Voice: Roger, L
 >
 > Apple Wallet and Google Wallet, no app to download. 30 days free. Comment TIMBRO.
 >
+> 3D car: Car Concept, Khronos Group, CC BY 4.0 (modified)
+>
 > #carwash #carwashowner #loyaltycard
 
-### reel-car-wash-paper
+### reel-night-wash-paper
 **EN**
 > Paper loyalty cards don't survive a car wash. 🧽 So I'd do this:
 >
@@ -624,6 +646,8 @@ The first test of three openings (`STYLE.md`, "Three openings"). Voice: Roger, L
 > Which business should I open next?
 >
 > Apple Wallet and Google Wallet, no app to download. 30 days free. Comment TIMBRO.
+>
+> 3D car: Car Concept, Khronos Group, CC BY 4.0 (modified)
 >
 > #carwash #carwashowner #loyaltycard
 
