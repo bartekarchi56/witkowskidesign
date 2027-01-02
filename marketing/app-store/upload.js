@@ -40,7 +40,7 @@ async function texts(kind, parentType, parentId, list, want, fill) {
 async function shots(loc, dir, fill) {
   const sets = await all(`/v1/appStoreVersionLocalizations/${loc.id}/appScreenshotSets?limit=50`); let set = sets.find(s => s.attributes.screenshotDisplayType === 'APP_IPHONE_67');
   const files = fs.readdirSync(path.join(HERE, dir)).filter(f => f.endsWith('.png')).sort(), have = set ? await all(`/v1/appScreenshotSets/${set.id}/appScreenshots?limit=50`) : [];
-  log(`  ${loc.attributes.locale}: ${have.length} screenshots there`); if (!fill) return;
+  log(`  ${loc.attributes.locale}: ${have.length} screenshots there: ${have.map(x => (x.attributes.assetDeliveryState || {}).state).join(', ')}`); if (!fill) return;
   const old = have.filter(x => !files.includes(x.attributes.fileName)); if (old.length) return log('            other screenshots are already there, left alone');
   if (!set) set = (await api('POST', '/v1/appScreenshotSets', { type: 'appScreenshotSets', attributes: { screenshotDisplayType: 'APP_IPHONE_67' }, relationships: { appStoreVersionLocalization: { data: { type: 'appStoreVersionLocalizations', id: loc.id } } } })).data;
   const ids = {}; have.forEach(x => ids[x.attributes.fileName] = x.id);
@@ -72,7 +72,7 @@ async function main() {
   const rev = (await get(`/v1/appStoreVersions/${v.id}/appStoreReviewDetail`).catch(() => ({}))).data, ra = (rev && rev.attributes) || {}, yes = x => x ? 'filled in' : 'empty'; log(`For the reviewer: contact ${yes(ra.contactEmail && ra.contactPhone && ra.contactFirstName)}, test account ${yes(ra.demoAccountName && ra.demoAccountPassword)}, notes ${yes(ra.notes)}`);
   const notes = fs.readFileSync(path.join(HERE, 'README.md'), 'utf8').split('## App Review: notes for Apple')[1].split('```text\n')[1].split('\n```')[0];
   if (fill && !ra.notes) await attempt('notes for the reviewer', () => rev ? api('PATCH', '/v1/appStoreReviewDetails/' + rev.id, { type: 'appStoreReviewDetails', id: rev.id, attributes: { notes } }) : api('POST', '/v1/appStoreReviewDetails', { type: 'appStoreReviewDetails', attributes: { notes }, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } }));
-  const age = (await get(`/v1/appInfos/${info.id}/ageRatingDeclaration`).catch(() => ({}))).data; if (age) { const q = Object.entries(age.attributes), e = q.filter(([k, x]) => x === null && !/kidsAgeBand|Override|URL/i.test(k)); log(`Age rating: ${e.length} of ${q.length} answers empty`); }
+  const age = (await get(`/v1/appInfos/${info.id}/ageRatingDeclaration`).catch(() => ({}))).data; if (age) { const q = Object.entries(age.attributes), e = q.filter(([k, x]) => x === null && !/kidsAgeBand|Override|URL/i.test(k)); log(`Age rating: ${e.length} of ${q.length} answers empty: ${e.map(x => x[0]).join(', ')}`); }
   const pr = await get(`/v1/apps/${app.id}/appPriceSchedule`).catch(() => null); log('Price: ' + (pr && pr.data ? 'set' : 'not set')); const av = await get(`/v1/apps/${app.id}/appAvailabilityV2`).catch(() => null); log('Countries: ' + (av && av.data ? 'set' : 'not set'));
   if (problems) { log(problems + ' things not done'); process.exitCode = 1; }
 }
