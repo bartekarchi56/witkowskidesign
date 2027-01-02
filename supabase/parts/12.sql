@@ -1,6 +1,16 @@
 -- Timbro database, part 12 of 14. Run the parts in order.
 set search_path = timbro, extensions;
 
+create or replace function owner_clear_orders(p_card_id text, p_platform text) returns int
+language plpgsql security definer set search_path = timbro
+as $$
+declare v_card text := _my_card(p_card_id); n int;
+begin
+  delete from online_orders where card_id = v_card and platform = p_platform;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
 create table if not exists leads (
   place_id    text primary key,
   name        text not null default '',
@@ -78,19 +88,3 @@ end $$;
 alter table businesses add column if not exists stripe_account text;              -- the café's Connect account (acct_...)
 
 alter table businesses add column if not exists gift jsonb not null default '{}';  -- { on, amounts: [{amount, bonus}], months }
-
-create table if not exists vouchers (
-  id           text primary key,                                   -- the code under the QR (G + 9 characters)
-  business_id  uuid not null references businesses(id) on delete cascade,
-  amount       int  not null check (amount > 0),                   -- cents paid
-  bonus        int  not null default 0 check (bonus >= 0),         -- cents of extra credit
-  balance      int  not null check (balance >= 0),                 -- cents left
-  buyer_email  text not null default '',
-  recipient    text not null default '',
-  note         text not null default '',
-  session      text unique,                                        -- the Stripe Checkout session (one card per payment)
-  created_at   timestamptz not null default now(),
-  expires_at   timestamptz
-);
-
-create index if not exists vouchers_business on vouchers(business_id, created_at);

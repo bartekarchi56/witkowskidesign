@@ -1105,7 +1105,7 @@ I18N.add({
     $('s-leave').addEventListener('click', () => {
       const d = Remote.device() || {};
       if (!confirm(t('o.sLeaveQ', { biz: d.business || 'Timbro' }))) return;
-      stopCamera(); Remote.unlinkDevice(); location.reload();
+      stopCamera(); Remote.unlinkDevice().then(() => location.reload());
     });
     $('s-owner').addEventListener('click', () => { stopCamera(); ONBOARD.login({ onDone: () => location.reload() }); });
   }
@@ -1129,7 +1129,7 @@ I18N.add({
       catch (err) { fail(err); return false; }
     }
     let r;
-    try { r = await api.lookup(code); } catch (err) { if (/not linked/i.test(err.message)) { Remote.unlinkDevice(); if (STAFF) { stopCamera(); alert(t('o.sGone')); location.reload(); } else renderTill(); return false; } fail(err); return false; }
+    try { r = await api.lookup(code); } catch (err) { if (err.unlinked) { Remote.forgetDevice(); if (STAFF) { stopCamera(); alert(t('o.sGone')); location.reload(); } else renderTill(); return false; } fail(err); return false; }
     if (!r) { const el = $('till-err'); if (el) el.textContent = t('o.notFound', { code }); return false; }
     stopCamera(); tillState = r; drawStamp(); return true;
   }
@@ -1387,7 +1387,7 @@ I18N.add({
       const b = e.target.closest('[data-dev]'); if (!b) return;
       const d = devices.find(x => x.id === b.dataset.dev);
       if (!d || !confirm(t('o.removeQ', { name: d.name }))) return;
-      try { await Remote.removeDevice(d.id); devices = devices.filter(x => x.id !== d.id); if (Remote.device() && Remote.device().name === d.name) Remote.unlinkDevice(); renderMore(); } catch (err) { UI.toast(err.message); }
+      try { await Remote.removeDevice(d.id); devices = devices.filter(x => x.id !== d.id); if (Remote.device() && Remote.device().id === d.id) Remote.forgetDevice(); renderMore(); } catch (err) { UI.toast(err.message); }
     });
     // gift cards status
     if (connected()) Remote.gifts().then(g => { const el = $('m-gift'); if (el && g) el.textContent = (g.gift && g.gift.on ? t('o.giftOn') : t('o.giftOff')) + ((g.sold || []).length ? ' · ' + t('o.giftSold', { n: g.sold.length }) : ''); }).catch(() => {});
@@ -1406,7 +1406,7 @@ I18N.add({
           if (r && r.error === 'subscription') { $('del-err').textContent = t('o.delSub'); btn.disabled = false; return; }
           try { await Remote.signOut(); } catch (x) {}
           ['timbro:draft', KEY_CARD, KEY_VIEW].forEach(k => { try { localStorage.removeItem(k); } catch (x) {} });
-          Remote.unlinkDevice();
+          Remote.forgetDevice();
           alert(t('o.deleted')); location.href = './';
         } catch (x) { $('del-err').textContent = x.message; btn.disabled = false; }
       });

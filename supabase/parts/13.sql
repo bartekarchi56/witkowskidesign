@@ -1,6 +1,22 @@
 -- Timbro database, part 13 of 14. Run the parts in order.
 set search_path = timbro, extensions;
 
+create table if not exists vouchers (
+  id           text primary key,                                   -- the code under the QR (G + 9 characters)
+  business_id  uuid not null references businesses(id) on delete cascade,
+  amount       int  not null check (amount > 0),                   -- cents paid
+  bonus        int  not null default 0 check (bonus >= 0),         -- cents of extra credit
+  balance      int  not null check (balance >= 0),                 -- cents left
+  buyer_email  text not null default '',
+  recipient    text not null default '',
+  note         text not null default '',
+  session      text unique,                                        -- the Stripe Checkout session (one card per payment)
+  created_at   timestamptz not null default now(),
+  expires_at   timestamptz
+);
+
+create index if not exists vouchers_business on vouchers(business_id, created_at);
+
 create table if not exists voucher_spends (
   id bigint generated always as identity primary key,
   voucher_id text not null references vouchers(id) on delete cascade,
@@ -79,20 +95,3 @@ create or replace function gift_seller(p_business uuid) returns jsonb language s
   select jsonb_build_object('name', b.name, 'account', b.stripe_account, 'gift', b.gift,
     'plan', (select c.plan from cards c where c.business_id = b.id order by c.created_at limit 1))
   from businesses b where b.id = p_business $$;
-
-create or replace function gift_create(p_session text, p_business uuid, p_amount int, p_bonus int, p_email text, p_recipient text, p_note text, p_months int) returns jsonb
-language plpgsql security definer set search_path = timbro as $$
-declare v vouchers;
-begin
-  select * into v from vouchers where session = p_session;
-  if not found then
-    insert into vouchers (id, business_id, amount, bonus, balance, buyer_email, recipient, note, session, expires_at)
-    values ('G' || _code(9), p_business, p_amount, p_bonus, p_amount + p_bonus, left(coalesce(p_email, ''), 200), left(coalesce(p_recipient, ''), 80),
-      left(coalesce(p_note, ''), 300), p_session, now() + make_interval(months => greatest(p_months, 1))) returning * into v;
-  end if;
-  return _voucher_json(v);
-end $$;
-
-grant usage on schema timbro to anon, authenticated;
-
-revoke all on all tables in schema timbro from anon, authenticated;

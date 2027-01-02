@@ -42,6 +42,21 @@
         en: 'The Start plan has one card design. Switch to Pro to run more.',
         pl: 'Plan Start ma jeden wzór karty. Przejdź na Pro, aby mieć ich więcej.'
       })[(window.I18N && I18N.lang) || 'en']);
+      const say = o => o[(window.I18N && I18N.lang) || 'en'] || o.en;
+      if (/expired or was already used/.test(error.message || '')) throw new Error(say({
+        it: 'Questo codice è scaduto o è già stato usato. Chiedine uno nuovo al titolare.',
+        en: 'This code has expired or was already used. Ask the owner for a new one.',
+        pl: 'Ten kod wygasł albo został już użyty. Poproś właściciela o nowy.',
+        es: 'Este código ha caducado o ya se ha usado. Pide uno nuevo al dueño.',
+        ru: 'Код истёк или уже использован. Попросите у владельца новый.'
+      }));
+      if (/phone is not linked/.test(error.message || '')) throw Object.assign(new Error(say({
+        it: 'Questo telefono non è più collegato. Chiedi al titolare un nuovo codice.',
+        en: 'This phone is not linked any more. Ask the owner for a new code.',
+        pl: 'Ten telefon nie jest już połączony. Poproś właściciela o nowy kod.',
+        es: 'Este teléfono ya no está vinculado. Pide al dueño un código nuevo.',
+        ru: 'Этот телефон больше не подключён. Попросите у владельца новый код.'
+      })), { unlinked: true });
       throw new Error(error.message || 'Something went wrong. Try again.');
     }
     return data;
@@ -71,11 +86,16 @@
     // ---- the cashier's phone ----
     device,
     async linkDevice(code, name) {
-      const r = await rpc('device_link', { p_code: code, p_name: name });
-      localStorage.setItem(DEVICE, JSON.stringify({ token: r.token, business: r.business, name }));
+      const old = device();   // linked before: the same phone, not one more
+      const r = await rpc('device_link', { p_code: code, p_name: name, ...(old && old.token ? { p_old: old.token } : {}) });
+      localStorage.setItem(DEVICE, JSON.stringify({ token: r.token, id: r.id, business: r.business, name }));
       return r;
     },
-    unlinkDevice() { localStorage.removeItem(DEVICE); },
+    forgetDevice() { localStorage.removeItem(DEVICE); },   // only on this phone: the owner's list no longer has it
+    async unlinkDevice() {
+      const d = device(); localStorage.removeItem(DEVICE);
+      if (d && d.token) try { await rpc('device_unlink', { p_token: d.token }); } catch (e) { /* offline: the owner can remove it from the list */ }
+    },
     lookup: code => rpc('stamper_lookup', { p_token: device().token, p_code: code }),
     // A friend's first stamp also gives whoever invited them one (r.extra.friend): their Wallet card wakes too.
     stamp: (code, delta) => rpc('stamper_stamp', { p_token: device().token, p_code: code, p_delta: delta }).then(r => (wakeWallet(code), r.extra && r.extra.friend && wakeWallet(r.extra.friend), r)),

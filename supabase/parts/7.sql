@@ -1,6 +1,38 @@
 -- Timbro database, part 7 of 14. Run the parts in order.
 set search_path = timbro, extensions;
 
+create or replace function owner_set_device_location(p_device_id uuid, p_location text) returns void
+language sql security definer set search_path = timbro
+as $$ update devices set location = left(trim(regexp_replace(coalesce(p_location, ''), '[[:cntrl:]]', ' ', 'g')), 60)
+      where id = p_device_id and business_id = _my_business() $$;
+
+create or replace function admin_cards() returns jsonb
+language plpgsql stable security definer set search_path = timbro
+as $$
+begin
+  if not _is_admin() then raise exception 'Only Witkowski Design can open the Studio.' using errcode = '42501'; end if;
+  -- Each card comes with its owner's contact details, so you can get in touch.
+  return coalesce((select jsonb_agg(_card_json(c, true) || jsonb_build_object('contact', jsonb_build_object(
+      'name', b.contact_name, 'email', u.email, 'phone', b.phone, 'city', b.city, 'address', b.address, 'instagram', b.instagram),
+      'billing', _billing_json(b), 'customerCount', (select count(*) from customers x where x.card_id = c.id))
+    order by c.created_at)
+    from cards c join businesses b on b.id = c.business_id left join auth.users u on u.id = b.owner_id), '[]'::jsonb);
+end $$;
+
+create or replace function admin_delete_cards(p_ids text[]) returns jsonb
+language plpgsql security definer set search_path = timbro
+as $$
+declare v_kept text[]; v_done int;
+begin
+  if not _is_admin() then raise exception 'Only Witkowski Design can delete cards.' using errcode = '42501'; end if;
+  select coalesce(array_agg(c.id), '{}') into v_kept from cards c join businesses b on b.id = c.business_id
+    where c.id = any(p_ids) and b.stripe_subscription is not null and not b.billing_canceling
+      and b.billing_status in ('trialing', 'active', 'past_due', 'unpaid');
+  delete from cards where id = any(p_ids) and not (id = any(v_kept));
+  get diagnostics v_done = row_count;
+  return jsonb_build_object('deleted', v_done, 'kept', to_jsonb(v_kept));
+end $$;
+
 create or replace function admin_publish(p_card_id text, p_design jsonb) returns jsonb
 language plpgsql security definer set search_path = timbro
 as $$
@@ -59,29 +91,3 @@ as $$
   from unnest(array['close', 'ready', 'remind', 'near', 'friend', 'double', 'birthday', 'review']) k
   where jsonb_typeof(m->k) = 'object'
 $$;
-
-create or replace function owner_save_messages(p_card_id text, p_messages jsonb) returns jsonb
-language plpgsql security definer set search_path = timbro
-as $$
-declare c cards;
-begin
-  if auth.uid() is null then raise exception 'Not logged in.' using errcode = '28000'; end if;
-  update cards set messages = _clean_messages(p_messages), updated_at = now()
-  where id = lower(p_card_id) and business_id = _my_business() returning * into c;
-  if not found then raise exception 'This card belongs to another café.' using errcode = '42501'; end if;
-  return _card_json(c, true);
-end $$;
-
-create or replace function owner_send_news(p_card_id text, p_text text) returns jsonb
-language plpgsql security definer set search_path = timbro
-as $$
-declare c cards; v_text text := left(trim(regexp_replace(coalesce(p_text, ''), '[[:cntrl:]]', ' ', 'g')), 140);
-begin
-  if auth.uid() is null then raise exception 'Not logged in.' using errcode = '28000'; end if;
-  if v_text = '' then raise exception 'Write a message first.' using errcode = '22023'; end if;
-  select * into c from cards where id = lower(p_card_id) and business_id = _my_business();
-  if not found then raise exception 'This card belongs to another café.' using errcode = '42501'; end if;
-  if c.news_at > now() - interval '20 hours' then raise exception 'One message a day: you can send the next one tomorrow.' using errcode = 'P0001'; end if;
-  update cards set news = v_text, news_at = now(), updated_at = now() where id = c.id returning * into c;
-  return _card_json(c, true);
-end $$;

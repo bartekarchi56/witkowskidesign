@@ -1,6 +1,31 @@
 -- Timbro database, part 10 of 14. Run the parts in order.
 set search_path = timbro, extensions;
 
+create or replace function wallet_updated(p_device text, p_since bigint) returns jsonb
+language sql stable security definer set search_path = timbro
+as $$
+  select jsonb_build_object('serialNumbers', coalesce(jsonb_agg(c.id || '-' || m.id), '[]'::jsonb),
+    'lastUpdated', coalesce(max(_pass_updated(m)), 0)::text)
+  from wallet_devices w join customers m on m.id = w.customer_id join cards c on c.id = m.card_id
+  where w.device_id = p_device and _pass_updated(m) > coalesce(p_since, 0)
+$$;
+
+create or replace function wallet_targets(p_token text, p_code text) returns jsonb
+language plpgsql security definer set search_path = timbro
+as $$
+declare d devices := _device(p_token);
+begin
+  return coalesce((select jsonb_agg(w.push_token) from wallet_devices w join customers m on m.id = w.customer_id
+    join cards c on c.id = m.card_id where m.id = upper(trim(p_code)) and c.business_id = d.business_id), '[]'::jsonb);
+end $$;
+
+create table if not exists job_keys (
+  name  text primary key,
+  key   text not null default _token()
+);
+
+insert into job_keys (name) values ('reminders') on conflict (name) do nothing;
+
 create or replace function reminders_due(p_key text) returns jsonb
 language plpgsql security definer set search_path = timbro
 as $$
@@ -68,22 +93,3 @@ end $$;
 drop trigger if exists alert_card on cards;
 
 create trigger alert_card after insert or update of business on cards for each row execute function _alert_card();
-
-create or replace function _alert_design() returns trigger
-language plpgsql security definer set search_path = timbro
-as $$
-declare v_status text := new.review->>'status';
-begin
-  if v_status = 'pending' and (old.review is null or old.review->>'sentAt' is distinct from new.review->>'sentAt') then
-    perform _alert('design', new.business_id, jsonb_build_object('card', new.id, 'cardName', new.business,
-      'request', new.review->>'kind' = 'request', 'note', left(new.review->>'note', 600),
-      'images', jsonb_array_length(coalesce(new.review->'images', '[]'::jsonb))));
-  elsif v_status in ('approved', 'changes') and (old.review is null or old.review->>'status' is distinct from v_status or old.review->>'at' is distinct from new.review->>'at') then
-    perform _alert(v_status, new.business_id, jsonb_build_object('card', new.id, 'cardName', new.business, 'lang', new.lang,
-      'reply', left(new.review->>'reply', 600)));
-  end if;
-  return new;
-end $$;
-drop trigger if exists alert_design on cards;
-
-create trigger alert_design after update of review on cards for each row execute function _alert_design();

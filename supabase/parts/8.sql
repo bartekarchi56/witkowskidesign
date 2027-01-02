@@ -1,6 +1,32 @@
 -- Timbro database, part 8 of 14. Run the parts in order.
 set search_path = timbro, extensions;
 
+create or replace function owner_save_messages(p_card_id text, p_messages jsonb) returns jsonb
+language plpgsql security definer set search_path = timbro
+as $$
+declare c cards;
+begin
+  if auth.uid() is null then raise exception 'Not logged in.' using errcode = '28000'; end if;
+  update cards set messages = _clean_messages(p_messages), updated_at = now()
+  where id = lower(p_card_id) and business_id = _my_business() returning * into c;
+  if not found then raise exception 'This card belongs to another café.' using errcode = '42501'; end if;
+  return _card_json(c, true);
+end $$;
+
+create or replace function owner_send_news(p_card_id text, p_text text) returns jsonb
+language plpgsql security definer set search_path = timbro
+as $$
+declare c cards; v_text text := left(trim(regexp_replace(coalesce(p_text, ''), '[[:cntrl:]]', ' ', 'g')), 140);
+begin
+  if auth.uid() is null then raise exception 'Not logged in.' using errcode = '28000'; end if;
+  if v_text = '' then raise exception 'Write a message first.' using errcode = '22023'; end if;
+  select * into c from cards where id = lower(p_card_id) and business_id = _my_business();
+  if not found then raise exception 'This card belongs to another café.' using errcode = '42501'; end if;
+  if c.news_at > now() - interval '20 hours' then raise exception 'One message a day: you can send the next one tomorrow.' using errcode = 'P0001'; end if;
+  update cards set news = v_text, news_at = now(), updated_at = now() where id = c.id returning * into c;
+  return _card_json(c, true);
+end $$;
+
 create or replace function owner_news_targets(p_card_id text) returns jsonb
 language plpgsql security definer set search_path = timbro
 as $$
@@ -69,28 +95,3 @@ begin
   end if;
   return v_biz;
 end $$;
-
-alter table businesses add column if not exists billing_free boolean not null default false;
-
-create or replace function _biz_live(p_biz uuid) returns boolean
-language sql stable security definer set search_path = timbro
-as $$
-  select exists (select 1 from businesses b where b.id = p_biz and (
-    b.billing_free
-    or b.trial_until > now()
-    or b.billing_status in ('trialing', 'active', 'past_due', 'unpaid', 'paused')
-    or not exists (select 1 from auth.users u where u.id = b.owner_id)
-    or exists (select 1 from admins a where a.user_id = b.owner_id)
-    or exists (select 1 from cards c where c.business_id = b.id and c.plan = 'chain')))
-$$;
-
-create or replace function _billing_json(b businesses) returns jsonb
-language sql stable
-as $$
-  select jsonb_build_object('status', case when f.trial then 'trialing' else b.billing_status end, 'plan', case when f.trial then 'start' else b.billing_plan end,
-    'interval', b.billing_interval, 'periodEnd', (extract(epoch from case when f.trial then b.trial_until else b.billing_period_end end) * 1000)::bigint,
-    'trial', f.trial, 'trialUsed', b.trial_used or b.trial_until is not null,
-    'customer', b.stripe_customer is not null, 'canceling', b.billing_canceling, 'live', _biz_live(b.id),
-    'free', b.billing_free)
-  from (select b.billing_status = '' and coalesce(b.trial_until > now(), false) as trial) f
-$$;
